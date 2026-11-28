@@ -314,12 +314,11 @@ function renderApply(){const v=document.getElementById("view");v.style.setProper
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-28",title:"New: free career tools",items:[
- ["🔎","Search everything","Find any course, topic, interview question or certificate.","#search"],
- ["📄","Resume builder","An ATS-friendly resume as PDF or Word, with your projects' GitHub links checked.","#resume"],
- ["🎤","Mock interview","Questions read aloud with a timer; record and replay your answers.","#interview"],
- ["🏆","Streaks, badges and weekly quests","See your progress across every course.","#me"],
- ["💼","Where to apply","Official job, internship and apprenticeship sites, plus scam warnings.","#apply"]]};
+const NEWS={v:"2026-11-28-ds",title:"New: Data Science course and job program",items:[
+ ["📊","Data Science and Machine Learning course","120 days: Python, maths, statistics, SQL, machine learning, deep learning and deployment, with English and Hindi videos.","#ds"],
+ ["🧭","Data Scientist job program","A 1-year or 2-year plan from zero to interviews.","#job-ds"],
+ ["🎓","52 top videos added to the AI course","From Harvard CS50, 3Blue1Brown, StatQuest and Andrej Karpathy, placed under the right topics.","#ai"],
+ ["🧰","Free career tools","Search, resume builder, mock interview and where to apply.","#search"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;

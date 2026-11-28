@@ -7,10 +7,10 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 
 | Task | How many are open |
 |---|---|
-| Add an English video for a topic | 322 |
-| Add a Hindi video for a topic | 571 |
-| Add practice questions to a topic (it has fewer than 3) | 1173 |
-| Find a free practice page for an interview program | 342 |
+| Add an English video for a topic | 316 |
+| Add a Hindi video for a topic | 578 |
+| Add practice questions to a topic (it has fewer than 3) | 1227 |
+| Find a free practice page for an interview program | 352 |
 
 ## 1. Add an English video for a topic
 
@@ -94,20 +94,14 @@ These topics only show the module's video or a YouTube search. Add one good free
 
 </details>
 
-<details><summary><b>AI with Projects</b> (15)</summary>
+<details><summary><b>AI with Projects</b> (9)</summary>
 
 - [ ] Libraries and virtual environments – level 1, Python (page `#ai:0:1`)
-- [ ] scikit-learn project – level 3, ML basics (page `#ai:2:0`)
 - [ ] Hallucinations – level 5, Prompting and APIs (page `#ai:4:0`)
 - [ ] Streaming responses – level 5, Prompting and APIs (page `#ai:4:0`)
-- [ ] Structured output – level 5, Prompting and APIs (page `#ai:4:0`)
 - [ ] Speech to text and text to speech – level 5, Choosing and running models (page `#ai:4:1`)
-- [ ] Evaluating answers – level 5, RAG: chat with your documents (page `#ai:4:2`)
-- [ ] Tool use and function calling – level 6, Agent fundamentals (page `#ai:5:0`)
 - [ ] The agent loop and stopping rules – level 6, Agent fundamentals (page `#ai:5:0`)
 - [ ] Tool permissions and sandboxing – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
-- [ ] Evaluating RAG and agents – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
-- [ ] Cost and speed monitoring – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
 - [ ] Project 2: test-case writer agent – level 7, Build and publish (page `#ai:6:0`)
 - [ ] Project 3: news summariser – level 7, Build and publish (page `#ai:6:0`)
 - [ ] README and demo video – level 7, Build and publish (page `#ai:6:0`)
@@ -739,6 +733,18 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Usage and cost – level 5, Claude Code (page `#claude:4:1`)
 - [ ] Add to LinkedIn – level 6, Finish and share (page `#claude:5:0`)
 - [ ] Share one project – level 6, Finish and share (page `#claude:5:0`)
+
+</details>
+
+<details><summary><b>Data Science and Machine Learning</b> (7)</summary>
+
+- [ ] Unit tests with pytest – level 1, Python essentials (page `#ds:0:0`)
+- [ ] Span, basis and linear combinations – level 2, Linear algebra (page `#ds:1:0`)
+- [ ] Matrices as transformations – level 2, Linear algebra (page `#ds:1:0`)
+- [ ] Dot products – level 2, Linear algebra (page `#ds:1:0`)
+- [ ] Derivatives – level 2, Calculus and probability (page `#ds:1:1`)
+- [ ] Using LLMs in data work – level 6, Text, LLMs and time series (page `#ds:5:1`)
+- [ ] Model monitoring and data drift – level 7, From notebook to product (page `#ds:6:0`)
 
 </details>
 
@@ -1736,6 +1742,65 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
+<details><summary><b>Data Science and Machine Learning</b> (54)</summary>
+
+- [ ] Vectors (2 questions)
+- [ ] Span, basis and linear combinations (2 questions)
+- [ ] Matrices as transformations (2 questions)
+- [ ] Dot products (2 questions)
+- [ ] Derivatives (2 questions)
+- [ ] Chain rule and gradients (2 questions)
+- [ ] Bayes' theorem (2 questions)
+- [ ] Probability distributions (2 questions)
+- [ ] Sampling and the central limit theorem (2 questions)
+- [ ] Confidence intervals (2 questions)
+- [ ] Correlation and causation (2 questions)
+- [ ] SELECT, WHERE and ORDER BY (2 questions)
+- [ ] Joins (2 questions)
+- [ ] GROUP BY and aggregates (2 questions)
+- [ ] Subqueries and CTEs (2 questions)
+- [ ] NumPy arrays (2 questions)
+- [ ] pandas Series and DataFrames (2 questions)
+- [ ] Filtering rows and columns (2 questions)
+- [ ] Grouping and aggregating (2 questions)
+- [ ] Merging and reshaping (2 questions)
+- [ ] Matplotlib and Seaborn charts (2 questions)
+- [ ] Exploratory data analysis (2 questions)
+- [ ] Telling a story with data (2 questions)
+- [ ] The machine learning workflow (2 questions)
+- [ ] Linear regression (2 questions)
+- [ ] Logistic regression (2 questions)
+- [ ] Decision trees (2 questions)
+- [ ] Random forests (2 questions)
+- [ ] Gradient boosting and XGBoost (2 questions)
+- [ ] Train, validation and test sets (2 questions)
+- [ ] Cross-validation (2 questions)
+- [ ] Confusion matrix, precision and recall (2 questions)
+- [ ] ROC curve and AUC (2 questions)
+- [ ] Bias, variance and regularisation (2 questions)
+- [ ] Hyperparameter tuning (2 questions)
+- [ ] scikit-learn pipelines (2 questions)
+- [ ] K-means clustering (2 questions)
+- [ ] PCA and dimensionality reduction (2 questions)
+- [ ] Anomaly detection (2 questions)
+- [ ] What a neural network is (2 questions)
+- [ ] Gradient descent and backpropagation (2 questions)
+- [ ] PyTorch basics (2 questions)
+- [ ] Convolutional neural networks (2 questions)
+- [ ] Text data and embeddings (2 questions)
+- [ ] Transformers and LLMs for data science (2 questions)
+- [ ] Time series forecasting (2 questions)
+- [ ] Using LLMs in data work (2 questions)
+- [ ] Streamlit data apps (2 questions)
+- [ ] Serving a model with FastAPI and Docker (2 questions)
+- [ ] Experiment tracking with MLflow (2 questions)
+- [ ] Model monitoring and data drift (2 questions)
+- [ ] Kaggle notebooks and competitions (2 questions)
+- [ ] Portfolio projects on GitHub (2 questions)
+- [ ] Data science interview prep (2 questions)
+
+</details>
+
 <details><summary><b>C Programming</b> (17)</summary>
 
 - [ ] Compiler and IDE setup (2 questions)
@@ -2710,6 +2775,21 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Write a script that retries with backoff when it hits a rate limit
 - [ ] Write a small MCP server with one tool
 - [ ] Write a script that counts tokens before sending a request
+
+</details>
+
+<details><summary><b>Data Science and Machine Learning</b> (10)</summary>
+
+- [ ] Write Python code to split data into train and test sets without scikit-learn
+- [ ] Write Python code for k-means clustering from scratch with NumPy
+- [ ] Write Python code for linear regression with gradient descent
+- [ ] Write Python code to compute precision, recall and F1 from two lists
+- [ ] Write pandas code to find the top 3 products by sales in each region
+- [ ] Write Python code for 5-fold cross-validation of a logistic regression model
+- [ ] Write Python code to detect outliers with the IQR rule and the z-score
+- [ ] Write a Python function that runs a two-sample t-test and explains the result
+- [ ] Write SQL to compute 30-day user retention by signup month
+- [ ] Write a scikit-learn pipeline with imputation, scaling, one-hot encoding and a model
 
 </details>
 
