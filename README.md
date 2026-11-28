@@ -1,6 +1,6 @@
 # Skill to Income Academy
 
-Free, job-oriented learning roadmaps: 12 job programs (1–2 years) built from 34 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
+Free, job-oriented learning roadmaps: 13 job programs (1–2 years) built from 35 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
 
 ## Open it
 
@@ -45,6 +45,7 @@ SkillToIncome/
 │       ├── branch-courses.js Cloud Computing + 11 core-branch courses (ECE, EEE, Mechanical, Civil)
 │       ├── branch-programs.js 4 core-branch job programs, branch tags for every program, core interview questions
 │       ├── apply.js        "Where to apply": free government, job, fresher, freelance and hackathon sites + scam tips
+│       ├── data-science.js Data Science and Machine Learning course + Data Scientist program, videos and questions
 │       └── link-status.js  Broken links found by the weekly check (written by the server; ships empty)
 ├── robots.txt              Lets search engines index the site (server adds the sitemap line)
 ├── fonts/                  The three fonts (served from the site, no Google request) + OFL.txt licence
@@ -377,3 +378,24 @@ A new bar under the course picker opens five free tools. None of them need a log
   - The 13 "not working" links from the 22 Nov check are fixed or were false alarms. The Adobe certificate page moved
     and was replaced. Kaggle, PortSwigger and Postman block robots, so the weekly check now reports them as
     "could not reach" instead of broken.
+
+## Data Science course and Data Scientist program (version 25, 28 Nov 2026)
+
+- **New course, "Data Science and Machine Learning"** (`#ds`): 120 days, 2 hours a day, 7 levels, 67 topics:
+  Python → maths (linear algebra, calculus, probability) → statistics and SQL → pandas and charts →
+  machine learning (scikit-learn, XGBoost, evaluation, clustering, PCA) → deep learning, NLP and time series →
+  deployment (Streamlit, FastAPI, Docker, MLflow, drift monitoring) and interviews.
+  - Every topic has an English video, and 60 of 67 also have a Hindi one (mostly CampusX, CodeWithHarry and Rishabh Mishra).
+  - It also has 3 capstone projects, 4 certificates, practice sites and 187 practice and interview questions.
+- **New job program, "Data Scientist"** (`#job-ds`), in 4 phases:
+  1. This course with Git and GitHub.
+  2. Data and machine learning projects.
+  3. Deep learning, GenAI (from the AI course) and deployment.
+  4. DSA and placement.
+- **AI course:** 52 more English videos from a community "Master AI" list (Harvard CS50, 3Blue1Brown, StatQuest,
+  Andrej Karpathy, LangChain, Anthropic, OpenAI), added next to the videos each topic already had.
+  - 7 videos from that list were not used: they had very few views or were re-uploads.
+  - Stronger videos on the same subject were used instead, for example Anthropic's own "Prompting 101".
+- All data for this change is in `js/data/data-science.js`.
+- Every video was checked to be online, and Hindi picks were checked to be spoken in Hindi.
+- The "What's new" popup announces this change (version `2026-11-28-ds` in `js/tools.js`).
