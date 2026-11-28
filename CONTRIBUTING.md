@@ -49,6 +49,13 @@ The task list `GOOD-FIRST-ISSUES.md` refreshes itself every week after changes a
   a short title, and one line per change. Every visitor then sees the popup once.
 - Run `node tools/check.js` before you open a pull request. It also checks `apply.js`.
 
+## Course and program pages (for Google)
+
+- `courses/` and `programs/` hold one plain page per course and job program, made from the data by `tools/pages.js`, plus `sitemap.xml`.
+- After you change any data file, run `node tools/pages.js` and commit the changed pages. The check on GitHub fails if the pages do not match the data.
+- Do not edit these pages by hand; your change would be overwritten. Change the data instead.
+- A page's address comes from the course or program name. To keep an old address after renaming, add it to `SLUG` at the top of `tools/pages.js`.
+
 ## Licence
 By contributing you agree that your code is released under the MIT licence and your content under CC BY 4.0
 (see `LICENSE` and `LICENSE-CONTENT`).
