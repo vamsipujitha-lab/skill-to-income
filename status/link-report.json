@@ -1,48 +1,16 @@
 {
- "checked": "2026-11-28T19:36:35.198Z",
+ "checked": "2026-11-28T21:42:29.182Z",
  "checkedIST": "2026-11-29",
  "total": 2687,
- "brokenCount": 1,
+ "brokenCount": 0,
  "unreachableCount": 21,
- "newlyBroken": [
+ "newlyBroken": [],
+ "fixed": [
   "https://pminternship.mca.gov.in/"
  ],
- "fixed": [
-  "https://certiport.pearsonvue.com/Certifications/Adobe/Certified-Professional/Overview",
-  "https://academy.postman.com/postman-api-fundamentals-student-expert-certification-1",
-  "https://www.kaggle.com/learn/pandas",
-  "https://portswigger.net/web-security",
-  "https://www.kaggle.com/datasets",
-  "https://www.kaggle.com/learn",
-  "https://www.kaggle.com/competitions",
-  "https://portswigger.net/web-security/sql-injection",
-  "https://portswigger.net/web-security/cross-site-scripting",
-  "https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data",
-  "https://portswigger.net/web-security/sql-injection/lab-login-bypass",
-  "https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded",
-  "https://portswigger.net/web-security/access-control/lab-unprotected-admin-functionality"
- ],
  "suspicious": false,
- "broken": {
-  "https://pminternship.mca.gov.in/": {
-   "since": "2026-11-29",
-   "detail": "page not found (404)",
-   "label": "PM Internship Scheme",
-   "where": [
-    "Where to apply › Government and official (free)"
-   ]
-  }
- },
- "seenBroken": {
-  "https://pminternship.mca.gov.in/": {
-   "since": "2026-11-29",
-   "detail": "page not found (404)",
-   "label": "PM Internship Scheme",
-   "where": [
-    "Where to apply › Government and official (free)"
-   ]
-  }
- },
+ "broken": {},
+ "seenBroken": {},
  "unreachable": [
   {
    "url": "https://www.youtube.com/watch?v=KlfuFFGWw64",
@@ -58,14 +26,6 @@
    "label": "EN video: What are the different asset classes?",
    "where": [
     "Trading for Beginners to Pro › Level 1 › Money basics › Asset types"
-   ]
-  },
-  {
-   "url": "https://www.sebi.gov.in/reports-and-statistics/research/aug-2026/study-trading-behaviour-of-individual-traders-in-the-equity-derivatives-segment-fy25-fy26-_103836.html",
-   "detail": "TypeError",
-   "label": "Free course: SEBI trader study (Aug 2026)",
-   "where": [
-    "Trading for Beginners to Pro › Level 5 › Risk management"
    ]
   },
   {
@@ -201,6 +161,14 @@
    "url": "https://nats.education.gov.in/",
    "detail": "TypeError",
    "label": "NATS: National Apprenticeship Training Scheme",
+   "where": [
+    "Where to apply › Government and official (free)"
+   ]
+  },
+  {
+   "url": "https://pminternship.mca.gov.in/",
+   "detail": "answered 404 to the robot (opens in a browser)",
+   "label": "PM Internship Scheme",
    "where": [
     "Where to apply › Government and official (free)"
    ]
