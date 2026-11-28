@@ -399,3 +399,12 @@ A new bar under the course picker opens five free tools. None of them need a log
 - All data for this change is in `js/data/data-science.js`.
 - Every video was checked to be online, and Hindi picks were checked to be spoken in Hindi.
 - The "What's new" popup announces this change (version `2026-11-28-ds` in `js/tools.js`).
+
+## Home page and clickable resume links (version 26, 28 Nov 2026)
+
+- **New Home page** (`#home`): the first thing a visitor sees, instead of a long job program.
+  - Three cards: **Job programs** (all 13, or the selected branch's first), **Courses** (10 popular ones, or the branch's own, plus "See all 35 courses"), and **Free career tools** (all 6, each with a one-line description).
+  - "Continue where you left off" shows up to 4 started courses with a progress bar.
+  - Clicking the site title goes back Home. An unknown address also opens Home.
+  - On a phone the first page went from about 7,800 px to about 3,100 px tall.
+- **Resume:** email, phone, LinkedIn, GitHub, website, project and certificate links are now clickable in the PDF and Word file. The text stays the same, so job-site robots (ATS) read it as before. Only `https://`, `mailto:` and `tel:` links are made; anything else stays plain text.

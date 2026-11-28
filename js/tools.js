@@ -113,18 +113,23 @@ function rsSkills(r){const s=r.skills.split(/[,\n]/).map(x=>x.trim()).filter(Boo
  const self=r.useCourses?startedCourses().map(k=>SYL[k].name.replace(/\s*\(.*\)$/,"")):[];return {s,self}}
 const rsProjOk=x=>okUrl(x.link.trim())&&!(GHS[x.link.trim()]&&!GHS[x.link.trim()].ok);
 // ATS-friendly: one column, standard headings, plain text, no tables, icons or images.
+// Make contact details and project/certificate links clickable in the PDF and Word file (text stays the same for ATS).
+function rsHref(x){x=(x||"").trim();if(/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(x))return "mailto:"+x;
+ if(/^\+?[\d][\d\s()-]{6,18}$/.test(x))return "tel:"+x.replace(/[^\d+]/g,"");
+ if(okUrl(x))return x;if(/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"'<>]*)?$/i.test(x)&&okUrl("https://"+x))return "https://"+x;return ""}
+function rsA(x){const h=rsHref(x);return h?`<a href="${esc(h)}">${esc(x.trim())}</a>`:esc(x.trim())}
 function rsHtml(r){const e=esc,pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);
  const {s,self}=rsSkills(r);const contact=[r.email,r.phone,r.city,r.linkedin,r.github,r.site].map(x=>x.trim()).filter(Boolean);
  const sec=(t,b)=>b?`<section><h2>${t}</h2>${b}</section>`:"";
  const list=a=>a.length?`<ul>${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:"";
  const projs=r.proj.filter(rsProjOk),edu=r.edu.filter(x=>x.deg.trim()||x.inst.trim()),exp=r.exp.filter(x=>x.role.trim()||x.org.trim()),cert=r.cert.filter(x=>x.name.trim());
- return `<div class="rs-paper rs-${r.tpl}"><header><h1>${e(r.name.trim()||"Your Name")}</h1>${r.head.trim()?`<p class="rs-head">${e(r.head.trim())}</p>`:""}${contact.length?`<p class="rs-contact">${contact.map(e).join(" | ")}</p>`:""}</header>
+ return `<div class="rs-paper rs-${r.tpl}"><header><h1>${e(r.name.trim()||"Your Name")}</h1>${r.head.trim()?`<p class="rs-head">${e(r.head.trim())}</p>`:""}${contact.length?`<p class="rs-contact">${contact.map(rsA).join(" | ")}</p>`:""}</header>
  ${sec("Summary",r.summary.trim()?`<p>${e(r.summary.trim())}</p>`:"")}
  ${sec("Skills",(s.length?`<p>${e(s.join(", "))}</p>`:"")+(self.length?`<p><b>Self-study:</b> ${e(self.join(", "))}</p>`:""))}
  ${sec("Experience",exp.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.role.trim())}</b>${x.org.trim()?`, ${e(x.org.trim())}`:""}</span><span>${e(x.dates.trim())}</span></p>${list(pts(x.pts))}</div>`).join(""))}
- ${sec("Projects",projs.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.name.trim()||"Project")}</b>${x.tech.trim()?` | ${e(x.tech.trim())}`:""}</span></p><p class="rs-link">${e(x.link.trim())}</p>${list(pts(x.pts))}</div>`).join(""))}
+ ${sec("Projects",projs.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.name.trim()||"Project")}</b>${x.tech.trim()?` | ${e(x.tech.trim())}`:""}</span></p><p class="rs-link">${rsA(x.link)}</p>${list(pts(x.pts))}</div>`).join(""))}
  ${sec("Education",edu.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.deg.trim())}</b>${x.inst.trim()?`, ${e(x.inst.trim())}`:""}</span><span>${e(x.yrs.trim())}</span></p>${x.score.trim()?`<p>${e(x.score.trim())}</p>`:""}</div>`).join(""))}
- ${sec("Certifications",cert.length?`<ul>${cert.map(x=>`<li>${e(x.name.trim())}${x.org.trim()?`, ${e(x.org.trim())}`:""}${x.year.trim()?` (${e(x.year.trim())})`:""}${okUrl(x.link.trim())?` | ${e(x.link.trim())}`:""}</li>`).join("")}</ul>`:"")}
+ ${sec("Certifications",cert.length?`<ul>${cert.map(x=>`<li>${e(x.name.trim())}${x.org.trim()?`, ${e(x.org.trim())}`:""}${x.year.trim()?` (${e(x.year.trim())})`:""}${okUrl(x.link.trim())?` | ${rsA(x.link)}`:""}</li>`).join("")}</ul>`:"")}
  ${sec("Achievements",list(pts(r.ach)))}</div>`}
 function rsText(r){const pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);const o=[],NL2="\r\n";
  const {s,self}=rsSkills(r);o.push((r.name.trim()||"Your Name").toUpperCase());if(r.head.trim())o.push(r.head.trim());
@@ -137,7 +142,7 @@ function rsText(r){const pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"")
  sec("Education",r.edu.filter(x=>x.deg.trim()||x.inst.trim()).flatMap(x=>[`${x.deg.trim()}${x.inst.trim()?", "+x.inst.trim():""}${x.yrs.trim()?"  ("+x.yrs.trim()+")":""}`,...(x.score.trim()?[x.score.trim()]:[])]));
  sec("Certifications",r.cert.filter(x=>x.name.trim()).map(x=>`- ${x.name.trim()}${x.org.trim()?", "+x.org.trim():""}${x.year.trim()?" ("+x.year.trim()+")":""}${okUrl(x.link.trim())?" | "+x.link.trim():""}`));
  sec("Achievements",pts(r.ach).map(p=>"- "+p));return o.join(NL2)+NL2}
-const RS_DOC_CSS="body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;margin:0.6in}h1{font-size:20pt;margin:0}h2{font-size:12pt;text-transform:uppercase;border-bottom:1px solid #000;margin:14pt 0 4pt}p{margin:2pt 0}ul{margin:2pt 0 4pt 18pt;padding:0}.rs-row span{float:right}.rs-contact,.rs-head{margin:2pt 0}";
+const RS_DOC_CSS="a{color:#000}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;margin:0.6in}h1{font-size:20pt;margin:0}h2{font-size:12pt;text-transform:uppercase;border-bottom:1px solid #000;margin:14pt 0 4pt}p{margin:2pt 0}ul{margin:2pt 0 4pt 18pt;padding:0}.rs-row span{float:right}.rs-contact,.rs-head{margin:2pt 0}";
 async function ghCheck(link){const m=GHREPO.exec(link);if(!m)return null;if(GHS[link]&&GHS[link].ok!==undefined&&!GHS[link].retry)return GHS[link];
  try{const r=await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`,{headers:{Accept:"application/vnd.github+json"},credentials:"omit",referrerPolicy:"no-referrer"});
   if(r.status===200){const j=await r.json();GHS[link]=j&&j.private===false?{ok:true,msg:`public repository${j.pushed_at?`, last updated ${String(j.pushed_at).slice(0,10)}`:""}`}:{ok:false,msg:"repository is not public"}}

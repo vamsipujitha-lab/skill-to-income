@@ -50,7 +50,7 @@ const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(b
 // With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
 const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
-function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
+function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||cur==="home"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
  box.style.setProperty("--c",isPr?"var(--l-place)":isJob?PROGRAMS[cur.slice(4)].color:SYL[cur].color);
  const all=branch==="all",bn=esc(brName(branch));
  const tab=(id,label,n,on)=>`<button type="button" role="tab" class="ptab" data-tab="${id}" aria-selected="${on}">${label}<small>${n}</small></button>`;
@@ -61,7 +61,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const grp=(label,items,f)=>items.length?`<optgroup label="${esc(label)}">${items.map(f).join("")}</optgroup>`:"";
  const ownP=PORDER.filter(pOwn),alsoP=PORDER.filter(p=>!pOwn(p)&&inBranch(p)),ownC=courseOwn(),anyC=courseAny();
  let opts;
- if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:"Practice and interview hub")}</option>`:"";
+ if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:cur==="home"?"Choose a job program":"Practice and interview hub")}</option>`:"";
   if(all)opts=lead+PORDER.map(popt).join("");
   else{const extra=!isPr&&!inBranch(cur.slice(4))?[cur.slice(4)]:[];
    opts=lead+grp("Open now",extra,popt)+grp(`Made for ${brName(branch)} (${ownP.length})`,ownP,popt)+grp(`Also open to ${brName(branch)}: IT jobs (${alsoP.length})`,alsoP,popt)}}
@@ -71,7 +71,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const nP=all?PORDER.length:ownP.length,nC=all?ORDER.length:ownC.length;
  const outside=!isPr&&!all&&(isJob?!inBranch(cur.slice(4)):!cInBranch(cur));
  const forWhom=isJob?(PROGRAMS[cur.slice(4)]||{}).branch:(SYL[cur]||{}).branch;
- const meta=isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
+ const meta=cur==="home"?"Start here, or pick from the cards below":isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
   :isJob?`${ownP.length} made for ${bn}${alsoP.length?` + ${alsoP.length} IT job programs open to ${bn}`:""}`:`${ownC.length} ${bn} courses + ${anyC.length} for every branch`;
  box.innerHTML=`<label class="step brsel"><span>1 · Your branch</span><select id="branch">${BRANCHES.map(([id,lab])=>`<option value="${id}" ${id===branch?"selected":""}>${esc(lab)}</option>`).join("")}</select></label>
  <div class="step stabs"><span id="lbl-show">2 · Show</span><div class="ptabs" role="tablist" aria-labelledby="lbl-show">${tab("job",`<span class="lg">Job </span>Programs`,nP,isJob&&!isPr)}${tab("course","Courses",nC,!isJob)}</div></div>
@@ -83,9 +83,39 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
   const fits=want&&(t==="job"?PROGRAMS[want.slice(4)]&&inBranch(want.slice(4)):SYL[want]&&cInBranch(want));if(!fits)want=firstIn(t);if(location.hash.slice(1)!==want)location.hash=want}));
  const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.setItem("sti-branch",branch)}catch(e){}};
  // New branch: keep the open item only if it is made for that branch; otherwise open the branch's first own item.
- document.getElementById("branch").addEventListener("change",e=>{setBranch(e.target.value);if(isPr||branch==="all")return nav(cur);
+ document.getElementById("branch").addEventListener("change",e=>{setBranch(e.target.value);if(cur==="home"){nav(cur);return renderHome()}if(isPr||branch==="all")return nav(cur);
   const want=isOwn(cur)?cur:firstIn(isJob?"job":"course");lastPick[isJob?"course":"job"]=null;if(want!==cur)location.hash=want;else nav(cur)});
  const ba=document.getElementById("brall");if(ba)ba.addEventListener("click",()=>{setBranch("all");nav(cur)})}
+// Home page (v26): the first thing a visitor sees. Three cards: job programs, courses and free tools,
+// plus "continue" links when the visitor has already ticked topics.
+const HOMETOOLS=[["practice","🧩","Practice hub","Interview questions, coding plans and practice sites."],["search","🔎","Search everything","Find any course, topic, question or certificate."],
+ ["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],["interview","🎤","Mock interview","Timed questions, read aloud. Record your answers."],
+ ["me","🏆","My progress","Streaks, badges and weekly goals."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."]];
+const HOMEPOP=["python","sql","dsa","ai","ds","testing","frontend","cloud","claude","github"];
+function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const chip=(h,label,color)=>`<a class="hchip" href="#${esc(h)}"><span class="odot" style="--oc:${esc(color)}"></span>${esc(label)}</a>`;
+ const progs=branch==="all"?PORDER:progOrder().filter(inBranch),own=branch==="all"?[]:courseOwn();
+ const courses=(own.length?own:HOMEPOP.filter(k=>SYL[k])).slice(0,10);
+ const started=(typeof startedCourses==="function"?startedCourses():[]).map(k=>{const [d,n]=counts(k);return [k,n?Math.round(d*100/n):0]}).filter(x=>x[1]<100).slice(0,4);
+ const cont=started.map(([k,pc])=>`<a class="hcont" href="#${esc(k)}"><b>${esc(SYL[k].name)}</b><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span><small>${pc}% done</small></a>`).join("");
+ const bn=branch==="all"?"":` for ${esc(brName(branch))}`;
+ v.innerHTML=`<section class="home" aria-labelledby="home-h">
+ <p class="eyebrow">Start here</p><h2 id="home-h">What would you like to do?</h2>
+ ${cont?`<div class="hcard hcontinue"><h3>Continue where you left off</h3><div class="hconts">${cont}</div></div>`:""}
+ <div class="hgrid">
+  <article class="hcard hprog" style="--hc:var(--l-web)"><div class="hicon" aria-hidden="true">🧭</div><h3>Job programs <small>${progs.length}${bn}</small></h3>
+   <p>1–2 year plans from zero to a job. Each one joins the right courses in the right order.</p>
+   <div class="hchips">${progs.map(p=>chip("job-"+p,PROGRAMS[p].name,PROGRAMS[p].color)).join("")}</div></article>
+  <article class="hcard" style="--hc:var(--l-data)"><div class="hicon" aria-hidden="true">📚</div><h3>Courses <small>${ORDER.length}</small></h3>
+   <p>Learn one skill at a time, A to Z, with English and Hindi videos, projects and practice questions.</p>
+   <div class="hchips">${courses.map(k=>chip(k,SYL[k].short||SYL[k].name,SYL[k].color)).join("")}</div>
+   <button type="button" class="ghost hall" id="hallc">See all ${ORDER.length} courses</button></article>
+  <article class="hcard" style="--hc:var(--l-place)"><div class="hicon" aria-hidden="true">🧰</div><h3>Free career tools</h3>
+   <p>No login. Nothing leaves your browser.</p>
+   <ul class="htools">${HOMETOOLS.map(([k,i,n,d])=>`<li><a href="#${k}"><span class="hti" aria-hidden="true">${i}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span></a></li>`).join("")}</ul></article>
+ </div></section>`;
+ const all=document.getElementById("hallc");if(all)all.addEventListener("click",()=>{const tb=document.querySelector('.ptab[data-tab="course"]');if(tb)tb.click();
+  setTimeout(()=>{const pk=document.getElementById("pick");if(pk){pk.scrollIntoView({block:"center"});pk.focus();try{pk.showPicker&&pk.showPicker()}catch(e){}}},60)})}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -128,7 +158,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
- if(isTool(k))return !a;
+ if(isTool(k)||k==="home")return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
@@ -394,7 +424,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
- if(!isCourse(key)){nav("job-sde");renderProgram("sde");return false}
+ if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
  nav(key);render(key);
  if(a&&/^\d+$/.test(a)&&SYL[key].levels[+a]){const L=+a,M=b&&SYL[key].levels[L].modules[+b]?+b:0;openModule(L,M);return true}

@@ -436,7 +436,7 @@ a.tbl[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:va
 .rs-paper h1{font:700 24px/1.15 var(--f-rs);margin:0;color:#000}
 .rs-paper h2{font:700 13px/1.2 var(--f-rs);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #000;margin:14px 0 6px;padding-bottom:3px;color:#000}
 .rs-paper p{margin:2px 0}.rs-paper ul{margin:2px 0 6px;padding-left:18px}.rs-paper li{margin:1px 0}
-.rs-head{font-weight:700}.rs-contact,.rs-link{color:#333;font-size:12.5px;overflow-wrap:anywhere}
+.rs-paper a{color:inherit;text-decoration:underline;text-decoration-color:#9aa0a6;text-underline-offset:2px}.rs-head{font-weight:700}.rs-contact,.rs-link{color:#333;font-size:12.5px;overflow-wrap:anywhere}
 .rs-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
 .rs-item{margin:0 0 6px}
 .rs-compact{padding:20px 22px;font-size:12.5px;line-height:1.35}.rs-compact h2{margin:10px 0 4px}
@@ -486,12 +486,38 @@ dialog#news form{display:flex;justify-content:flex-end}dialog#news button{min-wi
 dialog#news{--c:var(--l-place)}
 .rs-row span:last-child:not(:first-child){color:#333;white-space:nowrap}
 .rs-row span:first-child{color:#111}
+/* v26 Home page: three big cards (job programs, courses, free tools) */
+.brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.home{padding:6px 0 28px}.home h2{margin-bottom:16px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.hprog{grid-column:1/-1}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hcard{position:relative;background:var(--surface);border:1.5px solid var(--rule);border-top:5px solid var(--hc,var(--c));border-radius:14px;padding:18px 18px 16px;min-width:0}
+.hcard h3{font:700 20px/1.2 var(--f-display);margin:6px 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hcard h3 small{font:600 12px/1 var(--f-mono);color:var(--muted)}
+.hcard>p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.hicon{font-size:30px;line-height:1}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hchip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;font:600 14px/1.2 var(--f-display)}
+.hchip .odot{width:9px;height:9px;border-radius:50%;background:var(--oc);flex:0 0 auto}
+.hchip:hover,.hchip:focus-visible{border-color:var(--ink)}
+.hall{margin-top:12px}
+.htools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.htools a{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
+.htools a:hover,.htools a:focus-visible{border-color:var(--ink)}
+.hti{font-size:22px;line-height:1;flex:0 0 auto}
+.htools b{display:block;font:700 15px/1.25 var(--f-display)}.htools small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.hcontinue{--hc:var(--l-place);margin-bottom:16px}.hcontinue h3{margin-top:0}
+.hconts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.hcont{display:grid;gap:6px;padding:10px 12px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
+.hcont:hover,.hcont:focus-visible{border-color:var(--ink)}
+.hcont small{color:var(--muted)}
+.hbar{display:block;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}.hbar i{display:block;height:100%;background:var(--l-place)}
 </style>
 </head>
 <body>
 <noscript><p style="padding:16px">Skill to Income Academy: free job-oriented roadmaps for CSE/IT, ECE, EEE, Mechanical and Civil students. 13 career programs (Software Developer, Full Stack, QA Automation / SDET with AI, Data Analyst, Data Scientist, AI / ML Engineer, Mobile App, Cloud / DevOps, Cyber Security, Electronics, Electrical, Mechanical and Civil) built from 35 courses with English and Hindi videos. Please turn on JavaScript to use the interactive roadmap.</p></noscript>
 <header class="top"><div class="wrap">
-  <h1 class="brand">Skill to Income Academy</h1>
+  <h1 class="brand"><a href="#home">Skill to Income Academy</a></h1>
   <p class="byline"><span>by <b>Vamsi Pujitha</b></span><span class="hvisits" id="hvisits" hidden></span></p>
   <p class="lead">Free roadmaps from zero to job-ready: 13 career programs (1–2 years) built from 35 A–Z courses, with English + Hindi videos, projects and certification guides. Tick topics as you finish; your progress stays in this browser. New: a Data Science course and Data Scientist program, plus free search, resume builder, mock interviews, badges and a list of where to apply.</p>
   <div class="progio" id="progio"></div>
@@ -500,7 +526,7 @@ dialog#news{--c:var(--l-place)}
 <nav class="lines" aria-label="Course picker"><div class="wrap picker" id="nav"></div></nav>
 <nav class="toolnav" aria-label="Free tools"><div class="wrap toolbar" id="toolbar"></div></nav>
 <main><div class="wrap" id="view"></div></main>
-<footer><div class="wrap"><p class="fbrand"><b>Skill to Income Academy</b> · by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a><span class="visits" id="visits" hidden></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not linked to any channel, website or institute. Adjust the plan to your own pace and goals. Once you are comfortable, you may choose a paid course from any website or institute you trust, but it is never required.</p>Version 25, 28 Nov 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><p class="fbrand"><b>Skill to Income Academy</b> · by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a><span class="visits" id="visits" hidden></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not linked to any channel, website or institute. Adjust the plan to your own pace and goals. Once you are comfortable, you may choose a paid course from any website or institute you trust, but it is never required.</p>Version 26, 28 Nov 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Original 5 sections: trading, testing, ai, claude, tools
 const VARSITY="https://zerodha.com/varsity/modules/";
@@ -12684,18 +12710,23 @@ function rsSkills(r){const s=r.skills.split(/[,\n]/).map(x=>x.trim()).filter(Boo
  const self=r.useCourses?startedCourses().map(k=>SYL[k].name.replace(/\s*\(.*\)$/,"")):[];return {s,self}}
 const rsProjOk=x=>okUrl(x.link.trim())&&!(GHS[x.link.trim()]&&!GHS[x.link.trim()].ok);
 // ATS-friendly: one column, standard headings, plain text, no tables, icons or images.
+// Make contact details and project/certificate links clickable in the PDF and Word file (text stays the same for ATS).
+function rsHref(x){x=(x||"").trim();if(/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(x))return "mailto:"+x;
+ if(/^\+?[\d][\d\s()-]{6,18}$/.test(x))return "tel:"+x.replace(/[^\d+]/g,"");
+ if(okUrl(x))return x;if(/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"'<>]*)?$/i.test(x)&&okUrl("https://"+x))return "https://"+x;return ""}
+function rsA(x){const h=rsHref(x);return h?`<a href="${esc(h)}">${esc(x.trim())}</a>`:esc(x.trim())}
 function rsHtml(r){const e=esc,pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);
  const {s,self}=rsSkills(r);const contact=[r.email,r.phone,r.city,r.linkedin,r.github,r.site].map(x=>x.trim()).filter(Boolean);
  const sec=(t,b)=>b?`<section><h2>${t}</h2>${b}</section>`:"";
  const list=a=>a.length?`<ul>${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:"";
  const projs=r.proj.filter(rsProjOk),edu=r.edu.filter(x=>x.deg.trim()||x.inst.trim()),exp=r.exp.filter(x=>x.role.trim()||x.org.trim()),cert=r.cert.filter(x=>x.name.trim());
- return `<div class="rs-paper rs-${r.tpl}"><header><h1>${e(r.name.trim()||"Your Name")}</h1>${r.head.trim()?`<p class="rs-head">${e(r.head.trim())}</p>`:""}${contact.length?`<p class="rs-contact">${contact.map(e).join(" | ")}</p>`:""}</header>
+ return `<div class="rs-paper rs-${r.tpl}"><header><h1>${e(r.name.trim()||"Your Name")}</h1>${r.head.trim()?`<p class="rs-head">${e(r.head.trim())}</p>`:""}${contact.length?`<p class="rs-contact">${contact.map(rsA).join(" | ")}</p>`:""}</header>
  ${sec("Summary",r.summary.trim()?`<p>${e(r.summary.trim())}</p>`:"")}
  ${sec("Skills",(s.length?`<p>${e(s.join(", "))}</p>`:"")+(self.length?`<p><b>Self-study:</b> ${e(self.join(", "))}</p>`:""))}
  ${sec("Experience",exp.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.role.trim())}</b>${x.org.trim()?`, ${e(x.org.trim())}`:""}</span><span>${e(x.dates.trim())}</span></p>${list(pts(x.pts))}</div>`).join(""))}
- ${sec("Projects",projs.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.name.trim()||"Project")}</b>${x.tech.trim()?` | ${e(x.tech.trim())}`:""}</span></p><p class="rs-link">${e(x.link.trim())}</p>${list(pts(x.pts))}</div>`).join(""))}
+ ${sec("Projects",projs.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.name.trim()||"Project")}</b>${x.tech.trim()?` | ${e(x.tech.trim())}`:""}</span></p><p class="rs-link">${rsA(x.link)}</p>${list(pts(x.pts))}</div>`).join(""))}
  ${sec("Education",edu.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.deg.trim())}</b>${x.inst.trim()?`, ${e(x.inst.trim())}`:""}</span><span>${e(x.yrs.trim())}</span></p>${x.score.trim()?`<p>${e(x.score.trim())}</p>`:""}</div>`).join(""))}
- ${sec("Certifications",cert.length?`<ul>${cert.map(x=>`<li>${e(x.name.trim())}${x.org.trim()?`, ${e(x.org.trim())}`:""}${x.year.trim()?` (${e(x.year.trim())})`:""}${okUrl(x.link.trim())?` | ${e(x.link.trim())}`:""}</li>`).join("")}</ul>`:"")}
+ ${sec("Certifications",cert.length?`<ul>${cert.map(x=>`<li>${e(x.name.trim())}${x.org.trim()?`, ${e(x.org.trim())}`:""}${x.year.trim()?` (${e(x.year.trim())})`:""}${okUrl(x.link.trim())?` | ${rsA(x.link)}`:""}</li>`).join("")}</ul>`:"")}
  ${sec("Achievements",list(pts(r.ach)))}</div>`}
 function rsText(r){const pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);const o=[],NL2="\r\n";
  const {s,self}=rsSkills(r);o.push((r.name.trim()||"Your Name").toUpperCase());if(r.head.trim())o.push(r.head.trim());
@@ -12708,7 +12739,7 @@ function rsText(r){const pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"")
  sec("Education",r.edu.filter(x=>x.deg.trim()||x.inst.trim()).flatMap(x=>[`${x.deg.trim()}${x.inst.trim()?", "+x.inst.trim():""}${x.yrs.trim()?"  ("+x.yrs.trim()+")":""}`,...(x.score.trim()?[x.score.trim()]:[])]));
  sec("Certifications",r.cert.filter(x=>x.name.trim()).map(x=>`- ${x.name.trim()}${x.org.trim()?", "+x.org.trim():""}${x.year.trim()?" ("+x.year.trim()+")":""}${okUrl(x.link.trim())?" | "+x.link.trim():""}`));
  sec("Achievements",pts(r.ach).map(p=>"- "+p));return o.join(NL2)+NL2}
-const RS_DOC_CSS="body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;margin:0.6in}h1{font-size:20pt;margin:0}h2{font-size:12pt;text-transform:uppercase;border-bottom:1px solid #000;margin:14pt 0 4pt}p{margin:2pt 0}ul{margin:2pt 0 4pt 18pt;padding:0}.rs-row span{float:right}.rs-contact,.rs-head{margin:2pt 0}";
+const RS_DOC_CSS="a{color:#000}body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;margin:0.6in}h1{font-size:20pt;margin:0}h2{font-size:12pt;text-transform:uppercase;border-bottom:1px solid #000;margin:14pt 0 4pt}p{margin:2pt 0}ul{margin:2pt 0 4pt 18pt;padding:0}.rs-row span{float:right}.rs-contact,.rs-head{margin:2pt 0}";
 async function ghCheck(link){const m=GHREPO.exec(link);if(!m)return null;if(GHS[link]&&GHS[link].ok!==undefined&&!GHS[link].retry)return GHS[link];
  try{const r=await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`,{headers:{Accept:"application/vnd.github+json"},credentials:"omit",referrerPolicy:"no-referrer"});
   if(r.status===200){const j=await r.json();GHS[link]=j&&j.private===false?{ok:true,msg:`public repository${j.pushed_at?`, last updated ${String(j.pushed_at).slice(0,10)}`:""}`}:{ok:false,msg:"repository is not public"}}
@@ -12952,7 +12983,7 @@ const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(b
 // With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
 const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
-function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
+function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||cur==="home"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
  box.style.setProperty("--c",isPr?"var(--l-place)":isJob?PROGRAMS[cur.slice(4)].color:SYL[cur].color);
  const all=branch==="all",bn=esc(brName(branch));
  const tab=(id,label,n,on)=>`<button type="button" role="tab" class="ptab" data-tab="${id}" aria-selected="${on}">${label}<small>${n}</small></button>`;
@@ -12963,7 +12994,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const grp=(label,items,f)=>items.length?`<optgroup label="${esc(label)}">${items.map(f).join("")}</optgroup>`:"";
  const ownP=PORDER.filter(pOwn),alsoP=PORDER.filter(p=>!pOwn(p)&&inBranch(p)),ownC=courseOwn(),anyC=courseAny();
  let opts;
- if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:"Practice and interview hub")}</option>`:"";
+ if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:cur==="home"?"Choose a job program":"Practice and interview hub")}</option>`:"";
   if(all)opts=lead+PORDER.map(popt).join("");
   else{const extra=!isPr&&!inBranch(cur.slice(4))?[cur.slice(4)]:[];
    opts=lead+grp("Open now",extra,popt)+grp(`Made for ${brName(branch)} (${ownP.length})`,ownP,popt)+grp(`Also open to ${brName(branch)}: IT jobs (${alsoP.length})`,alsoP,popt)}}
@@ -12973,7 +13004,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const nP=all?PORDER.length:ownP.length,nC=all?ORDER.length:ownC.length;
  const outside=!isPr&&!all&&(isJob?!inBranch(cur.slice(4)):!cInBranch(cur));
  const forWhom=isJob?(PROGRAMS[cur.slice(4)]||{}).branch:(SYL[cur]||{}).branch;
- const meta=isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
+ const meta=cur==="home"?"Start here, or pick from the cards below":isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
   :isJob?`${ownP.length} made for ${bn}${alsoP.length?` + ${alsoP.length} IT job programs open to ${bn}`:""}`:`${ownC.length} ${bn} courses + ${anyC.length} for every branch`;
  box.innerHTML=`<label class="step brsel"><span>1 · Your branch</span><select id="branch">${BRANCHES.map(([id,lab])=>`<option value="${id}" ${id===branch?"selected":""}>${esc(lab)}</option>`).join("")}</select></label>
  <div class="step stabs"><span id="lbl-show">2 · Show</span><div class="ptabs" role="tablist" aria-labelledby="lbl-show">${tab("job",`<span class="lg">Job </span>Programs`,nP,isJob&&!isPr)}${tab("course","Courses",nC,!isJob)}</div></div>
@@ -12985,9 +13016,39 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
   const fits=want&&(t==="job"?PROGRAMS[want.slice(4)]&&inBranch(want.slice(4)):SYL[want]&&cInBranch(want));if(!fits)want=firstIn(t);if(location.hash.slice(1)!==want)location.hash=want}));
  const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.setItem("sti-branch",branch)}catch(e){}};
  // New branch: keep the open item only if it is made for that branch; otherwise open the branch's first own item.
- document.getElementById("branch").addEventListener("change",e=>{setBranch(e.target.value);if(isPr||branch==="all")return nav(cur);
+ document.getElementById("branch").addEventListener("change",e=>{setBranch(e.target.value);if(cur==="home"){nav(cur);return renderHome()}if(isPr||branch==="all")return nav(cur);
   const want=isOwn(cur)?cur:firstIn(isJob?"job":"course");lastPick[isJob?"course":"job"]=null;if(want!==cur)location.hash=want;else nav(cur)});
  const ba=document.getElementById("brall");if(ba)ba.addEventListener("click",()=>{setBranch("all");nav(cur)})}
+// Home page (v26): the first thing a visitor sees. Three cards: job programs, courses and free tools,
+// plus "continue" links when the visitor has already ticked topics.
+const HOMETOOLS=[["practice","🧩","Practice hub","Interview questions, coding plans and practice sites."],["search","🔎","Search everything","Find any course, topic, question or certificate."],
+ ["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],["interview","🎤","Mock interview","Timed questions, read aloud. Record your answers."],
+ ["me","🏆","My progress","Streaks, badges and weekly goals."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."]];
+const HOMEPOP=["python","sql","dsa","ai","ds","testing","frontend","cloud","claude","github"];
+function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const chip=(h,label,color)=>`<a class="hchip" href="#${esc(h)}"><span class="odot" style="--oc:${esc(color)}"></span>${esc(label)}</a>`;
+ const progs=branch==="all"?PORDER:progOrder().filter(inBranch),own=branch==="all"?[]:courseOwn();
+ const courses=(own.length?own:HOMEPOP.filter(k=>SYL[k])).slice(0,10);
+ const started=(typeof startedCourses==="function"?startedCourses():[]).map(k=>{const [d,n]=counts(k);return [k,n?Math.round(d*100/n):0]}).filter(x=>x[1]<100).slice(0,4);
+ const cont=started.map(([k,pc])=>`<a class="hcont" href="#${esc(k)}"><b>${esc(SYL[k].name)}</b><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span><small>${pc}% done</small></a>`).join("");
+ const bn=branch==="all"?"":` for ${esc(brName(branch))}`;
+ v.innerHTML=`<section class="home" aria-labelledby="home-h">
+ <p class="eyebrow">Start here</p><h2 id="home-h">What would you like to do?</h2>
+ ${cont?`<div class="hcard hcontinue"><h3>Continue where you left off</h3><div class="hconts">${cont}</div></div>`:""}
+ <div class="hgrid">
+  <article class="hcard hprog" style="--hc:var(--l-web)"><div class="hicon" aria-hidden="true">🧭</div><h3>Job programs <small>${progs.length}${bn}</small></h3>
+   <p>1–2 year plans from zero to a job. Each one joins the right courses in the right order.</p>
+   <div class="hchips">${progs.map(p=>chip("job-"+p,PROGRAMS[p].name,PROGRAMS[p].color)).join("")}</div></article>
+  <article class="hcard" style="--hc:var(--l-data)"><div class="hicon" aria-hidden="true">📚</div><h3>Courses <small>${ORDER.length}</small></h3>
+   <p>Learn one skill at a time, A to Z, with English and Hindi videos, projects and practice questions.</p>
+   <div class="hchips">${courses.map(k=>chip(k,SYL[k].short||SYL[k].name,SYL[k].color)).join("")}</div>
+   <button type="button" class="ghost hall" id="hallc">See all ${ORDER.length} courses</button></article>
+  <article class="hcard" style="--hc:var(--l-place)"><div class="hicon" aria-hidden="true">🧰</div><h3>Free career tools</h3>
+   <p>No login. Nothing leaves your browser.</p>
+   <ul class="htools">${HOMETOOLS.map(([k,i,n,d])=>`<li><a href="#${k}"><span class="hti" aria-hidden="true">${i}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span></a></li>`).join("")}</ul></article>
+ </div></section>`;
+ const all=document.getElementById("hallc");if(all)all.addEventListener("click",()=>{const tb=document.querySelector('.ptab[data-tab="course"]');if(tb)tb.click();
+  setTimeout(()=>{const pk=document.getElementById("pick");if(pk){pk.scrollIntoView({block:"center"});pk.focus();try{pk.showPicker&&pk.showPicker()}catch(e){}}},60)})}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -13030,7 +13091,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
- if(isTool(k))return !a;
+ if(isTool(k)||k==="home")return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
@@ -13296,7 +13357,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
- if(!isCourse(key)){nav("job-sde");renderProgram("sde");return false}
+ if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
  nav(key);render(key);
  if(a&&/^\d+$/.test(a)&&SYL[key].levels[+a]){const L=+a,M=b&&SYL[key].levels[L].modules[+b]?+b:0;openModule(L,M);return true}
