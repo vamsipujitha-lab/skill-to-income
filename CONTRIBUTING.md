@@ -2,6 +2,8 @@
 
 Thank you for helping students. Small fixes are welcome: a broken link, a better video, a missing topic.
 
+Everyone whose change is merged is thanked in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## Start here
 - **Pick a task:** [GOOD-FIRST-ISSUES.md](GOOD-FIRST-ISSUES.md) lists hundreds of small tasks made from the data:
   topics that need an English or Hindi video, topics that need more practice questions, and interview programs that

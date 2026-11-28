@@ -27,9 +27,13 @@ jobs:
         run: node tools/links.js --report . || echo "Check finished with warnings (see the report)."
       - name: Refresh the task list for contributors
         run: node tools/todo.js > GOOD-FIRST-ISSUES.md
+      - name: Thank contributors (keeps the old list if GitHub cannot be reached)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/contributors.js > /tmp/contributors.md && mv /tmp/contributors.md CONTRIBUTORS.md || echo "Kept the old contributors list."
       - name: Save the results
         run: |
           git config user.name "link-check-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/data/link-status.js status/ GOOD-FIRST-ISSUES.md
+          git add js/data/link-status.js status/ GOOD-FIRST-ISSUES.md CONTRIBUTORS.md
           if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Weekly link check $(date -u +%F)" && git push; fi

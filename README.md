@@ -440,3 +440,8 @@ A new bar under the course picker opens five free tools. None of them need a log
 - The pages need no JavaScript to read, so they are fast on slow phones. They use `css/pages.css` and the same copy deterrent as the app (`js/protect.js`).
 - `sitemap.xml` lists all 51 addresses. Submit it in Google Search Console.
 - After changing data, run `node tools/pages.js`. GitHub checks that the pages match the data.
+
+## Contributors
+
+- `CONTRIBUTORS.md` thanks everyone outside the maintainer's account whose pull request was merged. The weekly link check updates it (`tools/contributors.js`).
+- If GitHub cannot be reached that week, the old list is kept.
