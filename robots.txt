@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /status/
 Disallow: /tools/
+Sitemap: https://vamsipujitha-lab.github.io/skill-to-income/sitemap.xml
