@@ -187,7 +187,7 @@ textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px
 footer{border-top:1px solid var(--rule);padding-block:18px 30px;color:var(--muted);font-size:13.5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Links the scheduled checker found broken */
-a.dead{opacity:.8}
+a.dead{text-decoration:underline dashed;text-decoration-color:var(--warn-ink);text-underline-offset:3px}
 a.vid.dead{border-style:dashed;border-color:var(--warn-ink)}
 .deadtag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn-ink);vertical-align:middle}
 /* Copy protection (deterrent): no text selection except in form fields */
@@ -394,6 +394,97 @@ details.tq .qlist{font-size:14.5px;margin:4px 0 6px;overflow-wrap:anywhere}
 .hvisits{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font:600 13px/1.3 var(--f-mono);color:var(--ink)}
 .hvisits::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .hvisits[hidden]{display:none}
+
+/* v24: free tools bar and pages (search, resume, mock interview, my progress, where to apply, what's new) */
+nav.toolnav{border-bottom:1px solid var(--rule);background:var(--bg)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-block:8px}
+.tblab{font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+a.tbl{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+a.tbl:hover{border-color:var(--ink)}
+a.tbl[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbstreak{margin-left:auto;font:600 13px/1 var(--f-mono);color:var(--ink)}
+.lead2{color:var(--muted);max-width:70ch;margin:8px 0 16px;font-size:16px}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.tst{font-size:14px;margin:8px 0 0;color:var(--ink)}
+.tcount{font:500 13px/1.3 var(--f-mono);color:var(--muted);margin:10px 0}
+.tsearch input{width:100%;min-height:52px;padding:12px 16px;font:inherit;font-size:17px;border:2px solid var(--c);border-radius:12px;background:var(--surface);color:var(--ink)}
+.slist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.slist a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none}
+.slist a:hover{border-color:var(--c)}
+.slist span{font-size:13px;color:var(--muted)}
+.rf{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;font-size:14px;font-weight:600}
+.rf input,.rf textarea,.rf select,.rs-tools select{font:inherit;font-weight:400;font-size:15px;padding:9px 11px;min-height:42px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.rf textarea{resize:vertical}
+.rf input:focus,.rf textarea:focus,.rf select:focus{outline:2px solid var(--c);outline-offset:1px}
+.rchk{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:6px 0}
+.rchk input{width:18px;height:18px;margin-top:2px;accent-color:var(--c)}
+.rs-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.rs-side{position:sticky;top:12px}
+.rrow{border:1px solid var(--rule);border-radius:10px;padding:10px 12px 12px;margin:0 0 10px}
+.rrow legend{font-weight:700;font-size:13.5px;padding:0 4px}
+.rs-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rs-tools label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.rsprob{margin:8px 0;padding-left:20px;font-size:14px;color:var(--warn-ink)}
+.ghst{font-size:13px;margin:-4px 0 8px;color:var(--muted)}
+.ghst.ok{color:var(--ok)}.ghst.bad{color:#c0392b}
+.rsugg{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.rsugg li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px}
+.rsugg small{color:var(--muted)}
+.rsd{margin:10px 0}.rsd>summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.rs-prev{border:1px solid var(--rule);border-radius:10px;background:#fff;max-height:78vh;overflow:auto;margin:10px 0}
+.rs-paper{color:#111;background:#fff;padding:28px 30px;font:400 13.5px/1.45 var(--f-body)}
+.rs-paper h1{font:700 24px/1.15 var(--f-body);margin:0;color:#000}
+.rs-paper h2{font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #000;margin:14px 0 6px;padding-bottom:3px;color:#000}
+.rs-paper p{margin:2px 0}.rs-paper ul{margin:2px 0 6px;padding-left:18px}.rs-paper li{margin:1px 0}
+.rs-head{font-weight:700}.rs-contact,.rs-link{color:#333;font-size:12.5px;overflow-wrap:anywhere}
+.rs-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.rs-item{margin:0 0 6px}
+.rs-compact{padding:20px 22px;font-size:12.5px;line-height:1.35}.rs-compact h2{margin:10px 0 4px}
+#printarea{display:none}
+@media print{body.printok>*{display:none!important}body.printok>#printarea{display:block!important}body.printok::after{content:none}
+ #printarea .rs-paper{padding:0;font-size:11pt}@page{margin:14mm}}
+.ivset{max-width:560px}
+.ivq{border:2px solid var(--c);border-radius:14px;padding:18px}
+.ivlab{font:600 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.ivtext{font:700 clamp(19px,3.4vw,24px)/1.35 var(--f-display);margin:0 0 12px;color:var(--ink)}
+.ivtime{font:700 30px/1 var(--f-mono);margin:12px 0;color:var(--ink)}.ivtime.over{color:#c0392b;font-size:22px}
+.ivbtns,.ivrate{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ivrate button{min-height:44px}
+#ivplay audio{width:100%;max-width:420px;margin:6px 0}
+.ivsum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.ivsum span{padding:8px 12px;border:1px solid var(--rule);border-radius:999px;font-weight:700;background:var(--surface)}
+.ivhist{margin:0;padding-left:18px;font-size:14.5px}
+.mestats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+.mestats div{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.mestats b{display:block;font:700 28px/1.1 var(--f-display);color:var(--ink)}.mestats span{font-size:13.5px;color:var(--muted)}
+.days14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;max-width:420px}
+.days14 span{aspect-ratio:1;border-radius:5px;background:var(--rule)}.days14 span.on{background:var(--ok)}
+.quests{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.quests li{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.quests li.done{border-color:var(--ok)}
+.quests .pbar,.cmapc .pbar{display:block;height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
+.quests .pbar i,.cmapc .pbar i{display:block;height:100%;background:var(--ok)}
+.badges{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.badges li{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px dashed var(--rule);border-radius:12px;color:var(--muted)}
+.badges li.got{border-style:solid;border-color:var(--ok);background:var(--surface);color:var(--ink)}
+.badges .bi{font-size:24px;line-height:1}.badges small{font-size:12.5px;color:var(--muted)}
+.cmap{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:6px 0}
+.cmapc{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--rule);border-left:4px solid var(--pc);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.cmapc small{font:500 12px/1 var(--f-mono);color:var(--muted)}
+.apwho{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.safe{border:1px solid var(--warn-ink);background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:14px 16px}
+.safe .sec{color:var(--warn-ink)}
+dialog#news{max-width:min(520px,calc(100vw - 32px));border:1px solid var(--rule);border-radius:16px;padding:22px 22px 18px;background:var(--surface);color:var(--ink);box-shadow:0 20px 50px rgba(10,20,35,.3)}
+dialog#news::backdrop{background:rgba(10,15,25,.55)}
+dialog#news h2{font-size:22px;margin:0 0 4px}
+.nwl{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
+.nwl li{display:flex;gap:10px;align-items:flex-start}.nwl li>span{font-size:22px;line-height:1.2}
+.nwl a{font-weight:700;color:var(--ink)}.nwl small{display:block;color:var(--muted);font-size:13.5px}
+dialog#news form{display:flex;justify-content:flex-end}dialog#news button{min-width:110px;min-height:44px;font-size:16px}
+@media (max-width:860px){.rs-grid{grid-template-columns:minmax(0,1fr)}.rs-side{position:static}.rs-prev{max-height:none}}
+@media (max-width:520px){.quests li{grid-template-columns:minmax(0,1fr) auto}.quests li .pbar{grid-column:1/-1;grid-row:2}.tbstreak{margin-left:0;width:100%}.rs-paper{padding:18px 16px}}
+dialog#news{--c:var(--l-place)}
+.rs-row span:last-child:not(:first-child){color:#333;white-space:nowrap}
+.rs-row span:first-child{color:#111}
 </style>
 </head>
 <body>
@@ -401,13 +492,14 @@ details.tq .qlist{font-size:14.5px;margin:4px 0 6px;overflow-wrap:anywhere}
 <header class="top"><div class="wrap">
   <h1 class="brand">Skill to Income Academy</h1>
   <p class="byline"><span>by <b>Vamsi Pujitha</b></span><span class="hvisits" id="hvisits" hidden></span></p>
-  <p class="lead">Free roadmaps from zero to job-ready: 12 career programs (1–2 years) built from 34 A–Z courses, with English + Hindi videos, projects and certification guides. Tick topics as you finish; your progress stays in this browser.</p>
+  <p class="lead">Free roadmaps from zero to job-ready: 12 career programs (1–2 years) built from 34 A–Z courses, with English + Hindi videos, projects and certification guides. Tick topics as you finish; your progress stays in this browser. New: free search, resume builder, mock interviews, badges and a list of where to apply.</p>
   <div class="progio" id="progio"></div>
   <details class="howto"><summary>How to use this roadmap</summary><p>This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not linked to any channel, website or institute. Adjust the plan to your own pace and goals. Once you are comfortable, you may choose a paid course from any website or institute you trust, but it is never required.</p></details>
 </div></header>
 <nav class="lines" aria-label="Course picker"><div class="wrap picker" id="nav"></div></nav>
+<nav class="toolnav" aria-label="Free tools"><div class="wrap toolbar" id="toolbar"></div></nav>
 <main><div class="wrap" id="view"></div></main>
-<footer><div class="wrap"><p class="fbrand"><b>Skill to Income Academy</b> · by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a><span class="visits" id="visits" hidden></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not linked to any channel, website or institute. Adjust the plan to your own pace and goals. Once you are comfortable, you may choose a paid course from any website or institute you trust, but it is never required.</p>Version 23, 23 Nov 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><p class="fbrand"><b>Skill to Income Academy</b> · by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a><span class="visits" id="visits" hidden></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not linked to any channel, website or institute. Adjust the plan to your own pace and goals. Once you are comfortable, you may choose a paid course from any website or institute you trust, but it is never required.</p>Version 24, 28 Nov 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Original 5 sections: trading, testing, ai, claude, tools
 const VARSITY="https://zerodha.com/varsity/modules/";
@@ -1696,13 +1788,13 @@ const CERTS={
   C_("Intl","CLA / CLP – C Programming Language Associate / Professional","C++ Institute","Entry / Advanced","Paid exam","https://cppinstitute.org",["Free C Essentials courses linked from the Institute","https://cppinstitute.org"],["Sample tests on the exam pages","https://cppinstitute.org"],""),
   C_("India","NPTEL Problem Solving through Programming in C","NPTEL, Govt. of India","Entry","Course free; exam fee",NPTEL,["Lecture videos (free)",NPTEL],["Weekly assignments + past exam pattern on the course page",NPTEL],""),
   C_("India","NIELIT 'O' Level (includes C)","NIELIT, Govt. of India","Entry","Paid","https://www.nielit.gov.in",["Syllabus on the NIELIT site","https://www.nielit.gov.in"],["Previous papers listed on the NIELIT site","https://www.nielit.gov.in"],"Accepted for many government jobs."),
-  C_("India","GATE Computer Science (C, data structures, algorithms)","IITs / IISc","Advanced","Paid exam","",["Official syllabus on this year's GATE website",""],["Previous years' papers on this year's GATE website",""],"For M.Tech admission and PSU jobs; check this year's organising institute.")
+  C_("India","GATE Computer Science (C, data structures, algorithms)","IITs / IISc","Advanced","Paid exam","https://gate2027.iitm.ac.in/",["Official syllabus on this year's GATE website","https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"],["Previous years' papers on this year's GATE website","https://gate2027.iitm.ac.in/download"],"For M.Tech admission and PSU jobs; check this year's organising institute.")
  ],
  cpp:[
   C_("Intl","CPA / CPP – C++ Certified Associate / Professional","C++ Institute","Entry / Advanced","Paid exam","https://cppinstitute.org",["Free C++ Essentials courses","https://cppinstitute.org"],["Sample tests on the exam pages","https://cppinstitute.org"],""),
   C_("India","NPTEL Programming in Modern C++","NPTEL, Govt. of India","Intermediate","Course free; exam fee",NPTEL,["Lecture videos (free)",NPTEL],["Weekly assignments",NPTEL],""),
   C_("Co","TCS NQT (National Qualifier Test)","TCS iON","Entry","Check current fee","https://www.tcsion.com",["Syllabus on TCS iON","https://www.tcsion.com"],["Sample tests on TCS iON","https://www.tcsion.com"],"A hiring test used by many companies; C++ and DSA help a lot."),
-  C_("India","GATE Computer Science","IITs / IISc","Advanced","Paid exam","",["Official syllabus on this year's GATE website",""],["Previous years' papers on this year's GATE website",""],"")
+  C_("India","GATE Computer Science","IITs / IISc","Advanced","Paid exam","https://gate2027.iitm.ac.in/",["Official syllabus on this year's GATE website","https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf"],["Previous years' papers on this year's GATE website","https://gate2027.iitm.ac.in/download"],"")
  ],
  java:[
   C_("Intl","Oracle Certified Professional: Java SE 21 Developer (1Z0-830)","Oracle","Intermediate–Advanced","Paid exam","https://education.oracle.com",["Exam topics on Oracle University; Dev.java (free)","https://dev.java/learn/"],["Oracle's official practice test (paid) or reputable practice books","https://education.oracle.com"],""),
@@ -2305,7 +2397,7 @@ const MSC="https://learn.microsoft.com/en-us/credentials/certifications/";
 Object.assign(CERTS,{
  aivideo:[
   C_("Co","DaVinci Resolve Certified User","Blackmagic Design","Entry","Free training books; online exam","https://www.blackmagicdesign.com/products/davinciresolve/training",["Free official training books","https://www.blackmagicdesign.com/products/davinciresolve/training"],["End-of-chapter reviews in the books","https://www.blackmagicdesign.com/products/davinciresolve/training"],"Good proof of editing skill for video jobs."),
-  C_("Co","Adobe Certified Professional (Premiere Pro / After Effects)","Adobe (via Certiport)","Entry","Paid exam at Certiport centres","https://certiport.pearsonvue.com/Certifications/Adobe/Certified-Professional/Overview",["Adobe tutorials","https://helpx.adobe.com/premiere-pro/tutorials.html"],["Exam objectives on the Certiport page","https://certiport.pearsonvue.com/Certifications/Adobe/Certified-Professional/Overview"],"Premiere Pro is paid software; DaVinci Resolve is free."),
+  C_("Co","Adobe Certified Professional (Premiere Pro / After Effects)","Adobe (exams at Certiport / Pearson VUE centres)","Entry","Paid exam at Certiport centres","https://certifiedprofessional.adobe.com/premiere-pro",["Adobe tutorials","https://helpx.adobe.com/premiere-pro/tutorials.html"],["Exam guide (objectives) on the Adobe Certified Professional site","https://certifiedprofessional.adobe.com/premiere-pro"],"Premiere Pro is paid software; DaVinci Resolve is free."),
   C_("Free","Runway Academy courses","Runway","Entry","Free","https://academy.runwayml.com",["Free courses and tutorials","https://academy.runwayml.com"],["Practise with the free credits","https://academy.runwayml.com"],"No exam; your portfolio matters more than a certificate.")
  ],
  github:[
@@ -11739,8 +11831,67 @@ const QBANK={
 };
 </script>
 <script>
+// "Where to apply": free places to find jobs, internships and apprenticeships, mostly for students and freshers in India.
+// Each entry: [name, https link, one-line note, who it suits]. "who" is a list of: it, core (ECE/EEE/Mech/Civil), all.
+// Rules: official or well-known free sites only; never sites that charge job seekers to apply.
+const APPLY={
+ sections:[
+  {id:"govt",title:"Government and official (free)",note:"Run by the Government of India. Registration and applying are free.",items:[
+   ["National Career Service (NCS)","https://www.ncs.gov.in/","Government job portal: private and government jobs, job fairs and career counselling.",["all"]],
+   ["Apprenticeship India (NAPS)","https://www.apprenticeshipindia.gov.in/","Paid apprenticeships with companies for ITI, diploma, graduate and other students.",["all"]],
+   ["NATS: National Apprenticeship Training Scheme","https://nats.education.gov.in/","One-year paid apprenticeships for engineering and diploma graduates, with a government certificate.",["core","it"]],
+   ["PM Internship Scheme","https://pminternship.mca.gov.in/","12-month internships in top companies with a monthly stipend (check the age and income rules).",["all"]],
+   ["AICTE Internship Portal","https://internship.aicte-india.org/","Internships for students of AICTE-approved colleges.",["all"]],
+   ["Staff Selection Commission (SSC)","https://ssc.gov.in/","Central government exams (for example JE for engineers, CGL).",["core","all"]],
+   ["UPSC (Engineering Services and more)","https://upsc.gov.in/","Engineering Services Examination (ESE) and other central government exams.",["core"]]
+  ]},
+  {id:"boards",title:"Job and internship websites",note:"Free for job seekers. Make a clean profile, add your GitHub link, and set job alerts.",items:[
+   ["LinkedIn Jobs","https://www.linkedin.com/jobs/","Jobs and internships; recruiters search profiles here, so keep yours complete.",["all"]],
+   ["Naukri","https://www.naukri.com/","India's biggest job site; good for fresher and experienced roles.",["all"]],
+   ["Indeed India","https://in.indeed.com/","Large job search across companies and cities.",["all"]],
+   ["foundit (Monster India)","https://www.foundit.in/","Jobs across IT and core engineering.",["all"]],
+   ["Internshala","https://internshala.com/","Internships and fresher jobs, many work-from-home.",["all"]],
+   ["Wellfound (startups)","https://wellfound.com/","Jobs at startups, often with salary shown up front.",["it"]],
+   ["Instahyre","https://www.instahyre.com/","Tech jobs where companies contact you.",["it"]],
+   ["Cutshort","https://cutshort.io/","Tech jobs with skills-based matching.",["it"]],
+   ["Unstop","https://unstop.com/","Competitions, hackathons and hiring challenges for students.",["all"]],
+   ["apna","https://apna.co/","Local jobs and fresher roles in many cities.",["all"]]
+  ]},
+  {id:"campus",title:"Fresher hiring at large IT companies",note:"Apply only on the company's own site. They never ask for money to give you a job.",items:[
+   ["TCS careers (NQT and NextStep)","https://www.tcs.com/careers","TCS National Qualifier Test and campus / off-campus drives.",["it","core"]],
+   ["Infosys careers","https://www.infosys.com/careers/","Fresher and experienced roles.",["it","core"]],
+   ["Wipro careers","https://careers.wipro.com/","Fresher programs and open roles.",["it","core"]],
+   ["Accenture India careers","https://www.accenture.com/in-en/careers","Fresher and experienced roles in India.",["it"]],
+   ["Cognizant careers","https://careers.cognizant.com/","Fresher programs and open roles.",["it"]],
+   ["HCLTech careers","https://www.hcltech.com/careers","Fresher and experienced roles.",["it","core"]]
+  ]},
+  {id:"free",title:"Freelance and test-for-pay",note:"Start with small jobs, deliver well, and collect reviews. Never pay anyone to 'unlock' work.",items:[
+   ["Upwork","https://www.upwork.com/","Freelance projects in development, testing, data, design and writing.",["it"]],
+   ["Fiverr","https://www.fiverr.com/","Sell small fixed-price services (gigs).",["it"]],
+   ["Freelancer.com","https://www.freelancer.com/","Bid on freelance projects.",["it"]],
+   ["uTest","https://www.utest.com/","Get paid to test apps and websites from home (good for testers).",["it"]]
+  ]},
+  {id:"hack",title:"Hackathons that lead to jobs",note:"Good projects and wins here help your resume and get you noticed.",items:[
+   ["Devfolio","https://devfolio.co/","Student hackathons across India.",["it"]],
+   ["HackerEarth challenges","https://www.hackerearth.com/challenges/","Hiring challenges and hackathons.",["it"]],
+   ["Smart India Hackathon","https://www.sih.gov.in/","National hackathon run by the Government of India.",["all"]]
+  ]},
+  {id:"safe",title:"Stay safe from job scams",note:"Real employers never charge a fee to hire you.",items:[
+   ["Report cyber fraud (National Cyber Crime Portal)","https://cybercrime.gov.in/","Report job and payment fraud online, or call the helpline 1930.",["all"]]
+  ]}
+ ],
+ tips:[
+  "Never pay a 'registration', 'training' or 'security deposit' fee to get a job. Real companies do not ask for money.",
+  "Check that offer letters come from the company's own email domain (for example @tcs.com), not Gmail or Yahoo.",
+  "Search the company name with the word 'scam' or 'reviews' before you share documents.",
+  "Do not share OTPs, bank details or Aadhaar copies before you have a verified offer.",
+  "Apply on the company's own careers page whenever you can."
+ ]
+};
+</script>
+<script>
 // Written automatically by tools/links.js --report (scheduled link check). Do not edit by hand.
-const LINK_STATUS={"checked":null,"broken":{}};
+const LINK_STATUS={"checked":"2026-11-28","broken":{},"replaced":{}};
 </script>
 <script>
 // Visitor count with GoatCounter (free, open source, no cookies, no personal data, no cookie banner needed).
@@ -11818,6 +11969,338 @@ const LINK_STATUS={"checked":null,"broken":{}};
 })();
 </script>
 <script>
+// Free tools: search everything, resume builder, mock interview, my progress (streaks, badges, quests), where to apply,
+// and the "What's new" note. Everything runs in the browser: nothing is uploaded, and saved data stays in this browser.
+// Loaded before app.js; the functions use app.js helpers (esc, U, SYL, ORDER, done, counts, split, saveFile …) when called.
+
+const FREETOOLS={
+ search:{name:"Search everything",short:"Search",icon:"🔎"},
+ resume:{name:"Resume builder",short:"Resume",icon:"📄"},
+ interview:{name:"Mock interview",short:"Mock interview",icon:"🎤"},
+ me:{name:"My progress and badges",short:"My progress",icon:"🏆"},
+ apply:{name:"Where to apply",short:"Where to apply",icon:"💼"}
+};
+const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
+const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"&&!Array.isArray(v)?v:d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const clip=(s,n)=>String(s==null?"":s).slice(0,n);
+const okUrl=u=>/^https:\/\/[^\s"'<>]{3,300}$/i.test(u||"");
+
+// A tool can leave timers, voices or the microphone running; the router calls stopTool() before every page change.
+let toolCleanup=null;
+function stopTool(){if(toolCleanup){try{toolCleanup()}catch(e){}toolCleanup=null}
+ document.body&&document.body.classList.remove("printok")}
+
+// ---------- Activity log: one small record per day, used for streaks, quests and badges ----------
+const ACT="sti-activity-v1",IVK="sti-interview-v1",RSK="sti-resume-v1",NEWSK="sti-news-seen";
+const dkey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayActive=(d,k)=>hasOwn(d,k)&&Object.values(d[k]||{}).some(v=>+v>0);
+function streakOf(d){let n=0;const t=new Date();if(!dayActive(d,dkey(t)))t.setDate(t.getDate()-1);
+ while(n<4000&&dayActive(d,dkey(t))){n++;t.setDate(t.getDate()-1)}return n}
+function actData(){const a=jget(ACT,{});return {d:hasOwn(a,"d")&&typeof a.d==="object"?a.d:{},best:+a.best||0}}
+function logAct(kind,n=1){const a=actData(),k=dkey(),day=hasOwn(a.d,k)&&typeof a.d[k]==="object"?a.d[k]:{};
+ day[kind]=(+day[kind]||0)+n;a.d[k]=day;const keys=Object.keys(a.d).sort();while(keys.length>400)delete a.d[keys.shift()];
+ a.best=Math.max(a.best,streakOf(a.d));jset(ACT,a);toolbarStreak()}
+// Monday-to-Sunday totals for this week.
+function weekDays(){const t=new Date(),dow=(t.getDay()+6)%7,o=[];for(let i=0;i<=dow;i++){const x=new Date(t);x.setDate(t.getDate()-dow+i);o.push(dkey(x))}return o}
+function weekSum(kind){const {d}=actData();const days=weekDays();
+ if(kind==="days")return days.filter(k=>dayActive(d,k)).length;return days.reduce((s,k)=>s+(hasOwn(d,k)?+d[k][kind]||0:0),0)}
+// Any ticked box (topic, task, DSA problem) counts as activity for today.
+if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("change",e=>{const t=e.target;
+ if(t&&t.matches&&t.matches("input[type=checkbox][data-id]")&&t.checked)logAct("t")},true);
+
+// ---------- Tool bar under the header ----------
+function toolbar(cur){const el=document.getElementById("toolbar");if(!el)return;
+ const it=[["practice","🧩","Practice hub"],...Object.keys(FREETOOLS).map(k=>[k,FREETOOLS[k].icon,FREETOOLS[k].short])];
+ el.innerHTML=`<span class="tblab">Free tools</span>${it.map(([k,i,l])=>`<a class="tbl" href="#${k}"${k===cur?' aria-current="page"':""}><span aria-hidden="true">${i}</span> ${esc(l)}</a>`).join("")}<span class="tbstreak" id="tbstreak" hidden></span>`;
+ toolbarStreak()}
+function toolbarStreak(){const el=document.getElementById("tbstreak");if(!el)return;const s=streakOf(actData().d);
+ el.hidden=s<1;el.textContent=s?`🔥 ${s}-day streak`:""}
+
+// ---------- 1. Search everything ----------
+let SIDX=null,TOPICAT={};
+function buildIdx(){const o=[];TOPICAT={};
+ ORDER.forEach(k=>{const S=SYL[k];o.push({k:"Course",t:S.name,s:`${S.group} · ${S.days} days`,h:"#"+k});
+  S.levels.forEach((L,i)=>L.modules.forEach((m,j)=>m.topics.forEach(tp=>{const [nm,ds]=split(tp);TOPICAT[k+"::"+nm]=`#${k}:${i}:${j}`;
+   o.push({k:"Topic",t:nm,s:`${S.short} › Level ${i+1} › ${m.name}`,d:ds,h:`#${k}:${i}:${j}`})})))});
+ PORDER.forEach(p=>o.push({k:"Program",t:PROGRAMS[p].name,s:"Job program",h:"#job-"+p}));
+ const q=x=>Array.isArray(x)?x[0]:x;
+ if(typeof QB==="object")Object.keys(QB).forEach(k=>{if(!hasOwn(SYL,k))return;const c=QB[k],S=SYL[k];
+  [["full","Interview question"],["prog","Interview program"],["tasks","Practical task"]].forEach(([f,lab])=>(Array.isArray(c[f])?c[f]:[]).forEach(x=>o.push({k:"Question",t:q(x),s:`${S.short} › ${lab}`,h:`#${k}:questions`})));
+  Object.keys(c.topics||{}).forEach(tn=>(Array.isArray(c.topics[tn])?c.topics[tn]:[]).forEach(x=>o.push({k:"Question",t:q(x),s:`${S.short} › ${tn}`,h:TOPICAT[k+"::"+tn]||"#"+k})))});
+ if(typeof CERTS==="object")Object.keys(CERTS).forEach(k=>hasOwn(SYL,k)&&(CERTS[k]||[]).forEach(c=>o.push({k:"Certificate",t:c.name,s:`${SYL[k].short}${c.by?" › "+c.by:""}`,h:`#${k}:certs`})));
+ Object.keys(FREETOOLS).forEach(t=>o.push({k:"Tool",t:FREETOOLS[t].name,s:"Free tool",h:"#"+t}));
+ o.forEach(x=>{x.x=(x.t+" "+x.s+" "+(x.d||"")).toLowerCase();x.tl=x.t.toLowerCase()});SIDX=o}
+const KINDS=["Course","Program","Tool","Topic","Certificate","Question"];
+function searchIdx(qs){if(!SIDX)buildIdx();const q=qs.toLowerCase().replace(/\s+/g," ").trim().slice(0,80);if(q.length<2)return [];
+ const stem=t=>t.length>4?t.replace(/(ies)$/,"y").replace(/(es|s|ing)$/,""):t;const toks=q.split(" ").filter(Boolean).slice(0,8).map(stem);const r=[];
+ for(const x of SIDX){if(!toks.every(t=>x.x.includes(t)))continue;
+  const sc=(x.tl===q?50:0)+(x.tl.startsWith(q)?20:0)+(x.tl.includes(q)?10:0)+toks.filter(t=>x.tl.includes(t)).length*3-KINDS.indexOf(x.k);r.push([sc,x])}
+ return r.sort((a,b)=>b[0]-a[0]).map(a=>a[1])}
+function renderSearch(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🔎 Search everything</h2>
+ <p class="lead2">Find any course, job program, topic, interview question or certificate on this site.</p>
+ <div class="tsearch"><label for="sq" class="sr">Search</label><input id="sq" type="search" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Try: docker, linked list, SQL joins, GATE, resume…"></div>
+ <p class="tcount" id="scount" aria-live="polite"></p><div id="sres"></div>`;
+ const inp=document.getElementById("sq"),out=document.getElementById("sres"),cnt=document.getElementById("scount");let tm=0;
+ const run=()=>{const r=searchIdx(inp.value);if(inp.value.trim().length<2){cnt.textContent="Type at least 2 letters.";out.innerHTML="";return}
+  cnt.textContent=r.length?`${r.length>200?"200+":r.length} match${r.length===1?"":"es"}`:"No matches. Try fewer or shorter words.";
+  const by={};r.slice(0,200).forEach(x=>(by[x.k]=by[x.k]||[]).push(x));
+  out.innerHTML=KINDS.filter(k=>by[k]).map(k=>`<section class="block sgrp"><h3 class="sec">${esc(k==="Question"?"Questions":k+"s")} <span class="qcount">${by[k].length}</span></h3><ul class="slist">${by[k].slice(0,k==="Question"?25:15).map(x=>`<li><a href="${esc(x.h)}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a></li>`).join("")}</ul>${by[k].length>(k==="Question"?25:15)?`<p class="hint">Showing the best ${k==="Question"?25:15}. Add another word to narrow it down.</p>`:""}</section>`).join("")};
+ inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,140)});toolCleanup=()=>clearTimeout(tm);
+ setTimeout(()=>inp.focus(),0);run()}
+
+// ---------- 2. Resume builder ----------
+const RS_DEF=()=>({v:1,tpl:"classic",name:"",head:"",email:"",phone:"",city:"",linkedin:"",github:"",site:"",summary:"",skills:"",useCourses:true,
+ edu:[{deg:"",inst:"",yrs:"",score:""}],exp:[],proj:[],cert:[],ach:""});
+const RS_LIM={name:80,head:120,email:120,phone:30,city:80,linkedin:200,github:200,site:200,summary:900,skills:600,ach:900};
+const RS_ROW={edu:[["deg","Degree / course","B.E. Computer Science"],["inst","College / school","ABC Institute of Technology"],["yrs","Years","2022 – 2026"],["score","Score (optional)","CGPA 8.1"]],
+ exp:[["role","Role","QA Intern"],["org","Company","XYZ Pvt Ltd"],["dates","Dates","Jun 2025 – Aug 2025"],["pts","What you did (one point per line, with numbers)","Wrote 120 test cases for the login module\nFound 18 bugs before release"]],
+ proj:[["name","Project name","Student records manager"],["link","GitHub or live link (required)","https://github.com/you/project"],["tech","Tools used","C, file handling"],["pts","What it does (one point per line)","Adds, searches and edits records saved to a file"]],
+ cert:[["name","Certificate","AWS Certified Cloud Practitioner"],["org","Issued by","Amazon Web Services"],["year","Year","2026"],["link","Credential link (optional)","https://…"]]};
+const RS_MAX={edu:4,exp:6,proj:8,cert:8};
+function rsLoad(){const d=RS_DEF(),s=jget(RSK,{});const o={...d};
+ Object.keys(RS_LIM).forEach(k=>{if(typeof s[k]==="string")o[k]=clip(s[k],RS_LIM[k])});
+ o.tpl=s.tpl==="compact"?"compact":"classic";o.useCourses=s.useCourses!==false;
+ Object.keys(RS_ROW).forEach(g=>{if(Array.isArray(s[g]))o[g]=s[g].slice(0,RS_MAX[g]).filter(r=>r&&typeof r==="object").map(r=>{const x={};RS_ROW[g].forEach(([f])=>x[f]=clip(r[f],f==="pts"?1200:300));if(typeof r.src==="string")x.src=clip(r.src,20);return x})});
+ return o}
+const GHREPO=/^https:\/\/github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?\/?$/;
+const GHS={}; // link -> {ok,msg}
+function startedCourses(){return ORDER.filter(k=>counts(k)[0]>0)}
+function rsProblems(r){const p=[];
+ if(!r.name.trim())p.push("Add your name.");
+ if(r.email&&!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(r.email.trim()))p.push("The email does not look right.");
+ if(!r.email.trim())p.push("Add an email address.");
+ if(r.phone&&!/^[+0-9 ()-]{7,20}$/.test(r.phone.trim()))p.push("The phone number has letters or is too short.");
+ [["linkedin","LinkedIn"],["github","GitHub profile"],["site","Portfolio"]].forEach(([k,l])=>{if(r[k].trim()&&!okUrl(r[k].trim()))p.push(`${l} link must start with https://`)});
+ if(r.linkedin.trim()&&okUrl(r.linkedin.trim())&&!/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\//i.test(r.linkedin.trim()))p.push("LinkedIn link should look like https://www.linkedin.com/in/your-name");
+ r.proj.forEach((x,i)=>{const n=x.name.trim()||`Project ${i+1}`;if(!x.link.trim())p.push(`"${n}" is left out: add its GitHub or live link.`);
+  else if(!okUrl(x.link.trim()))p.push(`"${n}" link must start with https://`);
+  else if(GHS[x.link.trim()]&&!GHS[x.link.trim()].ok)p.push(`"${n}": ${GHS[x.link.trim()].msg}`)});
+ if(!r.proj.some(x=>okUrl(x.link.trim())))p.push("Add at least one project with a working link: recruiters open these first.");
+ return p}
+function rsSkills(r){const s=r.skills.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+ const self=r.useCourses?startedCourses().map(k=>SYL[k].name.replace(/\s*\(.*\)$/,"")):[];return {s,self}}
+const rsProjOk=x=>okUrl(x.link.trim())&&!(GHS[x.link.trim()]&&!GHS[x.link.trim()].ok);
+// ATS-friendly: one column, standard headings, plain text, no tables, icons or images.
+function rsHtml(r){const e=esc,pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);
+ const {s,self}=rsSkills(r);const contact=[r.email,r.phone,r.city,r.linkedin,r.github,r.site].map(x=>x.trim()).filter(Boolean);
+ const sec=(t,b)=>b?`<section><h2>${t}</h2>${b}</section>`:"";
+ const list=a=>a.length?`<ul>${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:"";
+ const projs=r.proj.filter(rsProjOk),edu=r.edu.filter(x=>x.deg.trim()||x.inst.trim()),exp=r.exp.filter(x=>x.role.trim()||x.org.trim()),cert=r.cert.filter(x=>x.name.trim());
+ return `<div class="rs-paper rs-${r.tpl}"><header><h1>${e(r.name.trim()||"Your Name")}</h1>${r.head.trim()?`<p class="rs-head">${e(r.head.trim())}</p>`:""}${contact.length?`<p class="rs-contact">${contact.map(e).join(" | ")}</p>`:""}</header>
+ ${sec("Summary",r.summary.trim()?`<p>${e(r.summary.trim())}</p>`:"")}
+ ${sec("Skills",(s.length?`<p>${e(s.join(", "))}</p>`:"")+(self.length?`<p><b>Self-study:</b> ${e(self.join(", "))}</p>`:""))}
+ ${sec("Experience",exp.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.role.trim())}</b>${x.org.trim()?`, ${e(x.org.trim())}`:""}</span><span>${e(x.dates.trim())}</span></p>${list(pts(x.pts))}</div>`).join(""))}
+ ${sec("Projects",projs.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.name.trim()||"Project")}</b>${x.tech.trim()?` | ${e(x.tech.trim())}`:""}</span></p><p class="rs-link">${e(x.link.trim())}</p>${list(pts(x.pts))}</div>`).join(""))}
+ ${sec("Education",edu.map(x=>`<div class="rs-item"><p class="rs-row"><span><b>${e(x.deg.trim())}</b>${x.inst.trim()?`, ${e(x.inst.trim())}`:""}</span><span>${e(x.yrs.trim())}</span></p>${x.score.trim()?`<p>${e(x.score.trim())}</p>`:""}</div>`).join(""))}
+ ${sec("Certifications",cert.length?`<ul>${cert.map(x=>`<li>${e(x.name.trim())}${x.org.trim()?`, ${e(x.org.trim())}`:""}${x.year.trim()?` (${e(x.year.trim())})`:""}${okUrl(x.link.trim())?` | ${e(x.link.trim())}`:""}</li>`).join("")}</ul>`:"")}
+ ${sec("Achievements",list(pts(r.ach)))}</div>`}
+function rsText(r){const pts=t=>t.split("\n").map(x=>x.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);const o=[],NL2="\r\n";
+ const {s,self}=rsSkills(r);o.push((r.name.trim()||"Your Name").toUpperCase());if(r.head.trim())o.push(r.head.trim());
+ o.push([r.email,r.phone,r.city,r.linkedin,r.github,r.site].map(x=>x.trim()).filter(Boolean).join(" | "));
+ const sec=(t,lines)=>{if(lines.length){o.push("",t.toUpperCase(),...lines)}};
+ sec("Summary",r.summary.trim()?[r.summary.trim()]:[]);
+ sec("Skills",[...(s.length?[s.join(", ")]:[]),...(self.length?["Self-study: "+self.join(", ")]:[])]);
+ sec("Experience",r.exp.filter(x=>x.role.trim()||x.org.trim()).flatMap(x=>[`${x.role.trim()}${x.org.trim()?", "+x.org.trim():""}${x.dates.trim()?"  ("+x.dates.trim()+")":""}`,...pts(x.pts).map(p=>"- "+p)]));
+ sec("Projects",r.proj.filter(rsProjOk).flatMap(x=>[`${x.name.trim()||"Project"}${x.tech.trim()?" | "+x.tech.trim():""}`,x.link.trim(),...pts(x.pts).map(p=>"- "+p)]));
+ sec("Education",r.edu.filter(x=>x.deg.trim()||x.inst.trim()).flatMap(x=>[`${x.deg.trim()}${x.inst.trim()?", "+x.inst.trim():""}${x.yrs.trim()?"  ("+x.yrs.trim()+")":""}`,...(x.score.trim()?[x.score.trim()]:[])]));
+ sec("Certifications",r.cert.filter(x=>x.name.trim()).map(x=>`- ${x.name.trim()}${x.org.trim()?", "+x.org.trim():""}${x.year.trim()?" ("+x.year.trim()+")":""}${okUrl(x.link.trim())?" | "+x.link.trim():""}`));
+ sec("Achievements",pts(r.ach).map(p=>"- "+p));return o.join(NL2)+NL2}
+const RS_DOC_CSS="body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;margin:0.6in}h1{font-size:20pt;margin:0}h2{font-size:12pt;text-transform:uppercase;border-bottom:1px solid #000;margin:14pt 0 4pt}p{margin:2pt 0}ul{margin:2pt 0 4pt 18pt;padding:0}.rs-row span{float:right}.rs-contact,.rs-head{margin:2pt 0}";
+async function ghCheck(link){const m=GHREPO.exec(link);if(!m)return null;if(GHS[link]&&GHS[link].ok!==undefined&&!GHS[link].retry)return GHS[link];
+ try{const r=await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`,{headers:{Accept:"application/vnd.github+json"},credentials:"omit",referrerPolicy:"no-referrer"});
+  if(r.status===200){const j=await r.json();GHS[link]=j&&j.private===false?{ok:true,msg:`public repository${j.pushed_at?`, last updated ${String(j.pushed_at).slice(0,10)}`:""}`}:{ok:false,msg:"repository is not public"}}
+  else if(r.status===404)GHS[link]={ok:false,msg:"repository not found or private. Make it public on GitHub."};
+  else if(r.status===403||r.status===429)GHS[link]={ok:undefined,retry:true,msg:"GitHub check limit reached for now; try again in an hour."};
+  else GHS[link]={ok:undefined,retry:true,msg:`GitHub answered ${r.status}; try again later.`}}
+ catch(e){GHS[link]={ok:undefined,retry:true,msg:"could not reach GitHub; check your internet."}}
+ return GHS[link]}
+function renderResume(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");document.body.classList.add("printok");
+ let r=rsLoad();const e=esc;
+ const fld=(k,lab,ph,type="text",big)=>`<label class="rf"><span>${lab}</span>${big?`<textarea data-k="${k}" rows="4" maxlength="${RS_LIM[k]}" placeholder="${e(ph)}">${e(r[k])}</textarea>`:`<input data-k="${k}" type="${type}" maxlength="${RS_LIM[k]}" placeholder="${e(ph)}" value="${e(r[k])}">`}</label>`;
+ const rows=g=>r[g].map((x,i)=>`<fieldset class="rrow"><legend>${({edu:"Education",exp:"Experience",proj:"Project",cert:"Certificate"})[g]} ${i+1}</legend>${RS_ROW[g].map(([f,lab,ph])=>`<label class="rf"><span>${lab}</span>${f==="pts"?`<textarea data-g="${g}" data-i="${i}" data-f="${f}" rows="3" maxlength="1200" placeholder="${e(ph)}">${e(x[f])}</textarea>`:`<input data-g="${g}" data-i="${i}" data-f="${f}" maxlength="300" placeholder="${e(ph)}" value="${e(x[f])}"${f==="link"?' inputmode="url"':""}>`}</label>`).join("")}${g==="proj"?`<p class="ghst" data-gh="${i}" aria-live="polite"></p>`:""}<button type="button" class="ghost sm" data-del="${g}" data-i="${i}">Remove</button></fieldset>`).join("")+(r[g].length<RS_MAX[g]?`<button type="button" class="ghost" data-add="${g}">+ Add ${({edu:"education",exp:"experience",proj:"project",cert:"certificate"})[g]}</button>`:"");
+ const sugg=()=>{const ks=startedCourses().filter(k=>(CAP[k]||[]).length);if(!ks.length)return `<p class="hint">Tick topics in a course and its capstone projects will show here, ready to add.</p>`;
+  return `<ul class="rsugg">${ks.flatMap(k=>(CAP[k]||[]).map((c,j)=>[k,j,c])).slice(0,24).map(([k,j,c])=>`<li><span><b>${e(c.t)}</b> <small>${e(SYL[k].short)} · ${e(c.lv||"")}</small></span><button type="button" class="ghost sm" data-cap="${e(k)}" data-j="${j}"${r.proj.some(p=>p.src===k&&p.name===c.t)?" disabled":""}>Add</button></li>`).join("")}</ul>`};
+ const draw=()=>{v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">📄 Resume builder</h2>
+ <p class="lead2">Make a clean, ATS-friendly resume (one column, standard headings) and download it as PDF, Word or text. What you type stays only in this browser.</p>
+ <div class="rs-grid"><form class="rs-form" id="rsf" autocomplete="on" onsubmit="return false">
+  <section class="block"><h3 class="sec">About you</h3>${fld("name","Full name","Priya Sharma")}${fld("head","Headline","Final-year CSE student | Java, SQL, Selenium")}${fld("email","Email","priya@example.com","email")}${fld("phone","Phone","+91 98765 43210","tel")}${fld("city","City","Bengaluru")}${fld("linkedin","LinkedIn","https://www.linkedin.com/in/your-name","url")}${fld("github","GitHub profile","https://github.com/your-name","url")}${fld("site","Portfolio (optional)","https://your-site.com","url")}</section>
+  <section class="block"><h3 class="sec">Summary</h3>${fld("summary","2–3 lines about what you do and want","Final-year student who builds and tests web apps. Looking for an entry-level QA automation role.","text",true)}</section>
+  <section class="block"><h3 class="sec">Skills</h3>${fld("skills","Skills (separate with commas)","Java, SQL, Selenium, Git, Postman","text",true)}
+   <label class="rchk"><input type="checkbox" id="usec"${r.useCourses?" checked":""}> Add the courses I study on this site as "Self-study" (${startedCourses().length} started)</label>
+   <p class="hint">Ticks are your own record, so courses appear as self-study, never as certificates.</p></section>
+  <section class="block"><h3 class="sec">Projects</h3><p class="hint">Only projects with a working GitHub or live link go on the resume: recruiters open these first. GitHub links are checked to be real, public repositories.</p>${rows("proj")}<details class="rsd"><summary>Add a capstone project from your courses</summary>${sugg()}</details></section>
+  <section class="block"><h3 class="sec">Experience (internships, jobs, freelance)</h3>${rows("exp")}</section>
+  <section class="block"><h3 class="sec">Education</h3>${rows("edu")}</section>
+  <section class="block"><h3 class="sec">Certifications</h3><p class="hint">Only real certificates from the issuer, ideally with a credential link.</p>${rows("cert")}</section>
+  <section class="block"><h3 class="sec">Achievements (optional)</h3>${fld("ach","One per line","Top 10 in college hackathon 2025","text",true)}</section>
+ </form>
+ <div class="rs-side"><div class="rs-tools"><label>Style <select id="rstpl"><option value="classic"${r.tpl==="classic"?" selected":""}>Classic</option><option value="compact"${r.tpl==="compact"?" selected":""}>Compact (fits more on one page)</option></select></label>
+  <div class="rs-btns"><button type="button" id="rspdf">⬇ PDF</button><button type="button" class="ghost" id="rsdoc">⬇ Word</button><button type="button" class="ghost" id="rstxt">⬇ Text</button><button type="button" class="ghost" id="rsgh">Check GitHub links</button></div>
+  <p class="hint">PDF: your browser's print window opens. Choose <b>Save as PDF</b>.</p><ul class="rsprob" id="rsprob" aria-live="polite"></ul><p class="tst" id="rsst" aria-live="polite"></p></div>
+  <div class="rs-prev" id="rsprev" aria-label="Resume preview"></div>
+  <details class="rsd"><summary>Tips that get resumes shortlisted</summary><ul><li>Keep it to one page if you have under 3 years of experience.</li><li>Copy key words from the job post (for example "Selenium", "REST API") into your skills and project points.</li><li>Start each point with an action and a number: "Automated 40 test cases, cutting test time by 60%".</li><li>Use the same file for every job, but change the headline and summary for each one.</li><li>Name the file like <code>Priya-Sharma-QA-Resume.pdf</code>.</li></ul></details>
+  <p class="hint">Your resume is saved only in this browser. <button type="button" class="linkbtn" id="rsclr">Delete my resume data</button></p></div></div>`;
+  paint();(r.proj||[]).forEach((x,i)=>ghPaint(i,x.link.trim()))};
+ const save=()=>jset(RSK,r);
+ const paint=()=>{const pv=document.getElementById("rsprev");if(pv)pv.innerHTML=rsHtml(r);const pr=document.getElementById("rsprob");if(pr){const p=rsProblems(r);pr.innerHTML=p.map(x=>`<li>${e(x)}</li>`).join("")}};
+ const ghPaint=(i,link)=>{const el=v.querySelector(`[data-gh="${i}"]`);if(!el)return;const st=GHS[link];
+  el.textContent=!link?"":!GHREPO.test(link)?(okUrl(link)?"Live link (not checked).":""):st?(st.ok?"✓ "+st.msg:st.ok===false?"✗ "+st.msg:"… "+st.msg):"Press Check GitHub links to confirm it is public.";el.className="ghst"+(st&&st.ok?" ok":st&&st.ok===false?" bad":"")};
+ let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{save();paint()},180)};
+ const ac=new AbortController(),on={signal:ac.signal}; // listeners on #view are removed when you leave the page
+ draw();
+ v.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.k&&hasOwn(RS_LIM,t.dataset.k)){r[t.dataset.k]=clip(t.value,RS_LIM[t.dataset.k]);later()}
+  else if(t.dataset.g&&hasOwn(RS_ROW,t.dataset.g)){const row=r[t.dataset.g][+t.dataset.i];if(row&&RS_ROW[t.dataset.g].some(([f])=>f===t.dataset.f)){row[t.dataset.f]=clip(t.value,t.dataset.f==="pts"?1200:300);if(t.dataset.f==="link")ghPaint(+t.dataset.i,row.link.trim());later()}}},on);
+ v.addEventListener("change",ev=>{const t=ev.target;if(t.id==="usec"){r.useCourses=t.checked;save();paint()}if(t.id==="rstpl"){r.tpl=t.value==="compact"?"compact":"classic";save();paint()}},on);
+ v.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("button");if(!b)return;const st=document.getElementById("rsst");
+  if(b.dataset.add&&hasOwn(RS_ROW,b.dataset.add)){const g=b.dataset.add;if(r[g].length<RS_MAX[g]){const x={};RS_ROW[g].forEach(([f])=>x[f]="");r[g].push(x);save();draw();const ins=v.querySelectorAll(`[data-g="${g}"][data-i="${r[g].length-1}"]`);if(ins[0])ins[0].focus()}}
+  else if(b.dataset.del&&hasOwn(RS_ROW,b.dataset.del)){r[b.dataset.del].splice(+b.dataset.i,1);save();draw()}
+  else if(b.dataset.cap&&hasOwn(SYL,b.dataset.cap)){const c=(CAP[b.dataset.cap]||[])[+b.dataset.j];if(c&&r.proj.length<RS_MAX.proj){r.proj.push({name:clip(c.t,300),link:"",tech:clip((c.c||[]).join(", "),300),pts:clip(c.b||"",1200),src:b.dataset.cap});save();draw();const ins=v.querySelector(`[data-g="proj"][data-i="${r.proj.length-1}"][data-f="link"]`);if(ins){ins.focus();ins.scrollIntoView({block:"center"})}}}
+  else if(b.id==="rsgh"){const ls=r.proj.map(x=>x.link.trim()),gh=ls.filter(l=>GHREPO.test(l));if(!gh.length){st.textContent="No GitHub project links to check yet.";return}
+   st.textContent="Checking with GitHub…";for(const l of gh.slice(0,8)){if(GHS[l]&&GHS[l].retry)delete GHS[l];await ghCheck(l)}ls.forEach((l,i)=>ghPaint(i,l));paint();
+   const bad=gh.filter(l=>GHS[l]&&GHS[l].ok===false).length;st.textContent=bad?`${bad} link${bad>1?"s need":" needs"} fixing (see the list above).`:"GitHub links checked."}
+  else if(b.id==="rspdf"){const p=document.getElementById("printarea")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"printarea"}));p.innerHTML=rsHtml(r);
+   const done2=()=>{p.remove();removeEventListener("afterprint",done2)};addEventListener("afterprint",done2);window.print()}
+  else if(b.id==="rsdoc"){const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${e(r.name.trim()||"Resume")}</title><style>${RS_DOC_CSS}</style></head><body>${rsHtml(r)}</body></html>`;
+   st.textContent=await saveFile(fname(r,"doc"),html,"application/msword")==="saved"?"Word file saved. Open it in Word or Google Docs.":"Could not save the file."}
+  else if(b.id==="rstxt"){st.textContent=await saveFile(fname(r,"txt"),rsText(r),"text/plain;charset=utf-8")==="saved"?"Text file saved.":"Could not save the file."}
+  else if(b.id==="rsclr"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Press again to delete everything";return}
+   try{localStorage.removeItem(RSK)}catch(e2){}r=rsLoad();draw();document.getElementById("rsst").textContent="Your resume data was deleted from this browser."}},on);
+ toolCleanup=()=>{ac.abort();clearTimeout(tm);const p=document.getElementById("printarea");if(p)p.remove()}}
+const fname=(r,ext)=>((r.name.trim()||"My").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"My")+"-Resume."+ext;
+
+// ---------- 3. Mock interview ----------
+function ivPool(k,src){const c=hasOwn(QB,k)?QB[k]:null;if(!c)return [];if(!SIDX)buildIdx();
+ const q=(x,h,lab)=>Array.isArray(x)?{t:x[0],u:x[1],h,lab}:{t:x,h,lab};const o=[];
+ if(src==="full"||src==="mix")(c.full||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Interview question")));
+ if(src==="prog"||src==="mix")(c.prog||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Interview program")));
+ if(src==="tasks"||src==="mix")(c.tasks||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Practical task")));
+ if(src==="topics"||src==="mix")Object.keys(c.topics||{}).forEach(tn=>(c.topics[tn]||[]).forEach(x=>o.push(q(x,TOPICAT[k+"::"+tn]||"#"+k,tn))));
+ return o}
+function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
+function renderInterview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const canSpeak=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
+ const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=="undefined";
+ const pref=jget(IVK,{}),last=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
+ let S=null,timer=0,left=0,rec=null,stream=null,chunks=[],audioUrl="";
+ const stopRec=()=>{try{if(rec&&rec.state!=="inactive")rec.stop()}catch(e){}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+ const clearAudio=()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=""}};
+ const hush=()=>{try{canSpeak&&speechSynthesis.cancel()}catch(e){}};
+ const say=t=>{if(!canSpeak||!S||!S.voice)return;hush();const u=new SpeechSynthesisUtterance(t);const vs=speechSynthesis.getVoices();
+  u.voice=vs.find(x=>/en-IN/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang))||null;u.rate=0.95;speechSynthesis.speak(u)};
+ toolCleanup=()=>{clearInterval(timer);hush();stopRec();clearAudio()};
+ const setup=()=>{clearInterval(timer);hush();stopRec();clearAudio();
+  v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
+  <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>
+  <form class="ivset block" id="ivset" onsubmit="return false">
+   <label class="rf"><span>Course</span><select id="ivk">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(k=>SYL[k].group===g).map(k=>`<option value="${esc(k)}"${k===last?" selected":""}>${esc(SYL[k].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+   <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Interview programs (write code)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
+   <label class="rf"><span>How many</span><select id="ivn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+   <label class="rf"><span>Time for each</span><select id="ivt"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label>
+   ${canSpeak?`<label class="rchk"><input type="checkbox" id="ivv" checked> Read each question aloud</label>`:`<p class="hint">Your browser cannot read questions aloud; they will be shown on screen.</p>`}
+   ${canRec?`<label class="rchk"><input type="checkbox" id="ivr"> Let me record my answers to play back (stays on this device, deleted when you leave)</label>`:""}
+   <button type="button" id="ivgo">Start interview</button><p class="tst" id="ivst" aria-live="polite"></p></form>
+  ${history()}`;
+  document.getElementById("ivgo").onclick=()=>{const k=document.getElementById("ivk").value;if(!hasOwn(SYL,k))return;
+   const src=document.getElementById("ivsrc").value,n=Math.max(1,Math.min(20,+document.getElementById("ivn").value||10)),t=+document.getElementById("ivt").value||120;
+   const pool=ivPool(k,["mix","full","prog","tasks","topics"].includes(src)?src:"mix");if(!pool.length){document.getElementById("ivst").textContent="No questions for this choice yet. Pick another.";return}
+   S={k,src,t,qs:pick(pool,n),i:0,rate:[],voice:!!(document.getElementById("ivv")||{}).checked,rec:!!(document.getElementById("ivr")||{}).checked};
+   const p=jget(IVK,{});p.k=k;jset(IVK,p);ask()}};
+ const history=()=>{const p=jget(IVK,{}),h=Array.isArray(p.h)?p.h.slice(-8).reverse():[];if(!h.length)return "";
+  return `<section class="block"><h3 class="sec">Your last interviews</h3><ul class="ivhist">${h.filter(x=>x&&hasOwn(SYL,x.k)).map(x=>`<li><b>${esc(SYL[x.k].short)}</b> · ${esc(String(x.d||"").slice(0,10))} · ${+x.good||0} well, ${+x.part||0} partly, ${+x.bad||0} to revise</li>`).join("")}</ul></section>`};
+ const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ const ask=()=>{clearInterval(timer);stopRec();clearAudio();const q=S.qs[S.i];left=S.t;
+  v.innerHTML=`<p class="eyebrow">Mock interview · ${esc(SYL[S.k].name)}</p><h2 class="ttl">Question ${S.i+1} of ${S.qs.length}</h2>
+  <div class="ivq block"><p class="ivlab">${esc(q.lab)}</p><p class="ivtext" id="ivtext">${esc(q.t)}</p>
+  ${q.u&&okUrl(q.u)?`<p><a class="xlink" href="${U(q.u)}" data-ext="1" target="_blank" rel="noopener noreferrer">Write and run it on ${esc(host(q.u))} <span aria-hidden="true">↗</span></a></p>`:""}
+  <p class="ivtime" id="ivtime" role="timer" aria-live="off">${fmt(left)}</p>
+  <div class="ivbtns">${S.voice?`<button type="button" class="ghost" id="ivsay">🔊 Read again</button>`:""}${S.rec?`<button type="button" class="ghost" id="ivrec">⏺ Record answer</button>`:""}</div><div id="ivplay"></div>
+  <p class="hint">Answer out loud as if the interviewer is listening. Then rate yourself honestly:</p>
+  <div class="ivrate"><button type="button" data-r="good">✅ Answered well</button><button type="button" class="ghost" data-r="part">🤔 Partly</button><button type="button" class="ghost" data-r="bad">❌ Need to revise</button><button type="button" class="linkbtn" data-r="skip">Skip</button></div></div>
+  <p><button type="button" class="linkbtn" id="ivquit">End interview</button></p>`;
+  const tEl=document.getElementById("ivtime");
+  timer=setInterval(()=>{left--;if(left<=0){clearInterval(timer);tEl.textContent="Time's up";tEl.classList.add("over");stopRec()}else tEl.textContent=fmt(left)},1000);
+  say(q.t);const sa=document.getElementById("ivsay");if(sa)sa.onclick=()=>say(q.t);
+  const rb=document.getElementById("ivrec");if(rb)rb.onclick=async()=>{if(rec&&rec.state==="recording"){stopRec();rb.textContent="⏺ Record again";return}
+   try{clearAudio();stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
+    rec.onstop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(!chunks.length)return;clearAudio();audioUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}));chunks=[];
+     const pl=document.getElementById("ivplay");if(pl)pl.innerHTML=`<audio controls src="${audioUrl}"></audio>`};
+    rec.start();rb.textContent="⏹ Stop recording"}catch(e){rb.disabled=true;rb.textContent="Microphone not allowed";}};
+  v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rate[S.i]=b.dataset.r;if(b.dataset.r!=="skip")logAct("q");S.i++;hush();if(S.i<S.qs.length)ask();else finish()});
+  document.getElementById("ivquit").onclick=()=>{hush();finish()}};
+ const finish=()=>{clearInterval(timer);stopRec();clearAudio();hush();const c={good:0,part:0,bad:0,skip:0};S.rate.forEach(x=>{if(hasOwn(c,x))c[x]++});
+  const answered=c.good+c.part+c.bad;if(answered){logAct("i");const p=jget(IVK,{});p.sessions=(+p.sessions||0)+1;p.answered=(+p.answered||0)+answered;
+   p.h=(Array.isArray(p.h)?p.h:[]).concat([{k:S.k,d:dkey(),good:c.good,part:c.part,bad:c.bad}]).slice(-30);jset(IVK,p)}
+  const rev=S.qs.map((q,i)=>[q,S.rate[i]]).filter(([,r])=>r==="bad"||r==="part");
+  v.innerHTML=`<p class="eyebrow">Mock interview · ${esc(SYL[S.k].name)}</p><h2 class="ttl">Well done! Here is how it went</h2>
+  <div class="ivsum"><span class="ok">✅ ${c.good} well</span><span>🤔 ${c.part} partly</span><span class="bad">❌ ${c.bad} to revise</span><span>⏭ ${c.skip+(S.qs.length-S.rate.length)} skipped</span></div>
+  ${rev.length?`<section class="block"><h3 class="sec">Revise these</h3><ol class="qlist big">${rev.map(([q])=>`<li><a href="${esc(q.h)}">${esc(q.t)}</a> <span class="qhost">${esc(q.lab)}</span></li>`).join("")}</ol></section>`:`<p class="lead2">Nothing to revise from this round. Try a harder mix or more questions.</p>`}
+  <p class="rs-btns"><button type="button" id="ivagain">Another round</button><a class="ilink" href="#me">See my badges →</a></p>`;
+  document.getElementById("ivagain").onclick=setup};
+ setup()}
+
+// ---------- 4. My progress: streak, weekly quests, badges, map of every course ----------
+const QUESTS=[["t",10,"Tick 10 topics this week"],["days",4,"Learn on 4 different days this week"],["i",2,"Finish 2 mock interviews this week"],["q",15,"Answer 15 interview questions this week"],["t",20,"Tick 20 topics this week"],["i",1,"Finish 1 mock interview this week"],["days",6,"Learn on 6 different days this week"],["q",30,"Answer 30 interview questions this week"]];
+function weekNo(){const t=new Date(),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return Math.floor(Date.UTC(m.getFullYear(),m.getMonth(),m.getDate())/604800000)}
+function weekQuests(){const w=weekNo(),o=[];for(let i=0;o.length<3&&i<QUESTS.length*3;i++){const q=QUESTS[(w*3+i*5)%QUESTS.length];if(!o.some(x=>x[0]===q[0]))o.push(q)}return o}
+function badges(){const a=actData(),iv=jget(IVK,{}),rs=rsLoad();const ticks=Object.keys(done).length;let lv=0,cf=0;
+ ORDER.forEach(k=>{let all=true;SYL[k].levels.forEach(L=>{const [x,n]=counts(k,L);if(n&&x===n)lv++;else all=false});if(all)cf++});
+ const best=Math.max(a.best,streakOf(a.d)),ses=+iv.sessions||0,ans=+iv.answered||0,resOk=!!(rs.name.trim()&&rs.email.trim()&&rs.proj.some(p=>okUrl(p.link.trim())));
+ return [["🌱","First step","Tick your first topic",ticks>=1],["📗","Getting going","Tick 10 topics",ticks>=10],["📘","Steady learner","Tick 50 topics",ticks>=50],["📙","Century","Tick 100 topics",ticks>=100],["📚","Bookworm","Tick 250 topics",ticks>=250],
+  ["🏅","Level up","Finish a whole level",lv>=1],["🎖️","Five levels","Finish 5 levels",lv>=5],["🏆","Course complete","Finish every topic of a course",cf>=1],
+  ["🔥","3-day streak","Learn 3 days in a row",best>=3],["⚡","7-day streak","Learn 7 days in a row",best>=7],["🌟","30-day streak","Learn 30 days in a row",best>=30],
+  ["🎤","First interview","Finish a mock interview",ses>=1],["🗣️","Interview regular","Finish 10 mock interviews",ses>=10],["💬","50 answers","Answer 50 interview questions",ans>=50],["📄","Resume ready","Resume with name, email and a linked project",resOk]]}
+function renderMe(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const a=actData(),s=streakOf(a.d),b=badges(),got=b.filter(x=>x[3]).length,ticks=Object.keys(done).length;
+ const started=ORDER.filter(k=>counts(k)[0]>0),rest=ORDER.filter(k=>counts(k)[0]===0);
+ const bar=k=>{const [d,n]=counts(k);const p=n?Math.round(d/n*100):0;return `<a class="cmapc" href="#${esc(k)}" style="--pc:${SYL[k].color}"><span>${esc(SYL[k].short)}</span><span class="pbar"><i style="width:${p}%"></i></span><small>${d}/${n}</small></a>`};
+ const last14=[];for(let i=13;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=dkey(t);last14.push([k,dayActive(a.d,k)])}
+ v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🏆 My progress and badges</h2>
+ <p class="lead2">Everything here is worked out from your ticks and practice in this browser. Use <b>Save progress</b> at the top to move it to another device.</p>
+ <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div><div><b>${got}/${b.length}</b><span>badges</span></div></div>
+ <section class="block"><h3 class="sec">Last 14 days</h3><div class="days14" role="img" aria-label="${last14.filter(x=>x[1]).length} of the last 14 days had learning">${last14.map(([k,on])=>`<span class="${on?"on":""}" title="${esc(k)}"></span>`).join("")}</div><p class="hint">A day counts when you tick a topic or answer a mock-interview question.</p></section>
+ <section class="block"><h3 class="sec">This week's quests</h3><ul class="quests">${weekQuests().map(([kind,goal,t])=>{const n=Math.min(goal,weekSum(kind));return `<li class="${n>=goal?"done":""}"><span>${n>=goal?"✅":"🎯"} ${esc(t)}</span><span class="pbar"><i style="width:${Math.round(n/goal*100)}%"></i></span><small>${n}/${goal}</small></li>`}).join("")}</ul><p class="hint">New quests every Monday.</p></section>
+ <section class="block"><h3 class="sec">Badges</h3><ul class="badges">${b.map(([i,n,d,ok])=>`<li class="${ok?"got":""}"><span class="bi" aria-hidden="true">${ok?i:"🔒"}</span><b>${esc(n)}</b><small>${esc(d)}</small><span class="sr">${ok?"earned":"not yet"}</span></li>`).join("")}</ul></section>
+ <section class="block"><h3 class="sec">Your course map</h3>${started.length?`<div class="cmap">${started.map(bar).join("")}</div>`:`<p class="hint">Tick your first topic in any course and it will show here.</p>`}
+ <details class="rsd"><summary>All other courses (${rest.length})</summary><div class="cmap">${rest.map(bar).join("")}</div></details></section>
+ <p class="rs-btns"><a class="ilink" href="#interview">Start a mock interview →</a><a class="ilink" href="#resume">Build my resume →</a></p>`}
+
+// ---------- 5. Where to apply ----------
+function renderApply(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const A=typeof APPLY==="object"?APPLY:{sections:[],tips:[]};let who="all";
+ const draw=()=>{const box=document.getElementById("aplist");box.innerHTML=A.sections.map(s=>{const it=s.items.filter(x=>who==="all"||x[3].includes(who)||x[3].includes("all"));
+  return it.length?`<section class="block" id="ap-${esc(s.id)}"><h3 class="sec">${esc(s.title)}</h3><p class="sub">${esc(s.note)}</p><div class="grid">${it.map(([n,u,note])=>siteCard([n,u,note])).join("")}</div></section>`:""}).join("")};
+ v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">💼 Where to apply</h2>
+ <p class="lead2">Free, trusted places to find jobs, internships and apprenticeships in India. Every link opens the official site after a short safety note.</p>
+ <div class="apwho" role="group" aria-label="Show sites for"><button type="button" class="ghost sm" data-w="all" aria-pressed="true">Everyone</button><button type="button" class="ghost sm" data-w="it" aria-pressed="false">IT and software</button><button type="button" class="ghost sm" data-w="core" aria-pressed="false">Core engineering (ECE, EEE, Mech, Civil)</button></div>
+ <div id="aplist"></div>
+ <section class="block safe"><h3 class="sec">⚠️ Before you apply: avoid job scams</h3><ul>${A.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
+ <p class="rs-btns"><a class="ilink" href="#resume">Build my resume first →</a><a class="ilink" href="#interview">Practise a mock interview →</a></p>`;
+ v.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w;v.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});draw()}
+
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply()}
+
+// ---------- What's new: shown once per update, closes with OK ----------
+const NEWS={v:"2026-11-28",title:"New: free career tools",items:[
+ ["🔎","Search everything","Find any course, topic, interview question or certificate.","#search"],
+ ["📄","Resume builder","An ATS-friendly resume as PDF or Word, with your projects' GitHub links checked.","#resume"],
+ ["🎤","Mock interview","Questions read aloud with a timer; record and replay your answers.","#interview"],
+ ["🏆","Streaks, badges and weekly quests","See your progress across every course.","#me"],
+ ["💼","Where to apply","Official job, internship and apprenticeship sites, plus scam warnings.","#apply"]]};
+function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
+ let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
+ if(!force&&(seen===NEWS.v||navigator.webdriver))return;
+ let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
+ d.innerHTML=`<h2 id="nw-title">🎉 ${esc(NEWS.title)}</h2><p class="sub">All free, no login. Your data stays in your browser.</p><ul class="nwl">${NEWS.items.map(([i,t,s,h])=>`<li><span aria-hidden="true">${i}</span><div><a href="${esc(h)}" data-nw="1">${esc(t)}</a><small>${esc(s)}</small></div></li>`).join("")}</ul><form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
+ document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
+ d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+</script>
+<script>
 // App logic: rendering, routing, progress. Data comes from js/data/*.js (loaded first).
 const EARN=[
  ["uTest","Bug finding, test cases","Paid per accepted bug; India supported; pays twice a month","https://www.utest.com"],
@@ -11870,7 +12353,7 @@ const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(b
 // With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
 const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
-function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice",isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
+function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
  box.style.setProperty("--c",isPr?"var(--l-place)":isJob?PROGRAMS[cur.slice(4)].color:SYL[cur].color);
  const all=branch==="all",bn=esc(brName(branch));
  const tab=(id,label,n,on)=>`<button type="button" role="tab" class="ptab" data-tab="${id}" aria-selected="${on}">${label}<small>${n}</small></button>`;
@@ -11881,7 +12364,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const grp=(label,items,f)=>items.length?`<optgroup label="${esc(label)}">${items.map(f).join("")}</optgroup>`:"";
  const ownP=PORDER.filter(pOwn),alsoP=PORDER.filter(p=>!pOwn(p)&&inBranch(p)),ownC=courseOwn(),anyC=courseAny();
  let opts;
- if(isJob){const lead=isPr?`<option value="" selected disabled>Practice and interview hub</option>`:"";
+ if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:"Practice and interview hub")}</option>`:"";
   if(all)opts=lead+PORDER.map(popt).join("");
   else{const extra=!isPr&&!inBranch(cur.slice(4))?[cur.slice(4)]:[];
    opts=lead+grp("Open now",extra,popt)+grp(`Made for ${brName(branch)} (${ownP.length})`,ownP,popt)+grp(`Also open to ${brName(branch)}: IT jobs (${alsoP.length})`,alsoP,popt)}}
@@ -11891,7 +12374,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const nP=all?PORDER.length:ownP.length,nC=all?ORDER.length:ownC.length;
  const outside=!isPr&&!all&&(isJob?!inBranch(cur.slice(4)):!cInBranch(cur));
  const forWhom=isJob?(PROGRAMS[cur.slice(4)]||{}).branch:(SYL[cur]||{}).branch;
- const meta=isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
+ const meta=isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
   :isJob?`${ownP.length} made for ${bn}${alsoP.length?` + ${alsoP.length} IT job programs open to ${bn}`:""}`:`${ownC.length} ${bn} courses + ${anyC.length} for every branch`;
  box.innerHTML=`<label class="step brsel"><span>1 · Your branch</span><select id="branch">${BRANCHES.map(([id,lab])=>`<option value="${id}" ${id===branch?"selected":""}>${esc(lab)}</option>`).join("")}</select></label>
  <div class="step stabs"><span id="lbl-show">2 · Show</span><div class="ptabs" role="tablist" aria-labelledby="lbl-show">${tab("job",`<span class="lg">Job </span>Programs`,nP,isJob&&!isPr)}${tab("course","Courses",nC,!isJob)}</div></div>
@@ -11948,6 +12431,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
+ if(isTool(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
@@ -12209,6 +12693,8 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
+ stopTool();toolbar(key);
+ if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("job-sde");renderProgram("sde");return false}
@@ -12225,13 +12711,17 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  const stop=e=>{if(!inField(e)){e.preventDefault();return false}};
  ["contextmenu","copy","cut","dragstart","selectstart"].forEach(t=>document.addEventListener(t,stop));
  document.addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase(),mod=e.ctrlKey||e.metaKey;
+  if(mod&&k==="p"&&document.body.classList.contains("printok"))return;
   if(mod&&["s","p","u"].includes(k)){e.preventDefault();return}
   if(mod&&["c","x","a"].includes(k)&&!inField(e))e.preventDefault()});
- addEventListener("beforeprint",()=>document.body.classList.add("noprint"))})();
+ addEventListener("beforeprint",()=>{if(!document.body.classList.contains("printok"))document.body.classList.add("noprint")})})();
 {const fw=document.querySelector("footer .wrap");if(fw&&LS.checked){const b=Object.keys(LS.broken||{}),r=b.filter(u=>REPL(u)).length,n=b.length-r;fw.insertAdjacentHTML("beforeend",` Links last checked automatically on ${esc(LS.checked)}${r?`; ${r} removed video${r>1?"s":""} replaced with new one${r>1?"s":""}`:""}${n?`; ${n} not working, being replaced`:b.length?"":"; all working"}.`)}}
 // Outside links marked data-ext open only after the leave-site warning (one listener for the whole page).
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
+// "What's new": once per update; the footer link opens it again.
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <button type="button" class="linkbtn" id="newsopen">What's new</button>`);document.getElementById("newsopen").onclick=()=>newsDialog(true)}}
+newsDialog(false);
 </script>
 </body>
 </html>

@@ -9,8 +9,9 @@ global.localStorage = { getItem: () => null, setItem() {} }; global.location = {
 global.addEventListener = () => {}; global.matchMedia = () => ({ matches: false });
 const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim().split(/\s+/);
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
+src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null};})()");
+const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -103,6 +104,15 @@ else {
     }));
   });
 }
+// Where to apply: https links only, no HTML, each site once, every entry says who it suits.
+if (!APPLY || !Array.isArray(APPLY.sections) || !APPLY.sections.length) issues.push("apply: APPLY is missing (js/data/apply.js not loaded?)");
+else { const seenA = new Set();
+  APPLY.sections.forEach(s => { if (!s.id || !s.title || !Array.isArray(s.items) || !s.items.length) issues.push(`apply: section ${s.id} is incomplete`);
+    (s.items || []).forEach(it => { const [n, u, note, who] = it || [];
+      if (!n || !note || !Array.isArray(who) || !who.length || who.some(w => !["all", "it", "core"].includes(w))) issues.push(`apply: "${n}" needs a name, a note and who it suits (all / it / core)`);
+      if (!https(u)) issues.push(`apply: "${n}" link ${u} is not https`); else if (seenA.has(u)) issues.push(`apply: ${u} is listed twice`); seenA.add(u);
+      [n, note].forEach(t => { if (/<|javascript:/i.test(t || "")) issues.push(`apply: HTML is not allowed in "${n}"`); }); }); });
+  if (!Array.isArray(APPLY.tips) || APPLY.tips.length < 3) issues.push("apply: add at least 3 safety tips"); }
 // 300-problem plan: every pattern in the plan has exactly that many problems, no repeats, valid slugs and difficulty.
 const plan300 = (PRACTICE.sections.find(x => x.plan) || {}).plan || [], slugs = new Set();
 plan300.forEach(([pat, n]) => { const L = DSA300[pat] || []; if (L.length !== n) issues.push(`300 plan: ${pat} has ${L.length} problems, plan says ${n}`);

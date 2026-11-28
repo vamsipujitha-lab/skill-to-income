@@ -40,6 +40,15 @@ The task list `GOOD-FIRST-ISSUES.md` refreshes itself every week after changes a
 - About the topic, from a real teacher; no reaction videos, no Shorts, no paid-course adverts.
 - Every video needs a title (`t`) and channel (`ch`). No HTML in any text (the checker refuses it).
 
+## Free tools and the "What's new" popup
+
+- The tools live in `js/tools.js`. The "Where to apply" list is in `js/data/apply.js`: each entry is
+  `[name, https link, one-line note, who it suits]`. Add only free official or well-known sites, never ones that
+  charge job seekers.
+- When your change is worth telling visitors about, update `NEWS` at the bottom of `js/tools.js`: a new date in `v`,
+  a short title, and one line per change. Every visitor then sees the popup once.
+- Run `node tools/check.js` before you open a pull request. It also checks `apply.js`.
+
 ## Licence
 By contributing you agree that your code is released under the MIT licence and your content under CC BY 4.0
 (see `LICENSE` and `LICENSE-CONTENT`).

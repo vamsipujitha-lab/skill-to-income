@@ -21,10 +21,11 @@ function listLinks(root = path.resolve(__dirname, "..")) {
   global.matchMedia = () => ({ matches: false });
   const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim().split(/\s+/);
   let src = order.map((n) => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
-  src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
+  src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
+src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
   const D = eval("(function(){" + src + ";return {SYL,ORDER,CAP,CERTS,MODV,VIDEOS," +
     "EARN:typeof EARN!=='undefined'?EARN:[],TOOLS:typeof TOOLS!=='undefined'?TOOLS:[],IDEAS:typeof IDEAS!=='undefined'?IDEAS:[]," +
-    "PRACTICE:typeof PRACTICE!=='undefined'?PRACTICE:{sections:[]},TASKLINKS:typeof TASKLINKS!=='undefined'?TASKLINKS:{},COURSE_PRACTICE:typeof COURSE_PRACTICE!=='undefined'?COURSE_PRACTICE:{},TOPICLINKS:typeof TOPICLINKS!=='undefined'?TOPICLINKS:{},QBANK:typeof QBANK!=='undefined'?QBANK:{}};})()");
+    "PRACTICE:typeof PRACTICE!=='undefined'?PRACTICE:{sections:[]},TASKLINKS:typeof TASKLINKS!=='undefined'?TASKLINKS:{},COURSE_PRACTICE:typeof COURSE_PRACTICE!=='undefined'?COURSE_PRACTICE:{},TOPICLINKS:typeof TOPICLINKS!=='undefined'?TOPICLINKS:{},QBANK:typeof QBANK!=='undefined'?QBANK:{},APPLY:typeof APPLY!=='undefined'?APPLY:{sections:[]}};})()");
 
   const links = new Map();
   // video = what is needed to find a replacement: language, topic words, search words, channel, title
@@ -68,6 +69,7 @@ function listLinks(root = path.resolve(__dirname, "..")) {
     (c.prog || []).forEach((q) => { if (Array.isArray(q)) add(q[1], nm + " › Interview programs", q[0]); });
     (c.tasks || []).forEach((q) => { if (Array.isArray(q)) add(q[1], nm + " › Practical tasks", q[0]); });
     Object.entries(c.topics || {}).forEach(([t, L]) => L.forEach((q) => { if (Array.isArray(q)) add(q[1], nm + " › " + t + " › Practice question", q[0]); })); });
+  (D.APPLY.sections || []).forEach((s) => (s.items || []).forEach(([n, u]) => add(u, "Where to apply › " + s.title, n)));
   return [...links.values()];
 }
 
@@ -76,6 +78,7 @@ function listLinks(root = path.resolve(__dirname, "..")) {
 // turned off embedding (they still play), so for 401/403 the watch page decides:
 // playabilityStatus OK = fine; ERROR / UNPLAYABLE / private = broken; anything else = "could not reach".
 const UA = "Mozilla/5.0 (compatible; SkillToIncomeLinkCheck/1.1)";
+const ROBOT_404 = /(^|\.)(kaggle\.com|portswigger\.net|academy\.postman\.com)$/;
 async function ask(u, method, wantText) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
   try {
@@ -114,8 +117,14 @@ async function checkOne(url) {
         continue;
       } else {
         code = await ask(url, "HEAD");
-        if ([400, 403, 405, 406, 429, 501].includes(code) || code >= 500) code = await ask(url, "GET");
-        if (code === 404 || code === 410) return ["broken", `page not found (${code})`];
+        // Some sites answer HEAD wrongly (even with 404), so anything but a clear success is asked again with GET.
+        if (code >= 400) code = await ask(url, "GET");
+        if (code === 404 || code === 410) {
+          // A few big sites send robots a 404 for pages that open fine in a browser (checked by hand, Nov 2026).
+          // Their 404s are reported as "could not reach" (listed in the report), never as broken on the site.
+          if (ROBOT_404.test(new URL(url).hostname)) { detail = `answered ${code} to the robot (opens in a browser)`; return ["could not reach", detail]; }
+          return ["broken", `page not found (${code})`];
+        }
       }
       if (code < 400 || [401, 403, 429].includes(code)) return ["ok", String(code)];
       detail = `site error (${code})`;
