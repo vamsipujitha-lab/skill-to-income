@@ -415,9 +415,9 @@ a.tbl[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:va
 .rsugg small{color:var(--muted)}
 .rsd{margin:10px 0}.rsd>summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 .rs-prev{border:1px solid var(--rule);border-radius:10px;background:#fff;max-height:78vh;overflow:auto;margin:10px 0}
-.rs-paper{color:#111;background:#fff;padding:28px 30px;font:400 13.5px/1.45 var(--f-body)}
-.rs-paper h1{font:700 24px/1.15 var(--f-body);margin:0;color:#000}
-.rs-paper h2{font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #000;margin:14px 0 6px;padding-bottom:3px;color:#000}
+.rs-paper{--f-rs:Calibri,Carlito,Arial,"Liberation Sans",Helvetica,sans-serif;color:#111;background:#fff;padding:28px 30px;font:400 13.5px/1.45 var(--f-rs)}
+.rs-paper h1{font:700 24px/1.15 var(--f-rs);margin:0;color:#000}
+.rs-paper h2{font:700 13px/1.2 var(--f-rs);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #000;margin:14px 0 6px;padding-bottom:3px;color:#000}
 .rs-paper p{margin:2px 0}.rs-paper ul{margin:2px 0 6px;padding-left:18px}.rs-paper li{margin:1px 0}
 .rs-head{font-weight:700}.rs-contact,.rs-link{color:#333;font-size:12.5px;overflow-wrap:anywhere}
 .rs-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
@@ -425,7 +425,8 @@ a.tbl[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:va
 .rs-compact{padding:20px 22px;font-size:12.5px;line-height:1.35}.rs-compact h2{margin:10px 0 4px}
 #printarea{display:none}
 @media print{body.printok>*{display:none!important}body.printok>#printarea{display:block!important}body.printok::after{content:none}
- #printarea .rs-paper{padding:0;font-size:11pt}@page{margin:14mm}}
+ html:has(body.printok),body.printok{background:#fff!important}
+ #printarea .rs-paper{padding:0;font-size:11pt}#printarea .rs-paper h2{break-after:avoid}#printarea .rs-paper li,#printarea .rs-paper p{break-inside:avoid}@page{margin:14mm}}
 .ivset{max-width:560px}
 .ivq{border:2px solid var(--c);border-radius:14px;padding:18px}
 .ivlab{font:600 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
