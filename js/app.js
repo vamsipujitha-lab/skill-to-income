@@ -50,7 +50,7 @@ const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(b
 // With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
 const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
-function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice",isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
+function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
  box.style.setProperty("--c",isPr?"var(--l-place)":isJob?PROGRAMS[cur.slice(4)].color:SYL[cur].color);
  const all=branch==="all",bn=esc(brName(branch));
  const tab=(id,label,n,on)=>`<button type="button" role="tab" class="ptab" data-tab="${id}" aria-selected="${on}">${label}<small>${n}</small></button>`;
@@ -61,7 +61,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const grp=(label,items,f)=>items.length?`<optgroup label="${esc(label)}">${items.map(f).join("")}</optgroup>`:"";
  const ownP=PORDER.filter(pOwn),alsoP=PORDER.filter(p=>!pOwn(p)&&inBranch(p)),ownC=courseOwn(),anyC=courseAny();
  let opts;
- if(isJob){const lead=isPr?`<option value="" selected disabled>Practice and interview hub</option>`:"";
+ if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:"Practice and interview hub")}</option>`:"";
   if(all)opts=lead+PORDER.map(popt).join("");
   else{const extra=!isPr&&!inBranch(cur.slice(4))?[cur.slice(4)]:[];
    opts=lead+grp("Open now",extra,popt)+grp(`Made for ${brName(branch)} (${ownP.length})`,ownP,popt)+grp(`Also open to ${brName(branch)}: IT jobs (${alsoP.length})`,alsoP,popt)}}
@@ -71,7 +71,7 @@ function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"
  const nP=all?PORDER.length:ownP.length,nC=all?ORDER.length:ownC.length;
  const outside=!isPr&&!all&&(isJob?!inBranch(cur.slice(4)):!cInBranch(cur));
  const forWhom=isJob?(PROGRAMS[cur.slice(4)]||{}).branch:(SYL[cur]||{}).branch;
- const meta=isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
+ const meta=isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
   :isJob?`${ownP.length} made for ${bn}${alsoP.length?` + ${alsoP.length} IT job programs open to ${bn}`:""}`:`${ownC.length} ${bn} courses + ${anyC.length} for every branch`;
  box.innerHTML=`<label class="step brsel"><span>1 · Your branch</span><select id="branch">${BRANCHES.map(([id,lab])=>`<option value="${id}" ${id===branch?"selected":""}>${esc(lab)}</option>`).join("")}</select></label>
  <div class="step stabs"><span id="lbl-show">2 · Show</span><div class="ptabs" role="tablist" aria-labelledby="lbl-show">${tab("job",`<span class="lg">Job </span>Programs`,nP,isJob&&!isPr)}${tab("course","Courses",nC,!isJob)}</div></div>
@@ -128,6 +128,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
+ if(isTool(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
@@ -389,6 +390,8 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
+ stopTool();toolbar(key);
+ if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("job-sde");renderProgram("sde");return false}
@@ -405,10 +408,14 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  const stop=e=>{if(!inField(e)){e.preventDefault();return false}};
  ["contextmenu","copy","cut","dragstart","selectstart"].forEach(t=>document.addEventListener(t,stop));
  document.addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase(),mod=e.ctrlKey||e.metaKey;
+  if(mod&&k==="p"&&document.body.classList.contains("printok"))return;
   if(mod&&["s","p","u"].includes(k)){e.preventDefault();return}
   if(mod&&["c","x","a"].includes(k)&&!inField(e))e.preventDefault()});
- addEventListener("beforeprint",()=>document.body.classList.add("noprint"))})();
+ addEventListener("beforeprint",()=>{if(!document.body.classList.contains("printok"))document.body.classList.add("noprint")})})();
 {const fw=document.querySelector("footer .wrap");if(fw&&LS.checked){const b=Object.keys(LS.broken||{}),r=b.filter(u=>REPL(u)).length,n=b.length-r;fw.insertAdjacentHTML("beforeend",` Links last checked automatically on ${esc(LS.checked)}${r?`; ${r} removed video${r>1?"s":""} replaced with new one${r>1?"s":""}`:""}${n?`; ${n} not working, being replaced`:b.length?"":"; all working"}.`)}}
 // Outside links marked data-ext open only after the leave-site warning (one listener for the whole page).
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
+// "What's new": once per update; the footer link opens it again.
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <button type="button" class="linkbtn" id="newsopen">What's new</button>`);document.getElementById("newsopen").onclick=()=>newsDialog(true)}}
+newsDialog(false);

@@ -26,6 +26,7 @@ SkillToIncome/
 │   └── styles.css          All styles, light + dark theme, phone layout
 ├── js/
 │   ├── app.js              App logic: course/program pages, search, progress ticks, routing (#hash)
+│   ├── tools.js            Free tools: search, resume builder, mock interview, my progress, where to apply, "What's new" popup
 │   └── data/               All content (edit these to change the courses)
 │       ├── ORDER.txt       Load order of the data files (keep in sync with index.html)
 │       ├── syllabus.js     SYL: trading, testing, ai, claude, tools courses
@@ -43,6 +44,7 @@ SkillToIncome/
 │       ├── dsa300.js         The 300 DSA problems (12 patterns), all free on LeetCode
 │       ├── branch-courses.js Cloud Computing + 11 core-branch courses (ECE, EEE, Mechanical, Civil)
 │       ├── branch-programs.js 4 core-branch job programs, branch tags for every program, core interview questions
+│       ├── apply.js        "Where to apply": free government, job, fresher, freelance and hackathon sites + scam tips
 │       └── link-status.js  Broken links found by the weekly check (written by the server; ships empty)
 ├── robots.txt              Lets search engines index the site (server adds the sitemap line)
 ├── fonts/                  The three fonts (served from the site, no Google request) + OFL.txt licence
@@ -348,3 +350,30 @@ The top bar now works in three steps:
   address (do it again to undo).
 - The page's security policy allows only `https://skilltoincome.goatcounter.com` for the count (no outside scripts).
 - **"Vamsi Pujitha"** now appears once under the title and in the footer bar, instead of the faint watermark across the page.
+
+## Free career tools and "What's new" popup (version 24, 28 Nov 2026)
+
+A new bar under the course picker opens five free tools. None of them need a login, and nothing leaves the browser
+(everything is saved in the visitor's own browser, `localStorage`).
+
+- **Search** (`#search`): finds courses, topics, job programs, interview questions, certifications and tools.
+- **Resume builder** (`#resume`): one-column resume that job-site robots (ATS) can read. Download as PDF, Word or text.
+  - Courses go in as "Self-study" only. The site never claims to certify anyone.
+  - A project goes in only with a link to a public GitHub repository. "Check GitHub links" asks GitHub that each link
+    exists, so a tick alone is not counted as a finished project.
+- **Mock interview** (`#interview`): random questions from the course or program, a timer, optional read-aloud and
+  voice recording (the recording stays on the device), self-rating and a list of topics to revise.
+- **My progress** (`#me`): daily streak, last 14 days, three weekly goals, 15 badges and a course map.
+- **Where to apply** (`#apply`): free official and well-known sites (NCS, Apprenticeship India, NATS, PM Internship,
+  AICTE, SSC, UPSC, job boards, company career pages, freelance, hackathons) and how to avoid job scams.
+  Data: `js/data/apply.js`. Only free sites, never ones that charge job seekers.
+- **"What's new" popup:** shown once to every visitor when `NEWS.v` in `js/tools.js` changes, with an OK button.
+  It can be opened again from the footer. To announce a new change, edit `NEWS` (new date in `v`, a title, and short items).
+- **Security policy:** adds `https://api.github.com` (GitHub link check only) and `blob:` media (playing back your own recording).
+- **Links checked on 28 Nov 2026:**
+  - All 1,794 YouTube videos play.
+  - All 31 playlists and 2 channels work.
+  - Every other website loads.
+  - The 13 "not working" links from the 22 Nov check are fixed or were false alarms. The Adobe certificate page moved
+    and was replaced. Kaggle, PortSwigger and Postman block robots, so the weekly check now reports them as
+    "could not reach" instead of broken.
