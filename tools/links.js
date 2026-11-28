@@ -78,7 +78,8 @@ src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 // turned off embedding (they still play), so for 401/403 the watch page decides:
 // playabilityStatus OK = fine; ERROR / UNPLAYABLE / private = broken; anything else = "could not reach".
 const UA = "Mozilla/5.0 (compatible; SkillToIncomeLinkCheck/1.1)";
-const ROBOT_404 = /(^|\.)(kaggle\.com|portswigger\.net|academy\.postman\.com)$/;
+// pminternship.mca.gov.in: works from India, answers 404 to the checker, which runs on US servers (checked 29 Nov 2026).
+const ROBOT_404 = /(^|\.)(kaggle\.com|portswigger\.net|academy\.postman\.com|pminternship\.mca\.gov\.in)$/;
 async function ask(u, method, wantText) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
   try {
