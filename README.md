@@ -422,3 +422,11 @@ A new bar under the course picker opens five free tools. None of them need a log
   - A student's mixed round has at most 2 coding questions in 10.
   - "Time is up" is a calm note, not a red alarm.
 - **Resume:** email, phone, LinkedIn, GitHub, website, project and certificate links are clickable in the PDF and Word file. Only `https://`, `mailto:` and `tel:` links are made.
+
+## Sharing preview and search engines (28 Nov 2026)
+
+- `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.
+- `icon.svg` and `apple-touch-icon.png`: the browser tab icon and the phone home-screen icon.
+- `index.html` has Open Graph and X (Twitter) card tags, a canonical address, a navy `theme-color` (the phone address bar matches the top bar), and structured data (WebSite and EducationalOrganization) for Google.
+- `sitemap.xml`: submit `https://vamsipujitha-lab.github.io/skill-to-income/sitemap.xml` in Google Search Console. Google reads `robots.txt` only at the root of a domain, so for a GitHub Pages project site, submitting the sitemap in Search Console is the step that counts.
+- If you change the numbers on the picture (13 programs, 35 courses), make a new `og-image.png`.
