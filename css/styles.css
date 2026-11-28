@@ -570,3 +570,4 @@ dialog#news{--c:var(--l-place)}
 .wrap.wide,footer .wrap{max-width:1120px}
 .tstreak{color:var(--gold);text-decoration:none;font:700 14px/1 var(--f-display);padding:8px 10px;border-radius:999px;border:1.5px solid rgba(242,178,27,.45);white-space:nowrap}.tstreak[hidden]{display:none}.tstreak:hover{border-color:var(--gold)}
 @media (max-width:420px){.tstreak{font-size:12.5px;padding:6px 8px}}
+.fpages{margin:0 0 8px}

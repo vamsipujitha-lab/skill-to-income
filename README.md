@@ -430,3 +430,13 @@ A new bar under the course picker opens five free tools. None of them need a log
 - `index.html` has Open Graph and X (Twitter) card tags, a canonical address, a navy `theme-color` (the phone address bar matches the top bar), and structured data (WebSite and EducationalOrganization) for Google.
 - `sitemap.xml`: submit `https://vamsipujitha-lab.github.io/skill-to-income/sitemap.xml` in Google Search Console. Google reads `robots.txt` only at the root of a domain, so for a GitHub Pages project site, submitting the sitemap in Search Console is the step that counts.
 - If you change the numbers on the picture (13 programs, 35 courses), make a new `og-image.png`.
+
+## A page for every course and job program (for Google)
+
+- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 35 courses and 13 job programs, plus list pages:
+  - `courses/data-science-and-machine-learning/`, `programs/data-scientist/` and so on, with `courses/` and `programs/` as the lists.
+  - Each page has its own title and description, the full roadmap (levels, topics, English and Hindi video names), projects, certificates and interview questions.
+  - Each page also has structured data for Google (Course or EducationalOccupationalProgram, and breadcrumbs) and a button that opens the same course in the app.
+- The pages need no JavaScript to read, so they are fast on slow phones. They use `css/pages.css` and the same copy deterrent as the app (`js/protect.js`).
+- `sitemap.xml` lists all 51 addresses. Submit it in Google Search Console.
+- After changing data, run `node tools/pages.js`. GitHub checks that the pages match the data.

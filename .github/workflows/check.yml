@@ -16,6 +16,8 @@ jobs:
           node-version: 20
       - name: Validate data (links, videos, timelines, safety)
         run: node tools/check.js && node tools/check.js | tail -1 | grep -q "No issues found"
+      - name: Course and program pages match the data (run node tools/pages.js if this fails)
+        run: node tools/pages.js --check
       - name: Every link can be listed
         run: node tools/links.js > /dev/null
       - name: Task list for contributors can be made
