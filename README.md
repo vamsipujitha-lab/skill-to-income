@@ -400,11 +400,25 @@ A new bar under the course picker opens five free tools. None of them need a log
 - Every video was checked to be online, and Hindi picks were checked to be spoken in Hindi.
 - The "What's new" popup announces this change (version `2026-11-28-ds` in `js/tools.js`).
 
-## Home page and clickable resume links (version 26, 28 Nov 2026)
+## New design, mock interview at your pace, clickable resume links (version 26, 28 Nov 2026)
 
-- **New Home page** (`#home`): the first thing a visitor sees, instead of a long job program.
-  - Three cards: **Job programs** (all 13, or the selected branch's first), **Courses** (10 popular ones, or the branch's own, plus "See all 35 courses"), and **Free career tools** (all 6, each with a one-line description).
-  - "Continue where you left off" shows up to 4 started courses with a progress bar.
-  - Clicking the site title goes back Home. An unknown address also opens Home.
-  - On a phone the first page went from about 7,800 px to about 3,100 px tall.
-- **Resume:** email, phone, LinkedIn, GitHub, website, project and certificate links are now clickable in the PDF and Word file. The text stays the same, so job-site robots (ATS) read it as before. Only `https://`, `mailto:` and `tel:` links are made; anything else stays plain text.
+- **Design idea: a metro map.** Every job program is a coloured line, its phases are stops, and every line ends at the job.
+  - Colours: night blue `#0F1F3D` (top bar and banner), map-paper background `#EDF2F8` with a faint dot grid, and marigold `#F2B21B` for main buttons.
+  - Fonts are unchanged: Familjen Grotesk for headings, Atkinson Hyperlegible for text.
+- **Navigation:** the 3-step dropdown and the tools row are gone.
+  - Desktop has a top menu (Job programs, Courses, Practice, Free tools, Search). Phones have a bottom tab bar (Home, Programs, Courses, Practice, Tools).
+  - Every page has a breadcrumb ("Home / Courses / Python Programming"), and the logo goes Home.
+  - The daily streak shows in the top bar.
+- **Pages:**
+  - `#home`: banner with the route map, branch choice and buttons, then "Continue where you left off", 6 job programs, the 6 free tools and "How it works".
+  - `#programs`: all job programs as metro lines. Branch chips put "Made for your branch" first.
+  - `#courses`: all 35 courses grouped, with branch chips and a "Find a course" box.
+  - `#free-tools`: the 6 tools as big tiles.
+  - Unknown addresses open Home. Save and Load progress moved to the footer.
+- **Mock interview:**
+  - New settings: "I am a" (student or working) and "Pace" (relaxed, real interview, or no timer).
+  - Time depends on the question: relaxed gives 3 min for concepts, 5 for practical tasks and 7 for coding; real-interview pace gives 2, 4 and 5.
+  - Coding questions ask you to explain your approach out loud (input and output, steps, an example, speed), not to type code. The summary lists them with links to write the code later.
+  - A student's mixed round has at most 2 coding questions in 10.
+  - "Time is up" is a calm note, not a red alarm.
+- **Resume:** email, phone, LinkedIn, GitHub, website, project and certificate links are clickable in the PDF and Word file. Only `https://`, `mailto:` and `tel:` links are made.
