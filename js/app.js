@@ -50,72 +50,91 @@ const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(b
 // With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
 const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
-function nav(cur){const box=document.getElementById("nav"),isPr=cur==="practice"||cur==="home"||isTool(cur),isJob=isPr||cur.startsWith("job-");if(!isPr)lastPick[isJob?"job":"course"]=cur;
- box.style.setProperty("--c",isPr?"var(--l-place)":isJob?PROGRAMS[cur.slice(4)].color:SYL[cur].color);
- const all=branch==="all",bn=esc(brName(branch));
- const tab=(id,label,n,on)=>`<button type="button" role="tab" class="ptab" data-tab="${id}" aria-selected="${on}">${label}<small>${n}</small></button>`;
- // Options carry a colour dot and the days in their own span. Browsers with the new styleable list show them as rows;
- // others show the plain text "Name · 75 days".
- const opt=k=>`<option value="${esc(k)}" ${k===cur?"selected":""}><span class="odot" style="--oc:${esc(SYL[k].color)}"></span><span class="onm">${esc(SYL[k].name)}</span><span class="osep"> · </span><span class="omt">${SYL[k].days} days</span></option>`;
- const popt=p=>`<option value="job-${esc(p)}" ${("job-"+p)===cur?"selected":""}><span class="odot" style="--oc:${esc(PROGRAMS[p].color)}"></span><span class="onm">${esc(PROGRAMS[p].name)}</span></option>`;
- const grp=(label,items,f)=>items.length?`<optgroup label="${esc(label)}">${items.map(f).join("")}</optgroup>`:"";
- const ownP=PORDER.filter(pOwn),alsoP=PORDER.filter(p=>!pOwn(p)&&inBranch(p)),ownC=courseOwn(),anyC=courseAny();
- let opts;
- if(isJob){const lead=isPr?`<option value="" selected disabled>${esc(isTool(cur)?FREETOOLS[cur].name:cur==="home"?"Choose a job program":"Practice and interview hub")}</option>`:"";
-  if(all)opts=lead+PORDER.map(popt).join("");
-  else{const extra=!isPr&&!inBranch(cur.slice(4))?[cur.slice(4)]:[];
-   opts=lead+grp("Open now",extra,popt)+grp(`Made for ${brName(branch)} (${ownP.length})`,ownP,popt)+grp(`Also open to ${brName(branch)}: IT jobs (${alsoP.length})`,alsoP,popt)}}
- else if(all)opts=GROUPS.map(g=>grp(g,ORDER.filter(k=>SYL[k].group===g),opt)).join("");
- else opts=(!cInBranch(cur)?grp("Open now",[cur],opt):"")+grp(`${brName(branch)} courses (${ownC.length})`,ownC,opt)+grp(`For every branch (${anyC.length})`,anyC,opt);
- // Badges count only what is made for the branch, so the number changes with the branch.
- const nP=all?PORDER.length:ownP.length,nC=all?ORDER.length:ownC.length;
- const outside=!isPr&&!all&&(isJob?!inBranch(cur.slice(4)):!cInBranch(cur));
- const forWhom=isJob?(PROGRAMS[cur.slice(4)]||{}).branch:(SYL[cur]||{}).branch;
- const meta=cur==="home"?"Start here, or pick from the cards below":isTool(cur)?"Free tool: no login, nothing leaves your browser":isPr?"Questions, plans and practice sites":all?(isJob?"1–2 year plans that join several courses":"Single A–Z courses with videos and projects")
-  :isJob?`${ownP.length} made for ${bn}${alsoP.length?` + ${alsoP.length} IT job programs open to ${bn}`:""}`:`${ownC.length} ${bn} courses + ${anyC.length} for every branch`;
- box.innerHTML=`<label class="step brsel"><span>1 · Your branch</span><select id="branch">${BRANCHES.map(([id,lab])=>`<option value="${id}" ${id===branch?"selected":""}>${esc(lab)}</option>`).join("")}</select></label>
- <div class="step stabs"><span id="lbl-show">2 · Show</span><div class="ptabs" role="tablist" aria-labelledby="lbl-show">${tab("job",`<span class="lg">Job </span>Programs`,nP,isJob&&!isPr)}${tab("course","Courses",nC,!isJob)}</div></div>
- <label class="step spick"><span>3 · Choose ${isJob?"a program":"a course"}</span><div class="pickwrap"><span class="dot"></span><select id="pick"><button type="button" tabindex="-1"><selectedcontent></selectedcontent></button>${opts}</select></div></label>
- <span class="pickmeta">${meta}</span>
- ${outside?`<p class="brnote">This ${isJob?"program":"course"} is mainly for ${esc((forWhom||[]).map(brName).join(", "))} students. <button type="button" class="ghost sm" id="brall">Show all branches</button></p>`:""}`;
- document.getElementById("pick").addEventListener("change",e=>{if(e.target.value)location.hash=e.target.value});
- box.querySelectorAll(".ptab").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.tab;let want=lastPick[t];
-  const fits=want&&(t==="job"?PROGRAMS[want.slice(4)]&&inBranch(want.slice(4)):SYL[want]&&cInBranch(want));if(!fits)want=firstIn(t);if(location.hash.slice(1)!==want)location.hash=want}));
- const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.setItem("sti-branch",branch)}catch(e){}};
- // New branch: keep the open item only if it is made for that branch; otherwise open the branch's first own item.
- document.getElementById("branch").addEventListener("change",e=>{setBranch(e.target.value);if(cur==="home"){nav(cur);return renderHome()}if(isPr||branch==="all")return nav(cur);
-  const want=isOwn(cur)?cur:firstIn(isJob?"job":"course");lastPick[isJob?"course":"job"]=null;if(want!==cur)location.hash=want;else nav(cur)});
- const ba=document.getElementById("brall");if(ba)ba.addEventListener("click",()=>{setBranch("all");nav(cur)})}
-// Home page (v26): the first thing a visitor sees. Three cards: job programs, courses and free tools,
-// plus "continue" links when the visitor has already ticked topics.
+// Main navigation (v26). The top bar (desktop) and the tab bar (phones) link to the main sections;
+// nav() marks the current section and writes the breadcrumb. Programs, courses and tools each have their own page.
+const SECTIONS={programs:"Job programs",courses:"Courses",practice:"Practice",tools:"Free tools",search:"Search"};
+const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.setItem("sti-branch",branch)}catch(e){}};
+const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools";
+function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
+ const sec=isJob||cur==="programs"?"programs":(SYL[cur]||cur==="courses")?"courses":cur==="practice"?"practice":cur==="search"?"search":(isTool(cur)||cur==="free-tools")?"tools":"home";
+ document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ const it=[["#home","Home"]];
+ if(sec==="programs")it.push(["#programs","Job programs"]);
+ if(sec==="courses")it.push(["#courses","Courses"]);
+ if(sec==="tools")it.push(["#free-tools","Free tools"]);
+ if(isJob&&PROGRAMS[cur.slice(4)])it.push(["",PROGRAMS[cur.slice(4)].name]);
+ else if(SYL[cur])it.push(["",SYL[cur].name]);
+ else if(isTool(cur)&&cur!=="search")it.push(["",FREETOOLS[cur].name]);
+ else if(cur==="practice"||cur==="search")it.push(["",SECTIONS[cur]]);
+ const wide=isPage(cur);["view","crumbs"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("wide",wide)});
+ const cr=document.getElementById("crumbs");if(!cr)return;
+ if(cur==="home"||it.length<2){cr.hidden=true;cr.innerHTML="";return}
+ cr.hidden=false;cr.innerHTML=`<nav aria-label="Breadcrumb"><ol>${it.map(([h,l],i)=>i===it.length-1&&!h?`<li aria-current="page">${esc(l)}</li>`:`<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ol></nav>`}
+// Pages that list things. Branch chips filter them; the chosen branch is remembered.
 const HOMETOOLS=[["practice","🧩","Practice hub","Interview questions, coding plans and practice sites."],["search","🔎","Search everything","Find any course, topic, question or certificate."],
- ["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],["interview","🎤","Mock interview","Timed questions, read aloud. Record your answers."],
+ ["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],["interview","🎤","Mock interview","Questions read aloud, at your pace. Explain your answers out loud."],
  ["me","🏆","My progress","Streaks, badges and weekly goals."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."]];
-const HOMEPOP=["python","sql","dsa","ai","ds","testing","frontend","cloud","claude","github"];
+function branchChips(label){return `<div class="bchips" role="group" aria-label="${esc(label||"Your branch")}">${BRANCHES.map(([id,lab])=>`<button type="button" class="bchip" data-br="${id}" aria-pressed="${id===branch}">${esc(id==="all"?"All branches":lab)}</button>`).join("")}</div>`}
+function bindChips(redraw){document.querySelectorAll("#view .bchip").forEach(b=>b.addEventListener("click",()=>{setBranch(b.dataset.br);redraw();
+ const f=document.querySelector(`#view .bchip[data-br="${branch}"]`);if(f)f.focus({preventScroll:true})}))}
+const pCourses=p=>new Set(PROGRAMS[p].phases.flatMap(ph=>ph.courses)).size;
+// A job program drawn as a metro line: its phases are stops, and the line ends at the job.
+const lineRow=p=>{const P=PROGRAMS[p];return `<a class="mline" href="#job-${esc(p)}" style="--lc:${esc(P.color)}"><span class="mtxt"><b>${esc(P.name)}</b><small>${esc(P.role||"")}</small></span>
+ <span class="mtrack" aria-hidden="true">${P.phases.map(()=>"<i></i>").join("")}<i class="mend"></i></span><span class="mmeta">${P.phases.length} stages, ${pCourses(p)} courses</span></a>`};
+const ctile=k=>{const S=SYL[k],[d,n]=counts(k),pc=n?Math.round(d*100/n):0;
+ return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(S.color)}"><b>${esc(S.name)}</b><small>${S.days} days, ${esc(S.perDay)} a day${d?`, ${pc}% done`:""}</small>${d?`<span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span>`:""}</a>`};
+const toolTiles=()=>`<ul class="ttiles">${HOMETOOLS.map(([k,i,n,d])=>`<li><a href="#${k}"><span class="tti" aria-hidden="true">${i}</span><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join("")}</ul>`;
+// Hero map: six lines (colours of real programs) run into one "Your job" station. Drawn once, then still.
+function heroMap(){const L=[["#6fb2ef",40,-30],["#3cc2b6",95,-18],["#6cc070",150,-6],["#c2d45a",235,6],["#9a90f0",300,18],["#f07a90",360,30]],TX=500,TY=210;let s="",st="";
+ L.forEach(([c,y0,o],i)=>{const yt=TY+o,x1=40+i*38,x2=x1+Math.abs(y0-yt);
+  s+=`<path d="M-10 ${y0} H${x1} L${x2} ${yt} H${TX}" pathLength="1" stroke="${c}" style="--d:${(i*0.12).toFixed(2)}s"/>`;
+  st+=`<circle cx="${Math.max(14,x1-22)}" cy="${y0}" r="6.5" stroke="${c}"/><circle cx="${Math.round((x1+x2)/2)}" cy="${Math.round((y0+yt)/2)}" r="6.5" stroke="${c}"/>`});
+ return `<svg class="hmap" viewBox="0 0 600 420" role="img" aria-label="Six coloured lines, one for each kind of job, meeting at one station: your job"><g class="hm-lines">${s}</g><g class="hm-stops">${st}</g>
+ <g class="hm-term"><rect x="${TX-6}" y="${TY-46}" width="30" height="92" rx="15"/><text x="${TX+34}" y="${TY-6}">Your</text><text x="${TX+34}" y="${TY+18}">job</text></g></svg>`}
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- const chip=(h,label,color)=>`<a class="hchip" href="#${esc(h)}"><span class="odot" style="--oc:${esc(color)}"></span>${esc(label)}</a>`;
- const progs=branch==="all"?PORDER:progOrder().filter(inBranch),own=branch==="all"?[]:courseOwn();
- const courses=(own.length?own:HOMEPOP.filter(k=>SYL[k])).slice(0,10);
+ const progs=(branch==="all"?PORDER:progOrder().filter(inBranch)),top=progs.slice(0,6);
  const started=(typeof startedCourses==="function"?startedCourses():[]).map(k=>{const [d,n]=counts(k);return [k,n?Math.round(d*100/n):0]}).filter(x=>x[1]<100).slice(0,4);
- const cont=started.map(([k,pc])=>`<a class="hcont" href="#${esc(k)}"><b>${esc(SYL[k].name)}</b><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span><small>${pc}% done</small></a>`).join("");
- const bn=branch==="all"?"":` for ${esc(brName(branch))}`;
- v.innerHTML=`<section class="home" aria-labelledby="home-h">
- <p class="eyebrow">Start here</p><h2 id="home-h">What would you like to do?</h2>
- ${cont?`<div class="hcard hcontinue"><h3>Continue where you left off</h3><div class="hconts">${cont}</div></div>`:""}
- <div class="hgrid">
-  <article class="hcard hprog" style="--hc:var(--l-web)"><div class="hicon" aria-hidden="true">🧭</div><h3>Job programs <small>${progs.length}${bn}</small></h3>
-   <p>1–2 year plans from zero to a job. Each one joins the right courses in the right order.</p>
-   <div class="hchips">${progs.map(p=>chip("job-"+p,PROGRAMS[p].name,PROGRAMS[p].color)).join("")}</div></article>
-  <article class="hcard" style="--hc:var(--l-data)"><div class="hicon" aria-hidden="true">📚</div><h3>Courses <small>${ORDER.length}</small></h3>
-   <p>Learn one skill at a time, A to Z, with English and Hindi videos, projects and practice questions.</p>
-   <div class="hchips">${courses.map(k=>chip(k,SYL[k].short||SYL[k].name,SYL[k].color)).join("")}</div>
-   <button type="button" class="ghost hall" id="hallc">See all ${ORDER.length} courses</button></article>
-  <article class="hcard" style="--hc:var(--l-place)"><div class="hicon" aria-hidden="true">🧰</div><h3>Free career tools</h3>
-   <p>No login. Nothing leaves your browser.</p>
-   <ul class="htools">${HOMETOOLS.map(([k,i,n,d])=>`<li><a href="#${k}"><span class="hti" aria-hidden="true">${i}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span></a></li>`).join("")}</ul></article>
- </div></section>`;
- const all=document.getElementById("hallc");if(all)all.addEventListener("click",()=>{const tb=document.querySelector('.ptab[data-tab="course"]');if(tb)tb.click();
-  setTimeout(()=>{const pk=document.getElementById("pick");if(pk){pk.scrollIntoView({block:"center"});pk.focus();try{pk.showPicker&&pk.showPicker()}catch(e){}}},60)})}
+ const bn=branch==="all"?"":` for ${brName(branch)}`;
+ v.innerHTML=`<section class="hero" aria-labelledby="hero-h"><div class="wrap hgrid2">
+  <div class="htext"><h2 id="hero-h">Pick a job. Follow the line.</h2>
+   <p class="hsub">Free roadmaps that take engineering students from the first course to the first offer, with English and Hindi videos, real projects and practice.</p>
+   <p class="hask" id="hask">I study</p>${branchChips("I study")}
+   <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line" href="#courses">Browse ${ORDER.length} courses</a></p>
+   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li>Free, no login</li></ul></div>
+  <div class="hart">${heroMap()}</div></div></section>
+ ${started.length?`<section class="hsec"><h2>Continue where you left off</h2><div class="cgrid">${started.map(([k])=>ctile(k)).join("")}</div></section>`:""}
+ <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">See all ${progs.length}</a></div>
+  <p class="hdesc">Each line is a 1 or 2 year plan. Its stops are the courses to finish, in order, ending at the job.</p>
+  <div class="mlines">${top.map(lineRow).join("")}</div></section>
+ <section class="hsec"><h2>Free tools to get hired</h2><p class="hdesc">No login. Nothing you type leaves your browser.</p>${toolTiles()}</section>
+ <section class="hsec"><h2>How it works</h2><ol class="hsteps">
+  <li><b>Choose a job</b><span>Pick a job program for your branch, or a single course if you want one skill.</span></li>
+  <li><b>Learn and tick</b><span>Watch the free videos, build the projects and tick each topic as you finish it.</span></li>
+  <li><b>Practise and apply</b><span>Answer interview questions, make your resume and apply on trusted sites.</span></li></ol></section>`;
+ bindChips(renderHome)}
+function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
+ const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
+ v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
+ ${branchChips()}
+ ${branch==="all"?`<div class="mlines">${own.map(lineRow).join("")}</div>`:`<h3 class="lsub">Made for ${esc(brName(branch))}</h3><div class="mlines">${own.map(lineRow).join("")}</div>
+  ${also.length?`<h3 class="lsub">Also open to ${esc(brName(branch))} students</h3><div class="mlines">${also.map(lineRow).join("")}</div>`:""}
+  ${rest.length?`<details class="lmore"><summary>Other programs (${rest.length})</summary><div class="mlines">${rest.map(lineRow).join("")}</div></details>`:""}`}`;
+ bindChips(renderPrograms)}
+function renderCourses(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-data)");
+ const sec=(t,ks)=>ks.length?`<section class="cgroup"><h3 class="lsub">${esc(t)}</h3><div class="cgrid">${ks.map(ctile).join("")}</div></section>`:"";
+ const body=branch==="all"?GROUPS.map(g=>sec(g,ORDER.filter(k=>SYL[k].group===g))).join("")+sec("More",ORDER.filter(k=>!GROUPS.includes(SYL[k].group)))
+  :sec(`${brName(branch)} courses`,courseOwn())+sec("Useful for every branch",courseAny())+(()=>{const r=ORDER.filter(k=>!cInBranch(k));return r.length?`<details class="lmore"><summary>Other courses (${r.length})</summary>${sec("",r)}</details>`:""})();
+ v.innerHTML=`<h2 class="pgtitle">Courses</h2><p class="hdesc">${ORDER.length} A to Z courses. Each has a roadmap with free videos, projects and practice questions.</p>
+ ${branchChips()}<label class="cfind"><span class="vh">Find a course</span><input type="search" id="cfind" placeholder="Find a course, for example Python" autocomplete="off" maxlength="60"></label>
+ <div id="clist">${body}</div><p class="hdesc" id="cnone" hidden>No course matches. Try a shorter word, or use Search for topics.</p>`;
+ bindChips(renderCourses);
+ const inp=document.getElementById("cfind");inp.addEventListener("input",()=>{const q=inp.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("#clist details").forEach(d=>{if(q)d.open=true});
+  document.querySelectorAll("#clist .ctile").forEach(a=>{const hit=!q||a.textContent.toLowerCase().includes(q);a.hidden=!hit;if(hit)any=true});
+  document.querySelectorAll("#clist .cgroup").forEach(g=>{g.hidden=![...g.querySelectorAll(".ctile")].some(a=>!a.hidden)});
+  document.getElementById("cnone").hidden=any})}
+function renderToolsPage(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p>${toolTiles()}`}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -158,7 +177,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
- if(isTool(k)||k==="home")return !a;
+ if(isTool(k)||isPage(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
@@ -229,7 +248,7 @@ const KIND={c:"programs",cpp:"programs",java:"programs",python:"programs",sql:"q
 const ghKind=k=>KIND[k]||"projects, files and notes";
 function githubTip(k){if(k==="github")return "";return `<div class="ghtip"><b>Put your work on GitHub.</b> Save your ${esc(ghKind(k))} from this course in a GitHub repository and add the link to your resume. You learn Git while you learn this course. <a class="ilink" href="#github">How: Git and GitHub course →</a></div>`}
 function githubSteps(k){if(k==="github")return "";return `<section class="block ghsteps"><h3 class="sec">Put your work on GitHub</h3><p class="sub">Recruiters open your GitHub before they call you. Keep everything from this course in one public repository, in small steps.</p>
- <ol class="steps"><li>Create a repository named like <code>${esc(SYL[k].short.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-learning</code>, with a README and a .gitignore.</li><li>Make one folder per level (level-1, level-2 …) and add your ${esc(ghKind(k))} there as you finish each topic.</li><li>Commit after every topic with a clear message, for example "Level 2: binary search on answer".</li><li>Give each capstone project its own repository with a README: what it does, screenshots, how to run it, what you learnt.</li><li>Pin your best 3 repositories on your GitHub profile and put the links on your resume and LinkedIn.</li></ol>
+ <ol class="hsteps"><li>Create a repository named like <code>${esc(SYL[k].short.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-learning</code>, with a README and a .gitignore.</li><li>Make one folder per level (level-1, level-2 …) and add your ${esc(ghKind(k))} there as you finish each topic.</li><li>Commit after every topic with a clear message, for example "Level 2: binary search on answer".</li><li>Give each capstone project its own repository with a README: what it does, screenshots, how to run it, what you learnt.</li><li>Pin your best 3 repositories on your GitHub profile and put the links on your resume and LinkedIn.</li></ol>
  <div class="tlinks"><a class="ilink" href="#github:0">Git basics →</a><a class="ilink" href="#github:2">Using GitHub →</a><a class="ilink" href="#github:2:0">Profile README and GitHub Pages →</a></div></section>`}
 function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")||{}).offsetHeight||0;const y=el.getBoundingClientRect().top+scrollY-nav-10;scrollTo({top:Math.max(0,y),behavior:"auto"})}
 function render(k){
@@ -250,7 +269,7 @@ function render(k){
  if(S.earn){h=""; h+=`<section class="block"><h3 class="sec">Get paid to test</h3><p class="sub">Real sites that pay testers. UI feedback sites (UserTesting, Userlytics, Trymata) pay you to use a site and speak your thoughts; bug sites (uTest, Test IO, Testlio) pay for bugs you find. Expect $50–$150 a month at first. Never pay any site to join.</p><div class="tablewrap"><table><thead><tr><th>Site</th><th>Work</th><th>Pay (from public listings)</th></tr></thead><tbody>${EARN.map(e=>`<tr><td><a href="${U(e[3])}" target="_blank" rel="noopener noreferrer">${esc(e[0])}</a></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join("")}</tbody></table></div></section>`;P.earn=h}
  if(S.hub){h=""; h+=`<section class="block"><h3 class="sec">Open any AI tool</h3><p class="sub">Write your question once, copy it, then open a tool and paste. Tools open in a new tab.</p><textarea id="ask" aria-label="Your question" placeholder="Example: Explain RSI in simple words with an example."></textarea><div class="tools-row" style="margin-top:8px"><button type="button" id="copy">Copy question</button><span class="status" id="st" aria-live="polite"></span></div><div class="grid">${TOOLS.map(t=>`<div class="card"><span class="cat">${esc(t[1])}</span><h4>${esc(t[0])}</h4><p>${esc(t[2])}</p><a href="${U(t[3])}" target="_blank" rel="noopener noreferrer">Open ${esc(t[0])} →</a></div>`).join("")}</div></section>`;P.hub=h;T.push(["hub","AI tools",TOOLS.length+" tools"])}
  {const qh=courseQs(k);if(qh.html){P.questions=qh.html;T.push(["questions","Interview",qh.n+" items"])}}
- h=githubSteps(k); const caps=CAP[k]||[];if(caps.length)h+=`<section class="block"><h3 class="sec">Capstone projects</h3><p class="sub">Build these after the matching levels. Together they use every major concept in this course. Each starts from a real GitHub repo; fork it and push your own version.</p><div class="caps">${caps.map(c=>`<article class="cap"><div class="caphead"><span class="lvl">${esc(c.lv)}</span><h4>${esc(c.t)}</h4></div><p>${esc(c.b)}</p><div class="concepts">${c.c.map(x=>`<span class="concept">${esc(x)}</span>`).join("")}</div><details class="capsteps"><summary>How to build it · ${c.s.length} steps</summary><ol class="steps">${c.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details><div class="caprepo">Repo to fork or study: <a href="${U(c.r[1])}" target="_blank" rel="noopener noreferrer">${esc(c.r[0])}</a>${c.r2?` · <a href="${U(c.r2[1])}" target="_blank" rel="noopener noreferrer">${esc(c.r2[0])}</a>`:""}</div></article>`).join("")}</div></section>`;
+ h=githubSteps(k); const caps=CAP[k]||[];if(caps.length)h+=`<section class="block"><h3 class="sec">Capstone projects</h3><p class="sub">Build these after the matching levels. Together they use every major concept in this course. Each starts from a real GitHub repo; fork it and push your own version.</p><div class="caps">${caps.map(c=>`<article class="cap"><div class="caphead"><span class="lvl">${esc(c.lv)}</span><h4>${esc(c.t)}</h4></div><p>${esc(c.b)}</p><div class="concepts">${c.c.map(x=>`<span class="concept">${esc(x)}</span>`).join("")}</div><details class="capsteps"><summary>How to build it · ${c.s.length} steps</summary><ol class="hsteps">${c.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details><div class="caprepo">Repo to fork or study: <a href="${U(c.r[1])}" target="_blank" rel="noopener noreferrer">${esc(c.r[0])}</a>${c.r2?` · <a href="${U(c.r2[1])}" target="_blank" rel="noopener noreferrer">${esc(c.r2[0])}</a>`:""}</div></article>`).join("")}</div></section>`;
  if((CP[k]||[]).length&&!P.questions)h+=`<section class="block"><h3 class="sec">Free practice sites</h3><p class="sub">Outside websites for extra practice. Each opens in a new tab after a short safety note.</p><div class="grid">${CP[k].map(siteCard).join("")}</div></section>`;
  if(S.repos.length)h+=`<section class="block"><h3 class="sec">GitHub repos for this line</h3><p class="sub">Fork a repo to get your own copy, then practise in it.</p><div class="grid">${S.repos.map(r=>`<div class="card"><a class="mono" href="${U(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])}</a><p>${esc(r[2])}</p></div>`).join("")}</div></section>`;
  h+=`<section class="block"><h3 class="sec">More project ideas</h3><p class="sub">Huge free collections when you want extra practice.</p><div class="grid">${IDEAS.map(r=>`<div class="card"><a class="mono" href="${U(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])}</a><p>${esc(r[2])}</p></div>`).join("")}</div></section>`;
@@ -357,7 +376,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(plan==="two"?ph.two:ph.one)}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(plan==="two"?ph.two:ph.one)} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
   ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
-  <h4 class="ptitle">Also do in this phase</h4><p class="hint">Tick a task when it is done. Use the links under it to open the matching course part or a practice site.</p><ul class="topics ptasks">${ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return `<li class="topic ${done[id]?"done":""}"><input type="checkbox" id="t-${i}-${j}" data-id="${esc(id)}" ${done[id]?"checked":""}><div><label class="tname" for="t-${i}-${j}">${esc(t)}</label>${taskLinks(t)}</div></li>`}).join("")}</ul>
+  <h4 class="pgtitle">Also do in this phase</h4><p class="hint">Tick a task when it is done. Use the links under it to open the matching course part or a practice site.</p><ul class="topics ptasks">${ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return `<li class="topic ${done[id]?"done":""}"><input type="checkbox" id="t-${i}-${j}" data-id="${esc(id)}" ${done[id]?"checked":""}><div><label class="tname" for="t-${i}-${j}">${esc(t)}</label>${taskLinks(t)}</div></li>`}).join("")}</ul>
   <div class="milestone"><b>Milestone:</b> ${esc(ph.milestone)}</div></section>`).join("")}</div>
  <section class="block"><h3 class="sec">Typical interview rounds for this role</h3><ol class="rounds">${P.interview.map(r=>`<li>${esc(r)}</li>`).join("")}</ol><p class="sub">Prepare for each round with the <a class="see" href="#placement">Placement Preparation</a> course and the <a class="see" href="#practice">Practice and interview hub</a>.</p></section>`;
  v.innerHTML=h;markDead(v);wireDownload();
@@ -372,12 +391,12 @@ function renderPractice(){const v=document.getElementById("view");v.style.setPro
  <nav class="prjump" aria-label="Sections">${PR.sections.map(s=>`<a class="ilink" href="#practice:${esc(s.id)}">${esc(s.title.split(":")[0])}</a>`).join("")}</nav>`;
  PR.sections.forEach(s=>{h+=`<section class="block prsec" id="pr-${esc(s.id)}"><h3 class="sec">${esc(s.title)}</h3><p class="sub">${esc(s.sub)}</p>`;
   if(s.plan)h+=dsaPlan(s.plan);
-  if(s.routine)h+=`<h4 class="ptitle">Your weekly routine</h4>${list(s.routine)}`;
-  if(s.concepts)h+=`<h4 class="ptitle">Concepts to learn first</h4>${list(s.concepts)}`;
-  if(s.questions)h+=`<h4 class="ptitle">Practice questions (answer out loud, then check)</h4>${list(s.questions,true)}`;
-  if(s.groups)s.groups.forEach(([g,qs])=>{h+=`<h4 class="ptitle">${esc(g)}</h4>${list(qs,true)}`});
-  if((s.inside||[]).length)h+=`<h4 class="ptitle">On this site</h4><div class="tlinks">${s.inside.map(linkChip).join("")}</div>`;
-  if((s.outside||[]).length)h+=`<h4 class="ptitle">Free outside sites</h4><div class="grid">${s.outside.map(siteCard).join("")}</div>`;
+  if(s.routine)h+=`<h4 class="pgtitle">Your weekly routine</h4>${list(s.routine)}`;
+  if(s.concepts)h+=`<h4 class="pgtitle">Concepts to learn first</h4>${list(s.concepts)}`;
+  if(s.questions)h+=`<h4 class="pgtitle">Practice questions (answer out loud, then check)</h4>${list(s.questions,true)}`;
+  if(s.groups)s.groups.forEach(([g,qs])=>{h+=`<h4 class="pgtitle">${esc(g)}</h4>${list(qs,true)}`});
+  if((s.inside||[]).length)h+=`<h4 class="pgtitle">On this site</h4><div class="tlinks">${s.inside.map(linkChip).join("")}</div>`;
+  if((s.outside||[]).length)h+=`<h4 class="pgtitle">Free outside sites</h4><div class="grid">${s.outside.map(siteCard).join("")}</div>`;
   h+=`</section>`});
  v.innerHTML=h;markDead(v);wireDsaPlan()}
 // 300-problem plan: one row per pattern; open it to see its problems, tick them, open each on LeetCode.
@@ -422,6 +441,9 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
  stopTool();toolbar(key);
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
+ if(key==="programs"&&!a){nav(key);renderPrograms();return false}
+ if(key==="courses"&&!a){nav(key);renderCourses();return false}
+ if(key==="free-tools"&&!a){nav(key);renderToolsPage();return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("home");renderHome();return false}

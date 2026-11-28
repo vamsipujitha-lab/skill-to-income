@@ -40,7 +40,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  if(t&&t.matches&&t.matches("input[type=checkbox][data-id]")&&t.checked)logAct("t")},true);
 
 // ---------- Tool bar under the header ----------
-function toolbar(cur){const el=document.getElementById("toolbar");if(!el)return;
+function toolbar(cur){const el=document.getElementById("toolbar");if(!el){toolbarStreak();return}
  const it=[["practice","🧩","Practice hub"],...Object.keys(FREETOOLS).map(k=>[k,FREETOOLS[k].icon,FREETOOLS[k].short])];
  el.innerHTML=`<span class="tblab">Free tools</span>${it.map(([k,i,l])=>`<a class="tbl" href="#${k}"${k===cur?' aria-current="page"':""}><span aria-hidden="true">${i}</span> ${esc(l)}</a>`).join("")}<span class="tbstreak" id="tbstreak" hidden></span>`;
  toolbarStreak()}
@@ -209,10 +209,17 @@ const fname=(r,ext)=>((r.name.trim()||"My").replace(/[^A-Za-z0-9]+/g,"-").replac
 function ivPool(k,src){const c=hasOwn(QB,k)?QB[k]:null;if(!c)return [];if(!SIDX)buildIdx();
  const q=(x,h,lab)=>Array.isArray(x)?{t:x[0],u:x[1],h,lab}:{t:x,h,lab};const o=[];
  if(src==="full"||src==="mix")(c.full||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Interview question")));
- if(src==="prog"||src==="mix")(c.prog||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Interview program")));
- if(src==="tasks"||src==="mix")(c.tasks||[]).forEach(x=>o.push(q(x,`#${k}:questions`,"Practical task")));
+ if(src==="prog"||src==="mix")(c.prog||[]).forEach(x=>o.push(Object.assign(q(x,`#${k}:questions`,"Coding question"),{kind:"code"})));
+ if(src==="tasks"||src==="mix")(c.tasks||[]).forEach(x=>o.push(Object.assign(q(x,`#${k}:questions`,"Practical task"),{kind:"task"})));
  if(src==="topics"||src==="mix")Object.keys(c.topics||{}).forEach(tn=>(c.topics[tn]||[]).forEach(x=>o.push(q(x,TOPICAT[k+"::"+tn]||"#"+k,tn))));
  return o}
+// Time per question depends on what is asked and on the chosen pace. Students explain coding questions out loud
+// (idea, steps, example, complexity); writing full code under a timer is left for practice sites.
+const IVTIME={relaxed:{q:180,code:420,task:300},real:{q:120,code:300,task:240}};
+const ivSecs=(q,pace)=>pace==="none"?0:(IVTIME[pace]||IVTIME.relaxed)[q.kind||"q"]||180;
+// A student's mixed round has at most 2 coding questions in 10, so most of it is concepts they can answer.
+function ivPick(pool,n,level){if(level!=="student")return pick(pool,n);const code=pool.filter(x=>x.kind==="code"),rest=pool.filter(x=>x.kind!=="code");
+ if(!rest.length)return pick(code,n);const c=pick(code,Math.min(code.length,Math.max(0,Math.floor(n/5))));return pick(pick(rest,n-c.length).concat(c),n)}
 function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
 function renderInterview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
@@ -231,32 +238,37 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
   <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>
   <form class="ivset block" id="ivset" onsubmit="return false">
    <label class="rf"><span>Course</span><select id="ivk">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(k=>SYL[k].group===g).map(k=>`<option value="${esc(k)}"${k===last?" selected":""}>${esc(SYL[k].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
-   <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Interview programs (write code)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
+   <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Coding questions (explain your approach)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
    <label class="rf"><span>How many</span><select id="ivn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
-   <label class="rf"><span>Time for each</span><select id="ivt"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label>
+   <label class="rf"><span>I am a</span><select id="ivlvl"><option value="student"${pref.lvl==="exp"?"":" selected"}>Student or fresher</option><option value="exp"${pref.lvl==="exp"?" selected":""}>Working (1–3 years)</option></select></label>
+   <label class="rf"><span>Pace</span><select id="ivpace"><option value="relaxed"${pref.pace==="real"||pref.pace==="none"?"":" selected"}>Relaxed (3 min a question, 7 for coding)</option><option value="real"${pref.pace==="real"?" selected":""}>Like a real interview (2 min, 5 for coding)</option><option value="none"${pref.pace==="none"?" selected":""}>No timer</option></select></label>
+   <p class="hint">Coding questions are not about typing code here. Explain your idea out loud: what goes in and out, the steps, a small example, and how fast it is. Write the full code later on the practice link.</p>
    ${canSpeak?`<label class="rchk"><input type="checkbox" id="ivv" checked> Read each question aloud</label>`:`<p class="hint">Your browser cannot read questions aloud; they will be shown on screen.</p>`}
    ${canRec?`<label class="rchk"><input type="checkbox" id="ivr"> Let me record my answers to play back (stays on this device, deleted when you leave)</label>`:""}
    <button type="button" id="ivgo">Start interview</button><p class="tst" id="ivst" aria-live="polite"></p></form>
   ${history()}`;
   document.getElementById("ivgo").onclick=()=>{const k=document.getElementById("ivk").value;if(!hasOwn(SYL,k))return;
-   const src=document.getElementById("ivsrc").value,n=Math.max(1,Math.min(20,+document.getElementById("ivn").value||10)),t=+document.getElementById("ivt").value||120;
+   const src=document.getElementById("ivsrc").value,n=Math.max(1,Math.min(20,+document.getElementById("ivn").value||10)),
+    lvl=document.getElementById("ivlvl").value==="exp"?"exp":"student",pv=document.getElementById("ivpace").value,pace=["relaxed","real","none"].includes(pv)?pv:"relaxed";
    const pool=ivPool(k,["mix","full","prog","tasks","topics"].includes(src)?src:"mix");if(!pool.length){document.getElementById("ivst").textContent="No questions for this choice yet. Pick another.";return}
-   S={k,src,t,qs:pick(pool,n),i:0,rate:[],voice:!!(document.getElementById("ivv")||{}).checked,rec:!!(document.getElementById("ivr")||{}).checked};
-   const p=jget(IVK,{});p.k=k;jset(IVK,p);ask()}};
+   S={k,src,lvl,pace,qs:ivPick(pool,n,src==="mix"?lvl:"exp"),i:0,rate:[],voice:!!(document.getElementById("ivv")||{}).checked,rec:!!(document.getElementById("ivr")||{}).checked};
+   const p=jget(IVK,{});p.k=k;p.lvl=lvl;p.pace=pace;jset(IVK,p);ask()}};
  const history=()=>{const p=jget(IVK,{}),h=Array.isArray(p.h)?p.h.slice(-8).reverse():[];if(!h.length)return "";
   return `<section class="block"><h3 class="sec">Your last interviews</h3><ul class="ivhist">${h.filter(x=>x&&hasOwn(SYL,x.k)).map(x=>`<li><b>${esc(SYL[x.k].short)}</b> · ${esc(String(x.d||"").slice(0,10))} · ${+x.good||0} well, ${+x.part||0} partly, ${+x.bad||0} to revise</li>`).join("")}</ul></section>`};
  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
- const ask=()=>{clearInterval(timer);stopRec();clearAudio();const q=S.qs[S.i];left=S.t;
+ const ask=()=>{clearInterval(timer);stopRec();clearAudio();const q=S.qs[S.i];left=ivSecs(q,S.pace);const up=!left;
   v.innerHTML=`<p class="eyebrow">Mock interview · ${esc(SYL[S.k].name)}</p><h2 class="ttl">Question ${S.i+1} of ${S.qs.length}</h2>
   <div class="ivq block"><p class="ivlab">${esc(q.lab)}</p><p class="ivtext" id="ivtext">${esc(q.t)}</p>
-  ${q.u&&okUrl(q.u)?`<p><a class="xlink" href="${U(q.u)}" data-ext="1" target="_blank" rel="noopener noreferrer">Write and run it on ${esc(host(q.u))} <span aria-hidden="true">↗</span></a></p>`:""}
-  <p class="ivtime" id="ivtime" role="timer" aria-live="off">${fmt(left)}</p>
+  ${q.kind==="code"?`<ul class="ivhow"><li>Say what goes in and what comes out.</li><li>Explain your idea in simple steps.</li><li>Walk through one small example.</li><li>If you can, say how fast it is (for example, it checks every item once).</li></ul>`
+   :q.kind==="task"?`<p class="ivhowp">Describe how you would do it, step by step, and what you would check at the end.</p>`:""}
+  ${q.u&&okUrl(q.u)?`<p><a class="xlink" href="${U(q.u)}" data-ext="1" target="_blank" rel="noopener noreferrer">Write the code later on ${esc(host(q.u))} <span aria-hidden="true">↗</span></a></p>`:""}
+  <p class="ivtime${up?" up":""}" id="ivtime" role="timer" aria-live="off">${up?"0:00":fmt(left)}</p>
   <div class="ivbtns">${S.voice?`<button type="button" class="ghost" id="ivsay">🔊 Read again</button>`:""}${S.rec?`<button type="button" class="ghost" id="ivrec">⏺ Record answer</button>`:""}</div><div id="ivplay"></div>
   <p class="hint">Answer out loud as if the interviewer is listening. Then rate yourself honestly:</p>
   <div class="ivrate"><button type="button" data-r="good">✅ Answered well</button><button type="button" class="ghost" data-r="part">🤔 Partly</button><button type="button" class="ghost" data-r="bad">❌ Need to revise</button><button type="button" class="linkbtn" data-r="skip">Skip</button></div></div>
   <p><button type="button" class="linkbtn" id="ivquit">End interview</button></p>`;
   const tEl=document.getElementById("ivtime");
-  timer=setInterval(()=>{left--;if(left<=0){clearInterval(timer);tEl.textContent="Time's up";tEl.classList.add("over");stopRec()}else tEl.textContent=fmt(left)},1000);
+  timer=setInterval(()=>{if(up){left++;tEl.textContent=fmt(left);return}left--;if(left<=0){clearInterval(timer);tEl.textContent="Time is up. Finish your sentence, then rate yourself.";tEl.classList.add("over")}else tEl.textContent=fmt(left)},1000);
   say(q.t);const sa=document.getElementById("ivsay");if(sa)sa.onclick=()=>say(q.t);
   const rb=document.getElementById("ivrec");if(rb)rb.onclick=async()=>{if(rec&&rec.state==="recording"){stopRec();rb.textContent="⏺ Record again";return}
    try{clearAudio();stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);
@@ -269,10 +281,11 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
  const finish=()=>{clearInterval(timer);stopRec();clearAudio();hush();const c={good:0,part:0,bad:0,skip:0};S.rate.forEach(x=>{if(hasOwn(c,x))c[x]++});
   const answered=c.good+c.part+c.bad;if(answered){logAct("i");const p=jget(IVK,{});p.sessions=(+p.sessions||0)+1;p.answered=(+p.answered||0)+answered;
    p.h=(Array.isArray(p.h)?p.h:[]).concat([{k:S.k,d:dkey(),good:c.good,part:c.part,bad:c.bad}]).slice(-30);jset(IVK,p)}
-  const rev=S.qs.map((q,i)=>[q,S.rate[i]]).filter(([,r])=>r==="bad"||r==="part");
+  const rev=S.qs.map((q,i)=>[q,S.rate[i]]).filter(([,r])=>r==="bad"||r==="part"),code=S.qs.filter(q=>q.kind==="code"&&q.u&&okUrl(q.u));
   v.innerHTML=`<p class="eyebrow">Mock interview · ${esc(SYL[S.k].name)}</p><h2 class="ttl">Well done! Here is how it went</h2>
   <div class="ivsum"><span class="ok">✅ ${c.good} well</span><span>🤔 ${c.part} partly</span><span class="bad">❌ ${c.bad} to revise</span><span>⏭ ${c.skip+(S.qs.length-S.rate.length)} skipped</span></div>
   ${rev.length?`<section class="block"><h3 class="sec">Revise these</h3><ol class="qlist big">${rev.map(([q])=>`<li><a href="${esc(q.h)}">${esc(q.t)}</a> <span class="qhost">${esc(q.lab)}</span></li>`).join("")}</ol></section>`:`<p class="lead2">Nothing to revise from this round. Try a harder mix or more questions.</p>`}
+  ${code.length?`<section class="block"><h3 class="sec">Write these in code when you have time</h3><ul class="qlist qcode">${code.map(q=>`<li><a class="xlink" href="${U(q.u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(q.t)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></section>`:""}
   <p class="rs-btns"><button type="button" id="ivagain">Another round</button><a class="ilink" href="#me">See my badges →</a></p>`;
   document.getElementById("ivagain").onclick=setup};
  setup()}
@@ -319,11 +332,11 @@ function renderApply(){const v=document.getElementById("view");v.style.setProper
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-28-ds",title:"New: Data Science course and job program",items:[
- ["📊","Data Science and Machine Learning course","120 days: Python, maths, statistics, SQL, machine learning, deep learning and deployment, with English and Hindi videos.","#ds"],
- ["🧭","Data Scientist job program","A 1-year or 2-year plan from zero to interviews.","#job-ds"],
- ["🎓","52 top videos added to the AI course","From Harvard CS50, 3Blue1Brown, StatQuest and Andrej Karpathy, placed under the right topics.","#ai"],
- ["🧰","Free career tools","Search, resume builder, mock interview and where to apply.","#search"]]};
+const NEWS={v:"2026-11-28-ui",title:"New look, easier to use",items:[
+ ["🧭","A clear menu","Job programs, Courses, Practice and Free tools are always one tap away (at the bottom on phones).","#programs"],
+ ["🎤","Mock interview at your pace","More time for each question. For coding questions you explain your idea out loud; no typing code against a timer.","#interview"],
+ ["📊","Data Science course and job program","120 days from Python to machine learning, with English and Hindi videos.","#job-ds"],
+ ["📄","Clickable resume links","Email, LinkedIn, GitHub and project links now open from your PDF.","#resume"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
