@@ -12183,7 +12183,7 @@ function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return 
 function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
 function renderInterview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const canSpeak=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
- const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=="undefined";
+ const canRec=typeof navigator!=="undefined"&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=="undefined";
  const pref=jget(IVK,{}),last=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
  let S=null,timer=0,left=0,rec=null,stream=null,chunks=[],audioUrl="";
  const stopRec=()=>{try{if(rec&&rec.state!=="inactive")rec.stop()}catch(e){}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
@@ -12293,7 +12293,7 @@ const NEWS={v:"2026-11-28",title:"New: free career tools",items:[
  ["💼","Where to apply","Official job, internship and apprenticeship sites, plus scam warnings.","#apply"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
- if(!force&&(seen===NEWS.v||navigator.webdriver))return;
+ if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
  let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
  d.innerHTML=`<h2 id="nw-title">🎉 ${esc(NEWS.title)}</h2><p class="sub">All free, no login. Your data stays in your browser.</p><ul class="nwl">${NEWS.items.map(([i,t,s,h])=>`<li><span aria-hidden="true">${i}</span><div><a href="${esc(h)}" data-nw="1">${esc(t)}</a><small>${esc(s)}</small></div></li>`).join("")}</ul><form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
  document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
