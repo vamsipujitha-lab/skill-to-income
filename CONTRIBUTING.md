@@ -79,6 +79,13 @@ Every morning `tools/feeds.js` reads the official careers pages of the companies
 3. Add only real employers hiring for themselves. Never add job agencies, "consultancies" that charge students, or job aggregators.
 4. Open a pull request. After the next morning's run, `status/feed-report.md` shows how many openings it found, or why it failed.
 
+**Not sure of the board name?** Add it to the `TRY` list at the end of `tools/feed-sources.js` instead. Trial boards are only
+checked, never shown: the report lists each one with the name its hiring system gives it and how many openings it has in India.
+Once you have checked it is the right company, move it to the main list.
+
+**Size:** `js/data/feed.js` is packed (shared tables and one short row per opening; `unpackFeed()` in `js/data/fields.js`
+reads it). It holds up to 60 openings per company and 3000 in all, IT, data and core engineering first, then entry-level.
+
 We welcome companies from every field: shops and retail, banks, hospitals, schools, factories, call centres and startups, not only tech.
 
 ## Course and program pages (for Google)

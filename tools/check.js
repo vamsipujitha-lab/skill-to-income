@@ -11,7 +11,7 @@ const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
 src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null};})()");
+const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -117,6 +117,10 @@ else { const seenA = new Set();
 const FIELD_KEYS = new Set((FIELDS || []).map(f => f[0]));
 if (!FIELDS || FIELD_KEYS.size < 10) issues.push("fields: FIELDS is missing (js/data/fields.js not loaded?)");
 const ids = new Set();
+// The daily list is packed (see unpackFeed in js/data/fields.js): every row must turn back into a full opening.
+if (FEED && !Array.isArray(FEED.items)) { if (!unpackFeed) issues.push("feed: unpackFeed is missing from js/data/fields.js");
+  else { const rows = Array.isArray(FEED.rows) ? FEED.rows.length : -1; unpackFeed(FEED); if (rows < 0) issues.push("feed: rows are missing"); else if (FEED.items.length !== rows) issues.push(`feed: ${rows - FEED.items.length} rows could not be read`);
+    if (FEED.companies !== new Set(FEED.items.map(o => o.company)).size) issues.push("feed: companies count does not match the rows"); } }
 for (const [file, LIST, feed] of [["openings", OPENINGS, false], ["feed", FEED, true]]) {
 if (!LIST || !Array.isArray(LIST.items)) { issues.push(`${file}: the list is missing (js/data/${file}.js not loaded?)`); continue; }
 if (feed && LIST.updated && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/.test(LIST.updated)) issues.push("feed: updated must look like \"2026-11-30 00:31 UTC\"");

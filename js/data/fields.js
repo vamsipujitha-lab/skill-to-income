@@ -43,3 +43,16 @@ function fieldOf(title){const t=String(title||"").replace(/[_/:|]+/g," ");
 const JOB_SAFETY={
  money:/\b(registration|training|joining|security|processing|laptop|kit|refundable|interview|application|placement)\s*(fee|fees|deposit|deposits|charge|charges|amount)\b|\bpay\s+(rs\.?|₹|inr)\s*\d/i,
  contact:/(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)|[\w.+-]+@[\w-]+\.[a-z]{2,}/i};
+// The daily list (js/data/feed.js) is packed so it stays small on GitHub's free hosting: shared tables (companies,
+// cities, experience, skills) and one short row per opening. unpackFeed() turns it into FEED.items, the same objects
+// as a hand-written opening. Row: [company, type, title, cities, remote, experience, field, skills, link end, id end,
+// days since added, days since posted, pay]. Days count back from the "updated" date.
+function placeLabel(cities,remote){if(remote&&!cities.length)return "Remote (India)";const f=cities[0]||"India";return (cities.length>1?`${f} +${cities.length-1}`:f)+(remote?" or remote":"")}
+function unpackFeed(F){if(!F||typeof F!=="object")return [];if(Array.isArray(F.items))return F.items;
+ const T=F.t||{},C=Array.isArray(F.co)?F.co:[],CI=T.city||[],EX=T.exp||[],SK=T.skill||[],base=Date.parse(String(F.updated||"").slice(0,10)+"T00:00:00Z");
+ const ago=n=>Number.isInteger(n)&&n>=0&&n<4000&&!isNaN(base)?new Date(base-n*864e5).toISOString().slice(0,10):"",str=v=>typeof v==="string"?v:"";
+ const items=[];(Array.isArray(F.rows)?F.rows:[]).forEach(r=>{if(!Array.isArray(r))return;const c=C[r[0]];if(!Array.isArray(c))return;
+  const cities=(Array.isArray(r[3])?r[3]:[]).map(i=>CI[i]).filter(x=>typeof x==="string"),e=Array.isArray(EX[r[5]])?EX[r[5]]:["",null];
+  items.push({id:str(c[2])+String(r[9]),type:["job","intern","free"][r[1]]||"",role:str(r[2]),company:str(c[0]),city:placeLabel(cities,r[4]===1),cities,exp:str(e[0]),min:Number.isInteger(e[1])?e[1]:null,
+   field:str(r[6]),skills:(Array.isArray(r[7])?r[7]:[]).map(i=>SK[i]).filter(x=>typeof x==="string"),link:str(c[1])+str(r[8]),added:ago(r[10]),posted:ago(r[11]),pay:str(r[12]),closes:"",source:"careers"})});
+ F.items=items;return items}

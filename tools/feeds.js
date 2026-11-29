@@ -8,10 +8,12 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.resolve(__dirname, "..");
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(root, "js/data/fields.js"), "utf8").replace(/^const /gm, "var ").replace(/^function /gm, "var fieldOf=function "), ctx);
-const { FIELDS, fieldOf, JOB_SAFETY } = ctx;
+vm.runInContext(fs.readFileSync(path.join(root, "js/data/fields.js"), "utf8").replace(/^const /gm, "var "), ctx);
+const { FIELDS, fieldOf, JOB_SAFETY, placeLabel, unpackFeed } = ctx;
 const SOURCES = require("./feed-sources.js");
-const PER_COMPANY = 40, TOTAL = 600, MAX_AGE_DAYS = 120, TIMEOUT = 25000;
+// Limits: up to 60 openings per company and 3000 in all (about 400 KB packed, under 120 KB as sent to phones).
+const PER_COMPANY = 60, TOTAL = 3000, MAX_AGE_DAYS = 120, TIMEOUT = 25000;
+const TECH = new Set(["it", "data", "core"]);
 
 // ---------- small helpers ----------
 const today = () => new Date().toISOString().slice(0, 10);
@@ -36,12 +38,6 @@ const INDIA = /\bindia\b/i;
 function cityList(locs) {
   const all = (locs || []).filter(Boolean).map(String).join(" | ");
   return CITY.map(([c, r]) => [c, all.search(r)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]);
-}
-// The place label on the card: "Pune", "Pune +2", "Remote (India)", "Pune or remote".
-function placeLabel(cities, remote) {
-  if (remote && !cities.length) return "Remote (India)";
-  const first = cities[0] || "India";
-  return (cities.length > 1 ? `${first} +${cities.length - 1}` : first) + (remote ? " or remote" : "");
 }
 function where(locs, remote, country) {
   const all = (locs || []).filter(Boolean).map(String).join(" | "), cities = cityList(locs);
@@ -115,6 +111,10 @@ async function get(url) {
   try { const r = await fetch(url, { signal: ac.signal, headers: { Accept: "application/json", "User-Agent": "skill-to-income-jobs (+https://vamsipujitha-lab.github.io/skill-to-income/)" } });
     if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } finally { clearTimeout(t); }
 }
+// The name a hiring system shows for a board, to check that a trial board belongs to the company we think it does.
+const NAME = {
+  async greenhouse(b) { const j = await get(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(b)}`); return typeof j.name === "string" ? j.name : ""; },
+};
 const READ = {
   async greenhouse(b) { const j = await get(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(b)}/jobs?content=true`);
     return (j.jobs || []).map(x => ({ ext: x.id, title: x.title, url: x.absolute_url, locs: [x.location && x.location.name, ...(x.offices || []).map(o => o.location || o.name)],
@@ -132,11 +132,11 @@ const READ = {
     for (let off = 0; off < 400; off += 100) { const j = await get(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(b)}/postings?country=in&limit=100&offset=${off}`);
       const c = j.content || []; c.forEach(x => { const l = x.location || {};
         out.push({ ext: x.id, title: x.name, url: `https://jobs.smartrecruiters.com/${encodeURIComponent(b)}/${encodeURIComponent(x.id)}`, locs: [l.fullLocation, l.city, l.region], country: l.country, remote: !!l.remote,
-          posted: x.releasedDate, emp: x.typeOfEmployment && x.typeOfEmployment.label, level: x.experienceLevel && x.experienceLevel.label, desc: "" }); });
+          posted: x.releasedDate, org: x.company && x.company.name, emp: x.typeOfEmployment && x.typeOfEmployment.label, level: x.experienceLevel && x.experienceLevel.label, desc: "" }); });
       if (c.length < 100) break; }
     return out; },
   async workable(b) { const j = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(b)}`);
-    return (j.jobs || []).map(x => ({ ext: x.shortcode || x.code || x.id, title: x.title, url: x.url || x.shortlink || x.application_url, locs: [x.city, x.state, x.country, ...(x.locations || []).map(l => [l.city, l.region, l.country].join(" "))],
+    return (j.jobs || []).map(x => ({ org: j.name, ext: x.shortcode || x.code || x.id, title: x.title, url: x.url || x.shortlink || x.application_url, locs: [x.city, x.state, x.country, ...(x.locations || []).map(l => [l.city, l.region, l.country].join(" "))],
       country: x.countryCode || (x.locations && x.locations[0] && x.locations[0].countryCode), remote: !!x.telecommuting, posted: x.published_on || x.created_at, emp: x.employment_type, desc: "" })); }
 };
 
@@ -172,19 +172,22 @@ function joinCities(a, b) {
   return (n > 1 ? `${firsts[0]} +${n - 1}` : firsts[0]) + (remote ? " or remote" : "");
 }
 // Keep the most useful openings per company: entry-level first, then the newest.
-const rank = o => (o.min === null ? 2.5 : Math.min(o.min, 10)) * 1000 - (o.posted ? Date.parse(o.posted) / 864e5 : 0) / 1000;
+// IT, data and core engineering first (the site teaches these), then entry-level first, then the newest.
+const rank = o => (o.min === null ? 2.5 : Math.min(o.min, 10)) * 1000 + (TECH.has(o.field) ? 0 : 3000) - (o.posted ? Date.parse(o.posted) / 864e5 : 0) / 1000;
 
 async function run(opts = {}) {
-  const now = opts.now || today(), sources = opts.sources || SOURCES, read = opts.read || READ;
+  const now = opts.now || today(), sources = opts.sources || [...SOURCES, ...(SOURCES.TRY || []).map(s => ({ ...s, try: true }))], read = opts.read || READ;
   const prev = {}; try { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, "js/data/feed.js"), "utf8").replace(/^const /m, "var "), c);
-    (c.FEED && c.FEED.items || []).forEach(o => { if (o && o.id && /^\d{4}-\d{2}-\d{2}$/.test(o.added)) prev[o.id] = o.added; }); } catch (e) {}
+    (c.FEED ? unpackFeed(c.FEED) : []).forEach(o => { if (o && o.id && /^\d{4}-\d{2}-\d{2}$/.test(o.added)) prev[o.id] = o.added; }); } catch (e) {}
   const report = [], items = [], seen = new Set();
   const bad = sources.filter(s => !s || !s.name || !READ[s.ats] || !/^[A-Za-z0-9._-]{1,80}$/.test(s.board || ""));
   bad.forEach(s => report.push({ name: (s && s.name) || "?", ats: s && s.ats, ok: false, note: "bad entry in tools/feed-sources.js" }));
   const good = sources.filter(s => !bad.includes(s));
-  for (let i = 0; i < good.length; i += 4) {
-    await Promise.all(good.slice(i, i + 4).map(async src => {
-      try { const rows = await read[src.ats](src.board); let kept = [], skipped = 0;
+  for (let i = 0; i < good.length; i += 8) {
+    await Promise.all(good.slice(i, i + 8).map(async src => {
+      try { const rows = await read[src.ats](src.board); let kept = [], skipped = 0, onBoard = "";
+        // For a trial board, note the name its hiring system gives it, so a board that belongs to another company is easy to spot.
+        if (src.try) { try { onBoard = clean(NAME[src.ats] ? await NAME[src.ats](src.board) : ((rows.find(r => r.org) || {}).org || ""), 60); } catch (e) {} }
         const same = {}; let merged = 0;
         for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; if (!valid(o)) { skipped++; continue; }
           // The same job posted again for another city is one card: "Pune +2" instead of three cards.
@@ -192,24 +195,39 @@ async function run(opts = {}) {
           if (same[key]) { const a = same[key], u = [...new Set([...(a.cities || []), ...(o.cities || [])])].slice(0, 30);
             a.city = u.length ? placeLabel(u, / or remote$|^Remote/.test(a.city) || / or remote$|^Remote/.test(o.city)) : joinCities(a.city, o.city); a.cities = u; merged++; continue; }
           same[key] = o; seen.add(key); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
-        kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); items.push(...kept);
-        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n + merged, kept: kept.length, fresh: kept.filter(o => o.type === "intern" || o.min === 0).length, skipped });
-      } catch (e) { report.push({ name: src.name, ats: src.ats, ok: false, note: String(e && e.message || e).slice(0, 80) }); }
+        kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); if (!src.try) items.push(...kept); // trial boards are only checked
+        report.push({ name: src.name, ats: src.ats, board: src.board, try: !!src.try, onBoard, ok: true, all: rows.length, india: n + merged, kept: kept.length, fresh: kept.filter(o => o.type === "intern" || o.min === 0).length, skipped });
+      } catch (e) { report.push({ name: src.name, ats: src.ats, board: src.board, try: !!src.try, ok: false, note: String(e && e.message || e).slice(0, 80) }); }
     }));
   }
   items.sort((a, b) => rank(a) - rank(b)); const out = items.slice(0, TOTAL).sort((a, b) => a.company.localeCompare(b.company) || a.role.localeCompare(b.role) || a.id.localeCompare(b.id));
   report.sort((a, b) => a.name.localeCompare(b.name));
   return { items: out, report, now };
 }
+// Pack the list (see unpackFeed in js/data/fields.js): about half the size of plain objects, so more openings fit.
 function feedFile(res, stamp) {
-  const companies = new Set(res.items.map(o => o.company)).size;
-  return `// Openings from companies' official careers pages, made by tools/feeds.js every morning. Do not edit by hand:\n// add or fix companies in tools/feed-sources.js instead. Checked openings shared by people are in openings.js.\nconst FEED={updated:${JSON.stringify(stamp)},companies:${companies},items:[\n${res.items.map(o => JSON.stringify(o)).join(",\n")}\n]};\n`;
+  const lcp = (arr, cut) => { if (!arr.length) return ""; let p = arr[0]; for (const x of arr) while (!x.startsWith(p)) p = p.slice(0, -1); return p.slice(0, p.lastIndexOf(cut) + 1); };
+  const base = Date.parse(stamp.slice(0, 10) + "T00:00:00Z"), ago = d => d ? Math.max(0, Math.round((base - Date.parse(d + "T00:00:00Z")) / 864e5)) : null;
+  const tab = () => { const list = [], at = new Map(); return { list, i(v) { const k = JSON.stringify(v); if (!at.has(k)) { at.set(k, list.length); list.push(v); } return at.get(k); } }; };
+  const city = tab(), exp = tab(), skill = tab(), names = [...new Set(res.items.map(o => o.company))];
+  const co = names.map(n => { const L = res.items.filter(o => o.company === n); return [n, lcp(L.map(o => o.link), "/"), lcp(L.map(o => o.id), "-")]; }), ci = new Map(names.map((n, i) => [n, i]));
+  const rows = res.items.map(o => { const c = co[ci.get(o.company)], r = [ci.get(o.company), ["job", "intern", "free"].indexOf(o.type), o.role, (o.cities || []).map(x => city.i(x)), /^Remote|or remote$/.test(o.city) ? 1 : 0,
+    exp.i([o.exp, Number.isInteger(o.min) ? o.min : null]), o.field, (o.skills || []).map(x => skill.i(x)), o.link.slice(c[1].length), o.id.slice(c[2].length), ago(o.added), ago(o.posted)];
+    if (o.pay) r.push(o.pay); return JSON.stringify(r); });
+  return `// Openings from companies' official careers pages, made by tools/feeds.js every morning. Do not edit by hand:\n// add or fix companies in tools/feed-sources.js instead. Checked openings shared by people are in openings.js.\n// Packed to stay small: unpackFeed() in js/data/fields.js turns it into FEED.items.\n` +
+    `const FEED={v:2,updated:${JSON.stringify(stamp)},companies:${names.length},\nco:${JSON.stringify(co)},\nt:${JSON.stringify({ city: city.list, exp: exp.list, skill: skill.list })},\nrows:[\n${rows.join(",\n")}\n]};\n`;
 }
 function reportFile(res, stamp) {
-  const ok = res.report.filter(r => r.ok), no = res.report.filter(r => !r.ok);
-  return `# Daily openings report\n\nUpdated ${stamp}. ${res.items.length} openings from ${new Set(res.items.map(o => o.company)).size} companies.\n\n` +
-    `| Company | System | Openings listed | In India | Shown | For freshers | Skipped for safety |\n|---|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.fresh || 0} | ${r.skipped || 0} |`).join("\n")}\n\n` +
-    (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
+  const main = res.report.filter(r => !r.try), tr = res.report.filter(r => r.try), ok = main.filter(r => r.ok), no = main.filter(r => !r.ok);
+  const tOk = tr.filter(r => r.ok && r.india > 0), tEmpty = tr.filter(r => r.ok && !r.india), tNo = tr.filter(r => !r.ok), it = res.items.filter(o => TECH.has(o.field)).length;
+  const row = r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.fresh || 0} | ${r.skipped || 0} |`, head = "| Company | System | Openings listed | In India | Shown | For freshers | Skipped for safety |\n|---|---|---|---|---|---|---|\n";
+  return `# Daily openings report\n\nUpdated ${stamp}. ${res.items.length} openings from ${new Set(res.items.map(o => o.company)).size} companies (${it} in IT, data and core engineering).\n\n` +
+    head + ok.map(row).join("\n") + "\n\n" +
+    (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n\n` : "All companies in the main list worked.\n\n") +
+    (tr.length ? `## Trial boards (tools/feed-sources.js, TRY list)\n\nThese are checked every day. Move the ones that worked to the main list; remove the rest.\n\n` +
+      (tOk.length ? `### Worked, with openings in India (${tOk.length})\n\n| Board | Name on the board | System | In India | Shown | For freshers |\n|---|---|---|---|---|---|\n${tOk.map(r => `| ${r.board} | ${r.onBoard || "(not given)"} | ${r.ats} | ${r.india} | ${r.kept} | ${r.fresh || 0} |`).join("\n")}\n\n` : "") +
+      (tEmpty.length ? `### Worked, but no openings in India today (${tEmpty.length})\n\n${tEmpty.map(r => r.board + " (" + r.ats + ")").join(", ")}\n\n` : "") +
+      (tNo.length ? `### Not found (${tNo.length})\n\n${tNo.map(r => r.board + " (" + r.ats + ")").join(", ")}\n` : "") : "");
 }
 module.exports = { run, joinCities, cityList, placeLabel, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
 if (require.main === module) {
