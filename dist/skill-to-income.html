@@ -757,6 +757,18 @@ dialog#news{--c:var(--l-place)}
 .hsort{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-left:auto}
 .hsort select{width:auto;min-height:36px;padding:4px 30px 4px 10px;font-size:14px}
 @media (max-width:560px){.oprows .opc{padding:12px}.oprow{align-items:flex-start}.optitle{font-size:15.5px}.oprows .opapply{min-height:38px;padding:0 12px}.hsort{margin-left:0}}
+/* v29: "23 more jobs at Bosch" line under a company's first two openings */
+.opgrp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 16px 10px 28px;border-top:1px dashed var(--rule);background:var(--surface)}
+.opgrp.on{background:var(--sunk)}
+.opgrpb{display:inline-flex;align-items:center;background:none;border:0;padding:6px 0;min-height:36px;width:auto;color:var(--l-web);font:700 14.5px/1.2 var(--f-body);cursor:pointer;text-align:left}
+.opgrpb:hover{text-decoration:underline;text-underline-offset:3px}
+.opgrpb:focus-visible,.opgrpo:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+.opgrpb .opchev{margin-left:8px}.opgrp.on .opchev{transform:rotate(225deg);margin-bottom:-1px}
+.opgrpo{font-size:13.5px;color:var(--muted);min-height:36px}
+.hns{margin:-2px 0 4px;font-size:13.5px;line-height:1.35;color:var(--muted)}.hns small{color:var(--muted)}
+@media (max-width:560px){.opgrp{padding:6px 12px 8px 20px}}
+.hfilters .hns{grid-column:1/-1}
+.hns[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -13337,7 +13349,7 @@ function copyText(t,st){const done=m=>{if(st)st.textContent=m};
 function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.startsWith("job-")?lastPick.job.slice(4):"";
  const prog=hasOwn(p,"prog")?(hasOwn(ROLEQ,p.prog)?p.prog:""):hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:"");
  const fl=typeof FIELDS!=="undefined"&&FIELDS.some(x=>x[0]===p.field)?p.field:(prog&&typeof PROG_FIELD!=="undefined"?PROG_FIELD[prog]||"":"");
- return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",sort:p.sort==="new"?"new":"best",q:""}}
+ return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:typeof p.city==="string"&&/^[A-Za-z .()-]{2,30}$/.test(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",ns:p.ns!==false,co:typeof p.co==="string"&&p.co.length<=80&&!/[<>]/.test(p.co)?p.co:"",sort:p.sort==="new"?"new":"best",q:""}}
 // "Ready to apply?" from a job program: choose that program's field and use its words for searches.
 const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
 const fieldName=k=>{const x=typeof FIELDS!=="undefined"&&FIELDS.find(f=>f[0]===k);return x?x[1]:""};
@@ -13355,11 +13367,18 @@ function hireLinks(f){const e=encodeURIComponent,slug=s=>s.toLowerCase().replace
   ["Internshala",f.t==="intern"?"https://internshala.com/internships/":"https://internshala.com/jobs/","Type your role in their search."]];
  L.push(f.t==="intern"?["PM Internship Scheme (govt)","https://pminternship.mca.gov.in/","12-month paid internships in top companies."]:["National Career Service (govt)","https://www.ncs.gov.in/","Free government job portal for every kind of job."]);
  L.push(["Apprenticeship India (govt)","https://www.apprenticeshipindia.gov.in/","Paid apprenticeships for graduates, diploma and ITI holders."]);return L}
-function opMatch(o,f){if(o.type!==f.t)return false;if(f.field&&o.fld!==f.field)return false;
- if(f.city&&!(f.city==="Remote"?/remote|work from home/i.test(o.city):String(o.city).toLowerCase().includes(f.city.toLowerCase().replace(" ncr",""))))return false;
- if(f.exp!=="any"){if(!Number.isInteger(o.min)||o.min>+f.exp)return false}
- if(f.q){const q=f.q.toLowerCase(),h=[o.role,o.company,o.city,(o.skills||[]).join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
+// Places: an opening lists every city (o.cities); older entries only have the label ("Pune +2"). Gurugram and Noida are Delhi NCR.
+const NCR=["Delhi NCR","Gurugram","Noida","Ghaziabad","Faridabad"],cityKey=c=>NCR.includes(c)?"Delhi NCR":c;
+function opCities(o){if(Array.isArray(o.cities)&&o.cities.length)return [...new Set(o.cities.map(cityKey))];const c=String(o.city||"").replace(/ \+\d+| or remote/g,"");return c&&!/^(India|Remote \(India\))$/.test(c)?[cityKey(c)]:[]}
+const opRemote=o=>/remote|work from home/i.test(String(o.city||""));
+function opMatch(o,f){if(o.type!==f.t)return false;if(f.field&&o.fld!==f.field)return false;if(f.co&&o.company!==f.co)return false;
+ if(f.city&&!(f.city==="Remote"?opRemote(o):opCities(o).includes(f.city)))return false;
+ if(f.exp!=="any"){if(!Number.isInteger(o.min))return !!f.ns;if(o.min>+f.exp)return false}
+ if(f.q){const q=f.q.toLowerCase(),h=[o.role,o.company,o.city,(o.cities||[]).join(" "),(o.skills||[]).join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
  return true}
+// Choices for the City and Company lists, with how many openings each has under the other filters.
+function opCounts(all,f,key){const m=new Map();all.filter(o=>opMatch(o,{...f,[key]:""})).forEach(o=>(key==="city"?[...(opRemote(o)?["Remote"]:[]),...opCities(o)]:[o.company]).forEach(k=>m.set(k,(m.get(k)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+const GROUP_AT=3,GROUP_SHOW=2;
 // One opening = one short row (title, company · city · experience · posted, Apply). Tap the title for details.
 function opCard(o,L,open){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null,did="opd-"+o.id;
  const due=left===null?"":left===0?"Closes today":left<=14?`Closes in ${left} day${left>1?"s":""}`:"Closes "+fmtDay(o.closes);
@@ -13380,17 +13399,37 @@ function opSpread(list){const out=[],rest=list.slice();while(rest.length){let i=
 const opNewest=(a,b)=>String(b.posted||b.added).localeCompare(String(a.posted||a.added));
 const HIRE_PAGE=20;
 function renderHire(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const opened=new Set();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
+ let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const opened=new Set(),openCo=new Set();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
  const F=typeof FIELDS!=="undefined"?FIELDS:[];
  const save=()=>{const {q,...keep}=f;jset(HIREK,keep)};
  const trust=()=>{const el=document.getElementById("htrust");if(!el)return;const n=feedOk()?FEED.items.length:0,c=feedOk()?+FEED.companies||0:0;
   el.innerHTML=n?`<span aria-hidden="true">✓</span> Updated every morning from the official careers pages of <b>${c} companies</b>. Last update: ${esc(fmtDay(String(FEED.updated).slice(0,10)))}.`:ready?`<span aria-hidden="true">✓</span> Openings from company careers pages are added every morning. Openings shared by people show after a volunteer checks them.`:"Loading today's openings …"};
+ // Group by company: a company with 3+ openings shows its best 2, then one line "23 more jobs at Bosch". Not when sorting by newest,
+ // searching or choosing one company: then every opening is a row.
+ const rowsHtml=(list,L,tn)=>{const grp=f.sort!=="new"&&!f.co&&!f.q,per=new Map();list.forEach(o=>per.set(o.company,(per.get(o.company)||0)+1));
+  const seen=new Map(),out=[];let rows=0,total=0;
+  for(const o of list){const k=o.company,i=seen.get(k)||0;seen.set(k,i+1);const n=per.get(k);
+   if(grp&&n>=GROUP_AT&&i>=GROUP_SHOW)continue;total++;if(rows<shown){out.push(opCard(o,L,opened.has(o.id)));rows++}
+   if(grp&&n>=GROUP_AT&&i===GROUP_SHOW-1){const op=openCo.has(k),rest=list.filter(x=>x.company===k).slice(GROUP_SHOW);total+=op?rest.length:0;
+    if(rows<=shown&&out.length){if(op)rest.forEach(x=>{out.push(opCard(x,L,opened.has(x.id)));rows++});
+     const w=rest.length===1?tn[2]:tn[1].toLowerCase();
+     out.push(`<div class="opgrp${op?" on":""}"><button type="button" class="opgrpb" data-co="${esc(k)}" aria-expanded="${op}">${op?`Show fewer from ${esc(k)}`:`${rest.length} more ${esc(w)} at ${esc(k)}`}<span class="opchev" aria-hidden="true"></span></button>${op?"":`<button type="button" class="linkbtn opgrpo" data-co="${esc(k)}">Only ${esc(k)}</button>`}</div>`)}}}
+  return `<div class="oprows">${out.join("")}</div>`+(total>shown?`<div class="opmorebar"><span class="hint">Showing ${Math.min(shown,rows)} of ${total}</span><button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,total-shown)} more</button></div>`:total>HIRE_PAGE?`<p class="hint opall">All shown.</p>`:"")};
+ // City and Company lists come from today's openings, with counts.
+ const fillLists=all=>{const cs=document.getElementById("hcity"),co=document.getElementById("hco");if(!cs||!co)return;
+  const cc=opCounts(all,f,"city"),ct=all.filter(o=>opMatch(o,{...f,city:""})).length;if(f.city&&!cc.some(x=>x[0]===f.city))cc.push([f.city,0]);
+  cs.innerHTML=`<option value="">All cities (${ct})</option>`+cc.map(([k,n])=>`<option value="${esc(k)}"${k===f.city?" selected":""}>${esc(k==="Delhi NCR"?"Delhi NCR, Gurugram, Noida":k)} (${n})</option>`).join("");
+  const kc=opCounts(all,f,"co"),kt=all.filter(o=>opMatch(o,{...f,co:""})).length;if(f.co&&!kc.some(x=>x[0]===f.co))kc.push([f.co,0]);
+  co.innerHTML=`<option value="">All companies (${kc.length})</option>`+kc.map(([k,n])=>`<option value="${esc(k)}"${k===f.co?" selected":""}>${esc(k)} (${n})</option>`).join("");co.dataset.total=kt;
+  const ns=document.getElementById("hnsw"),nn=all.filter(o=>opMatch(o,{...f,exp:"any"})&&!Number.isInteger(o.min)).length;ns.hidden=f.exp==="any";
+  document.getElementById("hns").checked=!!f.ns;document.getElementById("hnsn").textContent=`(${nn})`};
  const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
   document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
-  const filt=f.field||f.city||f.exp!=="any"||f.q;document.getElementById("hclear").hidden=!filt;
-  document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${filt?" match your filters":""}`:"";
+  const filt=f.field||f.city||f.exp!=="any"||f.q||f.co;document.getElementById("hclear").hidden=!filt;
+  const nco=new Set(list.map(o=>o.company)).size;document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${nco>1?` from ${nco} companies`:""}${filt?" match your filters":""}`:"";
+  fillLists(all);
   const pc=document.getElementById("hprog");pc.hidden=!f.prog;if(f.prog)pc.querySelector("b").textContent=progName(f.prog);
-  document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?`<div class="oprows">${list.slice(0,shown).map(o=>opCard(o,L,opened.has(o.id))).join("")}</div>`+(list.length>shown?`<div class="opmorebar"><span class="hint">Showing ${shown} of ${list.length}</span><button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,list.length-shown)} more</button></div>`:list.length>HIRE_PAGE?`<p class="hint opall">All ${list.length} shown.</p>`:""):
+  document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?rowsHtml(list,L,tn):
    `<div class="opempty"><b>${all.some(o=>o.type===f.t)?`No ${esc(tn[1].toLowerCase())} match these filters.`:`No ${esc(tn[1].toLowerCase())} listed right now.`}</b>
    <p>${all.some(o=>o.type===f.t)?"Try fewer filters, or":"New openings are added every morning. Meanwhile,"} use the search buttons below: they open the big job sites with your choices filled in.</p>${filt&&all.some(o=>o.type===f.t)?`<p><button type="button" class="opclear">Clear filters</button></p>`:""}
    <p><a class="ilink" href="#share-opening">Saw an opening? Share it →</a></p></div>`;
@@ -13410,8 +13449,10 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
  <div class="hiregrid"><aside class="hfilters" aria-label="Filters"><h3 class="hfh">Filters</h3>
   <label class="rf"><span>Search <small class="opt">(filters as you type)</small></span><input id="hq" type="search" maxlength="60" autocomplete="off" placeholder="Role or company"></label>
   <label class="rf"><span>Field</span><select id="hfield"><option value="">Any field</option>${F.map(([k,l])=>`<option value="${esc(k)}"${k===f.field?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
-  <label class="rf"><span>City</span><select id="hcity"><option value="">Anywhere in India</option>${CITIES.map(c=>`<option${c===f.city?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+  <label class="rf"><span>City</span><select id="hcity"><option value="">All cities</option></select></label>
   <label class="rf"><span>Experience</span><select id="hexp">${EXPS.map(([k,l])=>`<option value="${k}"${k===f.exp?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+  <label class="rf"><span>Company</span><select id="hco"><option value="">All companies</option></select></label>
+  <label class="rchk hns" id="hnsw" hidden><input type="checkbox" id="hns"><span>Also show jobs that don't say the experience <span id="hnsn"></span></span></label>
   <button type="button" class="ghost hclear" id="hclear" hidden>Clear filters</button>
   <p class="hprog" id="hprog" hidden>Searches use: <b></b> <button type="button" class="linkbtn" id="hprogx" aria-label="Stop using this job program for searches">✕</button></p>
   <p class="hint">Saved in this browser for next time.</p></aside>
@@ -13424,13 +13465,17 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   <a class="hcard hlink hshare" href="#share-opening"><h3>Saw an opening?</h3><span>Share it in 2 minutes. A volunteer checks it before it shows here.</span></a></aside></div>`;
  v.querySelectorAll("#hiretabs [data-t]").forEach(b=>b.onclick=()=>{f.t=b.dataset.t;save();draw()});
  document.getElementById("hfield").onchange=e=>{f.field=e.target.value;if(f.prog&&typeof PROG_FIELD!=="undefined"&&PROG_FIELD[f.prog]!==f.field)f.prog="";save();draw()};
- [["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
+ [["hcity","city"],["hexp","exp"],["hco","co"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
+ document.getElementById("hns").onchange=e=>{f.ns=e.target.checked;save();draw()};
  document.getElementById("hq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{f.q=e.target.value.trim().slice(0,60);draw()},200)});
  document.getElementById("hsort").onchange=e=>{f.sort=e.target.value==="new"?"new":"best";save();draw()};
  document.getElementById("hprogx").onclick=()=>{f.prog="";save();draw();document.getElementById("hfield").focus()};
- const clearAll=()=>{f.field="";f.city="";f.exp="any";f.q="";f.prog="";["hfield","hcity"].forEach(id=>document.getElementById(id).value="");document.getElementById("hexp").value="any";document.getElementById("hq").value="";save();draw();document.getElementById("hq").focus()};
+ const clearAll=()=>{f.field="";f.city="";f.exp="any";f.q="";f.prog="";f.co="";f.ns=true;["hfield","hcity"].forEach(id=>document.getElementById(id).value="");document.getElementById("hexp").value="any";document.getElementById("hq").value="";save();draw();document.getElementById("hq").focus()};
  document.getElementById("hclear").onclick=clearAll;
  v.querySelector("#oplist").addEventListener("click",e=>{if(e.target.closest(".opclear")){clearAll();return}const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".optitle");if(a)a.focus()}return}
+  const gb=e.target.closest(".opgrpb");if(gb){const k=gb.dataset.co,on=!openCo.has(k);on?openCo.add(k):openCo.delete(k);const top=gb.getBoundingClientRect().top;draw(true);
+   const nb=[...v.querySelectorAll(".opgrpb")].find(x=>x.dataset.co===k);if(nb){if(!on)scrollBy(0,nb.getBoundingClientRect().top-top);nb.focus({preventScroll:true})}return}
+  const go=e.target.closest(".opgrpo");if(go){f.co=go.dataset.co;save();draw();const h=document.getElementById("hco");h.focus({preventScroll:true});document.querySelector(".hmhead").scrollIntoView({block:"start"});return}
   const tg=e.target.closest(".optitle");if(tg){const c=tg.closest(".opc"),id=c.dataset.oid,on=tg.getAttribute("aria-expanded")!=="true";tg.setAttribute("aria-expanded",String(on));c.classList.toggle("open",on);c.querySelector(".opd").hidden=!on;on?opened.add(id):opened.delete(id);return}
   const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
   opened.add(o.id);const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
