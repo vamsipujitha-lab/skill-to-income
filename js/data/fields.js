@@ -23,3 +23,9 @@ const FIELDS=[
 const PROG_FIELD={sde:"it",fullstack:"it",sdet:"it",mobile:"it",devops:"it",cyber:"it",data:"data",ds:"data",aiml:"data",ece:"core",eee:"core",mech:"core",civil:"core"};
 // Sorts a job title into a field. "Senior Product Designer" is Design; a title matching nothing is Other.
 function fieldOf(title){const t=String(title||"");for(const f of FIELDS)if(f[3].test(t))return f[0];return "other"}
+// Safety rules for every opening (used by tools/feeds.js, tools/check.js and the page).
+// money: asks the candidate to pay. Bank jobs about "fixed deposits" are fine; "security deposit" or "registration fee" is not.
+// contact: an Indian mobile number or an email address in the title, company, city or pay (we never publish personal contacts).
+const JOB_SAFETY={
+ money:/\b(registration|training|joining|security|processing|laptop|kit|refundable|interview|application|placement)\s*(fee|fees|deposit|deposits|charge|charges|amount)\b|\bpay\s+(rs\.?|₹|inr)\s*\d/i,
+ contact:/(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)|[\w.+-]+@[\w-]+\.[a-z]{2,}/i};

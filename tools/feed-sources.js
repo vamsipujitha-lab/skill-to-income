@@ -20,11 +20,8 @@ module.exports = [
   { name: "Hevo Data", ats: "lever", board: "hevodata" },
   { name: "CRED", ats: "lever", board: "cred" },
   { name: "Meesho", ats: "lever", board: "meesho" },
-  { name: "Zepto", ats: "ashby", board: "zepto" },
   { name: "Parspec", ats: "ashby", board: "parspec" },
   { name: "Karya", ats: "greenhouse", board: "karya" },
-  { name: "Postman", ats: "greenhouse", board: "postman" },
-  { name: "BrowserStack", ats: "greenhouse", board: "browserstack" },
   // Global companies with large India offices
   { name: "Agoda", ats: "greenhouse", board: "agoda" },
   { name: "MongoDB", ats: "greenhouse", board: "mongodb" },
@@ -37,7 +34,6 @@ module.exports = [
   { name: "HighLevel", ats: "lever", board: "gohighlevel" },
   { name: "JumpCloud", ats: "lever", board: "jumpcloud" },
   { name: "Ema", ats: "ashby", board: "ema" },
-  { name: "Rippling", ats: "ashby", board: "rippling" },
   // Marketing, media, consulting and research (not only engineering)
   { name: "WPP", ats: "greenhouse", board: "wpp" },
   { name: "WPP Media", ats: "greenhouse", board: "wppmedia" },
@@ -48,6 +44,5 @@ module.exports = [
   { name: "Endpoint Clinical", ats: "lever", board: "endpointclinical" },
   // Manufacturing, automotive and core engineering
   { name: "Bosch", ats: "smartrecruiters", board: "BoschGroup" },
-  { name: "Visa", ats: "smartrecruiters", board: "Visa" },
   { name: "Ubisoft", ats: "smartrecruiters", board: "Ubisoft2" },
 ];
