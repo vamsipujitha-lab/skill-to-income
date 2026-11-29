@@ -1,0 +1,33 @@
+# Every morning: read the job lists that companies publish on their official careers pages (tools/feed-sources.js),
+# keep openings in India, and update js/data/feed.js for the Get hired page. A report of every company is saved in
+# status/feed-report.md. If the data check fails, nothing is saved, so a bad run can never reach the site.
+name: Daily job openings
+on:
+  schedule:
+    - cron: "30 0 * * *"         # 00:30 UTC = 06:00 India time, every day
+  workflow_dispatch:             # "Run workflow" button in the Actions tab
+permissions:
+  contents: write
+concurrency:
+  group: jobs
+  cancel-in-progress: false
+jobs:
+  openings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read company careers pages
+        run: node tools/feeds.js
+      - name: Check the new list (keeps yesterday's list if anything is wrong)
+        run: |
+          if node tools/check.js | tail -1 | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping yesterday's list."; node tools/check.js | tail -20; git checkout -- js/data/feed.js; fi
+      - name: Save the results
+        run: |
+          git config user.name "jobs-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data/feed.js status/feed-report.md
+          if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Daily job openings $(date -u +%F)" && git pull --rebase && git push; fi
