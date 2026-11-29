@@ -128,6 +128,7 @@ if (feed && LIST.updated && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/.test(LIST.upd
     if (ids.has(o.id)) issues.push(w + ": duplicate id"); ids.add(o.id);
     if (!["job", "intern", "free"].includes(o.type)) issues.push(w + ': type must be "job", "intern" or "free"');
     ["role", "company", "city", "exp"].forEach(f => { if (typeof o[f] !== "string" || !o[f].trim() || o[f].length > 120) issues.push(`${w}: ${f} is missing or too long`); });
+    if (o.cities !== undefined && !(Array.isArray(o.cities) && o.cities.length <= 30 && o.cities.every(c => typeof c === "string" && /^[A-Za-z .()-]{2,30}$/.test(c)))) issues.push(w + ": cities must be a short list of city names");
     if (!(Number.isInteger(o.min) && o.min >= 0 && o.min <= 15) && !(feed && o.min === null)) issues.push(w + ": min must be the least years asked, 0 to 15");
     if (o.field !== undefined && !FIELD_KEYS.has(o.field)) issues.push(w + ": unknown field " + o.field);
     if (feed && (o.source !== "careers" || !o.field)) issues.push(w + ': daily openings need source "careers" and a field');

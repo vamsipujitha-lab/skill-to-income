@@ -32,14 +32,22 @@ const CITY = [["Bengaluru", /\b(bengaluru|bangalore)\b/i], ["Mumbai", /\b(mumbai
   ["Goa", /\bgoa\b/i], ["Hosur", /\bhosur\b/i], ["Vijayawada", /\bvijayawada\b/i], ["Madurai", /\bmadurai\b/i], ["Nashik", /\bnashik\b/i], ["Bhopal", /\bbhopal\b/i], ["Patna", /\bpatna\b/i]];
 // Only the word "India" or a country code field counts: "IN" in an address can be the US state Indiana.
 const INDIA = /\bindia\b/i;
-function where(locs, remote, country) {
-  const all = locs.filter(Boolean).map(String).join(" | ");
-  const cities = CITY.map(([c, r]) => [c, all.search(r)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]);
-  const india = cities.length > 0 || INDIA.test(all) || /^(in|ind)$/i.test(country || "");
-  if (!india) return null; // only openings in India, or remote openings that name India
+// Every Indian city an opening names, in the order the company wrote them.
+function cityList(locs) {
+  const all = (locs || []).filter(Boolean).map(String).join(" | ");
+  return CITY.map(([c, r]) => [c, all.search(r)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+// The place label on the card: "Pune", "Pune +2", "Remote (India)", "Pune or remote".
+function placeLabel(cities, remote) {
   if (remote && !cities.length) return "Remote (India)";
   const first = cities[0] || "India";
   return (cities.length > 1 ? `${first} +${cities.length - 1}` : first) + (remote ? " or remote" : "");
+}
+function where(locs, remote, country) {
+  const all = (locs || []).filter(Boolean).map(String).join(" | "), cities = cityList(locs);
+  const india = cities.length > 0 || INDIA.test(all) || /^(in|ind)$/i.test(country || "");
+  if (!india) return null; // only openings in India, or remote openings that name India
+  return placeLabel(cities, remote);
 }
 
 // ---------- experience, type, skills ----------
@@ -136,13 +144,13 @@ const READ = {
 function toOpening(r, src, now) {
   const title = niceTitle(r.title), link = String(r.url || "").trim();
   if (!title || !okLink(link) || NOT_A_JOB.test(String(r.title || ""))) return null;
-  const city = where(r.locs || [], r.remote, r.country); if (!city) return null;
+  const city = where(r.locs || [], r.remote, r.country); if (!city) return null; const cities = cityList(r.locs);
   const desc = String(r.desc || "");
   if (MONEY.test(title + " " + desc) || CONTACT.test(title)) return null;
   const posted = day(r.posted); if (posted && (new Date(now) - new Date(posted)) / 864e5 > MAX_AGE_DAYS) return null;
   const field = fieldOf(title), ex = experience(title, desc, r.level);
   const id = (`${src.ats.slice(0, 2)}-${slug(src.board).slice(0, 20)}-${slug(String(r.ext)).slice(0, 30)}`).replace(/-+$/, "");
-  return { id, type: kind(title, r.emp), role: title, company: src.name, city, exp: ex.exp, min: ex.min, pay: clean(r.pay, 60), skills: skills(title, desc),
+  return { id, type: kind(title, r.emp), role: title, company: src.name, city, cities, exp: ex.exp, min: ex.min, pay: clean(r.pay, 60), skills: skills(title, desc),
     field, program: progOf(title, field), link, closes: "", added: now, posted: posted || "", source: "careers" };
 }
 // The same rules as tools/check.js, so the daily list always passes the check: one odd opening is skipped, never the whole list.
@@ -152,7 +160,7 @@ function valid(o) {
   return /^[a-z0-9-]{3,60}$/.test(o.id) && ["job", "intern", "free"].includes(o.type) && txt(o.role) && txt(o.company) && txt(o.city) && txt(o.exp)
     && (o.min === null || (Number.isInteger(o.min) && o.min >= 0 && o.min <= 15)) && typeof o.pay === "string" && o.pay.length <= 60
     && Array.isArray(o.skills) && o.skills.length <= 6 && o.skills.every(x => typeof x === "string" && x.length <= 30) && FKEYS.has(o.field) && okLink(o.link)
-    && /^\d{4}-\d{2}-\d{2}$/.test(o.added) && (!o.posted || /^\d{4}-\d{2}-\d{2}$/.test(o.posted))
+    && (o.cities === undefined || (Array.isArray(o.cities) && o.cities.length <= 30 && o.cities.every(c => typeof c === "string" && /^[A-Za-z .()-]{2,30}$/.test(c)))) && /^\d{4}-\d{2}-\d{2}$/.test(o.added) && (!o.posted || /^\d{4}-\d{2}-\d{2}$/.test(o.posted))
     && !MONEY.test([o.role, o.company, o.pay, o.skills.join(" ")].join(" ")) && !CONTACT.test([o.role, o.company, o.city, o.pay].join(" "));
 }
 // Join two place labels made by where(): "Pune" + "Bengaluru +1" -> "Pune +2".
@@ -181,7 +189,8 @@ async function run(opts = {}) {
         for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; if (!valid(o)) { skipped++; continue; }
           // The same job posted again for another city is one card: "Pune +2" instead of three cards.
           const key = (o.company + "|" + o.role).toLowerCase(); if (seen.has(o.id)) continue; seen.add(o.id);
-          if (same[key]) { same[key].city = joinCities(same[key].city, o.city); merged++; continue; }
+          if (same[key]) { const a = same[key], u = [...new Set([...(a.cities || []), ...(o.cities || [])])].slice(0, 30);
+            a.city = u.length ? placeLabel(u, / or remote$|^Remote/.test(a.city) || / or remote$|^Remote/.test(o.city)) : joinCities(a.city, o.city); a.cities = u; merged++; continue; }
           same[key] = o; seen.add(key); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
         kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); items.push(...kept);
         report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n + merged, kept: kept.length, fresh: kept.filter(o => o.type === "intern" || o.min === 0).length, skipped });
@@ -202,7 +211,7 @@ function reportFile(res, stamp) {
     `| Company | System | Openings listed | In India | Shown | For freshers | Skipped for safety |\n|---|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.fresh || 0} | ${r.skipped || 0} |`).join("\n")}\n\n` +
     (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
 }
-module.exports = { run, joinCities, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
+module.exports = { run, joinCities, cityList, placeLabel, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
 if (require.main === module) {
   run().then(res => { const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ok = res.report.filter(r => r.ok).length;
     console.log(`${res.items.length} openings from ${ok} of ${res.report.length} companies`); res.report.filter(r => !r.ok).forEach(r => console.log("  not working:", r.name, r.ats, r.note));
