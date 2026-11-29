@@ -387,7 +387,7 @@ const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].nam
 // Openings: checked ones shared by people (OPENINGS) and the daily list from companies' careers pages (FEED,
 // loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
 const FEED_MAX_AGE=10;
-const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
+const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(typeof unpackFeed==="function"?unpackFeed(FEED):FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
 function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
  const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
  const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
@@ -469,7 +469,7 @@ function opSpread(list){const out=[],rest=list.slice();while(rest.length){let i=
 const opNewest=(a,b)=>String(b.posted||b.added).localeCompare(String(a.posted||a.added));
 const HIRE_PAGE=20;
 function renderHire(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const opened=new Set(),openCo=new Set();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
+ let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const opened=new Set(),openCo=new Set();let ALL=null,AK="";const getAll=()=>{const k=[typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items.length:0,feedOk()?FEED.items.length:0,dkey()].join();if(!ALL||k!==AK){ALL=openings();AK=k}return ALL};const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
  const F=typeof FIELDS!=="undefined"?FIELDS:[];
  const save=()=>{const {q,...keep}=f;jset(HIREK,keep)};
  const trust=()=>{const el=document.getElementById("htrust");if(!el)return;const n=feedOk()?FEED.items.length:0,c=feedOk()?+FEED.companies||0:0;
@@ -493,7 +493,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   co.innerHTML=`<option value="">All companies (${kc.length})</option>`+kc.map(([k,n])=>`<option value="${esc(k)}"${k===f.co?" selected":""}>${esc(k)} (${n})</option>`).join("");co.dataset.total=kt;
   const ns=document.getElementById("hnsw"),nn=all.filter(o=>opMatch(o,{...f,exp:"any"})&&!Number.isInteger(o.min)).length;ns.hidden=f.exp==="any";
   document.getElementById("hns").checked=!!f.ns;document.getElementById("hnsn").textContent=`(${nn})`};
- const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
+ const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=getAll(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
   document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
   const filt=f.field||f.city||f.exp!=="any"||f.q||f.co;document.getElementById("hclear").hidden=!filt;
   const nco=new Set(list.map(o=>o.company)).size;document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${nco>1?` from ${nco} companies`:""}${filt?" match your filters":""}`:"";
@@ -550,7 +550,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
   opened.add(o.id);const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
   appsSave(L);const y=scrollY;draw(true);scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
- draw();if(!ready)loadFeed(()=>{ready=true;draw()})}
+ draw();if(!ready)loadFeed(()=>{ready=true;ALL=null;draw()})}
 
 // ---------- 7. Share an opening: a short form that becomes a pre-filled GitHub issue (or the Google Form, if set) ----------
 const SH_SEEN=["LinkedIn post","Instagram","WhatsApp or Telegram group","Company careers page","College placement cell","Newspaper or job fair","Other"];
