@@ -18,3 +18,5 @@ questions
 apply
 data-science
 openings
+fields
+feed

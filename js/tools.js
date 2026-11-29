@@ -375,7 +375,7 @@ const SHARE_FORM="";
 const OPTYPES=[["job","Jobs","job"],["intern","Internships","internship"],["free","Freelance","freelance gig"]];
 const ST_APP=[["applied","Applied"],["heard","Heard back"],["interview","Interview"],["offer","Offer"],["noreply","No reply"]];
 const CITIES=["Remote","Bengaluru","Hyderabad","Chennai","Pune","Mumbai","Delhi NCR","Kolkata","Ahmedabad","Kochi","Coimbatore","Jaipur","Indore","Bhubaneswar","Visakhapatnam"];
-const EXPS=[["0","Fresher"],["1","Up to 1 year"],["3","Up to 3 years"]];
+const EXPS=[["any","Any experience"],["0","Freshers"],["1","Up to 1 year"],["3","Up to 3 years"],["5","Up to 5 years"]];
 // Search words for each job program, used for the "Search more sites" links.
 const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(new Date(s+"T00:00:00"));
@@ -384,12 +384,23 @@ const dayDiff=(a,b)=>Math.round((new Date((b||dkey())+"T12:00:00")-new Date(a+"T
 const fmtDay=s=>isDate(s)?new Date(s+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
 const ago=s=>{const n=dayDiff(s);return n<=0?"today":n===1?"yesterday":n+" days ago"};
 const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].name.replace(/\s*\(.*\)$/,""):"";
-// Openings that are still open and well-formed. Bad entries are skipped, never shown.
-function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],t=dkey(),seen=new Set();
- return O.filter(o=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;seen.add(o.id);
-  if(!OPTYPES.some(x=>x[0]===o.type)||!okUrl(o.link)||!o.role||!o.company||!isDate(o.added))return false;
-  return o.closes?isDate(o.closes)&&dayDiff(t,o.closes)>=0:dayDiff(o.added,t)<=45})
-  .sort((a,b)=>(a.closes||"9999").localeCompare(b.closes||"9999")||b.added.localeCompare(a.added))}
+// Openings: checked ones shared by people (OPENINGS) and the daily list from companies' careers pages (FEED,
+// loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
+const FEED_MAX_AGE=10;
+const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
+function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
+ const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
+ const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
+const fieldOfOp=o=>typeof FIELDS!=="undefined"&&FIELDS.some(f=>f[0]===o.field)?o.field:(typeof PROG_FIELD!=="undefined"&&hasOwn(PROG_FIELD,o.program)?PROG_FIELD[o.program]:(typeof fieldOf==="function"?fieldOf(o.role):"other"));
+function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],F=feedOk()?FEED.items:[],t=dkey(),seen=new Set();
+ const ok=(o,feed)=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;
+  if(!OPTYPES.some(x=>x[0]===o.type)||!okUrl(o.link)||typeof o.role!=="string"||!o.role.trim()||typeof o.company!=="string"||!o.company.trim()||!isDate(o.added))return false;
+  if(o.closes)return isDate(o.closes)&&dayDiff(t,o.closes)>=0;return feed||dayDiff(o.added,t)<=45};
+ const out=[];O.forEach(o=>{if(ok(o,false)){seen.add(o.id);out.push({...o,source:o.source==="careers"?"careers":"checked",fld:fieldOfOp(o)})}});
+ F.forEach(o=>{if(ok(o,true)){seen.add(o.id);out.push({...o,source:"careers",fld:fieldOfOp(o)})}});
+ // Volunteer-checked first, then closing soonest, then entry-level, then newest.
+ const mn=o=>Number.isInteger(o.min)?o.min:2.5;
+ return out.sort((a,b)=>(a.source==="checked"?0:1)-(b.source==="checked"?0:1)||(a.closes||"9999").localeCompare(b.closes||"9999")||mn(a)-mn(b)||String(b.posted||b.added).localeCompare(String(a.posted||a.added)))}
 // Applications: [{id, role, company, link, type, date, status, fu (follow-up date), oid (opening id)}], newest last.
 function appClean(x){if(!x||typeof x!=="object")return null;
  const o={id:String(x.id||"").replace(/[^a-z0-9]/gi,"").slice(0,24),role:clip(x.role,120).trim(),company:clip(x.company,120).trim(),link:okUrl(x.link)?String(x.link):"",
@@ -406,56 +417,80 @@ const fuMsg=a=>`Subject: Following up on my application for ${a.role}\n\nDear Hi
 function copyText(t,st){const done=m=>{if(st)st.textContent=m};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done("Copied. Paste it into your email or message."),()=>done("Copy is blocked here. Select the text and copy it."));else done("Copy is blocked here. Select the text and copy it.")}
 function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.startsWith("job-")?lastPick.job.slice(4):"";
- return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",role:hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:""),city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"0"}}
-const setHireRole=r=>{const p=jget(HIREK,{});p.role=hasOwn(ROLEQ,r)?r:"";jset(HIREK,p)};
+ const prog=hasOwn(p,"prog")?(hasOwn(ROLEQ,p.prog)?p.prog:""):hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:"");
+ const fl=typeof FIELDS!=="undefined"&&FIELDS.some(x=>x[0]===p.field)?p.field:(prog&&typeof PROG_FIELD!=="undefined"?PROG_FIELD[prog]||"":"");
+ return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",q:""}}
+// "Ready to apply?" from a job program: choose that program's field and use its words for searches.
+const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
+const fieldName=k=>{const x=typeof FIELDS!=="undefined"&&FIELDS.find(f=>f[0]===k);return x?x[1]:""};
 // Search links carry the chosen role, city and experience. Only links whose address format is stable are deep links.
 function hireLinks(f){const e=encodeURIComponent,slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
- const kw=(ROLEQ[f.role]||"engineering fresher")+(f.t==="intern"?" internship":""),rem=f.city==="Remote",loc=f.city&&!rem?f.city:"India";
- if(f.t==="free"){const w=ROLEQ[f.role]||"data entry";
+ const fw=typeof FIELDS!=="undefined"&&FIELDS.find(x=>x[0]===f.field),base=ROLEQ[f.prog]||(fw&&fw[0]!=="other"?fw[2]:"")||"fresher";
+ const kw=base+(f.t==="intern"?" internship":""),rem=f.city==="Remote",loc=f.city&&!rem?f.city:"India",fresh=f.exp==="0";
+ const lx=f.t==="intern"?"1":f.exp==="0"?"1%2C2":f.exp==="1"?"2":f.exp==="3"?"2%2C3":f.exp==="5"?"3%2C4":"",nx=f.exp==="any"?"":"&experience="+f.exp;
+ if(f.t==="free"){const w=base==="fresher"?"data entry":base;
   return [["Upwork","https://www.upwork.com/nx/search/jobs/?q="+e(w),"Search freelance projects. Start with small, fixed-price work."],["Freelancer.in","https://www.freelancer.in/","Indian site for freelance projects."],["Fiverr","https://www.fiverr.com/","Offer a small service (a gig) at a fixed price."],["Internshala: work from home","https://internshala.com/internships/","Paid part-time and work-from-home internships."],
-   ...(typeof EARN!=="undefined"?EARN.slice(0,3).map(([n,w2,p,u])=>[n+" (paid testing)",u,w2+". "+p]):[])]}
- const L=[["LinkedIn","https://www.linkedin.com/jobs/search/?keywords="+e(kw)+"&location="+e(loc)+"&f_E="+(f.t==="intern"?"1":f.exp==="0"?"1%2C2":"2%2C3")+(rem?"&f_WT=2":""),"Your role, city and experience are filled in."],
-  ["Naukri","https://www.naukri.com/"+slug(kw)+"-jobs"+(f.city&&!rem?"-in-"+slug(f.city.replace(" NCR","")):"")+"?k="+e(kw)+(f.city&&!rem?"&l="+e(f.city.replace(" NCR","")):"")+"&experience="+f.exp,"Your role, city and experience are filled in."],
-  ["Indeed","https://in.indeed.com/jobs?q="+e(kw+(f.exp==="0"?" fresher":""))+"&l="+e(rem?"remote":loc),"Your role and city are filled in."],
+   ...(typeof EARN!=="undefined"?EARN.slice(0,3).map(([n,w2,pp,u])=>[n+" (paid testing)",u,w2+". "+pp]):[])]}
+ const L=[["LinkedIn","https://www.linkedin.com/jobs/search/?keywords="+e(kw)+"&location="+e(loc)+(lx?"&f_E="+lx:"")+(rem?"&f_WT=2":""),"Your field, city and experience are filled in."],
+  ["Naukri","https://www.naukri.com/"+slug(kw)+"-jobs"+(f.city&&!rem?"-in-"+slug(f.city.replace(" NCR","")):"")+"?k="+e(kw)+(f.city&&!rem?"&l="+e(f.city.replace(" NCR","")):"")+nx,"Your field, city and experience are filled in."],
+  ["Indeed","https://in.indeed.com/jobs?q="+e(kw+(fresh?" fresher":""))+"&l="+e(rem?"remote":loc),"Your field and city are filled in."],
   ["Internshala",f.t==="intern"?"https://internshala.com/internships/":"https://internshala.com/jobs/","Type your role in their search."]];
- L.push(f.t==="intern"?["PM Internship Scheme (govt)","https://pminternship.mca.gov.in/","12-month paid internships in top companies."]:["National Career Service (govt)","https://www.ncs.gov.in/","Free government job portal."]);
- L.push(["Apprenticeship India (govt)","https://www.apprenticeshipindia.gov.in/","Paid apprenticeships for graduates and diploma holders."]);return L}
-function opMatch(o,f){if(o.type!==f.t)return false;if(f.role&&o.program&&o.program!==f.role)return false;if(f.role&&!o.program)return false;
+ L.push(f.t==="intern"?["PM Internship Scheme (govt)","https://pminternship.mca.gov.in/","12-month paid internships in top companies."]:["National Career Service (govt)","https://www.ncs.gov.in/","Free government job portal for every kind of job."]);
+ L.push(["Apprenticeship India (govt)","https://www.apprenticeshipindia.gov.in/","Paid apprenticeships for graduates, diploma and ITI holders."]);return L}
+function opMatch(o,f){if(o.type!==f.t)return false;if(f.field&&o.fld!==f.field)return false;
  if(f.city&&!(f.city==="Remote"?/remote|work from home/i.test(o.city):String(o.city).toLowerCase().includes(f.city.toLowerCase().replace(" ncr",""))))return false;
- const m=+o.min||0;return m<=+f.exp}
+ if(f.exp!=="any"){if(!Number.isInteger(o.min)||o.min>+f.exp)return false}
+ if(f.q){const q=f.q.toLowerCase(),h=[o.role,o.company,o.city,(o.skills||[]).join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
+ return true}
 function opCard(o,L){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null;
  const due=left===null?"":left===0?"Closes today":left<=14?`Closes in ${left} day${left>1?"s":""}`:"Closes "+fmtDay(o.closes);
  const rep=`${REPO}/issues/new?title=${encodeURIComponent("Problem with opening: "+clip(o.role,80)+" at "+clip(o.company,60))}&body=${encodeURIComponent(`Opening id: ${o.id}\nLink: ${o.link}\n\nWhat is wrong? (closed, asks for money, fake, wrong details ...)\n\n`)}`;
  const sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6);
  return `<article class="opc"><div class="ophead"><h3>${esc(clip(o.role,120))}</h3>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}</div>
- <p class="opco">${esc(clip(o.company,120))}</p><p class="opfacts"><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}</p>
+ <p class="opco">${esc(clip(o.company,120))}</p><p class="opfacts"><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${o.exp==="Not stated"?"Experience not stated":esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}</p>
  ${sk.length?`<p class="opsk">${sk.map(s=>`<span>${esc(clip(s,30))}</span>`).join("")}</p>`:""}
- <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?"From the company's careers page":"✓ Checked by a volunteer · the link goes to the company"}</p>
+ <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?`From ${esc(clip(o.company,60))}'s official careers page`:"✓ Checked by a volunteer · the link goes to the company"}</p>
  <div class="opbtns"><a class="opapply" href="${U(o.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Apply on company site <span aria-hidden="true">↗</span></a>
  <button type="button" class="${ap?"optrack on":"optrack ghost"}" data-oid="${esc(o.id)}" aria-pressed="${ap}">${ap?"✓ Tracking":"I applied"}</button></div>
  ${ap?`<p class="opnote">Added to <a href="#me">My applications</a>. You'll get a reminder to follow up after 7 days.</p>`:""}
- <p class="opfoot"><span>Shared ${esc(ago(o.added))}${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` by ${esc(o.by)}`:""}</span><a href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></p></article>`}
+ <p class="opfoot"><span>${o.source==="careers"?(isDate(o.posted)?`Posted ${esc(ago(o.posted))}`:`Listed ${esc(ago(o.added))}`):`Shared ${esc(ago(o.added))}${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` by ${esc(o.by)}`:""}`}</span><a href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></p></article>`}
+const HIRE_PAGE=24;
 function renderHire(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- let f=hirePrefs();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
- const draw=()=>{const L=appsLoad(),all=openings(),list=all.filter(o=>opMatch(o,f)),tn=OPTYPES.find(x=>x[0]===f.t);
-  document.querySelectorAll("#hiretabs [data-t]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===f.t)));
-  document.getElementById("hcount").textContent=list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${f.role||f.city?" for your filters":""}`:"";
-  document.getElementById("oplist").innerHTML=list.length?list.map(o=>opCard(o,L)).join(""):`<div class="opempty"><b>No checked ${esc(tn[1].toLowerCase())} ${all.some(o=>o.type===f.t)?"match these filters":"here yet"}.</b>
-   <p>${all.some(o=>o.type===f.t)?"Try fewer filters, or":"Volunteers add openings here after checking each one. Until then,"} use the search buttons below: they open the big job sites with your choices filled in.</p>
+ let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
+ const F=typeof FIELDS!=="undefined"?FIELDS:[];
+ const save=()=>{const {q,...keep}=f;jset(HIREK,keep)};
+ const trust=()=>{const el=document.getElementById("htrust");if(!el)return;const n=feedOk()?FEED.items.length:0,c=feedOk()?+FEED.companies||0:0;
+  el.innerHTML=n?`<span aria-hidden="true">✓</span> Updated every morning from the official careers pages of <b>${c} companies</b>. Last update: ${esc(fmtDay(String(FEED.updated).slice(0,10)))}.`:ready?`<span aria-hidden="true">✓</span> Openings from company careers pages are added every morning. Openings shared by people show after a volunteer checks them.`:"Loading today's openings …"};
+ const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),list=all.filter(o=>opMatch(o,f)),tn=OPTYPES.find(x=>x[0]===f.t);
+  document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
+  const filt=f.field||f.city||f.exp!=="any"||f.q;
+  document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${filt?" match your filters":""}`:"";
+  const pc=document.getElementById("hprog");pc.hidden=!f.prog;if(f.prog)pc.querySelector("b").textContent=progName(f.prog);
+  document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?list.slice(0,shown).map(o=>opCard(o,L)).join("")+(list.length>shown?`<button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,list.length-shown)} more (${list.length-shown} left)</button>`:""):
+   `<div class="opempty"><b>${all.some(o=>o.type===f.t)?`No ${esc(tn[1].toLowerCase())} match these filters.`:`No ${esc(tn[1].toLowerCase())} listed right now.`}</b>
+   <p>${all.some(o=>o.type===f.t)?"Try “Any field” or “Any experience”, or":"New openings are added every morning. Meanwhile,"} use the search buttons below: they open the big job sites with your choices filled in.</p>
    <p><a class="ilink" href="#share-opening">Saw an opening? Share it →</a></p></div>`;
   document.getElementById("oplinks").innerHTML=hireLinks(f).map(siteCard).join("");
   document.getElementById("hl-title").textContent=f.t==="free"?"Find freelance work":"Search more sites";
   const ap=document.getElementById("hs-app");if(ap)ap.textContent=`${appsWeek(L)} of ${APPLY_GOAL}`;
-  const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}};
- const save=()=>jset(HIREK,f);
- v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Checked openings for students and freshers, the big job sites with your search filled in, and every application tracked in one place.</p></div>
+  const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}
+  trust();markDead(document.getElementById("oplinks"))};
+ v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p>
+  <p class="htrust" id="htrust" aria-live="polite"></p></div>
  <div class="hstrip" aria-label="Your job hunt this week"><a href="#resume"><b>${resOk?"Done":"Not yet"}</b><span>Resume</span></a><a href="#interview"><b>${Math.min(weekSum("i"),99)} of ${IV_GOAL}</b><span>Mock interviews this week</span></a><a href="#me"><b id="hs-app">0 of ${APPLY_GOAL}</b><span>Applied this week</span></a></div></div></section>
+ <details class="hhow"><summary>Where do these openings come from?</summary><ul>
+  <li><b>Company careers pages.</b> Every morning we read the job lists that companies publish on their own careers pages, and keep the ones in India or remote from India. “Apply on company site” opens the company's own page.</li>
+  <li><b>Shared by people, checked by volunteers.</b> Anyone can share an opening; a volunteer opens the link and checks it before it shows here.</li>
+  <li><b>Never pay to apply.</b> We skip any opening that asks for a fee or deposit. Real employers never charge you. If you see one, tap “Report a problem”.</li>
+  <li><b>Not copied from LinkedIn, Naukri or social media.</b> Use the search buttons below for those sites.</li></ul></details>
  <div class="hiregrid"><aside class="hfilters" aria-label="Filters"><h3 class="hfh">Filters</h3>
-  <label class="rf"><span>Job program</span><select id="hrole"><option value="">Any program</option>${(typeof PORDER!=="undefined"?PORDER:[]).filter(p=>hasOwn(ROLEQ,p)).map(p=>`<option value="${esc(p)}"${p===f.role?" selected":""}>${esc(progName(p))}</option>`).join("")}</select></label>
+  <label class="rf"><span>Search</span><input id="hq" type="search" maxlength="60" autocomplete="off" placeholder="Role or company"></label>
+  <label class="rf"><span>Field</span><select id="hfield"><option value="">Any field</option>${F.map(([k,l])=>`<option value="${esc(k)}"${k===f.field?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
   <label class="rf"><span>City</span><select id="hcity"><option value="">Anywhere in India</option>${CITIES.map(c=>`<option${c===f.city?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
   <label class="rf"><span>Experience</span><select id="hexp">${EXPS.map(([k,l])=>`<option value="${k}"${k===f.exp?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+  <p class="hprog" id="hprog" hidden>Searches use: <b></b> <button type="button" class="linkbtn" id="hprogx" aria-label="Stop using this job program for searches">✕</button></p>
   <p class="hint">Saved in this browser for next time.</p></aside>
- <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l}</button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span></div>
+ <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span></div>
   <div class="oplist" id="oplist"></div>
   <section class="block hlinks"><h3 class="sec" id="hl-title">Search more sites</h3><p class="sub">Every link opens the official site in a new tab after a short safety note. Apply only on the company's own page.</p><div class="grid" id="oplinks"></div></section></div>
  <aside class="hrail"><section class="hcard"><h3>Get ready first</h3><a class="hrow" href="#resume"><span><b>Resume builder</b><small>${resOk?"Saved in this browser":"An ATS-friendly PDF or Word file"}</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#interview"><span><b>Mock interview</b><small>Relaxed timer for students</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#apply"><span><b>Where to apply</b><small>Official job and internship sites</small></span><span aria-hidden="true">→</span></a></section>
@@ -463,11 +498,15 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   <section class="hcard hsafe"><h3>Real jobs never ask you to pay</h3><p>No training fee, joining fee, laptop fee or deposit. If an opening asks for money, do not pay: report it.</p><a class="see" href="#apply">How to spot job scams</a></section>
   <a class="hcard hlink hshare" href="#share-opening"><h3>Saw an opening?</h3><span>Share it in 2 minutes. A volunteer checks it before it shows here.</span></a></aside></div>`;
  v.querySelectorAll("#hiretabs [data-t]").forEach(b=>b.onclick=()=>{f.t=b.dataset.t;save();draw()});
- [["hrole","role"],["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
- v.querySelector("#oplist").addEventListener("click",e=>{const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
+ document.getElementById("hfield").onchange=e=>{f.field=e.target.value;if(f.prog&&typeof PROG_FIELD!=="undefined"&&PROG_FIELD[f.prog]!==f.field)f.prog="";save();draw()};
+ [["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
+ document.getElementById("hq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{f.q=e.target.value.trim().slice(0,60);draw()},200)});
+ document.getElementById("hprogx").onclick=()=>{f.prog="";save();draw();document.getElementById("hfield").focus()};
+ v.querySelector("#oplist").addEventListener("click",e=>{const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".opapply");if(a)a.focus()}return}
+  const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
   const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
-  appsSave(L);const y=scrollY;draw();scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
- draw();markDead(v)}
+  appsSave(L);const y=scrollY;draw(true);scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
+ draw();if(!ready)loadFeed(()=>{ready=true;draw()})}
 
 // ---------- 7. Share an opening: a short form that becomes a pre-filled GitHub issue (or the Google Form, if set) ----------
 const SH_SEEN=["LinkedIn post","Instagram","WhatsApp or Telegram group","Company careers page","College placement cell","Newspaper or job fair","Other"];
@@ -535,11 +574,11 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-29-hire",title:"New: Get hired",items:[
- ["🎯","Get hired","Checked jobs, internships and freelance gigs, plus LinkedIn, Naukri and Indeed searches with your role and city filled in.","#get-hired"],
- ["📨","Track every application","Tap “I applied” and we remind you to follow up after 7 days, with a ready message. Find it under Me.","#me"],
- ["🎤","Practice, all in one page","Start a mock interview, see interview questions by course, and the 300-problem DSA plan.","#practice"],
- ["📣","Share an opening","Saw a job post on LinkedIn or Instagram? Share it, a volunteer checks it, and everyone sees it.","#share-opening"]]};
+const NEWS={v:"2026-11-29-jobs",title:"New: jobs for everyone, every morning",items:[
+ ["🎯","Fresh openings every morning","Jobs and internships from the official careers pages of companies in India, for every field: sales, support, finance, HR, design, healthcare, engineering and more.","#get-hired"],
+ ["🔎","Filters for every stage","Pick your field, city and experience (freshers to 5 years), or search by role or company.","#get-hired"],
+ ["📨","Track every application","Tap “I applied” and get a reminder to follow up after 7 days, with a ready message. Find it under Me.","#me"],
+ ["📣","Share an opening","Saw a job post? Share it; a volunteer checks it, and everyone sees it.","#share-opening"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;

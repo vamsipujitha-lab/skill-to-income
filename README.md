@@ -450,6 +450,25 @@ A new bar under the course picker opens five free tools. None of them need a log
   interview questions by course, and this week's numbers. The full practice hub follows.
 - **"Ready to apply?"**: at the end of every job program, and on a course once half of its topics are ticked. It opens Get hired with that program chosen.
 
+## Fresh openings every morning, for every field (version 28, 29 Nov 2026)
+
+- **Daily openings:** `.github/workflows/jobs.yml` runs every day at 06:00 India time. It runs `tools/feeds.js`, which reads the job lists
+  that companies publish on their official careers pages (Greenhouse, Lever, Ashby, SmartRecruiters and Workable job boards).
+  - It keeps openings in India or remote from India, and drops any that mention a fee or deposit, have no https link, or are older than 120 days.
+  - It sorts each into a **field** (`js/data/fields.js`: Software and IT, Data and AI, Core engineering, Sales, Customer support, Finance,
+    HR and admin, Operations, Marketing, Design and content, Research and consulting, Healthcare, Legal, Teaching, Product, Other).
+  - It reads the experience asked ("Internship", "Fresher", "2–4 years", "5+ years", or "Not stated"), the city, pay in rupees when given, and up to 5 skills.
+  - It writes `js/data/feed.js` and a report of every company in `status/feed-report.md`. If `tools/check.js` fails, yesterday's list is kept.
+  - Companies are listed in `tools/feed-sources.js`: only real employers hiring for themselves, never agencies or aggregators.
+    At most 40 openings per company and 600 in all, entry-level first.
+- **Get hired page:**
+  - The daily list loads only when the page opens, so the rest of the site stays light. A list older than 10 days is not shown.
+  - Filters: search, field, city and experience (any, freshers, up to 1, 3 or 5 years). The Jobs, Internships and Freelance tabs show counts.
+  - 24 openings at a time, with "Show more". "Where do these openings come from?" explains the sources, and the top shows when the list was last updated.
+  - Each card says "From <company>'s official careers page" and when it was posted. Openings checked by volunteers come first.
+  - "Ready to apply?" from a job program picks that program's field and uses its words for the LinkedIn, Naukri and Indeed searches.
+- No LinkedIn, Naukri, Instagram or WhatsApp content is copied. Those stay as search buttons and as shares checked by volunteers.
+
 ## Sharing preview and search engines (28 Nov 2026)
 
 - `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.

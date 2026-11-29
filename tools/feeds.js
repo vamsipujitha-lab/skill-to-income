@@ -1,0 +1,174 @@
+// Daily openings for the Get hired page, straight from companies' official careers pages.
+// Reads the public job lists that hiring systems publish for each company (tools/feed-sources.js),
+// keeps openings in India (or remote from India), sorts each into a field of work, works out the experience asked,
+// and writes js/data/feed.js plus a report in status/feed-report.md. Runs every morning (.github/workflows/jobs.yml).
+//   node tools/feeds.js            fetch and write
+//   node tools/feeds.js --dry      fetch and print a summary, write nothing
+// Nothing here logs in, scrapes pages or collects personal data: only the job lists the companies publish for job boards.
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.resolve(__dirname, "..");
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(root, "js/data/fields.js"), "utf8").replace(/^const /gm, "var ").replace(/^function /gm, "var fieldOf=function "), ctx);
+const { FIELDS, fieldOf } = ctx;
+const SOURCES = require("./feed-sources.js");
+const PER_COMPANY = 40, TOTAL = 600, MAX_AGE_DAYS = 120, TIMEOUT = 25000;
+
+// ---------- small helpers ----------
+const today = () => new Date().toISOString().slice(0, 10);
+const day = v => { const d = typeof v === "number" ? new Date(v) : new Date(String(v || "")); return isNaN(d) ? "" : d.toISOString().slice(0, 10); };
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'", rsquo: "'", lsquo: "'", ndash: "–", mdash: "—", hellip: "…", rdquo: '"', ldquo: '"' };
+const decode = s => String(s || "").replace(/&(#x[0-9a-f]+|#\d+|[a-z0-9]+);/gi, (m, e) => e[0] === "#" ? (() => { const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 0 && n < 0x10ffff ? String.fromCodePoint(n) : ""; })() : (ENT[e.toLowerCase()] ?? m));
+// HTML to plain text (Greenhouse sends HTML that is itself HTML-escaped).
+const text = s => decode(decode(String(s || "")).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+const clean = (s, n) => text(s).replace(/[<>]/g, "").slice(0, n).trim();
+const slug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const okLink = u => /^https:\/\/[^\s"'<>]{3,300}$/i.test(u || "");
+
+// ---------- India, city and remote ----------
+const CITY = [["Bengaluru", /\b(bengaluru|bangalore)\b/i], ["Mumbai", /\b(mumbai|bombay|navi mumbai|thane)\b/i], ["Delhi NCR", /\b(new delhi|delhi|ncr)\b/i], ["Gurugram", /\b(gurugram|gurgaon)\b/i], ["Noida", /\bnoida\b/i],
+  ["Hyderabad", /\b(hyderabad|secunderabad)\b/i], ["Chennai", /\bchennai\b/i], ["Pune", /\bpune\b/i], ["Kolkata", /\b(kolkata|calcutta)\b/i], ["Ahmedabad", /\bahmedabad\b/i], ["Kochi", /\b(kochi|cochin)\b/i],
+  ["Coimbatore", /\bcoimbatore\b/i], ["Jaipur", /\bjaipur\b/i], ["Indore", /\bindore\b/i], ["Chandigarh", /\b(chandigarh|mohali)\b/i], ["Bhubaneswar", /\bbhubaneswar\b/i], ["Visakhapatnam", /\b(visakhapatnam|vizag)\b/i],
+  ["Thiruvananthapuram", /\b(thiruvananthapuram|trivandrum)\b/i], ["Mysuru", /\b(mysuru|mysore)\b/i], ["Nagpur", /\bnagpur\b/i], ["Lucknow", /\blucknow\b/i], ["Vadodara", /\b(vadodara|baroda)\b/i], ["Surat", /\bsurat\b/i],
+  ["Goa", /\bgoa\b/i], ["Hosur", /\bhosur\b/i], ["Vijayawada", /\bvijayawada\b/i], ["Madurai", /\bmadurai\b/i], ["Nashik", /\bnashik\b/i], ["Bhopal", /\bbhopal\b/i], ["Patna", /\bpatna\b/i]];
+// Only the word "India" or a country code field counts: "IN" in an address can be the US state Indiana.
+const INDIA = /\bindia\b/i;
+function where(locs, remote, country) {
+  const all = locs.filter(Boolean).map(String).join(" | ");
+  const cities = CITY.map(([c, r]) => [c, all.search(r)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const india = cities.length > 0 || INDIA.test(all) || /^(in|ind)$/i.test(country || "");
+  if (!india) return null; // only openings in India, or remote openings that name India
+  if (remote && !cities.length) return "Remote (India)";
+  const first = cities[0] || "India";
+  return (cities.length > 1 ? `${first} +${cities.length - 1}` : first) + (remote ? " or remote" : "");
+}
+
+// ---------- experience, type, skills ----------
+const SENIOR = /\b(senior|sr\.?|lead|principal|staff|manager|head|director|architect|vp|vice president|chief|avp)\b/i;
+const ENTRY = /\b(intern|internship|trainee|apprentice|apprenticeship|fresher|freshers|graduate|new grad|campus|entry[- ]level|early career)\b/i;
+const JUNIOR = /\b(junior|jr\.?)\b/i;
+// "2+ years", "2-4 years", "minimum 3 years", "3 to 5 yrs of experience": the first number near "experience".
+const YEARS = /(?:(?:minimum|min\.?|at least|atleast)\s*)?(\d{1,2})\s*(?:\+|plus|(?:-|–|to)\s*(\d{1,2}))?\s*\+?\s*(?:years?|yrs?)\b(?:[^.]{0,40}?\bexperience)?/i;
+function experience(title, desc, level) {
+  const t = String(title || ""), lv = String(level || "").toLowerCase();
+  if (/intern/i.test(t) || lv === "internship") return { min: 0, exp: "Internship" };
+  if (ENTRY.test(t) || lv === "entry level") return { min: 0, exp: "Fresher" };
+  // Use a "N years" only when the word "experience" is close to it (not "founded 20 years ago").
+  const d = String(desc || ""); let y = null;
+  for (const mm of d.matchAll(new RegExp(YEARS.source, "gi"))) { const win = d.slice(Math.max(0, mm.index - 60), mm.index + mm[0].length + 60);
+    if (/experience|\bexp\b/i.test(win)) { y = mm; break; } }
+  if (y) { const a = +y[1], b = y[2] ? +y[2] : null;
+    if (a <= 15 && (!b || (b >= a && b <= 25))) return { min: a, exp: a === 0 && b ? `0–${b} years` : b ? `${a}–${b} years` : `${a}+ years` }; }
+  if (JUNIOR.test(t)) return { min: 0, exp: "0–2 years" };
+  if (lv.includes("mid-senior") || lv.includes("director") || lv.includes("executive") || SENIOR.test(t)) return { min: 5, exp: "5+ years" };
+  if (lv === "associate") return { min: 1, exp: "1+ years" };
+  return { min: null, exp: "Not stated" };
+}
+function kind(title, emp) {
+  const s = `${title} ${emp || ""}`;
+  if (/\bintern(ship)?\b/i.test(s)) return "intern";
+  if (/\b(contract|contractor|freelanc\w*|temporary|temp|part[- ]?time|gig|consultant \(contract\))\b/i.test(String(emp || "")) || /\b(freelance|part[- ]?time|contract)\b/i.test(title)) return "free";
+  return "job";
+}
+const SKILLS = ["Python", "Java", "JavaScript", "TypeScript", "React", "Node.js", "Angular", "SQL", "Excel", "Power BI", "Tableau", "AWS", "Azure", "GCP", "Docker", "Kubernetes", "Linux", "Git", "C++", "C#", ".NET", "Go", "Kotlin", "Swift", "Flutter",
+  "Android", "iOS", "Selenium", "Playwright", "Machine Learning", "Spark", "Salesforce", "SAP", "Tally", "GST", "AutoCAD", "SolidWorks", "CATIA", "MATLAB", "PLC", "Embedded C", "Verilog", "Figma", "Photoshop", "SEO", "Google Ads", "CRM",
+  "Communication", "Hindi", "English", "Kannada", "Tamil", "Telugu", "Marathi", "Bengali"];
+const SKRE = SKILLS.map(s => [s, new RegExp("(^|[^a-z0-9+#.])" + s.replace(/[.+#]/g, m => "\\" + m) + "(?![a-z0-9+#])", "i")]);
+function skills(title, desc) { const out = []; for (const src of [title, desc]) for (const [s, r] of SKRE) { if (out.length >= 5) break; if (!out.includes(s) && r.test(src || "")) out.push(s); } return out; }
+// Never list an opening that asks the candidate for money.
+const MONEY = /\b(registration|training|joining|security|processing|application|laptop|kit|interview)\s*(fee|fees|deposit|charges?)\b|\bpay\s+(rs\.?|₹|inr)\s*\d|\brefundable deposit\b/i;
+const PROG = [["data", /\bdata analyst|\bmis\b|business intelligence|bi (developer|analyst)/i], ["ds", /data scien/i], ["aiml", /\b(machine learning|ml|ai|genai|llm)\b.*\b(engineer|developer|scientist)/i], ["devops", /devops|sre|site reliability|cloud (engineer|ops)|platform engineer/i],
+  ["cyber", /security|cyber|soc analyst|penetration/i], ["sdet", /\b(qa|sdet|test(ing)?|quality assurance)\b/i], ["mobile", /\b(android|ios|mobile|flutter|react native)\b/i], ["fullstack", /full[ -]?stack|front[ -]?end|web developer/i],
+  ["sde", /\b(software|backend|back-end|sde|developer|programmer)\b/i], ["ece", /embedded|firmware|vlsi|asic|fpga|electronics|hardware|pcb/i], ["eee", /electrical|power (systems|electronics)|plc|scada|ev\b/i], ["mech", /mechanical|cad|cae|design engineer|automotive|manufacturing/i],
+  ["civil", /\bcivil|structural|site engineer|construction|bim/i]];
+const progOf = (title, field) => { if (!["it", "data", "core"].includes(field)) return ""; const h = PROG.find(([, r]) => r.test(title)); return h ? h[0] : ""; };
+const inr = s => /₹|\binr\b|\blpa\b|\blakh/i.test(String(s || ""));
+
+// ---------- one reader per hiring system: each returns plain rows ----------
+async function get(url) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), TIMEOUT);
+  try { const r = await fetch(url, { signal: ac.signal, headers: { Accept: "application/json", "User-Agent": "skill-to-income-jobs (+https://vamsipujitha-lab.github.io/skill-to-income/)" } });
+    if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+const READ = {
+  async greenhouse(b) { const j = await get(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(b)}/jobs?content=true`);
+    return (j.jobs || []).map(x => ({ ext: x.id, title: x.title, url: x.absolute_url, locs: [x.location && x.location.name, ...(x.offices || []).map(o => o.location || o.name)],
+      remote: /remote/i.test((x.location && x.location.name) || ""), posted: x.first_published || x.updated_at, desc: text(x.content).slice(0, 6000), emp: (x.metadata || []).map(m => m && m.value).filter(v => typeof v === "string").join(" ") })); },
+  async lever(b) { const j = await get(`https://api.lever.co/v0/postings/${encodeURIComponent(b)}?mode=json`);
+    return (Array.isArray(j) ? j : []).map(x => { const c = x.categories || {}, s = x.salaryRange;
+      return { ext: x.id, title: x.text, url: x.hostedUrl, locs: [c.location, ...(c.allLocations || [])], country: x.country, remote: x.workplaceType === "remote", posted: x.createdAt, emp: c.commitment,
+        desc: [x.descriptionPlain, x.additionalPlain, ...(x.lists || []).map(l => `${l.text}: ${text(l.content)}`)].join(" ").slice(0, 6000),
+        pay: s && s.currency === "INR" && s.min ? `₹${Math.round(s.min / 1e5 * 10) / 10}–${Math.round((s.max || s.min) / 1e5 * 10) / 10} LPA` : "" }; }); },
+  async ashby(b) { const j = await get(`https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(b)}?includeCompensation=true`);
+    return (j.jobs || []).filter(x => x.isListed !== false).map(x => { const a = x.address && x.address.postalAddress || {}, comp = x.compensation && x.compensation.compensationTierSummary;
+      return { ext: x.id, title: x.title, url: x.jobUrl, locs: [x.location, a.addressLocality, a.addressCountry, ...(x.secondaryLocations || []).map(l => [l.location, l.address && l.address.postalAddress && l.address.postalAddress.addressCountry].join(" "))],
+        remote: !!x.isRemote, posted: x.publishedAt, emp: x.employmentType, desc: String(x.descriptionPlain || "").slice(0, 6000), pay: inr(comp) ? comp : "" }; }); },
+  async smartrecruiters(b) { const out = [];
+    for (let off = 0; off < 400; off += 100) { const j = await get(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(b)}/postings?country=in&limit=100&offset=${off}`);
+      const c = j.content || []; c.forEach(x => { const l = x.location || {};
+        out.push({ ext: x.id, title: x.name, url: `https://jobs.smartrecruiters.com/${encodeURIComponent(b)}/${encodeURIComponent(x.id)}`, locs: [l.fullLocation, l.city, l.region], country: l.country, remote: !!l.remote,
+          posted: x.releasedDate, emp: x.typeOfEmployment && x.typeOfEmployment.label, level: x.experienceLevel && x.experienceLevel.label, desc: "" }); });
+      if (c.length < 100) break; }
+    return out; },
+  async workable(b) { const j = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(b)}`);
+    return (j.jobs || []).map(x => ({ ext: x.shortcode || x.code || x.id, title: x.title, url: x.url || x.shortlink || x.application_url, locs: [x.city, x.state, x.country, ...(x.locations || []).map(l => [l.city, l.region, l.country].join(" "))],
+      country: x.countryCode || (x.locations && x.locations[0] && x.locations[0].countryCode), remote: !!x.telecommuting, posted: x.published_on || x.created_at, emp: x.employment_type, desc: "" })); }
+};
+
+// ---------- one plain row -> one opening (or null) ----------
+function toOpening(r, src, now) {
+  const title = clean(r.title, 120), link = String(r.url || "").trim();
+  if (!title || !okLink(link)) return null;
+  const city = where(r.locs || [], r.remote, r.country); if (!city) return null;
+  const desc = String(r.desc || "");
+  if (MONEY.test(title + " " + desc)) return null;
+  const posted = day(r.posted); if (posted && (new Date(now) - new Date(posted)) / 864e5 > MAX_AGE_DAYS) return null;
+  const field = fieldOf(title), ex = experience(title, desc, r.level);
+  const id = (`${src.ats.slice(0, 2)}-${slug(src.board).slice(0, 20)}-${slug(String(r.ext)).slice(0, 30)}`).replace(/-+$/, "");
+  return { id, type: kind(title, r.emp), role: title, company: src.name, city, exp: ex.exp, min: ex.min, pay: clean(r.pay, 60), skills: skills(title, desc),
+    field, program: progOf(title, field), link, closes: "", added: now, posted: posted || "", source: "careers" };
+}
+// Keep the most useful openings per company: entry-level first, then the newest.
+const rank = o => (o.min === null ? 2.5 : Math.min(o.min, 10)) * 1000 - (o.posted ? Date.parse(o.posted) / 864e5 : 0) / 1000;
+
+async function run(opts = {}) {
+  const now = opts.now || today(), sources = opts.sources || SOURCES, read = opts.read || READ;
+  const prev = {}; try { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(root, "js/data/feed.js"), "utf8").replace(/^const /m, "var "), c);
+    (c.FEED && c.FEED.items || []).forEach(o => { if (o && o.id && /^\d{4}-\d{2}-\d{2}$/.test(o.added)) prev[o.id] = o.added; }); } catch (e) {}
+  const report = [], items = [], seen = new Set();
+  const bad = sources.filter(s => !s || !s.name || !READ[s.ats] || !/^[A-Za-z0-9._-]{1,80}$/.test(s.board || ""));
+  bad.forEach(s => report.push({ name: (s && s.name) || "?", ats: s && s.ats, ok: false, note: "bad entry in tools/feed-sources.js" }));
+  const good = sources.filter(s => !bad.includes(s));
+  for (let i = 0; i < good.length; i += 4) {
+    await Promise.all(good.slice(i, i + 4).map(async src => {
+      try { const rows = await read[src.ats](src.board); let kept = [];
+        for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; const key = (o.company + "|" + o.role + "|" + o.city).toLowerCase(); if (seen.has(key) || seen.has(o.id)) continue; seen.add(key); seen.add(o.id); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
+        kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); items.push(...kept);
+        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n, kept: kept.length });
+      } catch (e) { report.push({ name: src.name, ats: src.ats, ok: false, note: String(e && e.message || e).slice(0, 80) }); }
+    }));
+  }
+  items.sort((a, b) => rank(a) - rank(b)); const out = items.slice(0, TOTAL).sort((a, b) => a.company.localeCompare(b.company) || a.role.localeCompare(b.role) || a.id.localeCompare(b.id));
+  report.sort((a, b) => a.name.localeCompare(b.name));
+  return { items: out, report, now };
+}
+function feedFile(res, stamp) {
+  const companies = new Set(res.items.map(o => o.company)).size;
+  return `// Openings from companies' official careers pages, made by tools/feeds.js every morning. Do not edit by hand:\n// add or fix companies in tools/feed-sources.js instead. Checked openings shared by people are in openings.js.\nconst FEED={updated:${JSON.stringify(stamp)},companies:${companies},items:[\n${res.items.map(o => JSON.stringify(o)).join(",\n")}\n]};\n`;
+}
+function reportFile(res, stamp) {
+  const ok = res.report.filter(r => r.ok), no = res.report.filter(r => !r.ok);
+  return `# Daily openings report\n\nUpdated ${stamp}. ${res.items.length} openings from ${new Set(res.items.map(o => o.company)).size} companies.\n\n` +
+    `| Company | System | Openings listed | In India | Shown |\n|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} |`).join("\n")}\n\n` +
+    (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
+}
+module.exports = { run, toOpening, experience, where, kind, skills, feedFile, reportFile, READ, text };
+if (require.main === module) {
+  run().then(res => { const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ok = res.report.filter(r => r.ok).length;
+    console.log(`${res.items.length} openings from ${ok} of ${res.report.length} companies`); res.report.filter(r => !r.ok).forEach(r => console.log("  not working:", r.name, r.ats, r.note));
+    if (process.argv.includes("--dry")) return;
+    // Safety: if almost every company failed (for example the network was down), keep yesterday's list.
+    if (ok < Math.max(1, Math.floor(res.report.length / 4)) && res.items.length === 0) { console.log("Too many failures: kept the previous list."); fs.writeFileSync(path.join(root, "status/feed-report.md"), reportFile(res, stamp)); return; }
+    fs.writeFileSync(path.join(root, "js/data/feed.js"), feedFile(res, stamp));
+    fs.mkdirSync(path.join(root, "status"), { recursive: true }); fs.writeFileSync(path.join(root, "status/feed-report.md"), reportFile(res, stamp));
+  }).catch(e => { console.error("Daily openings failed: " + e.message); process.exit(1); });
+}
