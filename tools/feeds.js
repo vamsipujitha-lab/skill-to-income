@@ -48,21 +48,39 @@ const ENTRY = /\b(intern|internship|trainee|apprentice|apprenticeship|fresher|fr
 const JUNIOR = /\b(junior|jr\.?)\b/i;
 // "2+ years", "2-4 years", "minimum 3 years", "3 to 5 yrs of experience": the first number near "experience".
 const YEARS = /(?:(?:minimum|min\.?|at least|atleast)\s*)?(\d{1,2})\s*(?:\+|plus|(?:-|–|to)\s*(\d{1,2}))?\s*\+?\s*(?:years?|yrs?)\b(?:[^.]{0,40}?\bexperience)?/i;
+// Experience shown on the card. Only the company's own words count as years; a title alone never makes a manager a "fresher".
+const MID = /\b(assistant manager|asst\.? manager|deputy manager|team lead(er)?|shift lead(er)?|supervisor|specialist ii|analyst ii|engineer ii|ii|iii)\b/i;
 function experience(title, desc, level) {
-  const t = String(title || ""), lv = String(level || "").toLowerCase();
-  if (/intern/i.test(t) || lv === "internship") return { min: 0, exp: "Internship" };
-  if (ENTRY.test(t) || lv === "entry level") return { min: 0, exp: "Fresher" };
-  // Use a "N years" only when the word "experience" is close to it (not "founded 20 years ago").
+  const t = String(title || "").replace(/[_/]+/g, " "), lv = String(level || "").toLowerCase(), senior = SENIOR.test(t) || MID.test(t);
+  if (/\bintern(ship)?s?\b/i.test(t) || lv === "internship") return { min: 0, exp: "Internship" };
+  if (ENTRY.test(t) && !senior) return { min: 0, exp: "Fresher" };
+  // Use "N years" only when the word "experience" is close to it (not "founded 20 years ago").
   const d = String(desc || ""); let y = null;
   for (const mm of d.matchAll(new RegExp(YEARS.source, "gi"))) { const win = d.slice(Math.max(0, mm.index - 60), mm.index + mm[0].length + 60);
     if (/experience|\bexp\b/i.test(win)) { y = mm; break; } }
   if (y) { const a = +y[1], b = y[2] ? +y[2] : null;
-    if (a <= 15 && (!b || (b >= a && b <= 25))) return { min: a, exp: a === 0 && b ? `0–${b} years` : b ? `${a}–${b} years` : `${a}+ years` }; }
-  if (JUNIOR.test(t)) return { min: 0, exp: "0–2 years" };
-  if (lv.includes("mid-senior") || lv.includes("director") || lv.includes("executive") || SENIOR.test(t)) return { min: 5, exp: "5+ years" };
-  if (lv === "associate") return { min: 1, exp: "1+ years" };
+    if (a <= 15 && (!b || (b >= a && b <= 25)) && !(senior && a === 0 && !b)) return { min: a, exp: a === 0 && b ? `0–${b} years` : b ? `${a}–${b} years` : `${a}+ years` }; }
+  if (MID.test(t)) return { min: null, exp: "Not stated" };
+  if (SENIOR.test(t)) return { min: 5, exp: "Senior role" };
+  if (JUNIOR.test(t)) return { min: 0, exp: "Junior role" };
+  if (lv === "entry level") return { min: 0, exp: "Entry level" };
+  if (lv === "associate") return { min: 1, exp: "Associate level" };
+  if (lv.includes("mid-senior")) return { min: 3, exp: "Mid-senior level" };
+  if (lv.includes("director") || lv.includes("executive")) return { min: 10, exp: "Senior role" };
   return { min: null, exp: "Not stated" };
 }
+// Job titles as people read them: no job codes, system prefixes or underscores.
+function niceTitle(raw) {
+  let t = clean(raw, 160);
+  t = t.replace(/\s*\(\s*R-?\d{3,}\s*\)|\bR-\d{4,}\b|\bREQ[-_ ]?\d{3,}\b|\bJR\d{4,}\b/gi, " ");
+  t = t.replace(/^(?:IN_|BGSW_)+/, "").replace(/^(?:[A-Z]{2,6}_)+(?=[A-Za-z])/, "").replace(/_IN$/, "");
+  if (t.includes(":")) t = [...new Set(t.split(":").map(x => x.trim()).filter(Boolean))].join(" - ");
+  t = t.replace(/_+/g, " ").replace(/^(19|20)\d\d\s+/, "").replace(/\s*-\s*-\s*/g, " - ").replace(/\s{2,}/g, " ").replace(/^[\s\-–|,.]+|[\s\-–|,]+$/g, "").trim();
+  if (t && t === t.toLowerCase()) t = t.replace(/\b[a-z]/g, c => c.toUpperCase());
+  return t.slice(0, 120).trim();
+}
+// Test or placeholder postings that are not real jobs.
+const NOT_A_JOB = /\[test\]|\btest (req|posting|job)\b|do not apply|general application|general interest|talent (pool|community|network)|future opportunit|expression of interest|evergreen|open application/i;
 function kind(title, emp) {
   const s = `${title} ${emp || ""}`;
   if (/\bintern(ship)?\b/i.test(s)) return "intern";
@@ -116,8 +134,8 @@ const READ = {
 
 // ---------- one plain row -> one opening (or null) ----------
 function toOpening(r, src, now) {
-  const title = clean(r.title, 120), link = String(r.url || "").trim();
-  if (!title || !okLink(link)) return null;
+  const title = niceTitle(r.title), link = String(r.url || "").trim();
+  if (!title || !okLink(link) || NOT_A_JOB.test(String(r.title || ""))) return null;
   const city = where(r.locs || [], r.remote, r.country); if (!city) return null;
   const desc = String(r.desc || "");
   if (MONEY.test(title + " " + desc) || CONTACT.test(title)) return null;
@@ -171,7 +189,7 @@ function reportFile(res, stamp) {
     `| Company | System | Openings listed | In India | Shown | Skipped for safety |\n|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.skipped || 0} |`).join("\n")}\n\n` +
     (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
 }
-module.exports = { run, toOpening, experience, where, kind, skills, feedFile, reportFile, READ, text };
+module.exports = { run, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
 if (require.main === module) {
   run().then(res => { const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ok = res.report.filter(r => r.ok).length;
     console.log(`${res.items.length} openings from ${ok} of ${res.report.length} companies`); res.report.filter(r => !r.ok).forEach(r => console.log("  not working:", r.name, r.ats, r.note));

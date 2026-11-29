@@ -691,3 +691,5 @@ dialog#news{--c:var(--l-place)}
 .opmore{grid-column:1/-1;justify-self:center;margin-top:4px;min-width:220px}
 @media (max-width:1060px){.hfilters{grid-template-columns:repeat(4,minmax(0,1fr))}.hfilters .hprog{grid-column:1/-1}}
 @media (max-width:820px){.hfilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfilters .rf:first-of-type{grid-column:1/-1}}
+.hclear{width:100%;margin:2px 0 6px}.hclear[hidden]{display:none}
+@media (max-width:1060px){.hclear{width:auto;align-self:end;margin:0}}
