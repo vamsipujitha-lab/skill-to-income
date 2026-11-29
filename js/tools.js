@@ -463,12 +463,12 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   el.innerHTML=n?`<span aria-hidden="true">✓</span> Updated every morning from the official careers pages of <b>${c} companies</b>. Last update: ${esc(fmtDay(String(FEED.updated).slice(0,10)))}.`:ready?`<span aria-hidden="true">✓</span> Openings from company careers pages are added every morning. Openings shared by people show after a volunteer checks them.`:"Loading today's openings …"};
  const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),list=all.filter(o=>opMatch(o,f)),tn=OPTYPES.find(x=>x[0]===f.t);
   document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
-  const filt=f.field||f.city||f.exp!=="any"||f.q;
+  const filt=f.field||f.city||f.exp!=="any"||f.q;document.getElementById("hclear").hidden=!filt;
   document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${filt?" match your filters":""}`:"";
   const pc=document.getElementById("hprog");pc.hidden=!f.prog;if(f.prog)pc.querySelector("b").textContent=progName(f.prog);
   document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?list.slice(0,shown).map(o=>opCard(o,L)).join("")+(list.length>shown?`<button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,list.length-shown)} more (${list.length-shown} left)</button>`:""):
    `<div class="opempty"><b>${all.some(o=>o.type===f.t)?`No ${esc(tn[1].toLowerCase())} match these filters.`:`No ${esc(tn[1].toLowerCase())} listed right now.`}</b>
-   <p>${all.some(o=>o.type===f.t)?"Try “Any field” or “Any experience”, or":"New openings are added every morning. Meanwhile,"} use the search buttons below: they open the big job sites with your choices filled in.</p>
+   <p>${all.some(o=>o.type===f.t)?"Try fewer filters, or":"New openings are added every morning. Meanwhile,"} use the search buttons below: they open the big job sites with your choices filled in.</p>${filt&&all.some(o=>o.type===f.t)?`<p><button type="button" class="opclear">Clear filters</button></p>`:""}
    <p><a class="ilink" href="#share-opening">Saw an opening? Share it →</a></p></div>`;
   document.getElementById("oplinks").innerHTML=hireLinks(f).map(siteCard).join("");
   document.getElementById("hl-title").textContent=f.t==="free"?"Find freelance work":"Search more sites";
@@ -484,10 +484,11 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   <li><b>Never pay to apply.</b> We skip any opening that asks for a fee or deposit. Real employers never charge you. If you see one, tap “Report a problem”.</li>
   <li><b>Not copied from LinkedIn, Naukri or social media.</b> Use the search buttons below for those sites.</li></ul></details>
  <div class="hiregrid"><aside class="hfilters" aria-label="Filters"><h3 class="hfh">Filters</h3>
-  <label class="rf"><span>Search</span><input id="hq" type="search" maxlength="60" autocomplete="off" placeholder="Role or company"></label>
+  <label class="rf"><span>Search <small class="opt">(filters as you type)</small></span><input id="hq" type="search" maxlength="60" autocomplete="off" placeholder="Role or company"></label>
   <label class="rf"><span>Field</span><select id="hfield"><option value="">Any field</option>${F.map(([k,l])=>`<option value="${esc(k)}"${k===f.field?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
   <label class="rf"><span>City</span><select id="hcity"><option value="">Anywhere in India</option>${CITIES.map(c=>`<option${c===f.city?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
   <label class="rf"><span>Experience</span><select id="hexp">${EXPS.map(([k,l])=>`<option value="${k}"${k===f.exp?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+  <button type="button" class="ghost hclear" id="hclear" hidden>Clear filters</button>
   <p class="hprog" id="hprog" hidden>Searches use: <b></b> <button type="button" class="linkbtn" id="hprogx" aria-label="Stop using this job program for searches">✕</button></p>
   <p class="hint">Saved in this browser for next time.</p></aside>
  <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span></div>
@@ -502,7 +503,9 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
  [["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
  document.getElementById("hq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{f.q=e.target.value.trim().slice(0,60);draw()},200)});
  document.getElementById("hprogx").onclick=()=>{f.prog="";save();draw();document.getElementById("hfield").focus()};
- v.querySelector("#oplist").addEventListener("click",e=>{const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".opapply");if(a)a.focus()}return}
+ const clearAll=()=>{f.field="";f.city="";f.exp="any";f.q="";f.prog="";["hfield","hcity"].forEach(id=>document.getElementById(id).value="");document.getElementById("hexp").value="any";document.getElementById("hq").value="";save();draw();document.getElementById("hq").focus()};
+ document.getElementById("hclear").onclick=clearAll;
+ v.querySelector("#oplist").addEventListener("click",e=>{if(e.target.closest(".opclear")){clearAll();return}const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".opapply");if(a)a.focus()}return}
   const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
   const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
   appsSave(L);const y=scrollY;draw(true);scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
