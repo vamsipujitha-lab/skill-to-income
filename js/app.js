@@ -153,12 +153,11 @@ function markDead(root){if(!root)return;root.querySelectorAll("a[href]").forEach
 // Videos. A module's videos are shown once at the top of the module; a topic shows only its own extra video.
 // No chosen video yet -> a YouTube search link (never an empty "being checked" box).
 const LANGS=[["en","EN","English"],["hi","हिन्दी","Hindi"]];
-function vchip(x,lab,search,short){
+function vchip(x,lab,search){
  if(x&&DEAD(x.u)){const r=REPL(x.u);
   if(r)return `<a class="vid repl" href="${U(r.u)}" target="_blank" rel="noopener noreferrer" title="${esc(`The earlier video${x.t?` "${x.t}"`:""} was removed from YouTube, so it was replaced with this one${r.on?` on ${r.on}`:""}. If the earlier video comes back, it will be shown again.`)}"><span class="lang">${lab}</span><span class="vt">▶ ${esc(r.t||"Video")}${r.len?" · "+esc(r.len):""}</span><span class="ch">${esc(r.ch||"")}</span><span class="newtag">New video · earlier one removed</span></a>`;
   x=null}
  if(!x)return `<a class="vid srch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(search.trim())}" target="_blank" rel="noopener noreferrer"><span class="lang">${lab}</span>Search YouTube</a>`;
- if(short)return `<a class="vid" href="${U(x.u)}" target="_blank" rel="noopener noreferrer" title="${esc(x.t+" · "+x.ch)}" aria-label="${esc("Watch "+x.t+" by "+x.ch+(x.len?", "+x.len:""))}"><span class="lang">${lab}</span><span class="vt">▶ Watch${x.len?" · "+esc(x.len):""}</span><span class="ch">${esc(x.ch)}</span></a>`;
  return `<a class="vid" href="${U(x.u)}" target="_blank" rel="noopener noreferrer" title="${esc(x.ch)}"><span class="lang">${lab}</span><span class="vt">▶ ${esc(x.t)}${x.len?" · "+esc(x.len):""}</span><span class="ch">${esc(x.ch)}</span></a>`}
 function modVids(k,m){const v=MODV[k+"::"+m.name]||{};
  return LANGS.map(([l,lab,word])=>vchip(v[l],lab,`${m.name} ${SYL[k].short} ${l==="hi"?"in Hindi":"tutorial"}`)).join("")}
@@ -174,12 +173,12 @@ const anyFull=k=>SYL[k].levels.some(L=>L.modules.some(m=>hasFull(k,m)));
 function topicRow(k,a,m,mode){const hf=hasFull(k,m);if(hf&&mode==="full")return "";
  const own=ownVids(k,a,m.name),mine=!!(own.en||own.hi);
  if(hf&&!mine&&!(TOPL[tk(k,a)]||[]).length)return `<div class="vids"><span class="vlab">Taught in the full course video</span>${modVids(k,m)}</div>`;
- const tv=topicVids(k,a,m.name,true);return tv?`<div class="vids">${tv}</div>`:""}
+ const tv=topicVids(k,a,m.name);return tv?`<div class="vids">${hf&&mine?`<span class="vlab">Video for this topic</span>`:""}${tv}</div>`:""}
 // A topic's own videos, minus any that are the same as its module's video (already shown at the top of the module).
 const ownVids=(k,name,mname)=>{const v=VIDEOS[tk(k,name)]||{},mv=(mname&&MODV[k+"::"+mname])||{},o={};LANGS.forEach(([l])=>{const a=[].concat(v[l]||[]).filter(x=>x&&!(mv[l]&&mv[l].u===x.u));if(a.length)o[l]=a});return o};
 // Every topic gets something to click: its own videos, else its practice links, else a YouTube search (EN + Hindi).
-function topicVids(k,name,mname,short){const v=ownVids(k,name,mname),q=l=>`${name} ${SYL[k].short} ${l==="hi"?"in Hindi":"tutorial"}`;
- const own=LANGS.flatMap(([l,lab])=>[].concat(v[l]||[]).map(x=>vchip(x,lab,q(l),short))).join("");
+function topicVids(k,name,mname){const v=ownVids(k,name,mname),q=l=>`${name} ${SYL[k].short} ${l==="hi"?"in Hindi":"tutorial"}`;
+ const own=LANGS.flatMap(([l,lab])=>[].concat(v[l]||[]).map(x=>vchip(x,lab,q(l)))).join("");
  if(own||(TOPL[tk(k,name)]||[]).length)return own;
  return LANGS.map(([l,lab])=>vchip(null,lab,q(l))).join("")}
 // How well each course is covered by videos: a topic's own video, else its module's video, else a YouTube search.
@@ -354,14 +353,11 @@ function renderLevels(k){
    if(!tops.length)return "";any=true;
    const md=m.topics.filter(t=>done[tk(k,split(t)[0])]).length;
    return `<details class="mod" id="m-${i}-${j}" ${qq?"open":""}><summary><span class="chev"></span><span class="mn">${esc(m.name)}</span><span class="cnt">${md}/${m.topics.length} topics</span></summary><div class="modbody">
-   ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length,mv=MODV[k+"::"+m.name]||{},fl=(mv.en&&mv.en.len)||(mv.hi&&mv.hi.len)||"",alt=`<a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a>`;
-    if(!hf)return `<div class="modres"><div class="course"><span class="rl">Free course</span>${alt}</div>`;
-    return `<div class="lplan"><p class="lph" id="lph-${i}-${j}">Your study plan for this module: pick one</p><div class="lopts" role="radiogroup" aria-labelledby="lph-${i}-${j}">
-<button type="button" role="radio" data-lmode="topic" aria-checked="${!full}" tabindex="${full?-1:0}"><span class="lot">Topic by topic</span><span class="lod">A video for each topic, then practice. Good if you are busy or know some already.</span></button>
-<button type="button" role="radio" data-lmode="full" aria-checked="${full}" tabindex="${full?0:-1}"><span class="lot">One full course</span><span class="lod">One teacher, one long video for all ${n} topic${n>1?"s":""}${fl?` (${esc(fl)})`:""}. Good for complete beginners.</span></button></div>
-<p class="lalt">Prefer a full online course instead? ${alt}</p></div>`+
-    (full?`<div class="lfull"><p class="lst">Step 1: watch the full course</p><span class="vids">${modVids(k,m)}</span><p class="lst2">Step 2: as the teacher finishes each topic below, do its practice and tick it. Want a separate video for one topic? Pick "Topic by topic": your ticks stay.</p></div>`:"")+`<div class="modres nocourse">`})()}${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
-   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${topicRow(k,a,m,mode)}${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div></li>`}).join("")}</ul></div></details>`}).join("");
+   ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length;
+    return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
+    (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span><p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
+   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
+   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul></div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
@@ -374,12 +370,9 @@ function renderLevels(k){
  box.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];save();
   cb.closest("li").classList.toggle("done",cb.checked);refresh(k)}));
  // Topic by topic / One full course: re-draw with this module still open and the pressed button focused.
- const pick=(b,want)=>{const md=b.closest("details.mod"),id=md.id;if(lmode(k)===want)return;
+ box.querySelectorAll(".lsw button").forEach(b=>b.addEventListener("click",()=>{const md=b.closest("details.mod"),id=md.id,want=b.dataset.lmode;if(lmode(k)===want)return;
   const top=b.getBoundingClientRect().top;setLmode(k,want);renderLevels(k);const nm=document.getElementById(id);if(!nm)return;nm.open=true;
-  const nb=nm.querySelector(`.lopts button[data-lmode="${want}"]`);if(nb){scrollBy(0,nb.getBoundingClientRect().top-top);nb.focus({preventScroll:true})}};
- box.querySelectorAll(".lopts button").forEach(b=>{b.addEventListener("click",()=>pick(b,b.dataset.lmode));
-  // Radio group keys: arrows move between the two choices.
-  b.addEventListener("keydown",e=>{if(!/^Arrow(Left|Right|Up|Down)$/.test(e.key))return;e.preventDefault();pick(b,b.dataset.lmode==="topic"?"full":"topic")})});
+  const nb=nm.querySelector(`.lsw button[data-lmode="${want}"]`);if(nb){scrollBy(0,nb.getBoundingClientRect().top-top);nb.focus({preventScroll:true})}}));
 }
 function refresh(k){const [d,n]=counts(k);document.getElementById("bar").style.width=(n?d/n*100:0)+"%";document.getElementById("ptext").textContent=`${d} of ${n} topics done`;
  const ra=document.getElementById("readyap");if(ra)ra.hidden=!(n&&d*2>=n);
