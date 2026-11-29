@@ -725,6 +725,38 @@ dialog#news{--c:var(--l-place)}
 @media (max-width:820px){.hfilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfilters .rf:first-of-type{grid-column:1/-1}}
 .hclear{width:100%;margin:2px 0 6px}.hclear[hidden]{display:none}
 @media (max-width:1060px){.hclear{width:auto;align-self:end;margin:0}}
+
+/* v29: openings as a compact list. One row per opening; the title opens the details. */
+.oplist{display:block}
+.oprows{background:var(--surface);border:1.5px solid var(--rule);border-radius:14px;overflow:hidden}
+.oprows .opc{display:block;background:none;border:0;border-radius:0;padding:12px 16px;border-top:1px solid var(--rule)}
+.oprows .opc:first-child{border-top:0}
+.oprows .opc:hover,.oprows .opc.open{background:var(--sunk)}
+.oprow{display:flex;align-items:center;gap:12px}
+.opmain{flex:1;min-width:0}
+.opc h3{margin:0;font-size:inherit}
+.optitle{display:inline;background:none;border:0;padding:2px 0;margin:0;min-height:0;width:auto;color:var(--ink);font:700 16.5px/1.3 var(--f-display);text-align:left;cursor:pointer;border-radius:4px}
+.optitle:hover{text-decoration:underline;text-underline-offset:3px}
+.optitle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opchev{display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.opc.open .opchev{transform:rotate(225deg);margin-bottom:-1px}
+.oprows .opfacts{display:block;margin:3px 0 0;font-size:14px;line-height:1.6}
+.oprows .opfacts>span{white-space:nowrap}
+.oprows .opfacts>span:not(:last-child)::after{content:"\00a0·";margin-right:7px;color:var(--muted);font-weight:400}
+.oprows .opco{font-weight:700;color:var(--ink)}
+.opchk,.opmark{font-weight:700;color:var(--ok)}
+.oprows .opfacts .opdue{font-weight:700;padding:2px 6px;font-size:12.5px}
+.oprows .opapply{flex:0 0 auto;min-height:40px;padding:0 16px;font-size:14.5px}
+.opd{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;flex-direction:column;gap:8px}
+.opd[hidden]{display:none}
+.opd .opbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.opd .opfoot{font-size:13.5px;color:var(--muted)}
+.opmorebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin-top:12px}
+.opmorebar .opmore{margin:0}
+.opall{text-align:center;margin:10px 0 0}
+.hsort{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-left:auto}
+.hsort select{width:auto;min-height:36px;padding:4px 30px 4px 10px;font-size:14px}
+@media (max-width:560px){.oprows .opc{padding:12px}.oprow{align-items:flex-start}.optitle{font-size:15.5px}.oprows .opapply{min-height:38px;padding:0 12px}.hsort{margin-left:0}}
 </style>
 </head>
 <body>
@@ -13305,7 +13337,7 @@ function copyText(t,st){const done=m=>{if(st)st.textContent=m};
 function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.startsWith("job-")?lastPick.job.slice(4):"";
  const prog=hasOwn(p,"prog")?(hasOwn(ROLEQ,p.prog)?p.prog:""):hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:"");
  const fl=typeof FIELDS!=="undefined"&&FIELDS.some(x=>x[0]===p.field)?p.field:(prog&&typeof PROG_FIELD!=="undefined"?PROG_FIELD[prog]||"":"");
- return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",q:""}}
+ return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",sort:p.sort==="new"?"new":"best",q:""}}
 // "Ready to apply?" from a job program: choose that program's field and use its words for searches.
 const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
 const fieldName=k=>{const x=typeof FIELDS!=="undefined"&&FIELDS.find(f=>f[0]===k);return x?x[1]:""};
@@ -13328,31 +13360,37 @@ function opMatch(o,f){if(o.type!==f.t)return false;if(f.field&&o.fld!==f.field)r
  if(f.exp!=="any"){if(!Number.isInteger(o.min)||o.min>+f.exp)return false}
  if(f.q){const q=f.q.toLowerCase(),h=[o.role,o.company,o.city,(o.skills||[]).join(" ")].join(" ").toLowerCase();if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
  return true}
-function opCard(o,L){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null;
+// One opening = one short row (title, company · city · experience · posted, Apply). Tap the title for details.
+function opCard(o,L,open){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null,did="opd-"+o.id;
  const due=left===null?"":left===0?"Closes today":left<=14?`Closes in ${left} day${left>1?"s":""}`:"Closes "+fmtDay(o.closes);
  const rep=`${REPO}/issues/new?title=${encodeURIComponent("Problem with opening: "+clip(o.role,80)+" at "+clip(o.company,60))}&body=${encodeURIComponent(`Opening id: ${o.id}\nLink: ${o.link}\n\nWhat is wrong? (closed, asks for money, fake, wrong details ...)\n\n`)}`;
- const sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6);
- return `<article class="opc"><div class="ophead"><h3>${esc(clip(o.role,120))}</h3>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}</div>
- <p class="opco">${esc(clip(o.company,120))}</p><p class="opfacts"><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${o.exp==="Not stated"?"Experience not stated":esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}</p>
+ const sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6),when=o.source==="careers"?(isDate(o.posted)?`Posted ${ago(o.posted)}`:`Listed ${ago(o.added)}`):`Shared ${ago(o.added)}`;
+ return `<article class="opc${open?" open":""}" data-oid="${esc(o.id)}"><div class="oprow"><div class="opmain">
+ <h3><button type="button" class="optitle" aria-expanded="${!!open}" aria-controls="${esc(did)}">${esc(clip(o.role,120))}<span class="opchev" aria-hidden="true"></span></button></h3>
+ <p class="opfacts">${`<span class="opco">${esc(clip(o.company,120))}</span><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${o.exp==="Not stated"?"Experience not stated":esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}<span class="opwhen">${esc(when)}</span>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}${o.source!=="careers"?`<span class="opchk">✓ Checked</span>`:""}${ap?`<span class="opmark">✓ Applied</span>`:""}`.replace(/<\/span><span/g,"</span> <span")}</p></div>
+ <a class="opapply" href="${U(o.link)}" data-ext="1" target="_blank" rel="noopener noreferrer" aria-label="Apply for ${esc(clip(o.role,80))} at ${esc(clip(o.company,60))} on the company site">Apply <span aria-hidden="true">↗</span></a></div>
+ <div class="opd" id="${esc(did)}"${open?"":" hidden"}>
  ${sk.length?`<p class="opsk">${sk.map(s=>`<span>${esc(clip(s,30))}</span>`).join("")}</p>`:""}
- <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?`From ${esc(clip(o.company,60))}'s official careers page`:"✓ Checked by a volunteer · the link goes to the company"}</p>
- <div class="opbtns"><a class="opapply" href="${U(o.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Apply on company site <span aria-hidden="true">↗</span></a>
- <button type="button" class="${ap?"optrack on":"optrack ghost"}" data-oid="${esc(o.id)}" aria-pressed="${ap}">${ap?"✓ Tracking":"I applied"}</button></div>
- ${ap?`<p class="opnote">Added to <a href="#me">My applications</a>. You'll get a reminder to follow up after 7 days.</p>`:""}
- <p class="opfoot"><span>${o.source==="careers"?(isDate(o.posted)?`Posted ${esc(ago(o.posted))}`:`Listed ${esc(ago(o.added))}`):`Shared ${esc(ago(o.added))}${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` by ${esc(o.by)}`:""}`}</span><a href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></p></article>`}
-const HIRE_PAGE=24;
+ <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?`From ${esc(clip(o.company,60))}'s official careers page`:`✓ Checked by a volunteer${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` (shared by ${esc(o.by)})`:""} · the link goes to the company`}</p>
+ <div class="opbtns"><button type="button" class="${ap?"optrack on":"optrack ghost"}" data-oid="${esc(o.id)}" aria-pressed="${ap}">${ap?"✓ Tracking":"I applied"}</button>
+ <a class="opfoot" href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></div>
+ ${ap?`<p class="opnote">Added to <a href="#me">My applications</a>. You'll get a reminder to follow up after 7 days.</p>`:""}</div></article>`}
+// Mix companies: one company shows again only after 3 others when possible, so a big company cannot fill the page. Otherwise the order stays.
+function opSpread(list){const out=[],rest=list.slice();while(rest.length){let i=-1;for(let w=3;w>0&&i<0;w--){const near=out.slice(-w).map(o=>o.company);i=rest.findIndex(o=>!near.includes(o.company))}if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
+const opNewest=(a,b)=>String(b.posted||b.added).localeCompare(String(a.posted||a.added));
+const HIRE_PAGE=20;
 function renderHire(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
+ let f=hirePrefs(),shown=HIRE_PAGE,ready=typeof FEED!=="undefined",qt=0;const opened=new Set();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
  const F=typeof FIELDS!=="undefined"?FIELDS:[];
  const save=()=>{const {q,...keep}=f;jset(HIREK,keep)};
  const trust=()=>{const el=document.getElementById("htrust");if(!el)return;const n=feedOk()?FEED.items.length:0,c=feedOk()?+FEED.companies||0:0;
   el.innerHTML=n?`<span aria-hidden="true">✓</span> Updated every morning from the official careers pages of <b>${c} companies</b>. Last update: ${esc(fmtDay(String(FEED.updated).slice(0,10)))}.`:ready?`<span aria-hidden="true">✓</span> Openings from company careers pages are added every morning. Openings shared by people show after a volunteer checks them.`:"Loading today's openings …"};
- const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),list=all.filter(o=>opMatch(o,f)),tn=OPTYPES.find(x=>x[0]===f.t);
+ const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=openings(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
   document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
   const filt=f.field||f.city||f.exp!=="any"||f.q;document.getElementById("hclear").hidden=!filt;
   document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${filt?" match your filters":""}`:"";
   const pc=document.getElementById("hprog");pc.hidden=!f.prog;if(f.prog)pc.querySelector("b").textContent=progName(f.prog);
-  document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?list.slice(0,shown).map(o=>opCard(o,L)).join("")+(list.length>shown?`<button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,list.length-shown)} more (${list.length-shown} left)</button>`:""):
+  document.getElementById("oplist").innerHTML=!ready?`<p class="hint">Loading today's openings …</p>`:list.length?`<div class="oprows">${list.slice(0,shown).map(o=>opCard(o,L,opened.has(o.id))).join("")}</div>`+(list.length>shown?`<div class="opmorebar"><span class="hint">Showing ${shown} of ${list.length}</span><button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,list.length-shown)} more</button></div>`:list.length>HIRE_PAGE?`<p class="hint opall">All ${list.length} shown.</p>`:""):
    `<div class="opempty"><b>${all.some(o=>o.type===f.t)?`No ${esc(tn[1].toLowerCase())} match these filters.`:`No ${esc(tn[1].toLowerCase())} listed right now.`}</b>
    <p>${all.some(o=>o.type===f.t)?"Try fewer filters, or":"New openings are added every morning. Meanwhile,"} use the search buttons below: they open the big job sites with your choices filled in.</p>${filt&&all.some(o=>o.type===f.t)?`<p><button type="button" class="opclear">Clear filters</button></p>`:""}
    <p><a class="ilink" href="#share-opening">Saw an opening? Share it →</a></p></div>`;
@@ -13377,7 +13415,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   <button type="button" class="ghost hclear" id="hclear" hidden>Clear filters</button>
   <p class="hprog" id="hprog" hidden>Searches use: <b></b> <button type="button" class="linkbtn" id="hprogx" aria-label="Stop using this job program for searches">✕</button></p>
   <p class="hint">Saved in this browser for next time.</p></aside>
- <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span></div>
+ <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span><label class="hsort">Sort <select id="hsort"><option value="best"${f.sort==="best"?" selected":""}>Best match</option><option value="new"${f.sort==="new"?" selected":""}>Newest first</option></select></label></div>
   <div class="oplist" id="oplist"></div>
   <section class="block hlinks"><h3 class="sec" id="hl-title">Search more sites</h3><p class="sub">Every link opens the official site in a new tab after a short safety note. Apply only on the company's own page.</p><div class="grid" id="oplinks"></div></section></div>
  <aside class="hrail"><section class="hcard"><h3>Get ready first</h3><a class="hrow" href="#resume"><span><b>Resume builder</b><small>${resOk?"Saved in this browser":"An ATS-friendly PDF or Word file"}</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#interview"><span><b>Mock interview</b><small>Relaxed timer for students</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#apply"><span><b>Where to apply</b><small>Official job and internship sites</small></span><span aria-hidden="true">→</span></a></section>
@@ -13388,12 +13426,14 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
  document.getElementById("hfield").onchange=e=>{f.field=e.target.value;if(f.prog&&typeof PROG_FIELD!=="undefined"&&PROG_FIELD[f.prog]!==f.field)f.prog="";save();draw()};
  [["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
  document.getElementById("hq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{f.q=e.target.value.trim().slice(0,60);draw()},200)});
+ document.getElementById("hsort").onchange=e=>{f.sort=e.target.value==="new"?"new":"best";save();draw()};
  document.getElementById("hprogx").onclick=()=>{f.prog="";save();draw();document.getElementById("hfield").focus()};
  const clearAll=()=>{f.field="";f.city="";f.exp="any";f.q="";f.prog="";["hfield","hcity"].forEach(id=>document.getElementById(id).value="");document.getElementById("hexp").value="any";document.getElementById("hq").value="";save();draw();document.getElementById("hq").focus()};
  document.getElementById("hclear").onclick=clearAll;
- v.querySelector("#oplist").addEventListener("click",e=>{if(e.target.closest(".opclear")){clearAll();return}const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".opapply");if(a)a.focus()}return}
+ v.querySelector("#oplist").addEventListener("click",e=>{if(e.target.closest(".opclear")){clearAll();return}const more=e.target.closest(".opmore");if(more){const from=shown;shown+=HIRE_PAGE;draw(true);const c=v.querySelectorAll("#oplist .opc")[from];if(c){const a=c.querySelector(".optitle");if(a)a.focus()}return}
+  const tg=e.target.closest(".optitle");if(tg){const c=tg.closest(".opc"),id=c.dataset.oid,on=tg.getAttribute("aria-expanded")!=="true";tg.setAttribute("aria-expanded",String(on));c.classList.toggle("open",on);c.querySelector(".opd").hidden=!on;on?opened.add(id):opened.delete(id);return}
   const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
-  const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
+  opened.add(o.id);const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
   appsSave(L);const y=scrollY;draw(true);scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
  draw();if(!ready)loadFeed(()=>{ready=true;draw()})}
 
