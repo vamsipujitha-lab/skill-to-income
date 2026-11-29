@@ -189,7 +189,7 @@ function coverageLine(k){const c=coverage(k),n=c.own+c.mod+c.none;
  return `<p class="forwho cover"><b>Videos:</b> ${c.own} of ${n} topics have their own video${c.mod?`, ${c.mod} use the module's video`:""}${c.none?`, ${c.none} ${c.none===1?"shows":"show"} a YouTube search for now`:""}.</p>`}
 let query="",ctab="roadmap";
 // "Free and flexible" note: top of every course Roadmap tab and every job program page (English + Hindi).
-const FREE_NOTE=`<div class="freenote"><p><b>Free and flexible.</b> Every video and course linked here is free. Use this roadmap as your foundation, and change the order or skip what you already know. Paid courses are optional; choose one later only if you want more depth.</p><details class="hi" lang="hi"><summary>हिन्दी में पढ़ें</summary><p><b>मुफ़्त और लचीला।</b> यहाँ दिए गए सभी वीडियो और कोर्स मुफ़्त हैं। इस रोडमैप को अपनी नींव मानें; अपनी सुविधा से क्रम बदलें या जो पहले से आता है उसे छोड़ दें। पेड कोर्स ज़रूरी नहीं हैं; ज़्यादा गहराई चाहिए तो बाद में ही चुनें।</p></details></div>`;
+const FREE_NOTE=`<div class="freenote"><p><b>Free and flexible.</b> Every video and course linked here is free. Use this roadmap as your foundation, and change the order or skip what you already know. We are not paid by any institute and do not promote anyone: every link is here only because it is free and useful.</p><details class="hi" lang="hi"><summary>हिन्दी में पढ़ें</summary><p><b>मुफ़्त और लचीला।</b> यहाँ दिए गए सभी वीडियो और कोर्स मुफ़्त हैं। इस रोडमैप को अपनी नींव मानें; अपनी सुविधा से क्रम बदलें या जो पहले से आता है उसे छोड़ दें। हम किसी संस्थान से पैसे नहीं लेते और किसी का प्रचार नहीं करते: हर लिंक सिर्फ़ इसलिए है क्योंकि वह मुफ़्त और उपयोगी है।</p></details></div>`;
 // ---- Links to practice: internal targets ("#dsa:1:0", "#testing:projects", "#practice:sd") or outside sites ----
 const CTABS=["roadmap","problems","questions","projects","certs","next","hub"];
 const PR=(typeof PRACTICE!=="undefined"&&PRACTICE)||{sections:[]},TL=(typeof TASKLINKS!=="undefined"&&TASKLINKS)||{},CP=(typeof COURSE_PRACTICE!=="undefined"&&COURSE_PRACTICE)||{},QB=(typeof QBANK!=="undefined"&&QBANK)||{},TOPL=(typeof TOPICLINKS!=="undefined"&&TOPICLINKS)||{},MODPAT=(typeof DSA_MODPAT!=="undefined"&&DSA_MODPAT)||{};
@@ -238,7 +238,7 @@ function courseText(k){const S=SYL[k],[d,n]=counts(k),o=[];
  S.levels.forEach((L,i)=>{o.push(`LEVEL ${i+1}: ${L.name}  (${L.days})`,`Goal: ${L.goal}`);
   L.modules.forEach(m=>{o.push(`  Module: ${m.name}  (free course: ${m.course[0]})`);m.topics.forEach(t=>{const [a,b]=split(t);o.push(`    ${tickMark(tk(k,a))} ${a} - ${b}`)})});o.push("")});
  if(S.next)o.push("After this course:",...S.next.map(x=>"  - "+x),"");
- o.push("Free and flexible: change the order or skip what you already know. Every video and course on the site is free.");return o.join(NL)}
+ o.push("Free and flexible: change the order or skip what you already know. Every video and course on the site is free. We are not paid by any institute and do not promote anyone.");return o.join(NL)}
 function programText(pk){const P=PROGRAMS[pk],o=[];
  o.push(LINE,"SKILL TO INCOME ACADEMY - JOB PROGRAM ROADMAP",P.name,LINE,`Plan: ${plan==="two"?"2-year plan":"1-year fast track"}`,`The job: ${P.role}`,`Who it's for: ${P.forWho}`,`Who hires: ${P.hires}`,"");
  P.phases.forEach((ph,i)=>{o.push(`PHASE ${i+1}: ${ph.name}  (${plan==="two"?ph.two:ph.one})`);

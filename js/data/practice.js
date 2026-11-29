@@ -19,7 +19,6 @@ const PRACTICE={
    outside:[["IndiaBix online tests (aptitude, reasoning, verbal)","https://www.indiabix.com/online-test/","Free timed tests with answers."],
     ["LeetCode weekly contests","https://leetcode.com/contest/","Free timed coding contests every week."],
     ["CodeChef contests","https://www.codechef.com/contests","Free contests for all levels."],
-    ["Exponent peer mock interviews","https://www.tryexponent.com/practice","Free peer-to-peer mock interviews (sign-up needed)."],
     ["Tech Interview Handbook","https://www.techinterviewhandbook.org/","Free guide to coding and behavioural interviews."]]},
   {id:"sd",title:"System design basics",sub:"Asked mainly by product companies, lightly for freshers. Learn the building blocks first, then practise the classic questions out loud: requirements, rough numbers, high-level design, data model, then bottlenecks.",
    concepts:["Client-server and how a web request travels","Scaling up vs scaling out","Load balancers","Caching (browser, CDN, server, database)","SQL vs NoSQL and when to use each","Database indexing, replication and sharding","Consistency, availability and the CAP theorem","Message queues and async jobs","Rate limiting","API design: REST basics and pagination","Storing files and images (object storage + CDN)","Monitoring, logging and failures"],
@@ -52,7 +51,7 @@ const PRACTICE={
 // Links for every "Also do in this phase" task, matched by the task's exact text.
 const TASKLINKS={
  // shared
- "Mock interviews":[["Mock test plan","#practice:mock"],["HR questions","#practice:hr"],["Exponent peer mock interviews","https://www.tryexponent.com/practice"]],
+ "Mock interviews":[["Mock test plan","#practice:mock"],["HR questions","#practice:hr"]],
  "Linux daily use":[["DevOps course: Linux","#devops:0:0"],["OverTheWire Bandit (Linux game)","https://overthewire.org/wargames/bandit/"]],
  "OOP practice":[["Java course: OOP","#java:1"],["HackerRank Java","https://www.hackerrank.com/domains/java"]],
  // SDE
@@ -67,7 +66,7 @@ const TASKLINKS={
  "Apply for internships":[["Placement course: resume and LinkedIn","#placement:2"],["AICTE Internship portal","https://internship.aicte-india.org"],["Internshala","https://internshala.com"]],
  "300 DSA problems total":[["300-problem plan","#practice:dsa"],["Striver's A2Z sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"],["LeetCode Top Interview 150","https://leetcode.com/studyplan/top-interview-150/"]],
  "OS, DBMS, CN, OOP revision":[["OOP","#placement:1:0"],["OS","#placement:1:1"],["DBMS","#placement:1:2"],["CN","#placement:1:3"]],
- "Weekly mock tests and mock interviews":[["Weekly mock plan","#practice:mock"],["IndiaBix online tests","https://www.indiabix.com/online-test/"],["LeetCode weekly contests","https://leetcode.com/contest/"],["Exponent peer mock interviews","https://www.tryexponent.com/practice"]],
+ "Weekly mock tests and mock interviews":[["Weekly mock plan","#practice:mock"],["IndiaBix online tests","https://www.indiabix.com/online-test/"],["LeetCode weekly contests","https://leetcode.com/contest/"]],
  "System design basics":[["Concepts and 15 questions","#practice:sd"],["System Design Primer","https://github.com/donnemartin/system-design-primer"]],
  // Full stack
  "10 small HTML/CSS/JS projects":[["Frontend projects","#frontend:projects"],["Frontend Mentor challenges","https://www.frontendmentor.io/challenges"]],
@@ -138,7 +137,7 @@ const TOPICLINKS={
  "dsa::Learning by patterns":[["300 problems by pattern","#dsa:problems"],["NeetCode 150 (by pattern)","https://neetcode.io/practice"]],
  "dsa::Daily practice plan":[["300 problems: start here","#dsa:problems"],["Weekly practice routine","#practice:mock"],["GeeksforGeeks Problem of the Day","https://www.geeksforgeeks.org/problem-of-the-day"],["LeetCode problems","https://leetcode.com/problemset/"]],
  "dsa::Contest practice":[["LeetCode contests","https://leetcode.com/contest/"],["CodeChef contests","https://www.codechef.com/contests"],["Codeforces contests","https://codeforces.com/contests"]],
- "dsa::Mock interviews":[["Weekly mock plan","#practice:mock"],["HR questions","#practice:hr"],["Exponent peer mock interviews","https://www.tryexponent.com/practice"]],
+ "dsa::Mock interviews":[["Weekly mock plan","#practice:mock"],["HR questions","#practice:hr"]],
  "dsa::Writing clean code fast":[["Tech Interview Handbook","https://www.techinterviewhandbook.org/"]],
  "dsa::Company question lists":[["Company test patterns","#placement:3"],["Striver's A2Z sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"],["LeetCode Top Interview 150","https://leetcode.com/studyplan/top-interview-150/"]]
 };
