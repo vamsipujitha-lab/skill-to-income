@@ -52,28 +52,33 @@ const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
 const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
 // Main navigation (v26). The top bar (desktop) and the tab bar (phones) link to the main sections;
 // nav() marks the current section and writes the breadcrumb. Programs, courses and tools each have their own page.
-const SECTIONS={programs:"Job programs",courses:"Courses",practice:"Practice",tools:"Free tools",search:"Search"};
+const SECTIONS={programs:["#programs","Job programs"],courses:["#courses","Courses"],practice:["#practice","Practice"],hire:["#get-hired","Get hired"],me:["#me","Me"],tools:["#free-tools","Free tools"],search:["#search","Search"]};
 const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.setItem("sti-branch",branch)}catch(e){}};
-const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools";
+const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==="get-hired";
+// Which menu item a page belongs to: mock interview is part of Practice; resume, where to apply and sharing are part of Get hired.
+const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
+function secOf(cur){if(cur.startsWith("job-")||cur==="programs")return "programs";if(SYL[cur]||cur==="courses")return "courses";
+ if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
+ if(cur==="free-tools")return "tools";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
- const sec=isJob||cur==="programs"?"programs":(SYL[cur]||cur==="courses")?"courses":cur==="practice"?"practice":cur==="search"?"search":(isTool(cur)||cur==="free-tools")?"tools":"home";
+ const sec=secOf(cur);
  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  const it=[["#home","Home"]];
- if(sec==="programs")it.push(["#programs","Job programs"]);
- if(sec==="courses")it.push(["#courses","Courses"]);
- if(sec==="tools")it.push(["#free-tools","Free tools"]);
+ if(sec!=="home"&&hasOwn(SECTIONS,sec))it.push(SECTIONS[sec].slice());
  if(isJob&&PROGRAMS[cur.slice(4)])it.push(["",PROGRAMS[cur.slice(4)].name]);
  else if(SYL[cur])it.push(["",SYL[cur].name]);
- else if(isTool(cur)&&cur!=="search")it.push(["",FREETOOLS[cur].name]);
- else if(cur==="practice"||cur==="search")it.push(["",SECTIONS[cur]]);
+ else if(isTool(cur)&&!["search","me","get-hired"].includes(cur))it.push(["",FREETOOLS[cur].name]);
+ if(it.length&&it[it.length-1][0]===`#${cur}`)it[it.length-1][0]=""; // the page itself is not a link
  const wide=isPage(cur);["view","crumbs"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("wide",wide)});
  const cr=document.getElementById("crumbs");if(!cr)return;
  if(cur==="home"||it.length<2){cr.hidden=true;cr.innerHTML="";return}
  cr.hidden=false;cr.innerHTML=`<nav aria-label="Breadcrumb"><ol>${it.map(([h,l],i)=>i===it.length-1&&!h?`<li aria-current="page">${esc(l)}</li>`:`<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ol></nav>`}
 // Pages that list things. Branch chips filter them; the chosen branch is remembered.
-const HOMETOOLS=[["practice","🧩","Practice hub","Interview questions, coding plans and practice sites."],["search","🔎","Search everything","Find any course, topic, question or certificate."],
- ["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],["interview","🎤","Mock interview","Questions read aloud, at your pace. Explain your answers out loud."],
- ["me","🏆","My progress","Streaks, badges and weekly goals."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."]];
+const HOMETOOLS=[["get-hired","🎯","Jobs and internships","Checked openings, plus LinkedIn, Naukri and Indeed searches for your role and city."],["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],
+ ["interview","🎤","Mock interview","Questions read aloud, at your pace. Explain your answers out loud."],["me","🏆","My progress","Streaks, badges, weekly goals and every application you track."],
+ ["practice","🧩","Practice hub","300 DSA problems, interview questions and practice sites."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."],
+ ["share-opening","📣","Share an opening","Saw a job post? Share it; a volunteer checks it for everyone."],["search","🔎","Search everything","Find any course, topic, question or certificate."]];
+const HOME_TOOLS=["resume","interview","get-hired","me"];
 function branchChips(label){return `<div class="bchips" role="group" aria-label="${esc(label||"Your branch")}">${BRANCHES.map(([id,lab])=>`<button type="button" class="bchip" data-br="${id}" aria-pressed="${id===branch}">${esc(id==="all"?"All branches":lab)}</button>`).join("")}</div>`}
 function bindChips(redraw){document.querySelectorAll("#view .bchip").forEach(b=>b.addEventListener("click",()=>{setBranch(b.dataset.br);redraw();
  const f=document.querySelector(`#view .bchip[data-br="${branch}"]`);if(f)f.focus({preventScroll:true})}))}
@@ -83,7 +88,7 @@ const lineRow=p=>{const P=PROGRAMS[p];return `<a class="mline" href="#job-${esc(
  <span class="mtrack" aria-hidden="true">${P.phases.map(()=>"<i></i>").join("")}<i class="mend"></i></span><span class="mmeta">${P.phases.length} stages, ${pCourses(p)} courses</span></a>`};
 const ctile=k=>{const S=SYL[k],[d,n]=counts(k),pc=n?Math.round(d*100/n):0;
  return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(S.color)}"><b>${esc(S.name)}</b><small>${S.days} days, ${esc(S.perDay)} a day${d?`, ${pc}% done`:""}</small>${d?`<span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span>`:""}</a>`};
-const toolTiles=()=>`<ul class="ttiles">${HOMETOOLS.map(([k,i,n,d])=>`<li><a href="#${k}"><span class="tti" aria-hidden="true">${i}</span><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join("")}</ul>`;
+const toolTiles=(only)=>`<ul class="ttiles${only?" t4":""}">${HOMETOOLS.filter(t=>!only||only.includes(t[0])).map(([k,i,n,d])=>`<li><a href="#${k}"><span class="tti" aria-hidden="true">${i}</span><b>${esc(n)}</b><small>${esc(d)}</small></a></li>`).join("")}</ul>`;
 // Hero map: six lines (colours of real programs) run into one "Your job" station. Drawn once, then still.
 function heroMap(){const L=[["#6fb2ef",40,-30],["#3cc2b6",95,-18],["#6cc070",150,-6],["#c2d45a",235,6],["#9a90f0",300,18],["#f07a90",360,30]],TX=500,TY=210;let s="",st="";
  L.forEach(([c,y0,o],i)=>{const yt=TY+o,x1=40+i*38,x2=x1+Math.abs(y0-yt);
@@ -91,26 +96,30 @@ function heroMap(){const L=[["#6fb2ef",40,-30],["#3cc2b6",95,-18],["#6cc070",150
   st+=`<circle cx="${Math.max(14,x1-22)}" cy="${y0}" r="6.5" stroke="${c}"/><circle cx="${Math.round((x1+x2)/2)}" cy="${Math.round((y0+yt)/2)}" r="6.5" stroke="${c}"/>`});
  return `<svg class="hmap" viewBox="0 0 600 420" role="img" aria-label="Six coloured lines, one for each kind of job, meeting at one station: your job"><g class="hm-lines">${s}</g><g class="hm-stops">${st}</g>
  <g class="hm-term"><rect x="${TX-6}" y="${TY-46}" width="30" height="92" rx="15"/><text x="${TX+34}" y="${TY-6}">Your</text><text x="${TX+34}" y="${TY+18}">job</text></g></svg>`}
+// Home: a short tour of the site. Each program is one compact tile; the Job programs page has the full lines.
+const POPULAR=["data","python","java","sql","dsa","fullstack","embedded","placement"];
+const pShort=p=>PROGRAMS[p].name.replace(/\s*\(.*\)$/,"");
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- const progs=(branch==="all"?PORDER:progOrder().filter(inBranch)),top=progs.slice(0,6);
- const started=(typeof startedCourses==="function"?startedCourses():[]).map(k=>{const [d,n]=counts(k);return [k,n?Math.round(d*100/n):0]}).filter(x=>x[1]<100).slice(0,4);
+ const progs=(branch==="all"?PORDER:progOrder().filter(inBranch));
  const bn=branch==="all"?"":` for ${brName(branch)}`;
  v.innerHTML=`<section class="hero" aria-labelledby="hero-h"><div class="wrap hgrid2">
   <div class="htext"><h2 id="hero-h">Pick a job. Follow the line.</h2>
    <p class="hsub">Free roadmaps that take engineering students from the first course to the first offer, with English and Hindi videos, real projects and practice.</p>
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
-   <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line" href="#courses">Browse ${ORDER.length} courses</a></p>
-   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li>Free, no login</li></ul></div>
+   <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
+   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
- ${started.length?`<section class="hsec"><h2>Continue where you left off</h2><div class="cgrid">${started.map(([k])=>ctile(k)).join("")}</div></section>`:""}
- <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">See all ${progs.length}</a></div>
-  <p class="hdesc">Each line is a 1 or 2 year plan. Its stops are the courses to finish, in order, ending at the job.</p>
-  <div class="mlines">${top.map(lineRow).join("")}</div></section>
- <section class="hsec"><h2>Free tools to get hired</h2><p class="hdesc">No login. Nothing you type leaves your browser.</p>${toolTiles()}</section>
- <section class="hsec"><h2>How it works</h2><ol class="hsteps">
+ <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
+  <p class="hdesc">Each program is a full roadmap for one job: the right courses in the right order. Pick one to see its plan.</p>
+  <div class="ptiles">${progs.map(p=>`<a class="ptile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(pShort(p))}</b><small>${PROGRAMS[p].phases.length} stages · ${pCourses(p)} courses</small></a>`).join("")}</div></section>
+ <section class="hsec"><div class="hhead"><h2>Popular courses</h2><a class="more" href="#courses">See all ${ORDER.length} courses</a></div>
+  <p class="hdesc">One skill at a time, from basic to job-ready.</p><div class="cgrid">${POPULAR.filter(isCourse).map(ctile).join("")}</div></section>
+ <section class="hsec"><div class="hhead"><h2>Free tools to get hired</h2><a class="more" href="#free-tools">All free tools</a></div><p class="hdesc">No login. Nothing you type leaves your browser.</p>${toolTiles(HOME_TOOLS)}</section>
+ <section class="hsec"><h2>How it works</h2><ol class="hsteps h4">
   <li><b>Choose a job</b><span>Pick a job program for your branch, or a single course if you want one skill.</span></li>
   <li><b>Learn and tick</b><span>Watch the free videos, build the projects and tick each topic as you finish it.</span></li>
-  <li><b>Practise and apply</b><span>Answer interview questions, make your resume and apply on trusted sites.</span></li></ol></section>`;
+  <li><b>Practise</b><span>Mock interviews, DSA problems and interview questions for every branch.</span></li>
+  <li><b>Apply and track</b><span>Make your resume, apply to checked openings and follow up on each one.</span></li></ol></section>`;
  bindChips(renderHome)}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
  const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
@@ -262,6 +271,7 @@ function render(k){
  const top=h;h=FREE_NOTE+githubTip(k)+`<h3 class="sec linehead">Your progress line</h3><div class="mapwrap" aria-label="Levels and your progress"><div class="map">${mapStops(k)}</div></div>
  <div class="overall"><div class="bar"><i id="bar" style="width:${n?d/n*100:0}%"></i></div><span id="ptext">${d} of ${n} topics done</span></div>
  <div class="controw"><button type="button" id="cont">${d?"Continue where you left off →":"Start the first topic →"}</button><span class="status" id="contst"></span></div>
+ ${readyBox(courseProg(k),"You're halfway. Ready to apply?","Start applying while you finish the course: openings, your resume and an application tracker.","readyap",!(n&&d*2>=n))}
  <div class="tools-row"><input class="search" id="q" type="search" placeholder="Search topics, e.g. RSI, locators, RAG" value="${esc(query)}" aria-label="Search topics"></div>
  <p class="hint">Tap a module to open it. One module stays open at a time.</p><div id="levels"></div>`;
  const P={roadmap:h},T=[["roadmap","Roadmap",n+" topics"]];h="";
@@ -345,6 +355,7 @@ function renderLevels(k){
   cb.closest("li").classList.toggle("done",cb.checked);refresh(k)}));
 }
 function refresh(k){const [d,n]=counts(k);document.getElementById("bar").style.width=(n?d/n*100:0)+"%";document.getElementById("ptext").textContent=`${d} of ${n} topics done`;
+ const ra=document.getElementById("readyap");if(ra)ra.hidden=!(n&&d*2>=n);
  const mp=document.querySelector(".map");if(mp)mp.innerHTML=mapStops(k);
  const cb=document.getElementById("cont");if(cb)cb.textContent=d?"Continue where you left off →":"Start the first topic →";
  SYL[k].levels.forEach((L,i)=>{const [a,b]=counts(k,L);const lv=document.getElementById("lv-"+i);if(lv)lv.classList.toggle("full",a===b)});
@@ -378,16 +389,23 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
   ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
   <h4 class="pgtitle">Also do in this phase</h4><p class="hint">Tick a task when it is done. Use the links under it to open the matching course part or a practice site.</p><ul class="topics ptasks">${ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return `<li class="topic ${done[id]?"done":""}"><input type="checkbox" id="t-${i}-${j}" data-id="${esc(id)}" ${done[id]?"checked":""}><div><label class="tname" for="t-${i}-${j}">${esc(t)}</label>${taskLinks(t)}</div></li>`}).join("")}</ul>
   <div class="milestone"><b>Milestone:</b> ${esc(ph.milestone)}</div></section>`).join("")}</div>
- <section class="block"><h3 class="sec">Typical interview rounds for this role</h3><ol class="rounds">${P.interview.map(r=>`<li>${esc(r)}</li>`).join("")}</ol><p class="sub">Prepare for each round with the <a class="see" href="#placement">Placement Preparation</a> course and the <a class="see" href="#practice">Practice and interview hub</a>.</p></section>`;
+ <section class="block"><h3 class="sec">Typical interview rounds for this role</h3><ol class="rounds">${P.interview.map(r=>`<li>${esc(r)}</li>`).join("")}</ol><p class="sub">Prepare for each round with the <a class="see" href="#placement">Placement Preparation</a> course and the <a class="see" href="#practice">Practice and interview hub</a>.</p></section>
+ ${readyBox(pk,"Ready to apply?",`See openings that fit ${P.name.replace(/\s*\(.*\)$/,"")}, build your resume, and track every application.`)}`;
  v.innerHTML=h;markDead(v);wireDownload();
  v.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{plan=b.dataset.plan==="one"?"one":"two";try{localStorage.setItem("sti-plan",plan)}catch(e){};renderProgram(pk)});
  v.querySelector(".mapwrap").onclick=e=>{const b=e.target.closest("[data-ph]");if(!b)return;scrollToEl(b.dataset.ph==="end"?v.querySelector(".rounds"):document.getElementById("ph-"+b.dataset.ph))};
  document.getElementById("contp").onclick=()=>{if(here<0){location.hash="practice";return}scrollToEl(document.getElementById("ph-"+here))};
  v.querySelectorAll(".ptasks input").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];const yy=scrollY;save();renderProgram(pk);scrollTo(0,yy)}));}
+// "Ready to apply?": at the end of every job program, and on a course once half of its topics are ticked.
+// The link opens Get hired with that job program chosen in its filter.
+const readyBox=(prog,title,text,id,hide)=>`<a class="readyap" href="#get-hired" data-role="${esc(prog||"")}"${id?` id="${id}"`:""}${hide?" hidden":""}><span><b>${esc(title)}</b><small>${esc(text)}</small></span><span class="readybtn">Go to Get hired <span aria-hidden="true">→</span></span></a>`;
+const courseProg=k=>{const l=lastPick.job&&lastPick.job.slice(4);if(l&&isProg(l)&&PROGRAMS[l].phases.some(ph=>ph.courses.includes(k)))return l;return PORDER.find(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)))||""};
+if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.readyap");if(a)setHireRole(a.dataset.role)},true);
 // Practice and interview hub (#practice): internal question lists + outside practice sites behind the leave-site warning.
 function renderPractice(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const list=(arr,ord)=>`<${ord?"ol":"ul"} class="qlist">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</${ord?"ol":"ul"}>`;
- let h=`<div class="eyebrow">Interview preparation · for every job program</div><h2>Practice and interview hub</h2><p class="lead2">${esc(PR.intro||"")}</p>
+ let h=`<div class="eyebrow">Interview preparation · for every job program</div><h2>Practice</h2><p class="lead2">Mock interviews, interview questions for every course, and the full practice hub below. No sign-up; nothing is recorded.</p>
+ ${practiceBand()}<h3 class="pgtitle prhubt" id="pr-hub">Practice and interview hub</h3><p class="lead2">${esc(PR.intro||"")}</p>
  <nav class="prjump" aria-label="Sections">${PR.sections.map(s=>`<a class="ilink" href="#practice:${esc(s.id)}">${esc(s.title.split(":")[0])}</a>`).join("")}</nav>`;
  PR.sections.forEach(s=>{h+=`<section class="block prsec" id="pr-${esc(s.id)}"><h3 class="sec">${esc(s.title)}</h3><p class="sub">${esc(s.sub)}</p>`;
   if(s.plan)h+=dsaPlan(s.plan);
@@ -398,7 +416,7 @@ function renderPractice(){const v=document.getElementById("view");v.style.setPro
   if((s.inside||[]).length)h+=`<h4 class="pgtitle">On this site</h4><div class="tlinks">${s.inside.map(linkChip).join("")}</div>`;
   if((s.outside||[]).length)h+=`<h4 class="pgtitle">Free outside sites</h4><div class="grid">${s.outside.map(siteCard).join("")}</div>`;
   h+=`</section>`});
- v.innerHTML=h;markDead(v);wireDsaPlan()}
+ v.innerHTML=h;markDead(v);wireDsaPlan();wirePracticeBand()}
 // 300-problem plan: one row per pattern; open it to see its problems, tick them, open each on LeetCode.
 const D3=(typeof DSA300!=="undefined"&&DSA300)||{};
 const d3id=slug=>"dsa300::"+slug;
@@ -425,15 +443,17 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
  box.innerHTML=`<button type="button" class="ghost sm" id="psave" title="Download your ticks as a small file">Save progress</button><button type="button" class="ghost sm" id="popen" title="Open a progress file saved on another device">Load progress</button><input type="file" id="pload" accept=".json,application/json" hidden><span class="status" id="pst" aria-live="polite">Moves your ticks to another phone or browser.</span>`;
  document.getElementById("popen").onclick=()=>document.getElementById("pload").click();
  const st=document.getElementById("pst");
- document.getElementById("psave").onclick=()=>{const n=Object.keys(done).length;if(!n){st.textContent="Nothing ticked yet.";return}
-  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done}),"application/json")
+ document.getElementById("psave").onclick=()=>{const apps=appsLoad(),n=Object.keys(done).length;if(!n&&!apps.length){st.textContent="Nothing ticked or tracked yet.";return}
+  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done,...(apps.length?{apps}:{})}),"application/json")
    .then(r=>{st.textContent=r==="saved"?`Saved ${n} ticks. Open this file on your other device with "Load".`:r==="declined"?"Save cancelled.":"Saving files is not allowed here. Open the site in a normal browser tab."})};
  document.getElementById("pload").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   if(f.size>512*1024){st.textContent="That file is too big to be a progress file.";return}
   f.text().then(txt=>{const data=JSON.parse(txt);if(!data||data.site!=="skill-to-income"||typeof data.progress!=="object"||Array.isArray(data.progress))throw 0;
    const ids=knownIds();let added=0,skipped=0;Object.keys(data.progress).forEach(id=>{if(!data.progress[id])return;if(!ids.has(id)){skipped++;return}if(!done[id]){done[id]=1;added++}});
    if(data.plan==="one"||data.plan==="two"){plan=data.plan;try{localStorage.setItem("sti-plan",plan)}catch(x){}}
-   save();route();st.textContent=`Loaded: ${added} new ${added===1?"tick":"ticks"} added${skipped?`, ${skipped} skipped (topics changed since you saved)`:""}.`})
+   // Applications from the file are added if this browser does not have them yet (matched by id); nothing is removed.
+   let ap=0;if(Array.isArray(data.apps)){const L=appsLoad(),have=new Set(L.map(x=>x.id));data.apps.slice(0,300).forEach(x=>{const c=appClean(x);if(c&&!have.has(c.id)){L.push(c);have.add(c.id);ap++}});if(ap)appsSave(L)}
+   save();route();st.textContent=`Loaded: ${added} new ${added===1?"tick":"ticks"} added${ap?`, ${ap} application${ap===1?"":"s"} added`:""}${skipped?`, ${skipped} skipped (topics changed since you saved)`:""}.`})
   .catch(()=>{st.textContent="This is not a progress file from this site."})}}
 // Address: #course | #course:L | #course:L:M | #course:tab | #job-x | #practice | #practice:section.
 // Returns true when it scrolled to a target (so the page is not sent back to the top).

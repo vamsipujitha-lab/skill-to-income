@@ -11,7 +11,7 @@ const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
 src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null};})()");
+const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -113,6 +113,28 @@ else { const seenA = new Set();
       if (!https(u)) issues.push(`apply: "${n}" link ${u} is not https`); else if (seenA.has(u)) issues.push(`apply: ${u} is listed twice`); seenA.add(u);
       [n, note].forEach(t => { if (/<|javascript:/i.test(t || "")) issues.push(`apply: HTML is not allowed in "${n}"`); }); }); });
   if (!Array.isArray(APPLY.tips) || APPLY.tips.length < 3) issues.push("apply: add at least 3 safety tips"); }
+// Openings for the Get hired page (js/data/openings.js): checked, safe and well-formed.
+if (!OPENINGS || !Array.isArray(OPENINGS.items)) issues.push("openings: OPENINGS is missing (js/data/openings.js not loaded?)");
+else { const ids = new Set(), day = /^\d{4}-\d{2}-\d{2}$/, okDay = s => day.test(s) && !isNaN(new Date(s + "T12:00:00"));
+  const money = /(registration|training|joining|security|processing|laptop|kit)\s*(fee|deposit|charge)|pay\s+(rs|₹|inr)|deposit/i;
+  OPENINGS.items.forEach((o, i) => { const w = `openings: item ${i + 1}${o && o.id ? " (" + o.id + ")" : ""}`;
+    if (!o || typeof o !== "object") return issues.push(w + " is not an object");
+    if (!/^[a-z0-9-]{3,60}$/.test(o.id || "")) issues.push(w + ": id must be 3-60 lower-case letters, digits or -");
+    if (ids.has(o.id)) issues.push(w + ": duplicate id"); ids.add(o.id);
+    if (!["job", "intern", "free"].includes(o.type)) issues.push(w + ': type must be "job", "intern" or "free"');
+    ["role", "company", "city", "exp"].forEach(f => { if (typeof o[f] !== "string" || !o[f].trim() || o[f].length > 120) issues.push(`${w}: ${f} is missing or too long`); });
+    if (![0, 1, 3].includes(o.min)) issues.push(w + ": min must be 0, 1 or 3");
+    if (o.pay !== undefined && typeof o.pay !== "string") issues.push(w + ": pay must be text");
+    if (!Array.isArray(o.skills) || o.skills.length > 6 || o.skills.some(x => typeof x !== "string" || x.length > 30)) issues.push(w + ": skills must be a list of up to 6 short words");
+    if (o.program && !PROGRAMS[o.program]) issues.push(w + ": unknown program " + o.program);
+    if (!/^https:\/\/[^\s"'<>]{3,300}$/i.test(o.link || "")) issues.push(w + ": link must be an https address");
+    if (!okDay(o.added)) issues.push(w + ': added must be a date like "2026-12-01"');
+    if (o.closes && !okDay(o.closes)) issues.push(w + ': closes must be a date like "2026-12-31" or ""');
+    if (o.closes && okDay(o.added) && o.closes < o.added) issues.push(w + ": closes before it was added");
+    if (!["checked", "careers"].includes(o.source)) issues.push(w + ': source must be "checked" or "careers"');
+    if (o.by !== undefined && o.by !== "" && !/^[A-Za-z0-9-]{1,39}$/.test(o.by)) issues.push(w + ": by must be a GitHub name");
+    if (money.test([o.role, o.company, o.pay, (Array.isArray(o.skills) ? o.skills : [String(o.skills || "")]).join(" ")].join(" "))) issues.push(w + ": mentions a fee or deposit; never list openings that ask students for money");
+    if (/@|\+?\d[\d\s-]{9,}/.test([o.role, o.company, o.city, o.pay].join(" "))) issues.push(w + ": looks like it has an email address or phone number"); }); }
 // 300-problem plan: every pattern in the plan has exactly that many problems, no repeats, valid slugs and difficulty.
 const plan300 = (PRACTICE.sections.find(x => x.plan) || {}).plan || [], slugs = new Set();
 plan300.forEach(([pat, n]) => { const L = DSA300[pat] || []; if (L.length !== n) issues.push(`300 plan: ${pat} has ${L.length} problems, plan says ${n}`);

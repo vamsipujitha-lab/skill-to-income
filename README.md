@@ -423,6 +423,33 @@ A new bar under the course picker opens five free tools. None of them need a log
   - "Time is up" is a calm note, not a red alarm.
 - **Resume:** email, phone, LinkedIn, GitHub, website, project and certificate links are clickable in the PDF and Word file. Only `https://`, `mailto:` and `tel:` links are made.
 
+## Get hired, applications tracker and a new menu (version 27, 29 Nov 2026)
+
+- **Menu:** Home · Job programs · Courses · Practice · **Get hired** (gold) · Me, plus Search.
+  - Phones: the bottom tab bar has Home, Programs, Courses, Practice and Get hired. Me is the person icon in the top bar.
+  - Free tools is no longer in the menu. Its page (`#free-tools`) still works and is linked from Home and the footer.
+  - Mock interview belongs to Practice. Resume builder, Where to apply and Share an opening belong to Get hired.
+- **Home:** all 13 job programs as small tiles (branch chips filter them), 8 popular courses, 4 tools, "How it works" in 4 steps.
+  The full metro lines stay on the Job programs page, so Home does not repeat it.
+- **Get hired (`#get-hired`):**
+  - This week: resume done or not, mock interviews (goal 3) and applications (goal 10).
+  - Jobs, Internships and Freelance, with filters for job program, city and experience (remembered in this browser).
+  - Opening cards come from `js/data/openings.js`: role, company, city, experience, pay, skills, closing date and who checked it.
+    Expired openings hide by themselves. The list starts empty; volunteers add checked openings.
+  - "Search more sites": LinkedIn, Naukri and Indeed links with the role, city and experience filled in, plus Internshala and government sites.
+    The Freelance tab lists freelance sites and paid testing sites.
+  - "Apply on company site" opens through the leave-site warning. "Report a problem" opens a pre-filled GitHub issue.
+- **Share an opening (`#share-opening`):** a 12-field form. "Send for checking" opens a pre-filled GitHub issue for volunteers.
+  To use a Google Form instead, put its link in `SHARE_FORM` in `js/tools.js`.
+- **Me (`#me`):** Continue learning, plus **My applications**:
+  - "I applied" on an opening, or "Add an application", tracks it. Each one has a status: Applied, Heard back, Interview, Offer, No reply.
+  - After 7 days with no reply there is a ready follow-up message to copy. After 21 days it moves to No reply by itself.
+  - New badges: First application, Ten in a week, Follow-up pro, First offer.
+  - Save and Load progress also carry the applications (stored in `sti-apps-v1`, only in the browser).
+- **Practice:** a mock interview card at the top (course, student or working, timer) that starts the interview at once,
+  interview questions by course, and this week's numbers. The full practice hub follows.
+- **"Ready to apply?"**: at the end of every job program, and on a course once half of its topics are ticked. It opens Get hired with that program chosen.
+
 ## Sharing preview and search engines (28 Nov 2026)
 
 - `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.

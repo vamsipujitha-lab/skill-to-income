@@ -7,7 +7,9 @@ const FREETOOLS={
  resume:{name:"Resume builder",short:"Resume",icon:"📄"},
  interview:{name:"Mock interview",short:"Mock interview",icon:"🎤"},
  me:{name:"My progress and badges",short:"My progress",icon:"🏆"},
- apply:{name:"Where to apply",short:"Where to apply",icon:"💼"}
+ apply:{name:"Where to apply",short:"Where to apply",icon:"💼"},
+ "get-hired":{name:"Get hired: jobs and internships",short:"Get hired",icon:"🎯"},
+ "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"}
 };
 const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
 const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
@@ -288,33 +290,69 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
   ${code.length?`<section class="block"><h3 class="sec">Write these in code when you have time</h3><ul class="qlist qcode">${code.map(q=>`<li><a class="xlink" href="${U(q.u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(q.t)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></section>`:""}
   <p class="rs-btns"><button type="button" id="ivagain">Another round</button><a class="ilink" href="#me">See my badges →</a></p>`;
   document.getElementById("ivagain").onclick=setup};
- setup()}
+ setup();
+ // Started from the Practice page: the choices are already saved, so begin straight away.
+ if(ivAuto){ivAuto=false;const g=document.getElementById("ivgo");if(g)g.click()}}
 
 // ---------- 4. My progress: streak, weekly quests, badges, map of every course ----------
 const QUESTS=[["t",10,"Tick 10 topics this week"],["days",4,"Learn on 4 different days this week"],["i",2,"Finish 2 mock interviews this week"],["q",15,"Answer 15 interview questions this week"],["t",20,"Tick 20 topics this week"],["i",1,"Finish 1 mock interview this week"],["days",6,"Learn on 6 different days this week"],["q",30,"Answer 30 interview questions this week"]];
 function weekNo(){const t=new Date(),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return Math.floor(Date.UTC(m.getFullYear(),m.getMonth(),m.getDate())/604800000)}
 function weekQuests(){const w=weekNo(),o=[];for(let i=0;o.length<3&&i<QUESTS.length*3;i++){const q=QUESTS[(w*3+i*5)%QUESTS.length];if(!o.some(x=>x[0]===q[0]))o.push(q)}return o}
-function badges(){const a=actData(),iv=jget(IVK,{}),rs=rsLoad();const ticks=Object.keys(done).length;let lv=0,cf=0;
+function badges(){const a=actData(),iv=jget(IVK,{}),rs=rsLoad(),apps=appsLoad();const ticks=Object.keys(done).length;let lv=0,cf=0;
+ const wkOf=d=>{const t=new Date(d+"T12:00:00");t.setDate(t.getDate()-((t.getDay()+6)%7));return dkey(t)},per={};apps.forEach(x=>{const w=wkOf(x.date);per[w]=(per[w]||0)+1});const bestWeek=Math.max(0,...Object.values(per));
  ORDER.forEach(k=>{let all=true;SYL[k].levels.forEach(L=>{const [x,n]=counts(k,L);if(n&&x===n)lv++;else all=false});if(all)cf++});
  const best=Math.max(a.best,streakOf(a.d)),ses=+iv.sessions||0,ans=+iv.answered||0,resOk=!!(rs.name.trim()&&rs.email.trim()&&rs.proj.some(p=>okUrl(p.link.trim())));
  return [["🌱","First step","Tick your first topic",ticks>=1],["📗","Getting going","Tick 10 topics",ticks>=10],["📘","Steady learner","Tick 50 topics",ticks>=50],["📙","Century","Tick 100 topics",ticks>=100],["📚","Bookworm","Tick 250 topics",ticks>=250],
   ["🏅","Level up","Finish a whole level",lv>=1],["🎖️","Five levels","Finish 5 levels",lv>=5],["🏆","Course complete","Finish every topic of a course",cf>=1],
   ["🔥","3-day streak","Learn 3 days in a row",best>=3],["⚡","7-day streak","Learn 7 days in a row",best>=7],["🌟","30-day streak","Learn 30 days in a row",best>=30],
-  ["🎤","First interview","Finish a mock interview",ses>=1],["🗣️","Interview regular","Finish 10 mock interviews",ses>=10],["💬","50 answers","Answer 50 interview questions",ans>=50],["📄","Resume ready","Resume with name, email and a linked project",resOk]]}
+  ["🎤","First interview","Finish a mock interview",ses>=1],["🗣️","Interview regular","Finish 10 mock interviews",ses>=10],["💬","50 answers","Answer 50 interview questions",ans>=50],["📄","Resume ready","Resume with name, email and a linked project",resOk],
+  ["📨","First application","Track your first job or internship application",apps.length>=1],["🎯","Ten in a week","Apply to 10 openings in one week",bestWeek>=10],["🤝","Follow-up pro","Follow up on 5 applications",apps.filter(x=>x.fu).length>=5],["🎉","First offer","Mark an application as Offer",apps.some(x=>x.status==="offer")]]}
+let meFilter="all";
 function renderMe(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- const a=actData(),s=streakOf(a.d),b=badges(),got=b.filter(x=>x[3]).length,ticks=Object.keys(done).length;
+ const a=actData(),s=streakOf(a.d),b=badges(),got=b.filter(x=>x[3]).length,ticks=Object.keys(done).length,L=appsLoad(),wk=appsWeek(L);
  const started=ORDER.filter(k=>counts(k)[0]>0),rest=ORDER.filter(k=>counts(k)[0]===0);
  const bar=k=>{const [d,n]=counts(k);const p=n?Math.round(d/n*100):0;return `<a class="cmapc" href="#${esc(k)}" style="--pc:${SYL[k].color}"><span>${esc(SYL[k].short)}</span><span class="pbar"><i style="width:${p}%"></i></span><small>${d}/${n}</small></a>`};
  const last14=[];for(let i=13;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=dkey(t);last14.push([k,dayActive(a.d,k)])}
- v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🏆 My progress and badges</h2>
- <p class="lead2">Everything here is worked out from your ticks and practice in this browser. Use <b>Save progress</b> at the top to move it to another device.</p>
- <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div><div><b>${got}/${b.length}</b><span>badges</span></div></div>
+ // Continue learning: courses started but not finished, and job programs with a ticked task.
+ const cont=started.filter(k=>{const [d,n]=counts(k);return d<n});
+ const progs=(typeof PORDER!=="undefined"?PORDER:[]).map(p=>{const P=PROGRAMS[p],ids=P.phases.flatMap((ph,i)=>ph.tasks.map((t,j)=>`job-${p}::${i}::${j}`)),d=ids.filter(x=>done[x]).length;return [p,d,ids.length]}).filter(x=>x[1]>0);
+ const ptile=([p,d,n])=>`<a class="ctile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(PROGRAMS[p].name)}</b><small>Job program · ${d} of ${n} tasks done</small><span class="hbar" aria-hidden="true"><i style="width:${Math.round(d/n*100)}%"></i></span></a>`;
+ const cnt=k=>k==="all"?L.length:L.filter(x=>x.status===k).length;if(meFilter!=="all"&&!ST_APP.some(x=>x[0]===meFilter))meFilter="all";
+ const shown=L.filter(x=>meFilter==="all"||x.status===meFilter).reverse().sort((a,b)=>b.date.localeCompare(a.date));
+ const row=x=>{const age=dayDiff(x.date),nudge=x.status==="applied"&&!x.fu&&age>=7,lab=(ST_APP.find(y=>y[0]===x.status)||ST_APP[0])[1];
+  return `<li class="aprow" data-id="${esc(x.id)}"><div class="aptop"><div class="apwho"><b>${esc(x.role)}</b><small>${x.company?esc(x.company)+" · ":""}applied ${esc(fmtDay(x.date))} (${esc(ago(x.date))})${x.fu?` · followed up ${esc(fmtDay(x.fu))}`:""}</small></div><span class="apst st-${esc(x.status)}">${esc(lab)}</span></div>
+  ${nudge?`<div class="apnudge"><p><b>No reply after ${age} days.</b> A short, polite follow-up often gets you noticed.</p><div class="apbtns"><button type="button" data-act="copyfu">Copy follow-up message</button><button type="button" class="ghost" data-act="fu">I followed up</button></div></div>`:""}
+  ${x.status==="noreply"&&x.auto?`<p class="apcalm">Moved to No reply after 21 days. Silence is normal and says nothing about you. Your next application is the one that counts.</p>`:""}
+  <div class="apact"><label class="apsel"><span>Status</span><select data-act="status" aria-label="Status of ${esc(x.role)}">${ST_APP.map(([k,l])=>`<option value="${k}"${k===x.status?" selected":""}>${l}</option>`).join("")}</select></label>${x.link?`<a class="see" href="${U(x.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Open the opening ↗</a>`:""}<button type="button" class="linkbtn" data-act="del">Remove</button></div><p class="tst" aria-live="polite"></p></li>`};
+ v.innerHTML=`<p class="eyebrow">Your progress</p><h2 class="ttl">🏆 My progress</h2>
+ <p class="lead2">Your learning, practice and job applications, worked out in this browser. Nothing is sent to us. Use <b>Save progress</b> at the bottom of the page to move it to another device.</p>
+ <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div><div><b>${wk}/${APPLY_GOAL}</b><span>applied this week</span></div><div><b>${got}/${b.length}</b><span>badges</span></div></div>
+ <section class="block"><h3 class="sec">Continue learning</h3>${cont.length||progs.length?`<div class="cgrid">${progs.map(ptile).join("")}${cont.slice(0,8).map(ctile).join("")}</div>`:`<p class="hint">Tick your first topic in any <a class="see" href="#courses">course</a> or <a class="see" href="#programs">job program</a> and it will show here.</p>`}</section>
+ <section class="block" id="myapps"><h3 class="sec">My applications</h3>
+  <div class="apgoal"><span>Applied this week: <b>${wk} of ${APPLY_GOAL}</b></span><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(wk/APPLY_GOAL*100))}%"></i></span></div>
+  ${L.length?`<div class="segb wraps" role="group" aria-label="Show applications">${[["all","All"],...ST_APP].map(([k,l])=>`<button type="button" data-apf="${k}" aria-pressed="${k===meFilter}">${l} · ${cnt(k)}</button>`).join("")}</div>
+  ${shown.length?`<ul class="aplist">${shown.map(row).join("")}</ul>`:`<p class="hint">No applications with this status.</p>`}`:`<p class="hint">Nothing tracked yet. Tap <b>I applied</b> on an opening in <a class="see" href="#get-hired">Get hired</a>, or add one you applied to somewhere else.</p>`}
+  <details class="apadd"${L.length?"":" open"}><summary>Add an application</summary><form class="apform" onsubmit="return false"><label class="rf"><span>Role</span><input id="ap-role" maxlength="120" autocomplete="off" placeholder="Junior Data Analyst"></label><label class="rf"><span>Company</span><input id="ap-co" maxlength="120" autocomplete="off"></label><label class="rf"><span>Link <small class="opt">(optional)</small></span><input id="ap-link" type="url" maxlength="300" autocomplete="off" placeholder="https://"></label><label class="rf"><span>Applied on</span><input id="ap-date" type="date" value="${dkey()}" max="${dkey()}"></label><button type="button" id="ap-add">Add</button><p class="tst" id="ap-st" aria-live="polite"></p></form></details>
+  <p class="hint">After 7 days with no reply you get a ready follow-up message. After 21 days an application moves to No reply by itself, so your list stays fresh.</p></section>
  <section class="block"><h3 class="sec">Last 14 days</h3><div class="days14" role="img" aria-label="${last14.filter(x=>x[1]).length} of the last 14 days had learning">${last14.map(([k,on])=>`<span class="${on?"on":""}" title="${esc(k)}"></span>`).join("")}</div><p class="hint">A day counts when you tick a topic or answer a mock-interview question.</p></section>
  <section class="block"><h3 class="sec">This week's quests</h3><ul class="quests">${weekQuests().map(([kind,goal,t])=>{const n=Math.min(goal,weekSum(kind));return `<li class="${n>=goal?"done":""}"><span>${n>=goal?"✅":"🎯"} ${esc(t)}</span><span class="pbar"><i style="width:${Math.round(n/goal*100)}%"></i></span><small>${n}/${goal}</small></li>`}).join("")}</ul><p class="hint">New quests every Monday.</p></section>
  <section class="block"><h3 class="sec">Badges</h3><ul class="badges">${b.map(([i,n,d,ok])=>`<li class="${ok?"got":""}"><span class="bi" aria-hidden="true">${ok?i:"🔒"}</span><b>${esc(n)}</b><small>${esc(d)}</small><span class="sr">${ok?"earned":"not yet"}</span></li>`).join("")}</ul></section>
  <section class="block"><h3 class="sec">Your course map</h3>${started.length?`<div class="cmap">${started.map(bar).join("")}</div>`:`<p class="hint">Tick your first topic in any course and it will show here.</p>`}
  <details class="rsd"><summary>All other courses (${rest.length})</summary><div class="cmap">${rest.map(bar).join("")}</div></details></section>
- <p class="rs-btns"><a class="ilink" href="#interview">Start a mock interview →</a><a class="ilink" href="#resume">Build my resume →</a></p>`}
+ <p class="rs-btns"><a class="ilink" href="#interview">Start a mock interview →</a><a class="ilink" href="#resume">Build my resume →</a><a class="ilink" href="#get-hired">Find jobs and internships →</a></p>`;
+ const box=document.getElementById("myapps"),redo=focusSel=>{const y=scrollY;renderMe();scrollTo(0,y);const el=focusSel&&document.querySelector(focusSel);if(el)el.focus({preventScroll:true})};
+ const upd=(id,fn)=>{const L2=appsLoad(),x=L2.find(y=>y.id===id);if(!x)return;fn(x,L2);appsSave(L2)};
+ box.addEventListener("click",e=>{const f=e.target.closest("[data-apf]");if(f){meFilter=f.dataset.apf;redo(`[data-apf="${meFilter}"]`);return}
+  const b=e.target.closest("button[data-act]");if(!b)return;const li=b.closest(".aprow"),id=li&&li.dataset.id;if(!id)return;const st=li.querySelector(".tst");
+  if(b.dataset.act==="copyfu"){const x=appsLoad().find(y=>y.id===id);if(x)copyText(fuMsg(x),st)}
+  else if(b.dataset.act==="fu"){upd(id,x=>{x.fu=dkey()});redo(`.aprow[data-id="${id}"] select`)}
+  else if(b.dataset.act==="del"){if(b.dataset.armed){upd(id,(x,L2)=>L2.splice(L2.indexOf(x),1));redo("#myapps h3")}else{b.dataset.armed="1";b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Remove"}},4000)}}});
+ box.addEventListener("change",e=>{const sel=e.target.closest("select[data-act=status]");if(!sel)return;const id=sel.closest(".aprow").dataset.id;
+  if(!ST_APP.some(x=>x[0]===sel.value))return;upd(id,x=>{x.status=sel.value;x.auto=1});redo(`.aprow[data-id="${id}"] select`)});
+ document.getElementById("ap-add").onclick=()=>{const g=i=>document.getElementById(i),st=g("ap-st"),role=g("ap-role").value.trim(),co=g("ap-co").value.trim(),link=g("ap-link").value.trim(),dt=g("ap-date").value;
+  if(!role){st.textContent="Add the role you applied for.";g("ap-role").focus();return}if(link&&!okUrl(link)){st.textContent="The link must start with https:// (or leave it empty).";g("ap-link").focus();return}
+  if(dt&&(!isDate(dt)||dayDiff(dt)<0)){st.textContent="The date cannot be in the future.";g("ap-date").focus();return}
+  if(!appAdd({role,company:co,link,date:isDate(dt)?dt:dkey()})){st.textContent="Could not save. Your browser may be blocking storage.";return}meFilter="all";redo("#myapps .aprow select")}}
 
 // ---------- 5. Where to apply ----------
 function renderApply(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
@@ -329,14 +367,179 @@ function renderApply(){const v=document.getElementById("view");v.style.setProper
  <p class="rs-btns"><a class="ilink" href="#resume">Build my resume first →</a><a class="ilink" href="#interview">Practise a mock interview →</a></p>`;
  v.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w;v.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});draw()}
 
-function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply()}
+// ---------- 6. Get hired: checked openings, search links, and every application tracked in this browser ----------
+const APK="sti-apps-v1",HIREK="sti-hire-v1",IV_GOAL=3,APPLY_GOAL=10;
+const REPO="https://github.com/vamsipujitha-lab/skill-to-income";
+// Optional: a Google Form (https) for "Share an opening". Empty = the share form opens a pre-filled GitHub issue.
+const SHARE_FORM="";
+const OPTYPES=[["job","Jobs","job"],["intern","Internships","internship"],["free","Freelance","freelance gig"]];
+const ST_APP=[["applied","Applied"],["heard","Heard back"],["interview","Interview"],["offer","Offer"],["noreply","No reply"]];
+const CITIES=["Remote","Bengaluru","Hyderabad","Chennai","Pune","Mumbai","Delhi NCR","Kolkata","Ahmedabad","Kochi","Coimbatore","Jaipur","Indore","Bhubaneswar","Visakhapatnam"];
+const EXPS=[["0","Fresher"],["1","Up to 1 year"],["3","Up to 3 years"]];
+// Search words for each job program, used for the "Search more sites" links.
+const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
+const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(new Date(s+"T00:00:00"));
+// Whole days from a to b (both "YYYY-MM-DD"; b defaults to today).
+const dayDiff=(a,b)=>Math.round((new Date((b||dkey())+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+const fmtDay=s=>isDate(s)?new Date(s+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+const ago=s=>{const n=dayDiff(s);return n<=0?"today":n===1?"yesterday":n+" days ago"};
+const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].name.replace(/\s*\(.*\)$/,""):"";
+// Openings that are still open and well-formed. Bad entries are skipped, never shown.
+function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],t=dkey(),seen=new Set();
+ return O.filter(o=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;seen.add(o.id);
+  if(!OPTYPES.some(x=>x[0]===o.type)||!okUrl(o.link)||!o.role||!o.company||!isDate(o.added))return false;
+  return o.closes?isDate(o.closes)&&dayDiff(t,o.closes)>=0:dayDiff(o.added,t)<=45})
+  .sort((a,b)=>(a.closes||"9999").localeCompare(b.closes||"9999")||b.added.localeCompare(a.added))}
+// Applications: [{id, role, company, link, type, date, status, fu (follow-up date), oid (opening id)}], newest last.
+function appClean(x){if(!x||typeof x!=="object")return null;
+ const o={id:String(x.id||"").replace(/[^a-z0-9]/gi,"").slice(0,24),role:clip(x.role,120).trim(),company:clip(x.company,120).trim(),link:okUrl(x.link)?String(x.link):"",
+  type:OPTYPES.some(t=>t[0]===x.type)?x.type:"job",date:isDate(x.date)?x.date:dkey(),status:ST_APP.some(s=>s[0]===x.status)?x.status:"applied",fu:isDate(x.fu)?x.fu:"",oid:/^[a-z0-9-]{3,60}$/.test(x.oid||"")?x.oid:""};
+ if(x.auto)o.auto=1;return o.id&&o.role?o:null}
+const appsSave=L=>jset(APK,{v:1,list:L.slice(-300)});
+// No reply after 21 days moves an application to "No reply" by itself (it can be moved back).
+function appsLoad(){const a=jget(APK,{}),L=(Array.isArray(a.list)?a.list:[]).map(appClean).filter(Boolean);let ch=false;
+ L.forEach(x=>{if(x.status==="applied"&&!x.auto&&dayDiff(x.date)>=21){x.status="noreply";x.auto=1;ch=true}});if(ch)appsSave(L);return L}
+const appsWeek=L=>{const w=weekDays();return L.filter(a=>w.includes(a.date)).length};
+const appNew=()=>(Date.now().toString(36)+rnd(1e9).toString(36)).slice(0,20);
+function appAdd(x){const L=appsLoad(),c=appClean({...x,id:appNew(),date:x.date||dkey(),status:"applied"});if(!c)return false;L.push(c);return appsSave(L)}
+const fuMsg=a=>`Subject: Following up on my application for ${a.role}\n\nDear Hiring Team,\n\nI applied for the ${a.role} role${a.company?` at ${a.company}`:""} on ${fmtDay(a.date)}. I am still very interested and happy to share more about my projects, or to join an interview at a time that suits you.\n\nThank you for your time.\n\nRegards,\n[Your name]\n[Phone] | [LinkedIn or GitHub link]`;
+function copyText(t,st){const done=m=>{if(st)st.textContent=m};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done("Copied. Paste it into your email or message."),()=>done("Copy is blocked here. Select the text and copy it."));else done("Copy is blocked here. Select the text and copy it.")}
+function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.startsWith("job-")?lastPick.job.slice(4):"";
+ return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",role:hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:""),city:CITIES.includes(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"0"}}
+const setHireRole=r=>{const p=jget(HIREK,{});p.role=hasOwn(ROLEQ,r)?r:"";jset(HIREK,p)};
+// Search links carry the chosen role, city and experience. Only links whose address format is stable are deep links.
+function hireLinks(f){const e=encodeURIComponent,slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const kw=(ROLEQ[f.role]||"engineering fresher")+(f.t==="intern"?" internship":""),rem=f.city==="Remote",loc=f.city&&!rem?f.city:"India";
+ if(f.t==="free"){const w=ROLEQ[f.role]||"data entry";
+  return [["Upwork","https://www.upwork.com/nx/search/jobs/?q="+e(w),"Search freelance projects. Start with small, fixed-price work."],["Freelancer.in","https://www.freelancer.in/","Indian site for freelance projects."],["Fiverr","https://www.fiverr.com/","Offer a small service (a gig) at a fixed price."],["Internshala: work from home","https://internshala.com/internships/","Paid part-time and work-from-home internships."],
+   ...(typeof EARN!=="undefined"?EARN.slice(0,3).map(([n,w2,p,u])=>[n+" (paid testing)",u,w2+". "+p]):[])]}
+ const L=[["LinkedIn","https://www.linkedin.com/jobs/search/?keywords="+e(kw)+"&location="+e(loc)+"&f_E="+(f.t==="intern"?"1":f.exp==="0"?"1%2C2":"2%2C3")+(rem?"&f_WT=2":""),"Your role, city and experience are filled in."],
+  ["Naukri","https://www.naukri.com/"+slug(kw)+"-jobs"+(f.city&&!rem?"-in-"+slug(f.city.replace(" NCR","")):"")+"?k="+e(kw)+(f.city&&!rem?"&l="+e(f.city.replace(" NCR","")):"")+"&experience="+f.exp,"Your role, city and experience are filled in."],
+  ["Indeed","https://in.indeed.com/jobs?q="+e(kw+(f.exp==="0"?" fresher":""))+"&l="+e(rem?"remote":loc),"Your role and city are filled in."],
+  ["Internshala",f.t==="intern"?"https://internshala.com/internships/":"https://internshala.com/jobs/","Type your role in their search."]];
+ L.push(f.t==="intern"?["PM Internship Scheme (govt)","https://pminternship.mca.gov.in/","12-month paid internships in top companies."]:["National Career Service (govt)","https://www.ncs.gov.in/","Free government job portal."]);
+ L.push(["Apprenticeship India (govt)","https://www.apprenticeshipindia.gov.in/","Paid apprenticeships for graduates and diploma holders."]);return L}
+function opMatch(o,f){if(o.type!==f.t)return false;if(f.role&&o.program&&o.program!==f.role)return false;if(f.role&&!o.program)return false;
+ if(f.city&&!(f.city==="Remote"?/remote|work from home/i.test(o.city):String(o.city).toLowerCase().includes(f.city.toLowerCase().replace(" ncr",""))))return false;
+ const m=+o.min||0;return m<=+f.exp}
+function opCard(o,L){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null;
+ const due=left===null?"":left===0?"Closes today":left<=14?`Closes in ${left} day${left>1?"s":""}`:"Closes "+fmtDay(o.closes);
+ const rep=`${REPO}/issues/new?title=${encodeURIComponent("Problem with opening: "+clip(o.role,80)+" at "+clip(o.company,60))}&body=${encodeURIComponent(`Opening id: ${o.id}\nLink: ${o.link}\n\nWhat is wrong? (closed, asks for money, fake, wrong details ...)\n\n`)}`;
+ const sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6);
+ return `<article class="opc"><div class="ophead"><h3>${esc(clip(o.role,120))}</h3>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}</div>
+ <p class="opco">${esc(clip(o.company,120))}</p><p class="opfacts"><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}</p>
+ ${sk.length?`<p class="opsk">${sk.map(s=>`<span>${esc(clip(s,30))}</span>`).join("")}</p>`:""}
+ <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?"From the company's careers page":"✓ Checked by a volunteer · the link goes to the company"}</p>
+ <div class="opbtns"><a class="opapply" href="${U(o.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Apply on company site <span aria-hidden="true">↗</span></a>
+ <button type="button" class="${ap?"optrack on":"optrack ghost"}" data-oid="${esc(o.id)}" aria-pressed="${ap}">${ap?"✓ Tracking":"I applied"}</button></div>
+ ${ap?`<p class="opnote">Added to <a href="#me">My applications</a>. You'll get a reminder to follow up after 7 days.</p>`:""}
+ <p class="opfoot"><span>Shared ${esc(ago(o.added))}${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` by ${esc(o.by)}`:""}</span><a href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></p></article>`}
+function renderHire(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ let f=hirePrefs();const rs=rsLoad(),resOk=!!(rs.name.trim()&&rs.email.trim());
+ const draw=()=>{const L=appsLoad(),all=openings(),list=all.filter(o=>opMatch(o,f)),tn=OPTYPES.find(x=>x[0]===f.t);
+  document.querySelectorAll("#hiretabs [data-t]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===f.t)));
+  document.getElementById("hcount").textContent=list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${f.role||f.city?" for your filters":""}`:"";
+  document.getElementById("oplist").innerHTML=list.length?list.map(o=>opCard(o,L)).join(""):`<div class="opempty"><b>No checked ${esc(tn[1].toLowerCase())} ${all.some(o=>o.type===f.t)?"match these filters":"here yet"}.</b>
+   <p>${all.some(o=>o.type===f.t)?"Try fewer filters, or":"Volunteers add openings here after checking each one. Until then,"} use the search buttons below: they open the big job sites with your choices filled in.</p>
+   <p><a class="ilink" href="#share-opening">Saw an opening? Share it →</a></p></div>`;
+  document.getElementById("oplinks").innerHTML=hireLinks(f).map(siteCard).join("");
+  document.getElementById("hl-title").textContent=f.t==="free"?"Find freelance work":"Search more sites";
+  const ap=document.getElementById("hs-app");if(ap)ap.textContent=`${appsWeek(L)} of ${APPLY_GOAL}`;
+  const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}};
+ const save=()=>jset(HIREK,f);
+ v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Checked openings for students and freshers, the big job sites with your search filled in, and every application tracked in one place.</p></div>
+ <div class="hstrip" aria-label="Your job hunt this week"><a href="#resume"><b>${resOk?"Done":"Not yet"}</b><span>Resume</span></a><a href="#interview"><b>${Math.min(weekSum("i"),99)} of ${IV_GOAL}</b><span>Mock interviews this week</span></a><a href="#me"><b id="hs-app">0 of ${APPLY_GOAL}</b><span>Applied this week</span></a></div></div></section>
+ <div class="hiregrid"><aside class="hfilters" aria-label="Filters"><h3 class="hfh">Filters</h3>
+  <label class="rf"><span>Job program</span><select id="hrole"><option value="">Any program</option>${(typeof PORDER!=="undefined"?PORDER:[]).filter(p=>hasOwn(ROLEQ,p)).map(p=>`<option value="${esc(p)}"${p===f.role?" selected":""}>${esc(progName(p))}</option>`).join("")}</select></label>
+  <label class="rf"><span>City</span><select id="hcity"><option value="">Anywhere in India</option>${CITIES.map(c=>`<option${c===f.city?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+  <label class="rf"><span>Experience</span><select id="hexp">${EXPS.map(([k,l])=>`<option value="${k}"${k===f.exp?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+  <p class="hint">Saved in this browser for next time.</p></aside>
+ <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l}</button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span></div>
+  <div class="oplist" id="oplist"></div>
+  <section class="block hlinks"><h3 class="sec" id="hl-title">Search more sites</h3><p class="sub">Every link opens the official site in a new tab after a short safety note. Apply only on the company's own page.</p><div class="grid" id="oplinks"></div></section></div>
+ <aside class="hrail"><section class="hcard"><h3>Get ready first</h3><a class="hrow" href="#resume"><span><b>Resume builder</b><small>${resOk?"Saved in this browser":"An ATS-friendly PDF or Word file"}</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#interview"><span><b>Mock interview</b><small>Relaxed timer for students</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#apply"><span><b>Where to apply</b><small>Official job and internship sites</small></span><span aria-hidden="true">→</span></a></section>
+  <a class="hcard hlink" href="#me"><h3>My applications</h3><span id="hmyapps"></span></a>
+  <section class="hcard hsafe"><h3>Real jobs never ask you to pay</h3><p>No training fee, joining fee, laptop fee or deposit. If an opening asks for money, do not pay: report it.</p><a class="see" href="#apply">How to spot job scams</a></section>
+  <a class="hcard hlink hshare" href="#share-opening"><h3>Saw an opening?</h3><span>Share it in 2 minutes. A volunteer checks it before it shows here.</span></a></aside></div>`;
+ v.querySelectorAll("#hiretabs [data-t]").forEach(b=>b.onclick=()=>{f.t=b.dataset.t;save();draw()});
+ [["hrole","role"],["hcity","city"],["hexp","exp"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
+ v.querySelector("#oplist").addEventListener("click",e=>{const b=e.target.closest(".optrack");if(!b)return;const o=openings().find(x=>x.id===b.dataset.oid);if(!o)return;
+  const L=appsLoad(),i=L.findIndex(a=>a.oid===o.id);if(i>=0)L.splice(i,1);else L.push(appClean({id:appNew(),role:o.role,company:o.company,link:o.link,type:o.type,oid:o.id,date:dkey(),status:"applied"}));
+  appsSave(L);const y=scrollY;draw();scrollTo(0,y);const nb=v.querySelector(`.optrack[data-oid="${o.id}"]`);if(nb)nb.focus({preventScroll:true})});
+ draw();markDead(v)}
+
+// ---------- 7. Share an opening: a short form that becomes a pre-filled GitHub issue (or the Google Form, if set) ----------
+const SH_SEEN=["LinkedIn post","Instagram","WhatsApp or Telegram group","Company careers page","College placement cell","Newspaper or job fair","Other"];
+function renderShare(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const fld=(id,lab,opt,attrs,hint)=>`<label class="rf" for="${id}"><span>${lab}${opt?` <small class="opt">(${opt})</small>`:""}</span>${hint?`<small class="rfh">${hint}</small>`:""}<input id="${id}" ${attrs}></label>`;
+ v.innerHTML=`<h2 class="pgtitle">Share an opening</h2><p class="hdesc">Saw a job, internship or freelance gig on LinkedIn, Instagram, WhatsApp or a company site? Share it here. A volunteer checks it, then it shows on Get hired for everyone.</p>
+ <div class="shgrid"><form class="block shform" id="shform" novalidate onsubmit="return false">
+  <fieldset class="rf shtype"><legend>1. Type</legend><div class="segb" role="group">${OPTYPES.map(([k,,s],i)=>`<label><input type="radio" name="shtype" value="${k}"${i?"":" checked"}><span>${esc(s[0].toUpperCase()+s.slice(1))}</span></label>`).join("")}</div></fieldset>
+  ${fld("sh-role","2. Role","",'maxlength="120" autocomplete="off" placeholder="Junior Data Analyst" required')}
+  ${fld("sh-co","3. Company","",'maxlength="120" autocomplete="off" placeholder="Company name" required')}
+  ${fld("sh-city","4. City","",'maxlength="60" autocomplete="off" placeholder="Bengaluru, or Remote" required')}
+  <label class="rf" for="sh-exp"><span>5. Experience needed</span><select id="sh-exp">${["Fresher","0–1 year","1–3 years","3+ years"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+  ${fld("sh-pay","6. Pay or stipend","if shown",'maxlength="60" autocomplete="off" placeholder="₹3–4 LPA or ₹10,000 a month"')}
+  ${fld("sh-sk","7. Skills asked","",'maxlength="160" autocomplete="off" placeholder="SQL, Excel, Power BI"')}
+  ${fld("sh-close","8. Last date to apply","if shown",'type="date"')}
+  ${fld("sh-link","9. Apply link","",'type="url" maxlength="300" autocomplete="off" placeholder="https://" required',"The company's own page or form is best.")}
+  <label class="rf" for="sh-seen"><span>10. Where did you see it?</span><select id="sh-seen">${SH_SEEN.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
+  ${fld("sh-post","11. Link to the post","optional",'type="url" maxlength="300" autocomplete="off" placeholder="https://"',"Helps the volunteer check it faster.")}
+  ${fld("sh-by","12. Your GitHub name or first name","optional",'maxlength="39" autocomplete="off"',"Shown as “Shared by …”. Never add a phone number or email.")}
+  <label class="rchk shok"><input type="checkbox" id="sh-ok"> I checked: this opening does not ask for any fee, and I have not added anyone's phone number or personal email.</label>
+  <button type="button" id="sh-go">${SHARE_FORM?"Open the share form":"Send for checking"}</button><p class="tst" id="sh-st" role="status" aria-live="polite"></p></form>
+ <aside class="hcard shnext"><h3>What happens next</h3><ol class="shsteps"><li>${SHARE_FORM?"The form sends your share to a private list.":"GitHub opens with your details filled in. Press <b>Create</b> (a free GitHub account is needed)."}</li><li>A volunteer opens the link and checks the company, the date and that nothing asks for money.</li><li>Once approved, it shows on Get hired with your name, if you gave one.</li></ol>
+ <p class="hint">Share 10 openings that get approved and you can become a checker. See <a class="see" href="${REPO}/blob/main/CONTRIBUTING.md" data-ext="1" target="_blank" rel="noopener noreferrer">how to help</a>.</p></aside></div>`;
+ const g=id=>document.getElementById(id),st=g("sh-st");
+ g("sh-go").onclick=()=>{const val=id=>g(id).value.trim(),type=(v.querySelector("input[name=shtype]:checked")||{}).value||"job";
+  const role=val("sh-role"),co=val("sh-co"),city=val("sh-city"),link=val("sh-link"),post=val("sh-post"),by=val("sh-by"),cl=val("sh-close");
+  const bad=(id,m)=>{st.textContent=m;g(id).focus();return false};
+  if(!role)return bad("sh-role","Add the role.");if(!co)return bad("sh-co","Add the company name.");if(!city)return bad("sh-city","Add the city, or write Remote.");
+  if(!okUrl(link))return bad("sh-link","Add the apply link. It must start with https://");if(post&&!okUrl(post))return bad("sh-post","The post link must start with https:// (or leave it empty).");
+  if(cl&&(!isDate(cl)||dayDiff(dkey(),cl)<0))return bad("sh-close","The last date has already passed.");
+  if(/@|\+?\d[\d\s-]{8,}/.test(by))return bad("sh-by","Use only a GitHub name or first name. No email or phone number.");
+  if(!g("sh-ok").checked)return bad("sh-ok","Please tick the check box after checking the opening.");
+  if(SHARE_FORM&&okUrl(SHARE_FORM)){leaveSite(SHARE_FORM);st.textContent="Opening the share form …";return}
+  const T=OPTYPES.find(x=>x[0]===type)[2],L=[["Type",T],["Role",role],["Company",co],["City",city],["Experience",val("sh-exp")],["Pay or stipend",val("sh-pay")||"not shown"],["Skills",val("sh-sk")||"not shown"],["Last date",cl||"not shown"],["Apply link",link],["Seen on",val("sh-seen")],["Post link",post||"none"],["Shared by",by||"anonymous"]];
+  const body=L.map(([a,b])=>`**${a}:** ${clip(b,300).replace(/[\r\n]+/g," ")}`).join("\n")+"\n\n- [x] No fee is asked. No personal phone numbers or emails added.\n\n<!-- Volunteers: open the apply link, check the company, the date and that nothing asks for money, then add it to js/data/openings.js. -->";
+  const url=`${REPO}/issues/new?title=${encodeURIComponent(`Opening: ${clip(role,80)} at ${clip(co,60)}`)}&body=${encodeURIComponent(body)}`;
+  st.textContent="Opening GitHub with your details filled in. Press Create there to send it.";leaveSite(url)}}
+
+// ---------- 8. Practice band: start a mock interview from the Practice page, questions by course, this week ----------
+let ivAuto=false;
+const PBQ=["placement","python","java","sql","dsa","data","fullstack","testing","embedded","cad","structural","powerev"];
+function practiceBand(){const pref=jget(IVK,{}),k=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
+ const lvl=pref.lvl==="exp"?"exp":"student",pace=["relaxed","real","none"].includes(pref.pace)?pref.pace:"relaxed",qs=PBQ.filter(c=>hasOwn(SYL,c)&&hasOwn(QB,c)&&Array.isArray(QB[c].full)&&QB[c].full.length);
+ const qk=qs.includes(pref.qk)?pref.qk:(qs.includes(k)?k:qs[0]);
+ const d3=typeof DSA300!=="undefined"?Object.values(DSA300).flat():[],d3n=d3.filter(r=>done["dsa300::"+r[0]]).length;
+ return `<div class="prband"><section class="prcard pr-iv"><h3>🎤 Mock interview</h3><p class="sub">Questions for your course, read aloud, one at a time, with a timer. Answer out loud. Nothing is sent anywhere.</p>
+ <label class="rf"><span>Course</span><select id="pb-k">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(c=>SYL[c].group===g).map(c=>`<option value="${esc(c)}"${c===k?" selected":""}>${esc(SYL[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+ <div class="rf"><span id="pb-lv">I am a</span><div class="segb" role="group" aria-labelledby="pb-lv"><button type="button" data-lvl="student" aria-pressed="${lvl==="student"}">Student or fresher</button><button type="button" data-lvl="exp" aria-pressed="${lvl==="exp"}">Working (1–3 years)</button></div></div>
+ <div class="rf"><span id="pb-pc">Timer</span><div class="segb" role="group" aria-labelledby="pb-pc"><button type="button" data-pace="relaxed" aria-pressed="${pace==="relaxed"}">Relaxed</button><button type="button" data-pace="real" aria-pressed="${pace==="real"}">Real interview</button><button type="button" data-pace="none" aria-pressed="${pace==="none"}">No timer</button></div><small class="rfh" id="pb-hint"></small></div>
+ <div class="pbgo"><button type="button" id="pb-go">Start mock interview</button><a class="ilink" href="#interview">More options →</a></div></section>
+ <div class="prside"><section class="prcard"><h3>Interview questions by course</h3><div class="segb wraps" role="group" aria-label="Course">${qs.map(c=>`<button type="button" data-qk="${esc(c)}" aria-pressed="${c===qk}">${esc(SYL[c].short)}</button>`).join("")}</div><div id="pb-q"></div></section>
+ <section class="prcard"><h3>This week</h3><div class="prweek"><div><b>${Math.min(weekSum("i"),99)}/${IV_GOAL}</b><span>mock interviews</span></div><div><b>${weekSum("q")}</b><span>questions answered</span></div><div><b>${d3n}/${d3.length||300}</b><span>DSA problems solved</span></div></div></section></div></div>`}
+function wirePracticeBand(){const v=document.getElementById("view"),g=id=>document.getElementById(id);if(!g("pb-go"))return;
+ const P=()=>jget(IVK,{}),put=o=>{const p=P();Object.assign(p,o);jset(IVK,p)};
+ const HINT={relaxed:"3 minutes a question, 7 minutes to explain a coding question.",real:"2 minutes a question, 5 for coding: like a real interview.",none:"Take your time. The clock counts up."};
+ const seg=(attr,key)=>v.querySelectorAll(`.prband [data-${attr}]`).forEach(b=>b.onclick=()=>{v.querySelectorAll(`.prband [data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({[key]:b.dataset[attr]});if(key==="pace")g("pb-hint").textContent=HINT[b.dataset[attr]]||""});
+ seg("lvl","lvl");seg("pace","pace");g("pb-hint").textContent=HINT[(v.querySelector(".prband [data-pace][aria-pressed=true]")||{dataset:{pace:"relaxed"}}).dataset.pace];
+ g("pb-k").onchange=e=>{if(hasOwn(SYL,e.target.value))put({k:e.target.value})};
+ g("pb-go").onclick=()=>{const k=g("pb-k").value;if(!hasOwn(SYL,k))return;put({k});ivAuto=true;location.hash="interview"};
+ const showQ=c=>{const F=(QB[c].full||[]).slice(0,6),n=["full","prog","tasks"].reduce((s,x)=>s+(Array.isArray(QB[c][x])?QB[c][x].length:0),0);
+  g("pb-q").innerHTML=`<ol class="qlist pbql">${F.map(qItem).join("")}</ol><a class="ilink" href="#${esc(c)}:questions">All ${n} interview items for ${esc(SYL[c].short)} →</a>`;markDead(g("pb-q"))};
+ v.querySelectorAll(".prband [data-qk]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qk]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qk:b.dataset.qk});showQ(b.dataset.qk)});
+ const cur=v.querySelector(".prband [data-qk][aria-pressed=true]");if(cur)showQ(cur.dataset.qk)}
+
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-28-ui",title:"New look, easier to use",items:[
- ["🧭","A clear menu","Job programs, Courses, Practice and Free tools are always one tap away (at the bottom on phones).","#programs"],
- ["🎤","Mock interview at your pace","More time for each question. For coding questions you explain your idea out loud; no typing code against a timer.","#interview"],
- ["📊","Data Science course and job program","120 days from Python to machine learning, with English and Hindi videos.","#job-ds"],
- ["📄","Clickable resume links","Email, LinkedIn, GitHub and project links now open from your PDF.","#resume"]]};
+const NEWS={v:"2026-11-29-hire",title:"New: Get hired",items:[
+ ["🎯","Get hired","Checked jobs, internships and freelance gigs, plus LinkedIn, Naukri and Indeed searches with your role and city filled in.","#get-hired"],
+ ["📨","Track every application","Tap “I applied” and we remind you to follow up after 7 days, with a ready message. Find it under Me.","#me"],
+ ["🎤","Practice, all in one page","Start a mock interview, see interview questions by course, and the 300-problem DSA plan.","#practice"],
+ ["📣","Share an opening","Saw a job post on LinkedIn or Instagram? Share it, a volunteer checks it, and everyone sees it.","#share-opening"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
