@@ -2442,6 +2442,14 @@ const QBANK={
     "Explain severity vs priority with three real examples"
   ],
   "topics":{
+    "Evals for AI apps":[
+      "How is testing an AI app different from testing a normal app with fixed outputs?",
+      "Design five eval examples for a chatbot that answers questions about a product."
+    ],
+    "Testing AI for prompt injection":[
+      "Write two prompt-injection test cases for a chatbot that reads web pages.",
+      "What would you report if an AI app followed instructions hidden in a document?"
+    ],
     "SDLC and STLC":[
       "What are the phases of SDLC and STLC? How do they connect?",
       "When should testing start in a project, and why?"
@@ -3290,6 +3298,114 @@ const QBANK={
     "Design an ML system for movie recommendations: data, model, serving and monitoring"
   ],
   "topics":{
+    "Model routing and AI gateways":[
+      "What is model routing, and why does it save money?",
+      "What does an AI gateway add between your app and the model providers?"
+    ],
+    "When not to fine-tune":[
+      "Give two situations where fine-tuning is the wrong choice.",
+      "How would you prove that fine-tuning is really needed before you start?"
+    ],
+    "Evals as a regression suite":[
+      "What is an eval, and how is it like a regression test?",
+      "When should an eval suite run, and what should happen when a score drops?"
+    ],
+    "OWASP Top 10 for LLM apps":[
+      "What is the OWASP Top 10 for LLM applications?",
+      "Name three risks from that list and one defence for each."
+    ],
+    "Research assistant: measure it":[
+      "How would you measure whether your RAG app finds the right passages?",
+      "What is faithfulness in a RAG answer, and how can you check it?"
+    ],
+    "Research assistant: failure cases":[
+      "How do you choose a chunk size, and how would you show your choice is good?",
+      "What should your assistant do when the answer is not in the documents? How do you test that?"
+    ],
+    "Agent project: measure it":[
+      "Which numbers show that an agent is working well?",
+      "How would you work out the cost of each task your agent finishes?"
+    ],
+    "Agent project: failure cases":[
+      "How do you stop an agent from taking an action it should not take?",
+      "Why should limits and approvals live in code and not only in the prompt?"
+    ],
+    "MCP server: build it":[
+      "Explain the difference between a tool, a resource and a prompt in MCP.",
+      "Why should an MCP server be read-only by default?"
+    ],
+    "MCP server: measure it":[
+      "How would you know whether the client is picking the right tool from your server?",
+      "What makes an error message from a tool helpful to the AI and to a person?"
+    ],
+    "MCP server: failure cases":[
+      "How can a vague tool description cause problems?",
+      "How would you stop secrets from leaking through your MCP server's results?"
+    ],
+    "Eval suite: build it":[
+      "What goes into a good eval dataset, and how big should it be to start?",
+      "Describe three kinds of scorers you could use in an eval suite."
+    ],
+    "Eval suite: measure it":[
+      "How do you trust a model that is used as a judge?",
+      "How would you compare two versions of a prompt using your eval suite?"
+    ],
+    "Eval suite: failure cases":[
+      "Why is an eval suite that never fails a warning sign?",
+      "What are the risks of a very small eval dataset?"
+    ],
+    "Observability: build it":[
+      "What is a trace, and what should one AI request's trace record?",
+      "Why add a request id to every call?"
+    ],
+    "Observability: measure it":[
+      "What does p95 response time mean, and why is it more useful than the average?",
+      "How would you track the cost of each finished task?"
+    ],
+    "Observability: failure cases":[
+      "A user says the assistant gave a bad answer yesterday. How do you find out why?",
+      "What must you never write into AI logs and traces?"
+    ],
+    "Fine-tuning: build it":[
+      "Why must the test set be kept separate from the training data?",
+      "What is LoRA, and why is it popular for fine-tuning small models?"
+    ],
+    "Fine-tuning: measure it":[
+      "How do you compare a fine-tuned small model fairly with a prompted bigger model?",
+      "Besides accuracy, which two numbers matter when you choose between them?"
+    ],
+    "Fine-tuning: failure cases":[
+      "What is overfitting, and how would you spot it?",
+      "What is data leakage between training and test sets, and why does it give false results?"
+    ],
+    "Injection guard: build it":[
+      "What is prompt injection? Give an example hidden in a web page.",
+      "Why should retrieved text be treated as data and never as instructions?"
+    ],
+    "Injection guard: measure it":[
+      "How would you build a set of attack examples for your guard?",
+      "Why does passing all your attack tests not prove the app is safe?"
+    ],
+    "Injection guard: failure cases":[
+      "What is least privilege, and how does it limit the damage of an injection?",
+      "Name four layers you could use to defend an agent against injection."
+    ],
+    "AI gateway: build it":[
+      "How would you decide which requests go to the cheaper model?",
+      "What is a fallback model, and when should it be used?"
+    ],
+    "AI gateway: measure it":[
+      "How do you know the cheaper model is good enough for a route?",
+      "Which numbers would you put on a dashboard for your gateway?"
+    ],
+    "AI gateway: failure cases":[
+      "Why is depending on one AI provider risky?",
+      "How would you stop an AI gateway from spending too much money?"
+    ],
+    "Done-when checklist":[
+      "Pick one of your projects. Does it pass all five done-when checks? What is missing?",
+      "Explain one of your AI projects in two minutes: what it does, the number that shows it works, and one way it fails."
+    ],
     "AI, ML, deep learning, GenAI":[
       "Explain AI vs ML vs deep learning vs generative AI with examples.",
       "Give one example of rule-based software vs a learned model."
@@ -3682,6 +3798,98 @@ const QBANK={
     "Design guardrails so an AI assistant never shares private data"
   ],
   "topics":{
+    "The 4D framework":[
+      "Name the four habits in the AI Fluency 4D framework and say what each one means.",
+      "Which of the four habits do you use least today, and how could you practise it this week?"
+    ],
+    "Delegation":[
+      "Give one task you would hand to Claude and one you would keep for yourself. Why?",
+      "What should you think about before handing a task with private or sensitive data to an AI?"
+    ],
+    "Discernment":[
+      "How do you decide whether an AI answer is good enough to use?",
+      "Claude gives a confident answer you cannot check easily. What do you do next?"
+    ],
+    "Diligence":[
+      "When should you tell your teacher, client or manager that you used AI?",
+      "Who is responsible for a mistake in work you made with AI's help, and why?"
+    ],
+    "What AI does well":[
+      "List three kinds of tasks where Claude usually saves you time.",
+      "Why is AI good at a first draft but not always at the final version?"
+    ],
+    "Where AI goes wrong":[
+      "What is a \"hallucination\" in AI, and why is it risky?",
+      "Give two examples of questions where an AI is likely to be wrong or out of date."
+    ],
+    "Checking an answer":[
+      "Describe three ways to check a fact that Claude gave you.",
+      "How would you check a piece of code that Claude wrote before you use it?"
+    ],
+    "Pick one version":[
+      "Which AI Fluency version fits you best, and why?",
+      "Why is it better to finish one version than to start several?"
+    ],
+    "Use it on a real task":[
+      "Pick one task from your study or job. How would you use the 4D habits on it?",
+      "After using AI on a real task, what would you change next time?"
+    ],
+    "What to hand to an agent":[
+      "What is the difference between chatting with an AI and handing a task to an AI agent?",
+      "Give one task that suits an agent and one that should stay with a person."
+    ],
+    "Reviewing an agent's work":[
+      "What would you check before you accept work an agent did for you?",
+      "An agent finished a task but made one mistake. How do you correct it and stop it happening again?"
+    ],
+    "What Cowork is":[
+      "What does Claude Cowork let you do that a normal chat does not?",
+      "Give two everyday tasks you could hand to Claude Cowork."
+    ],
+    "Handing over a task":[
+      "What three things should you tell Claude when you hand over a whole task?",
+      "Write a clear task brief for Claude: tidy a folder of files and make a short summary."
+    ],
+    "Checking what it made":[
+      "What would you check in a report Claude made before you send it to someone?",
+      "Why should you keep a copy of your original files before letting AI change them?"
+    ],
+    "Designing subagents":[
+      "What is a subagent, and why give each one a single job?",
+      "Why should a subagent get only the tools it needs?"
+    ],
+    "Writing an agent skill":[
+      "What is an agent skill, and when does Claude use it?",
+      "Write the outline of a skill for a task you repeat often, such as writing test cases."
+    ],
+    "Choosing a model":[
+      "When would you choose a bigger Claude model, and when a smaller one?",
+      "How do speed and cost change your choice of model for an app with many users?"
+    ],
+    "Platform features":[
+      "What can you do in the Claude Console?",
+      "How would you keep track of how much your app spends on the API?"
+    ],
+    "Resources and prompts":[
+      "Besides tools, what else can an MCP server share with Claude?",
+      "Give an example where an MCP resource is more useful than an MCP tool."
+    ],
+    "Local and remote servers":[
+      "What is the difference between a local and a remote MCP server?",
+      "What extra care does a remote MCP server need that a local one does not?"
+    ],
+    "Catch up":[
+      "Which course did you leave half done, and what is your plan to finish it this week?",
+      "How will you plan your weeks so one slipped week does not stop you?"
+    ],
+    "One small real project":[
+      "Describe a small project you could build with Claude in one week. Who would use it?",
+      "What would you put in the README so others can run your project?"
+    ],
+    "Share your work":[
+      "How would you describe your finished Claude Academy courses on a resume without saying \"certified\"?",
+      "Write a short LinkedIn post about the project you built and what you learned."
+    ],
     "What Claude is":[
       "What is Claude, and who makes it?",
       "What kinds of tasks is Claude good at, and where must you double-check it?"
@@ -3901,6 +4109,74 @@ const QBANK={
     "Write a prompt template your team can reuse for weekly reports"
   ],
   "topics":{
+    "Free ways to run n8n":[
+      "What are two free ways to start using n8n?",
+      "What do you have to take care of yourself when you run n8n on your own computer?"
+    ],
+    "Triggers and webhooks":[
+      "What is a trigger in an automation? Give three examples.",
+      "What is a webhook, and when would you use one?"
+    ],
+    "Connecting your apps":[
+      "What are credentials in n8n, and why should you never share a workflow with them inside?",
+      "Plan a flow that reads new rows in a Google Sheet and sends each person an email."
+    ],
+    "The AI Agent node":[
+      "What three parts does an AI agent in n8n combine?",
+      "How is an AI agent step different from a single AI step that only writes text?"
+    ],
+    "Giving an agent tools":[
+      "Give an example of a tool you would give an agent, and say when it should use it.",
+      "Why should an agent get only the tools it really needs?"
+    ],
+    "Memory and context":[
+      "Why does a chat bot need memory between messages?",
+      "What can go wrong if an agent remembers too much old conversation?"
+    ],
+    "Chat with your documents in n8n":[
+      "Describe the steps of a flow that answers questions from a company's PDF files.",
+      "What should the bot say when the answer is not in the documents?"
+    ],
+    "A team of agents":[
+      "When is a team of agents better than one agent?",
+      "What does the manager agent do in a team of agents?"
+    ],
+    "Errors, limits and testing":[
+      "What is an error workflow, and why does every live automation need one?",
+      "How would you test an automation before giving it to a client?"
+    ],
+    "Safe automations":[
+      "Which actions in an automation should always wait for a person to approve?",
+      "How do you keep customer data safe when an automation uses AI?"
+    ],
+    "Project: lead form auto-reply":[
+      "List the steps of a lead form auto-reply flow from the form to the owner's alert.",
+      "How would you stop the AI from promising a price or date the business did not agree to?"
+    ],
+    "Project: invoice reader":[
+      "How would you check that the amount read from an invoice is correct?",
+      "What should happen when the flow cannot read an invoice clearly?"
+    ],
+    "Project: FAQ support bot":[
+      "How does your support bot decide to hand a question to a person?",
+      "How would you measure whether the bot is helping customers?"
+    ],
+    "Pricing and proposals":[
+      "How would you price an automation for a small shop: by the hour or by the problem solved? Why?",
+      "What should a one-page proposal for an automation include?"
+    ],
+    "Finding clients":[
+      "Name three kinds of local businesses that could use automation, and one task for each.",
+      "How would you show a business owner what your automation does in under two minutes?"
+    ],
+    "Follow AI news weekly":[
+      "How do you keep up with AI news without spending hours every day?",
+      "How do you decide whether a new AI tool is worth learning?"
+    ],
+    "Learn from full builds":[
+      "Why should you check the date of an automation tutorial before following it?",
+      "After watching a full build, how would you change it to make your own project?"
+    ],
     "What AI chat tools do":[
       "What can AI chat tools do well, and where do they fail?",
       "Compare two chat assistants on the same task and note the differences."

@@ -286,6 +286,8 @@ testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"v
    "Connecting AI assistants to tools with MCP|Browser, device, cloud and tracker servers.",
    "Device cloud MCP|Running tests on BrowserStack from an AI assistant.",
    "Testing AI chatbots|Accuracy, safety and consistency checks.",
+   "Evals for AI apps|A fixed set of examples run after every change, with scorers and a model judge you have checked; the build fails when quality drops.",
+   "Testing AI for prompt injection|Attack examples hidden in documents and pages, and why passing them does not prove the app is safe.",
    "Privacy when using AI|Never paste real customer data.",
    "Limits of AI in testing|What you must still verify yourself."]}]},
  {name:"Career and earning",days:"Days 108–115",goal:"Turn the skill into income.",modules:[
@@ -302,9 +304,9 @@ testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"v
 },
 
 
-ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:105,perDay:"2 hr",
+ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:140,perDay:"2 hr",
  forWho:"Anyone curious about AI. School-level maths is enough; Python is taught from zero.",
- outcome:["Write Python and work with data","Understand how machine learning and LLMs work inside","Build generative AI apps such as chat-with-your-PDF","Build AI agents that use tools, and show 3 projects on GitHub"],
+ outcome:["Write Python and work with data","Understand how machine learning and LLMs work inside","Build generative AI apps such as chat-with-your-PDF","Build AI agents that use tools","Build 8 portfolio projects (RAG, agent, MCP, evals, tracing, fine-tuning, AI security, model routing) that you can measure and explain in an interview"],
  cert:"Hugging Face Agents Course certificate (free); CS50P certificate (free)",
  levels:[
  {name:"Foundations",days:"Days 1–18",goal:"Python, GitHub and the big picture of AI.",modules:[
@@ -371,7 +373,8 @@ ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:105,perDay:"2 hr
    "Choosing the right model|Speed, price and quality for your task.",
    "Running models on your laptop|Local models with Ollama or LM Studio.",
    "Multimodal AI|Models that understand images, audio and video.",
-   "Speech to text and text to speech|Voice in and voice out."]},
+   "Speech to text and text to speech|Voice in and voice out.",
+   "Model routing and AI gateways|Send easy tasks to a cheaper model and hard ones to a stronger model, with a fallback if a call fails."]},
   {name:"RAG: chat with your documents",course:["Generative AI for Beginners","https://github.com/microsoft/generative-ai-for-beginners"],topics:[
    "Embeddings and vector databases|Searching by meaning.",
    "Chunking documents|Splitting PDFs for search.",
@@ -380,6 +383,7 @@ ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:105,perDay:"2 hr
   {name:"More GenAI",course:["Hugging Face LLM course","https://huggingface.co/learn/llm-course"],topics:[
    "Image generation basics|How text-to-image works.",
    "Fine-tuning basics (LoRA)|Teaching a model your style cheaply.",
+   "When not to fine-tune|If facts change often, or better prompts or RAG would do, fine-tuning is the wrong tool. Prove the need with a baseline first.",
    "Responsible AI|Bias, privacy and safety."]}]},
  {name:"Agentic AI",days:"Days 83–96",goal:"Build agents that plan and use tools.",modules:[
   {name:"Agent fundamentals",course:["Hugging Face Agents Course","https://huggingface.co/learn/agents-course"],topics:[
@@ -395,7 +399,9 @@ ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:105,perDay:"2 hr
    "Protecting private data|Removing personal details before sending to AI.",
    "Evaluating RAG and agents|Measuring quality with tools like Ragas and DeepEval.",
    "Tracing and observability|Seeing every step with Langfuse or LangSmith.",
-   "Cost and speed monitoring|Tracking spend and response time in production."]},
+   "Cost and speed monitoring|Tracking spend and response time in production.",
+   "Evals as a regression suite|Run a fixed test set after every change and fail the build when quality drops.",
+   "OWASP Top 10 for LLM apps|The most common risks in AI apps, starting with prompt injection."]},
   {name:"Frameworks and protocols",course:["AI Agents for Beginners","https://github.com/microsoft/ai-agents-for-beginners"],topics:[
    "smolagents|Hugging Face's simple agent library.",
    "LangGraph|Agents as step-by-step graphs.",
@@ -410,32 +416,69 @@ ai:{name:"AI with Projects",short:"AI",color:"var(--l-ai)",days:105,perDay:"2 hr
    "What a coding agent is|AI that reads, writes and runs code for you.",
    "Using Claude Code or Cursor|Building faster with an AI pair programmer.",
    "Reviewing AI-written code|Checking, testing and owning what the AI wrote."]}]},
- {name:"Capstone projects",days:"Days 97–105",goal:"Three projects that prove your skill.",modules:[
-  {name:"Build and publish",course:["anthropics/courses","https://github.com/anthropics/courses"],topics:[
-   "Project 1: chat with your PDFs|A RAG app with sources.",
-   "Project 2: test-case writer agent|An agent that drafts test cases from a feature description.",
-   "Project 3: news summariser|Daily summary of market news (education only).",
+ {name:"Project lab 1: build the core apps",days:"Days 97–116",goal:"Build, measure and explain four AI apps. Each project is done when it passes the done-when checklist (Level 8).",modules:[
+  {name:"Project 1: research assistant (RAG)",course:["Generative AI for Beginners","https://github.com/microsoft/generative-ai-for-beginners"],topics:[
+   "Project 1: chat with your PDFs|Build: take 20–50 documents you know well, split them into chunks, embed and index them, retrieve and rerank the best passages, and answer with the source of every claim.",
+   "Research assistant: measure it|Write 20 test questions with known answers. Measure retrieval hit rate, faithfulness to the sources, correct citations and speed.",
+   "Research assistant: failure cases|Wrong chunk size, answers with no source, an old index after files change, and questions the documents cannot answer: it must say it does not know."]},
+  {name:"Project 2: test-case or support agent (agents)",course:["Hugging Face Agents Course","https://huggingface.co/learn/agents-course"],topics:[
+   "Project 2: test-case writer agent|Build: an agent with 3–5 tools with typed inputs (read a feature spec, look up existing tests, save a draft), a step limit, a cost limit and a log of every step. Or a support agent that looks up an order and sends refunds above a limit to a person.",
+   "Agent project: measure it|Tasks finished, wrong tool calls, steps per task and cost per finished task.",
+   "Agent project: failure cases|Endless loops, made-up tool inputs, and actions without approval. Put the controls in code (schemas, limits, approvals), not only in the prompt."]},
+  {name:"Project 3: developer tools server (MCP)",course:["Model Context Protocol docs","https://modelcontextprotocol.io/docs/getting-started/intro"],topics:[
+   "MCP server: build it|Pick the server SDK for your language and offer 2–3 tools (read a repo file, list open issues, run tests in a sandbox) with clear names, descriptions and input schemas. Read-only by default; ask before any write.",
+   "MCP server: measure it|Tool calls that succeed, clear error messages, time per call, and how often the client picks the right tool.",
+   "MCP server: failure cases|Vague tool descriptions, tools that can write by default, and secrets leaking into results."]},
+  {name:"Project 4: AI regression suite (evals)",course:["anthropics/courses (prompt evaluations)","https://github.com/anthropics/courses"],topics:[
+   "Eval suite: build it|Collect 30–50 real examples with expected results. Write scorers (exact match, a model judge with a clear rubric, tool-call checks), run them after every prompt, model or code change, and save each run.",
+   "Eval suite: measure it|Pass rate per scorer, change between two versions, and how often the model judge agrees with your own review.",
+   "Eval suite: failure cases|Tiny datasets, a model judge nobody checked, and tests that never fail. Make the build fail when a key score drops."]}]},
+ {name:"Project lab 2: production skills and portfolio",days:"Days 117–140",goal:"Make your apps observable, cheaper and safer, then publish all of them.",modules:[
+  {name:"Project 5: tracing and dashboards (LLMOps)",course:["OpenTelemetry: what it is","https://opentelemetry.io/docs/what-is-opentelemetry/"],topics:[
+   "Observability: build it|Add a trace id to every request of an earlier project. Record prompts, tool calls, tokens, time and cost per step, send them to a tracing tool, build a dashboard and set one alert you have tested.",
+   "Observability: measure it|Response time of the slowest 5% (p95), error rate, cost per finished task, and share of requests with a full trace.",
+   "Observability: failure cases|Logging passwords or personal data, traces you cannot link to a request, and a dashboard nobody watches. When a user reports a bad answer, find its trace and add the case to your eval suite."]},
+  {name:"Project 6: small model for one task (fine-tuning)",course:["Hugging Face LLM course","https://huggingface.co/learn/llm-course"],topics:[
+   "Fine-tuning: build it|Pick a narrow task with a clear right answer (for example sorting support tickets). Make a clean training set and a separate test set, tune a small open model with LoRA, and compare it with a prompted bigger model.",
+   "Fine-tuning: measure it|Test accuracy against the prompted baseline, cost per 1,000 requests, speed, and results on rare cases.",
+   "Fine-tuning: failure cases|Test data leaking into training, overfitting, and tuning when better prompts or RAG would do."]},
+  {name:"Project 7: prompt-injection guard (AI security)",course:["OWASP Top 10 for LLM apps","https://owasp.org/www-project-top-10-for-large-language-model-applications/"],topics:[
+   "Injection guard: build it|A layer in front of an agent that treats documents, web pages and emails as data, never as instructions. Allow-list the tools, ask approval for sensitive actions, flag instruction-like text and log blocked attempts.",
+   "Injection guard: measure it|Write 20 attack examples and add them to your eval suite. Count attacks caught, normal content wrongly blocked, and sensitive actions that reached approval.",
+   "Injection guard: failure cases|Trusting retrieved text and tools with broad access. Passing your tests does not prove it is safe: assume some attacks get through and limit what the agent can do."]},
+  {name:"Project 8: AI gateway (model routing)",course:["LiteLLM proxy docs","https://docs.litellm.ai/docs/simple_proxy"],topics:[
+   "AI gateway: build it|One API in front of two or more models (for example with the open-source LiteLLM). Send simple tasks to a cheaper model and hard ones to a stronger one, with timeouts, retries and a fallback model.",
+   "AI gateway: measure it|Cost per task, quality score per route (from your eval suite), how often the fallback is used, and p95 response time.",
+   "AI gateway: failure cases|Routing on guesses without a quality check, one provider as a single point of failure, and no spending limit."]},
+  {name:"Build and publish",course:["GitHub Skills","https://skills.github.com"],topics:[
+   "Done-when checklist|A project is done when it runs end to end on real examples, has a number that shows how well it works, you know three ways it fails and what you did about each, the README explains your choices, and you can explain it in two minutes.",
+   "Project 3: news summariser|Optional warm-up: a daily summary of market news (education only).",
    "README and demo video|Making projects easy to understand.",
    "Sharing on LinkedIn|Posting your work to get noticed."]}]}
  ],
  repos:[["microsoft/generative-ai-for-beginners","https://github.com/microsoft/generative-ai-for-beginners","21 lessons with code."],["microsoft/ai-agents-for-beginners","https://github.com/microsoft/ai-agents-for-beginners","Agent lessons with code and videos."],["huggingface/agents-course","https://github.com/huggingface/agents-course","Code for the free certified agents course."],["karpathy/nn-zero-to-hero","https://github.com/karpathy/nn-zero-to-hero","Notebooks for the Zero to Hero lectures."]]
 },
 
-claude:{name:"Claude: Beginner to Power User",short:"Claude",color:"var(--l-claude)",days:20,perDay:"1 hr",
- forWho:"Anyone. Levels 1–3 need no technical skill; Levels 4–5 need basic Python.",
- outcome:["Use Claude well for daily work and study","Write prompts that get reliable results","Build a small app with the Claude API","Connect tools with MCP and earn free Claude Academy certificates"],
- cert:"Free certificate for each Claude Academy course",
- note:"Claude Academy (academy.claude.com) replaced Anthropic Academy in August 2026. Course names may change; search the title on the site. Claude Code needs a paid Claude plan.",
+claude:{name:"Claude: Beginner to Power User",short:"Claude",color:"var(--l-claude)",days:50,perDay:"45 min",
+ forWho:"Anyone. Weeks 1–5 (Everyone lane) need no coding: stop there if you do not code. Weeks 6–10 (Builders lane) need basic Python.",
+ outcome:["Use Claude well for daily work and study","Know where AI is strong and where it goes wrong","Hand real tasks to Claude and check the result","Build with Claude Code, agents, MCP and the Claude API","Finish the official free Claude Academy courses in the right order"],
+ cert:"Free completion badge for each Claude Academy course (not a certification)",
+ note:"Two lanes. Everyone (weeks 1–5, about 16 hours of official lessons) and Builders (weeks 6–10, about 34 hours in all). All courses are free on Claude Academy (academy.claude.com); names change, so search the title there. Finish one course before starting the next. Skip unless it is your job: Enterprise rollout (for admins), AI-native SDLC playbook (for engineering leads), Claude Tag (for teams using it in Slack), and the Amazon Bedrock and Google Cloud copies of the API course (take only one). A course badge is not a certification: Claude certification exams are paid and open only to people at Claude Partner Network companies. Claude Code needs a paid Claude plan.",
  levels:[
- {name:"Getting started",days:"Days 1–3",goal:"Use Claude confidently.",modules:[
-  {name:"Claude 101",course:["Claude Academy","https://academy.claude.com"],topics:[
+ {name:"Everyone · Week 1: Getting started",days:"Days 1–5",goal:"Use Claude confidently every day.",modules:[
+  {name:"Claude 101",course:["Claude Academy: Claude 101","https://academy.claude.com"],topics:[
    "What Claude is|An AI assistant made by Anthropic.",
    "Free and paid plans|What each plan includes.",
    "Your first chats|Asking clear questions and following up.",
    "Uploading files and images|Asking about your own documents.",
    "Projects|Keeping files and chats for one topic together.",
    "Privacy settings|Controlling memory and data use."]}]},
- {name:"Prompting",days:"Days 4–7",goal:"Get reliable, high-quality answers.",modules:[
+ {name:"Everyone · Week 2: AI Fluency and prompting",days:"Days 6–10",goal:"Work with AI well, beyond writing one good prompt.",modules:[
+  {name:"AI Fluency: Framework and foundations",course:["Claude Academy: AI Fluency: Framework & Foundations","https://academy.claude.com"],topics:[
+   "The 4D framework|Delegation, Description, Discernment and Diligence: four habits for working with AI.",
+   "Delegation|Deciding what to give the AI and what to keep for yourself.",
+   "Discernment|Judging whether an answer is good enough to use.",
+   "Diligence|Being honest and responsible about how you used AI."]},
   {name:"Prompt skills",course:["Prompt engineering guide","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"],topics:[
    "Be clear and specific|Say the goal, audience and format.",
    "Give context|Background that changes the answer.",
@@ -444,28 +487,36 @@ claude:{name:"Claude: Beginner to Power User",short:"Claude",color:"var(--l-clau
    "Structure with tags and lists|Organising long prompts.",
    "Improve by iterating|Refining a prompt in rounds.",
    "Your prompt library|Saving prompts that work."]}]},
- {name:"Claude for work",days:"Days 8–11",goal:"Save real hours every week.",modules:[
-  {name:"AI Fluency",course:["Claude Academy","https://academy.claude.com"],topics:[
+ {name:"Everyone · Week 3: Strengths, limits and real work",days:"Days 11–15",goal:"Know when to trust Claude and save real hours.",modules:[
+  {name:"AI capabilities and limitations",course:["Claude Academy: AI Capabilities and Limitations","https://academy.claude.com"],topics:[
+   "What AI does well|Drafting, summarising, explaining and coding help.",
+   "Where AI goes wrong|Made-up facts, old information and maths slips, said with confidence.",
+   "Checking an answer|Ask for sources, test the claim, compare with a trusted reference."]},
+  {name:"Claude for everyday work",course:["Claude Academy: Claude 101","https://academy.claude.com"],topics:[
    "When to trust and when to check|Spotting mistakes.",
    "Research with web search|Answers with sources.",
    "Documents, sheets and slides|Making and editing work files.",
    "Analysing data|Questions about a spreadsheet.",
    "Writing test cases and bug reports|Uses for testers.",
    "Connecting your apps|Using Claude with Drive, email and more."]}]},
- {name:"Building with the API",days:"Days 12–13",goal:"Make your own Claude-powered app.",modules:[
-  {name:"Claude API",course:["anthropics/courses","https://github.com/anthropics/courses"],topics:[
-   "API keys and the console|Getting set up.",
-   "Messages API|Sending a prompt from code.",
-   "System prompts|Setting rules for your app.",
-   "Tool use|Letting Claude call your functions.",
-   "Evaluating prompts|Testing quality before launch.",
-   "Cost basics|Tokens, caching and batches."]}]},
- {name:"Advanced: MCP and Claude Code",days:"Days 14–19",goal:"Connect tools and work in code.",modules:[
-  {name:"MCP",course:["Claude Academy","https://academy.claude.com"],topics:[
-   "Introduction to MCP|Connecting Claude to tools and data.",
-   "MCP hosts, clients and servers|The three parts and what each does.",
-   "Build a small MCP server|Example: read a CSV file."]},
-  {name:"Claude Code",course:["Claude Academy","https://academy.claude.com"],topics:[
+ {name:"Everyone · Week 4: AI Fluency for your field",days:"Days 16–20",goal:"Apply AI to your own study or job, and work with agents.",modules:[
+  {name:"Your AI Fluency version",course:["Claude Academy: AI Fluency (pick one version)","https://academy.claude.com"],topics:[
+   "Pick one version|There are nine: students, educators, K-12 educators, training the trainer, builders, creative work, facilitators, nonprofits and small businesses. Take only the one closest to you.",
+   "Use it on a real task|Try the habits on one piece of your own study or work."]},
+  {name:"Human-agent teams",course:["Claude Academy: Building effective human-agent teams","https://academy.claude.com"],topics:[
+   "What to hand to an agent|Tasks an AI agent can run on its own, and ones that need you.",
+   "Reviewing an agent's work|Checking, correcting and staying responsible for the result."]}]},
+ {name:"Everyone · Week 5: Hand real tasks to Claude",days:"Days 21–25",goal:"Let Claude do whole tasks on your computer. Non-coders finish here.",modules:[
+  {name:"Claude Cowork",course:["Claude Academy: Introduction to Claude Cowork","https://academy.claude.com"],topics:[
+   "What Cowork is|Claude working on whole tasks with your files on your computer.",
+   "Handing over a task|Give the goal, the files and what \"done\" looks like.",
+   "Checking what it made|Review the result before you use or send it."]},
+  {name:"Finish and share",course:["Claude Academy","https://academy.claude.com"],topics:[
+   "Download certificates|Each finished course gives a completion badge. It is not a Claude certification: say \"completed Claude Academy courses\" on your CV, not \"certified\".",
+   "Add to LinkedIn|Making them visible to employers.",
+   "Share one project|Proof beyond a certificate."]}]},
+ {name:"Builders · Week 6: Claude Code",days:"Days 26–30",goal:"Hand coding work to Claude from your terminal.",modules:[
+  {name:"Claude Code",course:["Claude Academy: Claude Code 101 + Claude Code in Action","https://academy.claude.com"],topics:[
    "What a coding agent is|Claude reads, edits and runs code in your project.",
    "Install and first session|Starting Claude Code in a project folder.",
    "CLAUDE.md project memory|A file that tells Claude your project's rules.",
@@ -479,18 +530,41 @@ claude:{name:"Claude: Beginner to Power User",short:"Claude",color:"var(--l-clau
    "Hooks|Running your own checks before or after Claude acts.",
    "Git, worktrees and GitHub Actions|Using Claude Code with branches and CI.",
    "Usage and cost|Plans, limits and ways to use fewer tokens."]}]},
- {name:"Certificates",days:"Day 20",goal:"Show what you learned.",modules:[
-  {name:"Finish and share",course:["Claude Academy","https://academy.claude.com"],topics:[
-   "Download certificates|One for each finished course.",
-   "Add to LinkedIn|Making them visible to employers.",
-   "Share one project|Proof beyond a certificate."]}]}
+ {name:"Builders · Week 7: Agents, skills and the Platform",days:"Days 31–35",goal:"Split work between agents and reuse instructions.",modules:[
+  {name:"Subagents and agent skills",course:["Claude Academy: Introduction to subagents + Introduction to agent skills","https://academy.claude.com"],topics:[
+   "Designing subagents|Giving each helper one clear job and only the tools it needs.",
+   "Writing an agent skill|A folder of instructions Claude loads when a task needs it."]},
+  {name:"Claude Platform 101",course:["Claude Academy: Claude Platform 101","https://academy.claude.com"],topics:[
+   "Choosing a model|Bigger models for hard work, smaller ones for speed and cost.",
+   "Platform features|The Console, workspaces, usage limits and billing at a glance."]}]},
+ {name:"Builders · Week 8: Model Context Protocol",days:"Days 36–40",goal:"Connect Claude to outside tools and data.",modules:[
+  {name:"MCP",course:["Claude Academy: Introduction to Model Context Protocol","https://academy.claude.com"],topics:[
+   "Introduction to MCP|Connecting Claude to tools and data.",
+   "MCP hosts, clients and servers|The three parts and what each does.",
+   "Build a small MCP server|Example: read a CSV file."]},
+  {name:"MCP: Advanced topics",course:["Claude Academy: Model Context Protocol: Advanced Topics","https://academy.claude.com"],topics:[
+   "Resources and prompts|Sharing data and ready-made prompts, not only tools.",
+   "Local and remote servers|Running a server on your computer or hosting one others can use."]}]},
+ {name:"Builders · Week 9: Build with the Claude API",days:"Days 41–45",goal:"Make your own Claude-powered app.",modules:[
+  {name:"Claude API",course:["Claude Academy: Building with the Claude API","https://academy.claude.com"],topics:[
+   "API keys and the console|Getting set up.",
+   "Messages API|Sending a prompt from code.",
+   "System prompts|Setting rules for your app.",
+   "Tool use|Letting Claude call your functions.",
+   "Evaluating prompts|Testing quality before launch.",
+   "Cost basics|Tokens, caching and batches."]}]},
+ {name:"Builders · Week 10: Catch up and build",days:"Days 46–50",goal:"Finish what slipped, then build one small real project.",modules:[
+  {name:"Your project",course:["anthropics/courses (free notebooks)","https://github.com/anthropics/courses"],topics:[
+   "Catch up|Finish any course badge you left half done.",
+   "One small real project|For example a test-case writer, a study helper or an MCP server for your own files. Put it on GitHub.",
+   "Share your work|Add the project and your finished courses to LinkedIn and your resume."]}]}
  ],
  repos:[["anthropics/courses","https://github.com/anthropics/courses","Notebook courses: API basics, prompting, evaluations, tool use."]]
 },
 
-tools:{name:"AI Tools Hub",short:"AI Tools",color:"var(--l-tools)",days:10,perDay:"45 min",
+tools:{name:"AI Tools Hub",short:"AI Tools",color:"var(--l-tools)",days:24,perDay:"45 min",
  forWho:"Anyone who wants to use AI tools for study, work or a side business.",
- outcome:["Pick the right AI tool for each job","Use AI safely without leaking private data","Do research, writing, design and coding faster","Automate repeated tasks"],
+ outcome:["Pick the right AI tool for each job","Use AI safely without leaking private data","Do research, writing, design and coding faster","Build AI automations and agents with n8n, no coding needed","Earn from automation work for small businesses"],
  cert:"No certificate (use Claude Academy for one)",
  levels:[
  {name:"Basics",days:"Days 1–3",goal:"Use chat assistants safely.",modules:[
@@ -507,12 +581,35 @@ tools:{name:"AI Tools Hub",short:"AI Tools",color:"var(--l-tools)",days:10,perDa
    "Design and images|Canva for posters and thumbnails.",
    "Coding help|GitHub Copilot and chat tools.",
    "Building with models|Google AI Studio and Hugging Face."]}]},
- {name:"Automation",days:"Days 9–10",goal:"Let AI do repeated work.",modules:[
-  {name:"Workflows",course:["n8n","https://n8n.io"],topics:[
+ {name:"Automation basics",days:"Days 9–12",goal:"Let tools do repeated work for you.",modules:[
+  {name:"Workflows",course:["n8n: choose how to use n8n","https://docs.n8n.io/choose-how-to-use-n8n"],topics:[
    "What workflow automation is|Trigger, steps, result.",
+   "Free ways to run n8n|The free trial on n8n Cloud, or the free community edition on your own computer with Docker.",
    "Your first n8n flow|Form to sheet to email.",
-   "Adding an AI step|Auto-reply and sorting messages.",
-   "Selling automations|Small businesses that pay for this."]}]}
+   "Triggers and webhooks|Start a flow from a form, a schedule, a new email or another app.",
+   "Connecting your apps|Google Sheets, Gmail and Telegram, with saved logins (credentials).",
+   "Adding an AI step|Auto-reply and sorting messages."]}]},
+ {name:"AI agents in n8n",days:"Days 13–17",goal:"Build agents that use tools and remember, without writing code.",modules:[
+  {name:"Agents in n8n",course:["n8n docs: AI Agent node","https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent"],topics:[
+   "The AI Agent node|A model, tools and memory together in one step.",
+   "Giving an agent tools|Let it search, read a sheet or send an email only when needed.",
+   "Memory and context|Remembering the conversation across messages.",
+   "Chat with your documents in n8n|A simple document Q&A flow with a vector store.",
+   "A team of agents|One manager agent handing work to specialist agents.",
+   "Errors, limits and testing|Error workflows, retries, step and cost limits, and test runs before going live.",
+   "Safe automations|A person approves payments and outgoing emails; no passwords in prompts; keep a log."]}]},
+ {name:"Automation projects and earning",days:"Days 18–24",goal:"Build three real automations and start earning from them.",modules:[
+  {name:"Three projects",course:["n8n workflow templates","https://docs.n8n.io/workflows/templates"],topics:[
+   "Project: lead form auto-reply|A website form saves the lead to a sheet, AI writes a polite reply and the owner gets an alert.",
+   "Project: invoice reader|Read PDF or photo invoices from email, pull out the amount and date, and add them to a sheet.",
+   "Project: FAQ support bot|A chat bot that answers from a business's FAQ and hands hard questions to a person."]},
+  {name:"Selling your work",course:["n8n workflow templates","https://docs.n8n.io/workflows/templates"],topics:[
+   "Selling automations|Small businesses that pay for this.",
+   "Pricing and proposals|Price the problem you solve, show a short demo, and agree what support you give after.",
+   "Finding clients|Local shops and clinics, freelancing sites, and freelance openings on Get hired."]},
+  {name:"Keep learning free",course:["FutureTools (AI news)","https://www.futuretools.io"],topics:[
+   "Follow AI news weekly|For example Matt Wolfe's channel and FutureTools: 30 minutes a week is enough.",
+   "Learn from full builds|Channels like Nate Herk, Cole Medin and David Ondrej build complete automations. Check the date: n8n screens change often."]}]}
  ],
  hub:true,repos:[]
 }

@@ -44,6 +44,9 @@ T("tools",{
 "What workflow automation is":{en:V("4cQWJViybAQ","n8n Quick Start Tutorial: Build Your First Workflow [2025]","n8n and Flowgrammer","14:47"),hi:V("zQM2HgNTBCs","n8n Complete Course (Beginner to Advanced)","Manish Digital Academy","18:03")},
 "Your first n8n flow":{en:V("4cQWJViybAQ","n8n Quick Start Tutorial: Build Your First Workflow [2025]","n8n and Flowgrammer","14:47"),hi:V("zQM2HgNTBCs","n8n Complete Course (Beginner to Advanced)","Manish Digital Academy","18:03")},
 "Selling automations":{en:V("Ey18PDiaAYI","Build & Sell n8n AI Agents (8+ Hour Course, No Code)","Nate Herk | AI Automation")},
+"The AI Agent node":{en:V("ZHH3sr234zY","n8n Masterclass: Build AI Agents & Automate Workflows (Beginner to Pro)","Nate Herk | AI Automation")},
+"A team of agents":{en:V("FByI3Xl846A","How to build a killer team of AI Agents (n8n masterclass)","David Ondrej")},
+"Learn from full builds":{en:V("mNcXue7X8H0","The Ultimate Guide to Local AI and AI Agents","Cole Medin")},
 "Adding an AI step":{en:V("Fy1UCBcgF2o","n8n Tutorial for Beginners: How to Build AI Automations for FREE…","Charlie Chang","19:15"),hi:V("9LcouXH_O6g","Create Your FIRST AI Agent Today !","AI Learners India","23:28")}});
 T("testing",{
 "SDLC and STLC":{en:V("An7HC1LolDM","SDLC Vs STLC: Software Development Life Cycle and Software Testing…","Guru99","4:11"),hi:V("PhzYlopDCX0","SDLC बनाम STLC","edureka!","13:41")},

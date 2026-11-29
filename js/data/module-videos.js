@@ -12,7 +12,7 @@ add("tools",{
 add("claude",{
  "Claude 101":[v("0vZ_UVLhSQQ","Getting started with Claude.ai","Anthropic","5:19"),v("2BXpDnXPbOs","Master Claude in 20 Minutes","Vishnu Suthar","18:43")],
  "Prompt skills":[v("_ZvnD73m40o","Prompt Engineering Tutorial","freeCodeCamp.org","41:36"),v("YhRfgYH_AoU","Prompt Engineering Full Course","The iScale","59:16")],
- "AI Fluency":[v("WSPChlfxJyA","Full Claude Tutorial: Beginner to Advanced","Futurepedia","19:13"),v("3RCFAZHs8R8","Claude AI Full Course in 2 Hours","WsCube Tech","2:12:21")],
+ "Claude for everyday work":[v("WSPChlfxJyA","Full Claude Tutorial: Beginner to Advanced","Futurepedia","19:13"),v("3RCFAZHs8R8","Claude AI Full Course in 2 Hours","WsCube Tech","2:12:21")],
  "MCP":[v("E2DEHOEbzks","Model Context Protocol (MCP) Explained for Beginners","KodeKloud","24:10"),v("GeVCpohRU8Y","What is MCP? Completely Explained","Apna College","21:57")],
  "Claude Code":[v("ntDIxaeo3Wg","Claude Code – Full Tutorial for Beginners","Tech With Tim","35:49"),v("i3tRkbsE54Q","Claude Code is Amazing!","CodeWithHarry","20:40")],
  "Finish and share":[v("iR2V6RrwEUk","How to add certificates to your LinkedIn profile","Life Style Consultant","4:58"),v("lzuiuRgwwrc","How to create a Great LinkedIn Profile","Apna College","19:09")]});

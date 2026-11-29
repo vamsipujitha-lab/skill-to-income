@@ -145,7 +145,7 @@ const PROGRAMS={
   phases:[
    {name:"Foundations",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["data","sql"],parts:{data:[1,2]},tasks:["Excel practice on real datasets","50 SQL questions"],milestone:"Answer business questions with SQL and Excel."},
    {name:"Analysis",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["data"],parts:{data:[4,6]},tasks:["3 analysis projects with real data","Power BI dashboard"],milestone:"A portfolio of 3 analyses and 1 dashboard."},
-   {name:"Advanced and AI",two:"Semester 3 (Months 13–18)",one:"Months 7–10",courses:["ai","claude"],parts:{ai:[2,3],claude:[1,3]},tasks:["Machine learning basics project","PL-300 or Google Data Analytics certificate"],milestone:"One prediction project and one certificate."},
+   {name:"Advanced and AI",two:"Semester 3 (Months 13–18)",one:"Months 7–10",courses:["ai","claude"],parts:{ai:[2,3],claude:[1,5]},tasks:["Machine learning basics project","PL-300 or Google Data Analytics certificate"],milestone:"One prediction project and one certificate."},
    {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Case-study practice","SQL and Excel tests","Mock interviews"],milestone:"Ready for analyst interviews."}
   ],
   interview:["SQL test","Excel or Power BI task","Case study / guesstimate","Statistics questions","HR round"]},
@@ -155,7 +155,7 @@ const PROGRAMS={
   phases:[
    {name:"Programming and maths",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["python","dsa"],parts:{python:[1,4],dsa:[1,3]},tasks:["Linear algebra and probability basics","100 DSA problems"],milestone:"Strong Python and problem solving."},
    {name:"Data and ML",two:"Semester 2 (Months 7–12)",one:"Months 4–5",courses:["data"],parts:{data:[2,4]},tasks:["2 ML projects with real data","Kaggle beginner competitions"],milestone:"Clean data, train and evaluate models."},
-   {name:"GenAI and agents",two:"Semester 3 (Months 13–18)",one:"Months 6–8",courses:["ai","claude"],parts:{ai:[3,7]},tasks:["RAG app and research agent capstones","Hugging Face Agents certificate"],milestone:"Two deployed AI apps."},
+   {name:"GenAI and agents",two:"Semester 3 (Months 13–18)",one:"Months 6–8",courses:["ai","claude"],parts:{ai:[3,8]},tasks:["RAG app and research agent capstones","Hugging Face Agents certificate"],milestone:"Two deployed AI apps."},
    {name:"Production and hiring",two:"Semester 4 (Months 19–24)",one:"Months 9–12",courses:["devops","placement"],parts:{devops:[1,4]},tasks:["Deploy with Docker and monitoring","Cloud AI certificate (AWS or Microsoft)","Mock interviews"],milestone:"Interview-ready with production-style AI projects."}
   ],
   interview:["Coding round (DSA)","ML and statistics concepts","GenAI: RAG, agents, evaluation","Project deep dive","System design for AI apps"]},
