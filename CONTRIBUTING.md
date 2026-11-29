@@ -51,6 +51,24 @@ The task list `GOOD-FIRST-ISSUES.md` refreshes itself every week after changes a
   a short title, and one line per change. Every visitor then sees the popup once.
 - Run `node tools/check.js` before you open a pull request. It also checks `apply.js`.
 
+## Add a checked opening (Get hired page)
+
+Openings live in `js/data/openings.js`. Students share them through **Share an opening**, which opens a GitHub issue titled
+"Opening: …". A volunteer checks each one before it goes on the site:
+
+1. Open the apply link. It must be the company's own careers page or application form, not a stranger's post or a paid agency.
+2. Check that nothing asks for money (training fee, joining fee, deposit, laptop fee). If it does, close the issue and do not add it.
+3. Check the last date. If none is shown, leave `closes` empty: the opening then hides 45 days after it was added.
+4. Add one entry to `OPENINGS.items` (the fields are explained at the top of the file), with `source: "checked"` and the sharer's GitHub name in `by` if they gave one.
+5. Run `node tools/check.js`. It refuses entries with a missing field, a non-https link, an email or phone number, or a fee.
+6. Open a pull request that says `Closes #<issue number>`.
+
+Never copy posts from LinkedIn, Instagram or WhatsApp word for word, and never add personal phone numbers or emails.
+Remove expired entries when you see them.
+
+**Becoming a checker:** after 10 of your shared openings are approved, you can ask to become a checker. Checkers review shares,
+and every fifth opening they add is checked again by the maintainer. Checkers are thanked in CONTRIBUTORS.md.
+
 ## Course and program pages (for Google)
 
 - `courses/` and `programs/` hold one plain page per course and job program, made from the data by `tools/pages.js`, plus `sitemap.xml`.
