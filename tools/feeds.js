@@ -155,6 +155,14 @@ function valid(o) {
     && /^\d{4}-\d{2}-\d{2}$/.test(o.added) && (!o.posted || /^\d{4}-\d{2}-\d{2}$/.test(o.posted))
     && !MONEY.test([o.role, o.company, o.pay, o.skills.join(" ")].join(" ")) && !CONTACT.test([o.role, o.company, o.city, o.pay].join(" "));
 }
+// Join two place labels made by where(): "Pune" + "Bengaluru +1" -> "Pune +2".
+function joinCities(a, b) {
+  const parse = l => { const remote = /^Remote \(India\)$| or remote$/.test(l), base = l.replace(/ or remote$/, ""); if (base === "Remote (India)") return { first: [], n: 0, remote };
+    const m = /^(.*) \+(\d+)$/.exec(base); return m ? { first: [m[1]], n: 1 + +m[2], remote } : { first: [base], n: 1, remote }; };
+  const x = parse(a), y = parse(b), firsts = [...new Set([...x.first, ...y.first])], n = x.n + y.n - (x.first.length + y.first.length - firsts.length), remote = x.remote || y.remote;
+  if (!firsts.length) return "Remote (India)";
+  return (n > 1 ? `${firsts[0]} +${n - 1}` : firsts[0]) + (remote ? " or remote" : "");
+}
 // Keep the most useful openings per company: entry-level first, then the newest.
 const rank = o => (o.min === null ? 2.5 : Math.min(o.min, 10)) * 1000 - (o.posted ? Date.parse(o.posted) / 864e5 : 0) / 1000;
 
@@ -169,9 +177,14 @@ async function run(opts = {}) {
   for (let i = 0; i < good.length; i += 4) {
     await Promise.all(good.slice(i, i + 4).map(async src => {
       try { const rows = await read[src.ats](src.board); let kept = [], skipped = 0;
-        for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; if (!valid(o)) { skipped++; continue; } const key = (o.company + "|" + o.role + "|" + o.city).toLowerCase(); if (seen.has(key) || seen.has(o.id)) continue; seen.add(key); seen.add(o.id); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
+        const same = {}; let merged = 0;
+        for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; if (!valid(o)) { skipped++; continue; }
+          // The same job posted again for another city is one card: "Pune +2" instead of three cards.
+          const key = (o.company + "|" + o.role).toLowerCase(); if (seen.has(o.id)) continue; seen.add(o.id);
+          if (same[key]) { same[key].city = joinCities(same[key].city, o.city); merged++; continue; }
+          same[key] = o; seen.add(key); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
         kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); items.push(...kept);
-        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n, kept: kept.length, skipped });
+        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n + merged, kept: kept.length, fresh: kept.filter(o => o.type === "intern" || o.min === 0).length, skipped });
       } catch (e) { report.push({ name: src.name, ats: src.ats, ok: false, note: String(e && e.message || e).slice(0, 80) }); }
     }));
   }
@@ -186,10 +199,10 @@ function feedFile(res, stamp) {
 function reportFile(res, stamp) {
   const ok = res.report.filter(r => r.ok), no = res.report.filter(r => !r.ok);
   return `# Daily openings report\n\nUpdated ${stamp}. ${res.items.length} openings from ${new Set(res.items.map(o => o.company)).size} companies.\n\n` +
-    `| Company | System | Openings listed | In India | Shown | Skipped for safety |\n|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.skipped || 0} |`).join("\n")}\n\n` +
+    `| Company | System | Openings listed | In India | Shown | For freshers | Skipped for safety |\n|---|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.fresh || 0} | ${r.skipped || 0} |`).join("\n")}\n\n` +
     (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
 }
-module.exports = { run, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
+module.exports = { run, joinCities, toOpening, experience, niceTitle, where, kind, skills, feedFile, reportFile, READ, text };
 if (require.main === module) {
   run().then(res => { const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ok = res.report.filter(r => r.ok).length;
     console.log(`${res.items.length} openings from ${ok} of ${res.report.length} companies`); res.report.filter(r => !r.ok).forEach(r => console.log("  not working:", r.name, r.ats, r.note));

@@ -22,6 +22,14 @@ module.exports = [
   { name: "Meesho", ats: "lever", board: "meesho" },
   { name: "Parspec", ats: "ashby", board: "parspec" },
   { name: "Karya", ats: "greenhouse", board: "karya" },
+  { name: "PhonePe", ats: "greenhouse", board: "phonepe" },
+  { name: "Freshworks", ats: "smartrecruiters", board: "Freshworks" },
+  { name: "Sprinto", ats: "lever", board: "Sprinto" },
+  { name: "Mindtickle", ats: "lever", board: "mindtickle" },
+  { name: "Acceldata", ats: "lever", board: "acceldata" },
+  { name: "Stable Money", ats: "lever", board: "stable-money1" },
+  { name: "Gushwork", ats: "lever", board: "gushwork" },
+  { name: "AlphaGrep", ats: "greenhouse", board: "alphagrepsecurities" },
   // Global companies with large India offices
   { name: "Agoda", ats: "greenhouse", board: "agoda" },
   { name: "MongoDB", ats: "greenhouse", board: "mongodb" },
@@ -44,5 +52,6 @@ module.exports = [
   { name: "Endpoint Clinical", ats: "lever", board: "endpointclinical" },
   // Manufacturing, automotive and core engineering
   { name: "Bosch", ats: "smartrecruiters", board: "BoschGroup" },
+  { name: "Continental", ats: "smartrecruiters", board: "Continental" },
   { name: "Ubisoft", ats: "smartrecruiters", board: "Ubisoft2" },
 ];
