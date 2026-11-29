@@ -161,6 +161,19 @@ function vchip(x,lab,search){
  return `<a class="vid" href="${U(x.u)}" target="_blank" rel="noopener noreferrer" title="${esc(x.ch)}"><span class="lang">${lab}</span><span class="vt">▶ ${esc(x.t)}${x.len?" · "+esc(x.len):""}</span><span class="ch">${esc(x.ch)}</span></a>`}
 function modVids(k,m){const v=MODV[k+"::"+m.name]||{};
  return LANGS.map(([l,lab,word])=>vchip(v[l],lab,`${m.name} ${SYL[k].short} ${l==="hi"?"in Hindi":"tutorial"}`)).join("")}
+// Two ways to learn a module that has a full-course video: topic by topic (default) or one full course. The choice is
+// remembered per course in this browser; ticks do not change. Modules without a full-course video are topic by topic.
+const LMODE_KEY="sti-learn-v1";
+const lmodeAll=()=>{try{const o=JSON.parse(localStorage.getItem(LMODE_KEY)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const lmode=k=>lmodeAll()[k]==="full"?"full":"topic";
+const setLmode=(k,m)=>{const o=lmodeAll();if(m==="full")o[k]="full";else delete o[k];try{localStorage.setItem(LMODE_KEY,JSON.stringify(o))}catch(e){}};
+const hasFull=(k,m)=>{const v=MODV[k+"::"+m.name]||{};return LANGS.some(([l])=>v[l]&&v[l].u)};
+const anyFull=k=>SYL[k].levels.some(L=>L.modules.some(m=>hasFull(k,m)));
+// Topic-by-topic videos: the topic's own videos, else (when its module has a full video) that video, which teaches it.
+function topicRow(k,a,m,mode){const hf=hasFull(k,m);if(hf&&mode==="full")return "";
+ const own=ownVids(k,a,m.name),mine=!!(own.en||own.hi);
+ if(hf&&!mine&&!(TOPL[tk(k,a)]||[]).length)return `<div class="vids"><span class="vlab">Taught in the full course video</span>${modVids(k,m)}</div>`;
+ const tv=topicVids(k,a,m.name);return tv?`<div class="vids">${hf&&mine?`<span class="vlab">Video for this topic</span>`:""}${tv}</div>`:""}
 // A topic's own videos, minus any that are the same as its module's video (already shown at the top of the module).
 const ownVids=(k,name,mname)=>{const v=VIDEOS[tk(k,name)]||{},mv=(mname&&MODV[k+"::"+mname])||{},o={};LANGS.forEach(([l])=>{const a=[].concat(v[l]||[]).filter(x=>x&&!(mv[l]&&mv[l].u===x.u));if(a.length)o[l]=a});return o};
 // Every topic gets something to click: its own videos, else its practice links, else a YouTube search (EN + Hindi).
@@ -268,7 +281,7 @@ function render(k){
  <div class="panel"><div class="facts"><div class="fact"><b>${S.days}</b><span>days</span></div><div class="fact"><b>${esc(S.perDay)}</b><span>per day</span></div><div class="fact"><b>${S.levels.length}</b><span>levels · ${mods} modules</span></div><div class="fact"><b>${n}</b><span>topics</span></div></div><p class="forwho"><b>Certificate:</b> ${esc(S.cert)}</p>${coverageLine(k)}</div></div>`;
  h+=dlButton("course",k);
  if(S.note)h+=`<div class="note">${S.note}</div>`;
- const top=h;h=FREE_NOTE+githubTip(k)+`<h3 class="sec linehead">Your progress line</h3><div class="mapwrap" aria-label="Levels and your progress"><div class="map">${mapStops(k)}</div></div>
+ const top=h;h=FREE_NOTE+(anyFull(k)?`<div class="howstudy"><b>How to study this course:</b> in each module, pick <b>one</b> way to learn: topic by topic, or one full course. Then do the practice questions and tick the topic. You never need both.</div>`:"")+githubTip(k)+`<h3 class="sec linehead">Your progress line</h3><div class="mapwrap" aria-label="Levels and your progress"><div class="map">${mapStops(k)}</div></div>
  <div class="overall"><div class="bar"><i id="bar" style="width:${n?d/n*100:0}%"></i></div><span id="ptext">${d} of ${n} topics done</span></div>
  <div class="controw"><button type="button" id="cont">${d?"Continue where you left off →":"Start the first topic →"}</button><span class="status" id="contst"></span></div>
  ${readyBox(courseProg(k),"You're halfway. Ready to apply?","Start applying while you finish the course: openings, your resume and an application tracker.","readyap",!(n&&d*2>=n))}
@@ -333,15 +346,18 @@ function courseQs(k){const c=qOwn(QB,k);if(!c)return {html:"",n:0};const arr=x=>
  if((CP[k]||[]).length)h+=`<section class="block"><h3 class="sec">Free practice sites</h3><p class="sub">Outside websites for extra practice. Each opens in a new tab after a short safety note.</p><div class="grid">${CP[k].map(siteCard).join("")}</div></section>`;
  return {html:h,n:F.length+PG.length+TK.length}}
 function renderLevels(k){
- const S=SYL[k],qq=query.trim().toLowerCase(),box=document.getElementById("levels");let any=false;
+ const S=SYL[k],qq=query.trim().toLowerCase(),box=document.getElementById("levels"),mode=lmode(k);let any=false;
  box.innerHTML=S.levels.map((L,i)=>{
   const mods=L.modules.map((m,j)=>{
    const tops=m.topics.map(split).filter(([a,b])=>!qq||(a+" "+b+" "+m.name).toLowerCase().includes(qq));
    if(!tops.length)return "";any=true;
    const md=m.topics.filter(t=>done[tk(k,split(t)[0])]).length;
    return `<details class="mod" id="m-${i}-${j}" ${qq?"open":""}><summary><span class="chev"></span><span class="mn">${esc(m.name)}</span><span class="cnt">${md}/${m.topics.length} topics</span></summary><div class="modbody">
-   <div class="modres"><div class="course"><span class="rl">Free course</span><a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></div><div class="course"><span class="rl">Videos</span><span class="vids">${modVids(k,m)}</span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
-   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${(()=>{const tv=topicVids(k,a,m.name);return tv?`<div class="vids">${tv}</div>`:""})()}</li>`}).join("")}</ul></div></details>`}).join("");
+   ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length;
+    return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
+    (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span><p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
+   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
+   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul></div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
@@ -353,6 +369,10 @@ function renderLevels(k){
   if(top<nav||top>innerHeight)sm.scrollIntoView({block:"start"}),scrollBy(0,-nav-8)}));
  box.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];save();
   cb.closest("li").classList.toggle("done",cb.checked);refresh(k)}));
+ // Topic by topic / One full course: re-draw with this module still open and the pressed button focused.
+ box.querySelectorAll(".lsw button").forEach(b=>b.addEventListener("click",()=>{const md=b.closest("details.mod"),id=md.id,want=b.dataset.lmode;if(lmode(k)===want)return;
+  const top=b.getBoundingClientRect().top;setLmode(k,want);renderLevels(k);const nm=document.getElementById(id);if(!nm)return;nm.open=true;
+  const nb=nm.querySelector(`.lsw button[data-lmode="${want}"]`);if(nb){scrollBy(0,nb.getBoundingClientRect().top-top);nb.focus({preventScroll:true})}}));
 }
 function refresh(k){const [d,n]=counts(k);document.getElementById("bar").style.width=(n?d/n*100:0)+"%";document.getElementById("ptext").textContent=`${d} of ${n} topics done`;
  const ra=document.getElementById("readyap");if(ra)ra.hidden=!(n&&d*2>=n);
@@ -378,7 +398,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <div class="over"><div class="panel"><h3>The job</h3><p class="forwho" style="margin-top:0">${esc(P.role)}</p><p class="forwho"><b>Who it's for:</b> ${esc(P.forWho)}</p><p class="forwho"><b>Who hires:</b> ${esc(P.hires)}</p>${(P.branch||[]).length?`<p class="forwho"><b>Best for:</b> ${P.branch.map(b=>esc((BRANCHES.find(x=>x[0]===b)||[b,b])[1])).join(", ")} students</p>`:""}</div>
  <div class="panel"><div class="facts"><div class="fact"><b>${plan==="two"?"24":"12"}</b><span>months</span></div><div class="fact"><b>${allC.length}</b><span>linked courses</span></div><div class="fact"><b>~${Math.round(hrs/(plan==="two"?96:48))}</b><span>hours per week</span></div><div class="fact"><b>${tn}</b><span>topics</span></div></div>
  <div class="plantoggle" role="group" aria-label="Plan length"><button type="button" class="${plan==="two"?"":"ghost"}" data-plan="two">2-year plan (from 1st/2nd year)</button><button type="button" class="${plan==="one"?"":"ghost"}" data-plan="one">1-year fast track</button></div></div></div>
- ${FREE_NOTE}<div class="note">No course can honestly guarantee a job. Finish every phase and milestone and you will be ready for this role's online tests and interviews.</div>
+ ${FREE_NOTE}<div class="howstudy"><b>How to study:</b> open each course below. In every module you can learn topic by topic or with one full-course video. Pick one way, do the practice questions and tick the topics.</div><div class="note">No course can honestly guarantee a job. Finish every phase and milestone and you will be ready for this role's online tests and interviews.</div>
  <h3 class="sec linehead" style="margin-top:22px">Your progress line</h3>
  <div class="mapwrap" aria-label="Phases and your progress"><div class="map">${P.phases.map((ph,i)=>{const [a,b]=pp[i],cls=a===b?"full":i===here?"here":a?"part":"";return `<button type="button" class="stop ${cls}" data-ph="${i}" aria-label="Phase ${i+1}: ${esc(ph.name)}, ${b?Math.round(a/b*100):0}% done${i===here?", you are here":""}"><span class="pin"></span>${i===here?`<span class="youare">You are here</span>`:""}<span class="ln">Phase ${i+1} · ${b?Math.round(a/b*100):0}%</span><span class="nm">${esc(ph.name)}</span><span class="dy">${esc(plan==="two"?ph.two:ph.one)}</span></button>`}).join("")}<button type="button" class="stop goal ${here<0?"full":""}" data-ph="end"><span class="pin"></span><span class="ln">Goal</span><span class="nm">Interview-ready</span><span class="dy">Placements</span></button></div></div>
  <div class="overall"><div class="bar"><i style="width:${tn+tasks.length?(td+tdn)/(tn+tasks.length)*100:0}%"></i></div><span>${td} of ${tn} course topics · ${tdn} of ${tasks.length} program tasks done</span></div>
