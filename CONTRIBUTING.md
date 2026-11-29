@@ -69,6 +69,18 @@ Remove expired entries when you see them.
 **Becoming a checker:** after 10 of your shared openings are approved, you can ask to become a checker. Checkers review shares,
 and every fifth opening they add is checked again by the maintainer. Checkers are thanked in CONTRIBUTORS.md.
 
+## Add a company to the daily openings
+
+Every morning `tools/feeds.js` reads the official careers pages of the companies in `tools/feed-sources.js`.
+
+1. Open the company's careers page. If its job list is on `job-boards.greenhouse.io/<name>`, `jobs.lever.co/<name>`,
+   `jobs.ashbyhq.com/<name>`, `jobs.smartrecruiters.com/<name>` or `apply.workable.com/<name>`, copy the `<name>`.
+2. Add `{ name: "Company", ats: "greenhouse", board: "<name>" }` (use `lever`, `ashby`, `smartrecruiters` or `workable` as it fits).
+3. Add only real employers hiring for themselves. Never add job agencies, "consultancies" that charge students, or job aggregators.
+4. Open a pull request. After the next morning's run, `status/feed-report.md` shows how many openings it found, or why it failed.
+
+We welcome companies from every field: shops and retail, banks, hospitals, schools, factories, call centres and startups, not only tech.
+
 ## Course and program pages (for Google)
 
 - `courses/` and `programs/` hold one plain page per course and job program, made from the data by `tools/pages.js`, plus `sitemap.xml`.
