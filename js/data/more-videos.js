@@ -8,7 +8,7 @@ const T=(course,map)=>Object.entries(map).forEach(([t,x])=>{const k=course+"::"+
 // ---------- AI Video and Animation ----------
 MOD("aivideo",{
  "How AI video works":[v("iO9MiefIpVM","How To Start Making AI Videos in 2026 (Beginner Guide)","Dan Kieft","26:42"),v("e-O2k-0F51w","AI Video बनाना सीखे सिर्फ 5 मिनट में","Manoj Dey","10:32")],
- "AI images":[v("iv-5mZ_9CPY","But how do AI images and videos actually work?","3Blue1Brown and Welch Labs","37:20"),v("e5O9Q-__L8g","Google Flow: Create AI Images & Videos for Free","WsCube Tech","10:07")],
+ "AI images":[v("iv-5mZ_9CPY","But how do AI images and videos actually work?","3Blue1Brown and Welch Labs","37:20"),null],
  "Generate clips":[v("0vQ7UEe7rLg","How to Use Google Flow (Step-by-Step Tutorial)","Kevin Stratvert","9:15")],
  "Animation":[v("v7Qv2QrRv1c","How to Make Cartoon Videos With AI (Full Guide)","Roboverse","13:30"),v("6CxjTF577KY","AI se Cartoon Video Kaise Banaye – Step-by-Step Guide","Spreading Gyan","23:50")],
  "Voice and music":[v("yDTbAxJ3sKI","How to Use ElevenLabs AI (Complete Voiceover Beginner Tutorial)","Kevin Stratvert","10:58"),v("jh-LbHGN2oE","How to Use ElevenLabs – Features Explained in Hindi","The Next Signal","32:11")],
@@ -21,7 +21,7 @@ T("aivideo",{
 "Prompting for video":{en:v("zzBmvzR-URg","The Only 7 Prompts You Need to Create Any AI Video","Tao Prompts","18:15")},
 "Safe and legal use":{hi:v("PZSQWqV36pI","DeepFake Frauds: Craziest Tech of the Century","Professor Of How","16:10")},
 "Text to image basics":{en:v("6RAStep_3OI","How to Write Great Prompts for AI Image Generators","Learn With Shopify","20:38"),hi:v("9aQURsT7pGY","AI se photo kaise banaye – Gemini and ChatGPT","Honey4u","5:43")},
-"Consistent characters":{en:v("h5kjDJrHw_g","How to Actually Make 100% Consistent AI Characters","Youri van Hofwegen","13:07"),hi:v("oi98KpzUdTc","Create Consistent AI Characters with Google Whisk AI","WsCube Tech","20:04")},
+"Consistent characters":{en:v("h5kjDJrHw_g","How to Actually Make 100% Consistent AI Characters","Youri van Hofwegen","13:07"),hi:v("4RAV9Rmv3aU","Google Flow Characters Tutorial: Consistent Character Kaise Banaye","Raj Pasi","11:35")},
 "Storyboards":{en:v("xZx5940qoKE","How to Storyboard Realistic AI Videos with Google Flow","Youri van Hofwegen","10:49"),hi:v("JOaR-v2oPJg","AI Movies with Consistent Characters – Google Flow Storyboard Studio","Hindi AI Gyaan","13:32")},
 "Upscaling and cleanup":{en:v("KaxP4to5szQ","Best 3 Free Image Upscalers + Comparison","PiXimperfect","9:37")},
 "Text to video":{en:v("19Fupw7xlN0","How to Make Your First AI Video Today For Free","Roboverse","8:20"),hi:v("xJhbirj2tnw","AI video kaise banaye – Text to video AI free","Digital Raj","13:09")},
@@ -155,7 +155,7 @@ MOD("vlsi",{
  "Synthesis and physical design":[v("6M52YKLH7FU","VLSI Physical Design Flow Overview","Physical Design World","8:10")],
  "VLSI jobs":[v("8WdYWx48ac8","The Ultimate VLSI Roadmap: How to Get into the Semiconductor Industry","Sanchit Kulkarni","21:46"),v("SvbC_WDPfpc","What is VLSI? Career, Salary and Future Scope","GeeksforGeeks EC, EE & IN","22:53")]});
 MOD("powerev",{
- "MATLAB and Simulink":[v("ajVN2Pd-p20","Simulink Quick Start for Student Competition Teams","MATLAB","19:28"),v("G5RPZE9nOAc","What is Simulink? Complete Introduction [Hindi]","WsCube Tech","17:45")],
+ "MATLAB and Simulink":[v("ajVN2Pd-p20","Simulink Quick Start for Student Competition Teams","MATLAB","19:28"),null],
  "Machines":[v("59HBoIXzX_c","How Electric Motors Work – 3-phase AC Induction Motors","The Engineering Mindset","15:34"),v("Vz1yJaTvb9A","Electric Machines One Shot (First Year Engineering)","Pradeep Giri Academy","35:29")],
  "Power systems":[v("v1BMWczn7JM","How Does the Power Grid Work?","Practical Engineering","10:25"),v("zeSEFsR-jZA","Introduction to Power Systems","Kreatryx GATE – EE, ECE & IN","56:00")],
  "Converters and drives":[v("f7oXhDatwtY","Lecture 1: Introduction to Power Electronics","MIT OpenCourseWare","43:22"),v("4F8wyBp4odw","What is Power Electronics?","Kreatryx GATE – EE, ECE & IN","9:20")],
@@ -167,7 +167,7 @@ MOD("plc",{
  "Supervisory control":[v("nlFM1q9QPJw","What is SCADA?","RealPars","8:09"),v("fCLXreIlkG4","SCADA Explained in Hindi","5 Minutes Engineering","7:50")],
  "On the shop floor":[v("FsC8iUT8QFU","PLC Panel Power and Control Wiring Explained","RAM CONTROL TECH","5:32"),v("ID_JvKYvE8Y","Industrial PLC Panel Wiring (Hindi)","Electrical And automation","11:06")]});
 MOD("cad",{
- "Drawing basics":[v("dKNnTxwSS-Q","Orthographic Projection from Isometric View","ADTW Study","9:13"),v("u4Ku-ZABzzo","How to Read Engineering Drawings – GD&T Video 1 (Hindi)","CNC CAD CAM Academy of Sigma Youth Engineers","16:01")],
+ "Drawing basics":[v("dKNnTxwSS-Q","Orthographic Projection from Isometric View","ADTW Study","9:13"),v("-jXWDz1Qs9U","Complete GD&T in 40 Min. in Hindi | One Shot","Knowledge TV CNC","38:53")],
  "Part design":[v("7lKpzGtoQX0","Fusion 360 Beginners Guide – 30-minute Guide to 3D Design","Design Forge","31:24"),v("Gp6TqLac6Gs","SolidWorks Tutorial in Hindi – Learn in 3 Hours","Design To Future","3:16:56")],
  "Assemblies":[v("XcOzOMelEyc","Beginners Guide to SOLIDWORKS: Assembly Modeling","SOLIDWORKS","8:30")],
  "Geometric tolerancing":[v("G7wnGeR_69k","Understanding GD&T","The Efficient Engineer","29:32"),v("KyrWfrfvkWc","Engineering Drawing GD&T: Concentricity, Parallelism, Perpendicularity (Hindi)","Magician of CNC Machining","26:09")],
@@ -178,15 +178,15 @@ MOD("cae",{
  "CFD practice":[v("F0gDV6Ykc5A","What is CFD? – Lesson 1","Ansys Learning","4:40")],
  "Optimisation and career":[v("PMcP7mK1Zec","ANSYS Topology Optimization","DrDalyO","14:48"),v("XcXENyRUcQA","SolidWorks Simulation Topology Optimisation (Hindi)","SOLIDWORKS AND ANSYS TUTOR","9:09")]});
 MOD("mfg",{
- "Processes":[v("Um_g8sQ_p3Y","How Things Are Made – An Animated Introduction to Manufacturing Processes","The Efficient Engineer","10:29"),v("WVOk5FUqbGs","Manufacturing Processes Classification (Hindi)","Gear Institute","8:07")],
- "CNC programming":[v("5XihF05K4yM","G and M Code – Manual Programming on a CNC Machine","TITANS of CNC MACHINING","26:32"),v("RCie2GrL6JM","Complete CNC Programming in 3 Hours (Hindi)","CNC CAD CAM Academy of Sigma Youth Engineers","3:13:04")],
+ "Processes":[v("Um_g8sQ_p3Y","How Things Are Made – An Animated Introduction to Manufacturing Processes","The Efficient Engineer","10:29"),null],
+ "CNC programming":[v("5XihF05K4yM","G and M Code – Manual Programming on a CNC Machine","TITANS of CNC MACHINING","26:32"),null],
  "Additive manufacturing":[v("2vFdwz4U1VQ","3D Printing 101: The Ultimate Beginner's Guide","The 3D Printing Zone","30:49"),v("U94Qg0AIjcA","Learn 3D Printing Step by Step (Hindi)","3DPrintingMonk","8:57")],
- "Quality systems":[v("s2HCrhNVfak","Lean Six Sigma in 8 Minutes","Simplilearn","8:08"),v("1oiKYydbrSw","What is Six Sigma? Learn Six Sigma in 30 Minutes","Quality HUB India","30:03")]});
+ "Quality systems":[null,v("1oiKYydbrSw","What is Six Sigma? Learn Six Sigma in 30 Minutes","Quality HUB India","30:03")]});
 MOD("civilcad",{
  "Plans and conventions":[v("e5GVlJ_N68I","How to Read Construction Drawings – Beginners Guide","Kienen Koga","16:18"),v("cAOkofzoL5s","How to Read the Drawing of a Building (Hindi)","Civil Engineer Deepak Kumar","5:11")],
  "AutoCAD":[v("hO865EIE0p0","Making a Simple Floor Plan in AutoCAD: Part 1","SourceCAD","12:17"),v("iCLGQNEAs7o","AutoCAD Basics for Beginners in Hindi","MicroCADD By Er. Mukhtar Ansari","16:34")],
  "Estimation and costing":[v("8DX4T64-fpk","Introduction to Cost Estimation Methods in Construction","Cost Engineering Professional","35:11"),v("r0aDjTLxy5c","Building Estimation and Costing","Civiconcepts – Bhushan Mahajan","1:03:43")],
- "Site engineering":[v("u2iSS85hwAs","Duties of a Civil Site Engineer","Engineering Infinity","3:31"),v("QsEUrnPVFAA","Important Points Every Site Engineer Should Know","The Institute of Construction Managment","9:20")]});
+ "Site engineering":[v("u2iSS85hwAs","Duties of a Civil Site Engineer","Engineering Infinity","3:31"),null]});
 MOD("structural",{
  "Analysis":[v("C-FEVzI8oe8","Understanding Shear Force and Bending Moment Diagrams","The Efficient Engineer","16:23"),v("b9qYyNq-c5E","Introduction to Structural Analysis","Engineers ki Pathshala by Umesh Dhande","23:13")],
  "Reinforced concrete (IS 456)":[v("Zop0L689DO8","Design of Singly Reinforced Beam – Limit State Method","Parash Joshi","9:25"),v("6-z5xBpNWBA","RCC Footing Design by IS 456:2000 (Hindi)","Civil Engineering by Shravan","17:14")],

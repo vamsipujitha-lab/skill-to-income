@@ -7,12 +7,12 @@ const add=(course,map)=>Object.entries(map).forEach(([mod,[en,hi]])=>{const k=co
 add("tools",{
  "Chat assistants":[v("nVyD6THcvDQ","99% of Beginners Don't Know the Basics of AI","Jeff Su","10:12"),v("Nz1MI8nsFTs","ChatGPT Tutorial for Beginners in Hindi","The Cutting Edge School","14:17")],
  "Pick by task":[v("htZRCE2GgIs","The Only AI Tools You Need","Jeff Su","11:56"),v("bfXd2FuGaQY","Free AI Tools for Students","ExpHub - Prashant Kirad","12:28")],
- "Workflows":[v("UIf-SlmMays","n8n Tutorial – Zero to Hero Course","freeCodeCamp.org","3:35:08"),v("2BuGehPaSBY","N8N Full Course: Build AI Automations","WsCube Tech","2:23:13")]});
+ "Workflows":[v("UIf-SlmMays","n8n Tutorial – Zero to Hero Course","freeCodeCamp.org","3:35:08"),null]});
 
 add("claude",{
  "Claude 101":[v("0vZ_UVLhSQQ","Getting started with Claude.ai","Anthropic","5:19"),v("2BXpDnXPbOs","Master Claude in 20 Minutes","Vishnu Suthar","18:43")],
  "Prompt skills":[v("_ZvnD73m40o","Prompt Engineering Tutorial","freeCodeCamp.org","41:36"),v("YhRfgYH_AoU","Prompt Engineering Full Course","The iScale","59:16")],
- "Claude for everyday work":[v("WSPChlfxJyA","Full Claude Tutorial: Beginner to Advanced","Futurepedia","19:13"),v("3RCFAZHs8R8","Claude AI Full Course in 2 Hours","WsCube Tech","2:12:21")],
+ "Claude for everyday work":[v("WSPChlfxJyA","Full Claude Tutorial: Beginner to Advanced","Futurepedia","19:13"),v("vnVLl04VM8o","Claude AI Full Course in Hindi 2026","Marketing Fundas","2:33:38")],
  "MCP":[v("E2DEHOEbzks","Model Context Protocol (MCP) Explained for Beginners","KodeKloud","24:10"),v("GeVCpohRU8Y","What is MCP? Completely Explained","Apna College","21:57")],
  "Claude Code":[v("ntDIxaeo3Wg","Claude Code – Full Tutorial for Beginners","Tech With Tim","35:49"),v("i3tRkbsE54Q","Claude Code is Amazing!","CodeWithHarry","20:40")],
  "Finish and share":[v("iR2V6RrwEUk","How to add certificates to your LinkedIn profile","Life Style Consultant","4:58"),v("lzuiuRgwwrc","How to create a Great LinkedIn Profile","Apna College","19:09")]});
@@ -23,7 +23,7 @@ add("ai",{
  "Git and GitHub":[v("RGOj5yH7evk","Git and GitHub for Beginners – Crash Course","freeCodeCamp.org","1:08:30"),v("Ez8F0nW6S-w","Complete Git and GitHub Tutorial","Apna College","1:14:17")],
  "Data tools":[v("VXU4LSAQDSc","Learn NumPy in 1 hour","Bro Code","1:00:00"),v("E9WGC0SLPVs","Python Pandas Crash Course","CodeWithHarry","36:57")],
  "Maths you need":[pl("PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab","Essence of Linear Algebra (playlist)","3Blue1Brown"),v("mQewAJb8oJ8","Vectors in Linear Algebra for ML","CampusX","1:31:58")],
- "ML basics":[v("0B5eIE_1vpU","Scikit-learn Crash Course","freeCodeCamp.org","2:09:22"),v("LvC68w9JS4Y","Machine Learning Full Course with Practical","WsCube Tech","10:16:47")],
+ "ML basics":[v("0B5eIE_1vpU","Scikit-learn Crash Course","freeCodeCamp.org","2:09:22"),v("AzblgZNoBWw","Complete ML Machine Learning in One Shot (Hindi)","5 Minutes Engineering","5:18:39")],
  "Neural networks":[v("aircAruvnKk","But what is a neural network?","3Blue1Brown","18:40"),v("uiZL9rK2Q_Q","But what is a neural network? (Hindi dub)","3Blue1Brown हिंदी","18:40")],
  "Transformers and LLMs":[v("wjZofJX0v4M","Transformers, the tech behind LLMs","3Blue1Brown","27:14"),v("K45s2PgywvI","How LLMs Work – Overview","Piyush Garg","1:00:57")],
  "Prompting and APIs":[v("_ZvnD73m40o","Prompt Engineering Tutorial","freeCodeCamp.org","41:36"),v("YhRfgYH_AoU","Prompt Engineering Full Course","The iScale","59:16")],
@@ -49,7 +49,7 @@ add("devops",{
 
 add("cyber",{
  "Systems and networks":[v("IPvYjXCsTg8","Computer Networking Full Course","Kunal Kushwaha","4:06:56"),v("q3Z3Qa1UNBA","Complete Computer Networks in One Shot","KnowledgeGATE by Sanchit Sir","6:18:26")],
- "Core concepts":[v("9HOpanT0GRs","Harvard CS50's Intro to Cybersecurity","freeCodeCamp.org and CS50","7:44:27"),v("v3iUx2SNspY","Cyber Security Full Course for Beginners","WsCube Cyber Security","11:45:00")],
+ "Core concepts":[v("9HOpanT0GRs","Harvard CS50's Intro to Cybersecurity","freeCodeCamp.org and CS50","7:44:27"),v("_fx7SvAOBLI","Cyber Security Complete Course | Fundamentals, Threats, Phishing","Gate Smashers","42:34")],
  "Network defence":[v("OU-A2EmVrKQ","Learn Wireshark! Tutorial for Beginners","Chris Greer","16:14"),v("hGV8wsiCF28","Complete Wireshark Tutorial (Hindi)","Cyberwings Security","13:20")],
  "OWASP and labs":[v("wUaeKEl1RCw","OWASP Top 10 Web Application Security Risks","Telusko","14:58"),v("HE244moNuXE","OWASP Top 10 Vulnerabilities in Hindi","Cyberwings Security","17:22")],
  "Blue team":[v("9RfsRn7m7OE","What Is SIEM?","IBM Technology","4:29"),v("Jf6VXKoMyvs","SOC Analyst Workshop: Splunk, SIEM, SOAR","Hacker Vlog","3:15:25")],

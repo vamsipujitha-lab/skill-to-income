@@ -491,3 +491,11 @@ A new bar under the course picker opens five free tools. None of them need a log
 
 - `CONTRIBUTORS.md` thanks everyone outside the maintainer's account whose pull request was merged. The weekly link check updates it (`tools/contributors.js`).
 - If GitHub cannot be reached that week, the old list is kept.
+
+## Free and neutral rule (29 Nov 2026)
+
+- Link only what a student can use fully for free, with no payment or card needed.
+- Prefer, in this order: official docs from the tool's maker, universities and government, non-profit or open-source communities, then independent free teachers on YouTube.
+- No courses or videos from paid coaching or training institutes, no "free for a limited time" offers, and no tracking or affiliate links.
+- Official exams (AWS, Microsoft, ISTQB and so on) may be listed as information, always marked "paid exam".
+- The site says this on every course and program page: we are not paid by any institute and do not promote anyone.

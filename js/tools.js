@@ -618,11 +618,11 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-29-jobs",title:"New: jobs for everyone, every morning",items:[
- ["🎯","Fresh openings every morning","Jobs and internships from the official careers pages of companies in India, for every field: sales, support, finance, HR, design, healthcare, engineering and more.","#get-hired"],
- ["🔎","Filters for every stage","Pick your field, city and experience (freshers to 5 years), or search by role or company.","#get-hired"],
- ["📨","Track every application","Tap “I applied” and get a reminder to follow up after 7 days, with a ready message. Find it under Me.","#me"],
- ["📣","Share an opening","Saw a job post? Share it; a volunteer checks it, and everyone sees it.","#share-opening"]]};
+const NEWS={v:"2026-11-30-roadmaps",title:"New: 2 courses, 3 job programs, bigger roadmaps",items:[
+ ["🧭","3 new job programs","Data Engineer, AI Engineer (GenAI and Agents) and Forward Deployed Engineer: full 1–2 year roadmaps.","#programs"],
+ ["📚","2 new courses","Data Engineering (pipelines, Spark, Kafka) and Customer-facing Engineering (scoping, demos, clear writing).","#courses"],
+ ["🛠️","Deeper courses with project labs","Python, Data Analyst, SQL, Data Science, AI and Cloud now go further, with 10 analysis projects, 12 ML projects and 10 AI projects.","#data:7"],
+ ["🤝","Free and neutral","Every link is free. We are not paid by any institute and do not promote anyone.","#courses"]]};
 function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;

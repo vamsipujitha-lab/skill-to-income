@@ -34,7 +34,7 @@ T("trading",{
 
 T("tools",{
 "What AI chat tools do":{en:V("yHk7Vavmc7Q","AI Tools EXPLAINED: How to Use Them? (2026 Guide for Beginners)","AI Master","19:19"),hi:V("zvtWIC2qSm8","Best AI Tools 2026","Bharat AI Research Centre","1:12:20")},
-"Prompting for any tool":{en:V("pwWBcsxEoLk","You SUCK at Prompting AI (Here's the secret)","NetworkChuck","24:00"),hi:V("osJA_OGmREc","Master Prompt for Any AI Tools – Full Guide 2026","WsCube Tech","11:49")},
+"Prompting for any tool":{en:V("pwWBcsxEoLk","You SUCK at Prompting AI (Here's the secret)","NetworkChuck","24:00"),hi:V("IbVjxg9bHAw","Be the GOD of Prompt Engineering in 20 Minutes!","Nishant Chahar","21:33")},
 "Research with sources":{en:V("wmQVdzBRnN4","5 Unbelievably Useful AI Tools For Research in 2025 (better than…","Academic English Now","18:08"),hi:V("x1ySMVlz_u0","Read Research Paper in 2 Mins using AI Tools","WiseUp Communications","8:12")},
 "Study from your notes":{en:V("GLNl-NmeRJg","How I Make Accurate Study Notes With ChatGPT & Claude in 2 mins","Educraft","5:18")},
 "Writing and email":{hi:V("VE9wAMP3jWo","5 Steps - How To Write A Perfect Email? Tips For Effective…","Learnex - English lessons through Hindi","11:49")},
@@ -49,13 +49,13 @@ T("tools",{
 "Learn from full builds":{en:V("mNcXue7X8H0","The Ultimate Guide to Local AI and AI Agents","Cole Medin")},
 "Adding an AI step":{en:V("Fy1UCBcgF2o","n8n Tutorial for Beginners: How to Build AI Automations for FREE…","Charlie Chang","19:15"),hi:V("9LcouXH_O6g","Create Your FIRST AI Agent Today !","AI Learners India","23:28")}});
 T("testing",{
-"SDLC and STLC":{en:V("An7HC1LolDM","SDLC Vs STLC: Software Development Life Cycle and Software Testing…","Guru99","4:11"),hi:V("PhzYlopDCX0","SDLC बनाम STLC","edureka!","13:41")},
-"Types of testing":{en:V("IGnZHgjU42Y","Functional Testing Tutorial","edureka!","19:13"),hi:V("T0TynxN77oY","Types of Testing in Software Engineering","Gate Smashers","8:27")},
+"SDLC and STLC":{en:V("An7HC1LolDM","SDLC Vs STLC: Software Development Life Cycle and Software Testing…","Guru99","4:11"),hi:[V("SbHI2b5y0Bw","SDLC Life Cycle Tutorial For Beginners","TheTestingAcademy Hindi","9:32"),V("cPAwsDxWeTc","Software Testing Life Cycle (STLC) explained in 10 min","TheTestingAcademy Hindi","11:01")]},
+"Types of testing":{en:V("MfRG41f9JAc","Software Testing Tutorial #21 - What is Non Functional Testing","Software Testing Mentor","19:02"),hi:V("T0TynxN77oY","Types of Testing in Software Engineering","Gate Smashers","8:27")},
 "Writing test cases":{en:V("-dXGEqalsi8","How to Write Test Cases in Manual Testing with Template","The Testing Academy","11:50"),hi:V("Zlzhe-7Ftxc","How To Write TEST CASES In Manual Testing","TheTestingAcademy Hindi","6:29")},
 "Bug life cycle":{en:V("EZGDyFPHFMw","Bug Life Cycle / Defect Life Cycle In Software Testing","Software Testing Material","5:57"),hi:V("b9t4JD9VJF4","Defect / Bug Life Cycle in Software Testing In Hindi","TheTestingAcademy Hindi","10:33")},
 "Writing a good bug report":{en:V("dns4zBqfpEM","How To Write A Good Bug Report - Bug Report Template","Software Testing Material","14:00"),hi:V("OWAZ0hRmKTg","How to do Bug Report in JIRA","TheTestingAcademy Hindi","6:50")},
 "Agile, Scrum and Jira":{en:V("Wgyirv9juFI","Jira Tool – Agile Project Management","SDET- QA","2:07:49"),hi:V("h2Xzq2fbafM","Agile Model","SDET- QA","1:18:29")},
-"Waterfall, V-model and Agile":{en:V("aKf0Qkp14qQ","Agile vs Waterfall Methodology","Intellipaat","15:14"),hi:V("xh4EGRKH4rk","SE 11 : Agile Model","CS & IT Tutorials by Vrushali","12:23")},
+"Waterfall, V-model and Agile":{en:V("mmVXL0LzLks","The Most Comprehensive Explanation of the Software Development Life Cycle","The Career Accelerators","7:28"),hi:V("xh4EGRKH4rk","SE 11 : Agile Model","CS & IT Tutorials by Vrushali","12:23")},
 "Verification vs validation":{en:V("bgRZ-onILEo","Differences Between Verification and Validation","SoftwaretestingbyMKT","6:05"),hi:V("fxXZf4zDjGQ","Verification vs Validation in Software Engineering","Gate Smashers","6:34")},
 "Equivalence partitioning":{en:V("uydAyjqTSiw","Equivalence Partitioning In Testing-Boundary Value Analysis In…","Software and Testing Training","9:49")},
 "Boundary value analysis":{en:V("P1Hv2sUPKeM","Boundary Value Analysis and Equivalence Partitioning: Software…","Guru99","3:02"),hi:V("l239yuyq9xQ","Boundary Value Testing","Gate Smashers","6:13")},
@@ -98,9 +98,9 @@ T("testing",{
 "Reviewing AI-written tests":{en:V("IixdI2bTR1g","Let AI Explore Your Site & Write Tests with Playwright MCP!","Playwright","4:50")},
 "Selenium architecture":{en:V("ynJt8E3y6C4","How Selenium Works – Selenium Architecture","Automation Step by Step","8:09")},
 "Waits":{en:V("UN8cauyoZsk","Selenium Framework for Beginners 29","Automation Step by Step","19:00")},
-"TestNG or JUnit":{en:V("0psQYu8fw0I","TestNG Annotations in Selenium","edureka!","26:48")},
+"TestNG or JUnit":{en:V("_yjcTM6ZHlo","Selenium with Java | TestNG Annotations | Types Of Assertions","SDET- QA","1:41:03")},
 "Handling alerts, frames, windows":{en:V("HRlzXnGjiwU","How to Handle Popup windows in Selenium","Testers Talk","11:57")},
-"Page Object Model and Page Factory":{en:V("gBdKv3qeBIM","Selenium Page Object Model Using Page Factory","edureka!","43:01")},
+"Page Object Model and Page Factory":{en:V("Ktjt-pebRoc","Selenium Java Complete POM Framework | Step by Step from Scratch","Automation Step by Step","1:23:46")},
 "Selenium Grid and parallel runs":{en:V("WZfh6v53leA","Selenium Framework for Beginners 22","Automation Step by Step","13:03")},
 "Selenium vs Playwright":{en:V("X08AwI35xdo","Playwright vs Selenium: What Advantages Make Playwright the Winner in…","Execute Automation","11:18")},
 "AI-generated page objects":{en:V("PmijECRKeII","Best Practices for Page Object Model - UI Automation (Mobile & Web) -…","Naveen AutomationLabs","37:13")},
@@ -135,7 +135,7 @@ T("testing",{
 "Performance testing intro":{en:V("SzlRJpshKzk","#1 - K6 - Performance Testing tool - Introduction, Installation & Run…","Naveen AutomationLabs","20:28"),hi:V("8SYFrCe4uAI","Performance Testing with Real life examples","Gate Smashers","7:19")},
 "Accessibility testing":{en:V("wLL69ZwxJ8o","Accessibility Testing : How to Become Accessibility Tester & Get High…","The Testing Academy","12:32")},
 "Compatibility and responsive testing":{hi:V("djEOpdZCQdg","Test Your Website's Responsiveness in Seconds for Free with These…","Thapa Technical","5:28")},
-"Security testing basics":{en:V("dFJMlBBPcEE","Web Security Testing / Penetration Testing / Fuzzy Testing","SoftwaretestingbyMKT","16:33"),hi:V("CMer2DhA0s0","What is Penetration Testing? Skills to Learn, Career Paths & EH vs.…","WsCube Cyber Security","7:08")},
+"Security testing basics":{en:V("dFJMlBBPcEE","Web Security Testing / Penetration Testing / Fuzzy Testing","SoftwaretestingbyMKT","16:33"),hi:V("58bKOET3uPI","Pentesting Complete Tutorial | All about pentesting in Hindi","Cyberwings Security","24:45")},
 "Logs and monitoring":{en:V("ieqSi5Aicxc","Logs and Monitoring - CompTIA Network+ N10-009 - 3.2","Professor Messer","13:06"),hi:V("ddZjhv66o_o","Server Monitoring with Grafana Prometheus and Loki","Piyush Garg","51:44")},
 "Cypress overview":{en:V("u8vMu7viCm8","Testing JavaScript with Cypress – Full Course","freeCodeCamp.org","2:39:33")},
 "Web performance checks":{en:V("7A70hBrPL4I","Record and analyze a performance trace #DevToolsTips","Chrome for Developers","6:13"),hi:V("Wx7YQxpdg88","Website Development in Hindi #31: Testing Our Website Performance &…","Thapa Technical","12:16")},
@@ -146,17 +146,17 @@ T("testing",{
 "Portfolio and README":{en:V("wgPg6AqI6u8","How To Create Automation Tester Portfolio (To Fetch Job Easily)","The Testing Academy","9:57")},
 "Limits of AI in testing":{en:V("1UnEVmih0pM","Agentic AI for Software Testing By ContextQA - Naveen Automation Labs","Naveen AutomationLabs","1:33:14"),hi:V("9nJTn265dUQ","Impact of AI on Software Testers","Technical Suneja","44:45")},
 "Resume and LinkedIn":{en:V("j2YA_TScR-E","How to Set Up Your LinkedIn Profile","Website Learners","12:26"),hi:V("y3R9e2L8I9E","How to make Ultimate Resume ? Step by step guide for Software Engineers","Apna College","16:49")},
-"Interview questions":{en:V("Zkeqvl8cxGc","Top 50 Manual Testing Interview Questions","edureka!","56:15"),hi:V("-BsZ89dD9qo","41+ Postman Interview Questions & Answers in Hindi","TheTestingAcademy Hindi","16:13")},
+"Interview questions":{en:V("y_VGhE1tyn4","Manual Testing Interview Questions and Answers | Mock Interview","RD Automation Learning","26:16"),hi:V("-BsZ89dD9qo","41+ Postman Interview Questions & Answers in Hindi","TheTestingAcademy Hindi","16:13")},
 "Paid testing sites":{en:V("1YJiWk_a1vw","Earn Money By Testing Websites, Is $100 a Day Possible? (7+ Websites)","The Testing Academy","9:36")},
 "Upwork and Fiverr profiles":{en:V("DnetNoirovA","Fiverr Tutorial for Beginners","Aasil Khan","39:48")}});
 T("ai",{
 "AI, ML, deep learning, GenAI":{en:V("znF2U_3Z210","Machine Learning Explained: A Guide to ML, AI, & Deep Learning","IBM Technology","10:39"),hi:V("Z27llwBA0Uw","Artificial Intelligence Vs Machine Learning Vs Deep Learning","5 Minutes Engineering","7:39")},
 "What LLMs can and cannot do":{en:V("pYax2rupKEY","How to Choose Large Language Models: A Developer's Guide to LLMs","IBM Technology","6:57"),hi:V("K45s2PgywvI","How LLMs Works? - Overview","Piyush Garg","1:00:57")},
-"Real uses of AI":{en:V("NRmAXDWJVnU","Generative AI Explained In 5 Minutes","Simplilearn","5:02"),hi:V("D1eL1EnxXXQ","AI Complete OneShot Course for Beginners","Apna College","1:06:25")},
+"Real uses of AI":{en:V("qYNweeDHiyU","AI, Machine Learning, Deep Learning and Generative AI Explained","IBM Technology","10:01"),hi:V("D1eL1EnxXXQ","AI Complete OneShot Course for Beginners","Apna College","1:06:25")},
 "Variables and types":{en:V("RSQjxL5WRNM","Python Tutorial for Beginners: Types of Variables","Telusko","4:56"),hi:V("t2_Q2BRzeEE","Python Full Course: Variables & Data Types","Shradha Khapra","1:22:19")},
 "Conditions and loops":{en:V("KWgYha0clzw","Learn Python for loops in 5 minutes!","Bro Code","5:06"),hi:V("S73thl0AyFU","Lecture 5 : Loops in Python","Shradha Khapra","1:03:51")},
 "Functions":{en:V("NSbOtYzIQI0","How To Use Functions In Python (Python Tutorial #3)","CS Dojo","14:55"),hi:V("OvTH-7ESoRA","Lecture 6: Functions & Recursion in Python","Shradha Khapra","1:01:48")},
-"Lists and dictionaries":{en:V("fXRxHrDhQuI","Python Lists, Tuples And Dictionaries","Simplilearn","38:46"),hi:V("eF6nK5bSlmg","Introduction to Lists in Python","CodeWithHarry","20:07")},
+"Lists and dictionaries":{en:[V("W8KRzm-HUcc","Python Tutorial for Beginners 4: Lists, Tuples, and Sets","Corey Schafer","29:05"),V("daefaLgNkw0","Python Tutorial for Beginners 5: Dictionaries","Corey Schafer","9:59")],hi:V("eF6nK5bSlmg","Introduction to Lists in Python","CodeWithHarry","20:07")},
 "Files and errors":{en:V("Uh2ebFW8OYM","Python Tutorial: File Objects - Reading and Writing to Files","Corey Schafer","24:33")},
 "Libraries and virtual environments":{hi:V("8mk85fyzevc","Stop creating virtual environments in Python in 2025","Chai aur Code","22:47")},
 "Commits and branches":{en:V("QV0kVNvkMxc","Git & GitHub Tutorial for Beginners #8 - Branches","Net Ninja","10:07")},
@@ -169,7 +169,7 @@ T("ai",{
 "Vectors and matrices":{en:V("fNk_zzaMoSs","Vectors – Chapter 1, Essence of linear algebra","3Blue1Brown","9:52"),hi:V("mQewAJb8oJ8","Mastering Vectors in Linear Algebra for ML","CampusX","1:31:58")},
 "Probability basics":{en:V("71oNiqPoKD8","Tutorial 47- Bayes' Theorem","Krish Naik","11:02"),hi:V("dQ6RL8qe320","Lec-11: Conditional Probability with Easiest Explanation & Example","Gate Smashers","6:23")},
 "The idea of a derivative":{en:V("N2PpRnFqnqY","Derivative as a concept","Khan Academy","7:16")},
-"Supervised and unsupervised learning":{en:V("1FZ0A1QCMWc","Supervised vs Unsupervised vs Reinforcement Learning","Simplilearn","6:27"),hi:V("4dwsSz_fNSQ","Lec-37: Supervised, Unsupervised and Reinforcement Learning","Gate Smashers","9:28")},
+"Supervised and unsupervised learning":{en:V("W01tIRP_Rqs","Supervised vs. Unsupervised Learning","IBM Technology","7:08"),hi:V("4dwsSz_fNSQ","Lec-37: Supervised, Unsupervised and Reinforcement Learning","Gate Smashers","9:28")},
 "Regression":{en:V("8jazNUpO3lQ","Machine Learning Tutorial Python - 2: Linear Regression Single Variable","codebasics","15:14"),hi:V("zUQr6HAAKp4","Lec-4: Linear Regression with Real life examples & Calculations","Gate Smashers","11:01")},
 "Classification":{en:V("_L39rN6gz7Y","Decision and Classification Trees, Clearly Explained!!!","StatQuest with Josh Starmer","18:08"),hi:V("Kc23PdvoJ0c","Classification: How Classification Works","5 Minutes Engineering","5:46")},
 "Train and test split":{en:V("fwY9Qv96DJY","Machine Learning Tutorial Python - 7: Training and Testing Data","codebasics","6:34")},
@@ -220,7 +220,7 @@ T("ai",{
 "Sharing on LinkedIn":{en:V("j2YA_TScR-E","How to Set Up Your LinkedIn Profile","Website Learners","12:26"),hi:V("lzuiuRgwwrc","How to create a Great LinkedIn Profile in 2026","Apna College","19:09")}});
 
 T("claude",{
-"What Claude is":{en:V("9oJySubZRSA","The Ultimate Beginner's Guide to Claude AI","Metics Media","1:00:49"),hi:V("3RCFAZHs8R8","Claude AI Full Course in 2 Hours: Everything You Need to Know (2026)","WsCube Tech","2:12:21")},
+"What Claude is":{en:V("9oJySubZRSA","The Ultimate Beginner's Guide to Claude AI","Metics Media","1:00:49"),hi:V("P_58qzW25Ww","Claude AI Full Course in Hindi - Zero to Pro in 16 Minutes!","Hrishikesh Roy","16:14")},
 "Projects":{en:V("GJ5jTgcbRHA","Getting started with projects in Claude.ai","Anthropic","7:08")},
 "Give context":{en:V("vD0E3EUb8-8","Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents","IBM Technology","7:52")},
 "Your prompt library":{en:V("p09yRj47kNM","Google's 9 Hour AI Prompt Engineering Course In 20 Minutes","Tina Huang","20:17")},
@@ -237,7 +237,7 @@ T("claude",{
 "Managing context":{en:V("ob-mYGqqFQw","Claude Code Tutorial #3 - Context","Net Ninja","13:03"),hi:V("lN5tLx2_7HQ","Context Window Management in Claude Code","CampusX","35:07")},
 "Connecting tools with MCP":{en:V("X7lgIa6guKg","Claude Code Tutorial #7 - MCP Servers","Net Ninja","13:51"),hi:V("Q38npqiDxMI","Claude + MCP Explained","CampusX","54:33")},
 "Subagents":{en:V("Phr7vBx9yFQ","Claude Code Tutorial #8 - Subagents","Net Ninja","10:55"),hi:V("aZCU_wTXwfo","Claude SubAgents: Solve Context & Token Cost Problems","CampusX","48:24")},
-"Skills":{en:V("wO8EboopboU","Claude Skills Explained - Step-by-Step Tutorial for Beginners","Kevin Stratvert","11:00"),hi:V("i7fAZDEmjEM","How to Create Claude Skills and Automate Your Work!","WsCube Tech","12:58")},
+"Skills":{en:V("wO8EboopboU","Claude Skills Explained - Step-by-Step Tutorial for Beginners","Kevin Stratvert","11:00"),hi:V("JN7QCdvJwwM","Claude Code Skills: Full Guide","CampusX","49:46")},
 "Hooks":{hi:V("oo1oADOiVmM","Hooks in Claude Code — Full Theory + Practical Use","CampusX","1:04:58")},
 "Git, worktrees and GitHub Actions":{en:V("7pKN_pjPW04","Claude Code Tutorial #9 - Claude Code with GitHub","Net Ninja","5:47")},
 "Share one project":{en:V("GJ5jTgcbRHA","Getting started with projects in Claude.ai","Anthropic","7:08")}});
@@ -277,7 +277,7 @@ T("cpp",{
 "References":{en:V("IzoFn3dfsPA","REFERENCES in C++","The Cherno","10:13")},
 "Arrays and strings":{en:V("1FVBeLD_FdE","Learn C++ With Me #9 - Arrays","Tech With Tim","21:35"),hi:V("MOSjYaVymcU","Strings & Character Arrays in C++ - Part 1","Apna College","30:03")},
 "Classes and objects":{en:V("iVLQeWbgbXs","C++ OOP - Introduction to classes and objects for beginners","CodeBeauty","12:06"),hi:V("TOG6xCEJU3M","Lec-42: Introduction to Classes & Objects in C++ Programming","Gate Smashers","6:54")},
-"Constructors and destructors":{en:V("oRBK0Mh_gG0","Constructors And Destructors In C++","Simplilearn","30:52"),hi:V("EEJUPXFKe8Q","Constructors In C++","CodeWithHarry","19:10")},
+"Constructors and destructors":{en:V("hAA8FBq2bA4","Constructors & Destructors in C++ Programming","Simple Snippets","23:12"),hi:V("EEJUPXFKe8Q","Constructors In C++","CodeWithHarry","19:10")},
 "Encapsulation":{en:V("a8ZB-TPB6EU","C++ OOP - What is encapsulation in programming?","CodeBeauty","11:21")},
 "Inheritance":{en:V("X8nYM8wdNRE","Inheritance in C++","The Cherno","8:00"),hi:V("RO1ZYW9NAzg","Inheritance & Its Different Types with Examples in C++","CodeWithHarry","28:26")},
 "Polymorphism and virtual functions":{en:V("oIV2KchSyGQ","Virtual Functions in C++","The Cherno","6:45"),hi:V("fB3JHNnlRfI","Virtual Functions in C++","CodeWithHarry","11:02")},
@@ -355,7 +355,7 @@ T("python",{
 "Virtual environments":{en:V("N5vscPTWKOk","Python Tutorial: virtualenv and why you should use virtual environments","Corey Schafer","9:46"),hi:V("8mk85fyzevc","Stop creating virtual environments in Python in 2025","Chai aur Code","22:47")},
 "Classes and objects":{en:V("wfcWRAxRVBA","Classes and Objects with Python - Part 1 (Python Tutorial #9)","CS Dojo","11:36"),hi:V("HeW-D6KpDwY","Lecture 8 : OOPS in Python","Shradha Khapra","56:40")},
 "Regular expressions":{en:V("K8L6KVGG-7o","Python Tutorial: re Module - How to Write and Match Regular…","Corey Schafer","53:18"),hi:V("TCWOwavqFrw","Regular Expressions in Python","CodeWithHarry","13:03")},
-"Unit testing with pytest":{en:V("byaxg00Gf9I","PyTest Tutorial: Unit Testing Framework in Python","edureka!","23:27")},
+"Unit testing with pytest":{en:V("cHYq1MRoyI0","Pytest Tutorial – How to Test Python Code","freeCodeCamp.org","1:28:39")},
 "Working with folders and files":{en:V("Uh2ebFW8OYM","Python Tutorial: File Objects - Reading and Writing to Files","Corey Schafer","24:33")},
 "Excel and PDF automation":{en:V("0SQb__Zrg5Y","Create PDFs with Pure Python - Perfect For Document Automation","NeuralNine","12:16")},
 "Calling web APIs":{hi:V("g33-tYIs7zU","Handling APIs in Python","Chai aur Code","27:24")},
@@ -363,7 +363,7 @@ T("python",{
 "Scheduling scripts":{en:V("yDPQfj4bZY8","Scheduling Tasks Professionally in Python","NeuralNine","14:08")},
 "Flask or FastAPI basics":{en:V("Lu8lXXlstvM","FastAPI for Beginners - Python Web Framework","Telusko","2:02:41"),hi:V("f00Kxt-PFYA","Choosing the Right Python Web Framework: Django, Flask, or FastAPI?","CodeWithHarry","12:48")},
 "Django basics":{en:V("SIyxjRJ8VNY","Django tutorials: What is Django?","Telusko","5:13")},
-"Databases with Python":{en:V("byHcYRpMgI4","SQLite Databases With Python - Full Course","freeCodeCamp.org","1:29:37"),hi:V("D3aXA9gcMW4","How to Connect Python & Pandas to SQL Database? - A Complete Guide","WsCube Tech","14:41")},
+"Databases with Python":{en:V("byHcYRpMgI4","SQLite Databases With Python - Full Course","freeCodeCamp.org","1:29:37"),hi:V("fZWr2cxXNbs","Python MySQL Connectivity | One Shot Video | In Hindi","codeitup","1:08:50")},
 "Deploying a Python app":{en:V("sqUuofLBfFw","Deploy Python Applications - Google Cloud Run with Docker","NeuralNine","17:54")},
 "Git and GitHub":{en:V("UBLONzkmReE","Python: Git, PyCharm and GitHub","Telusko","10:53")}});
 
@@ -376,7 +376,7 @@ T("sql",{
 "Aggregate functions":{en:V("RGIVS8RGBaI","Aggregate Functions in SQL","Neso Academy","11:41"),hi:V("Yr4pHPZCshA","Lec-79: SQL Aggregate Functions - SUM, AVG, COUNT, MIN, MAX","Gate Smashers","11:21")},
 "GROUP BY and HAVING":{en:V("VQf0V6Wwbf4","GROUP BY and HAVING Clause in SQL","Neso Academy","7:57"),hi:V("SvJLXj05cow","Group By and Having Clause in SQL","Rishabh Mishra","10:37")},
 "INNER JOIN":{en:V("xkYpNfpmbGY","SQL Joins - Beginner to PRO Masterclass with 10 Examples","Chandoo","27:08"),hi:V("H6988OpZKTU","Complete SQL JOINS For Beginners","Rishabh Mishra","20:45")},
-"LEFT and RIGHT JOIN":{en:V("G3lJAxg1cy8","Learn MySQL joins in 5 minutes!","Bro Code","5:04"),hi:V("Wm6MThtUgtE","Left Vs Right Join: What is the Difference?","WsCube Tech","10:49")},
+"LEFT and RIGHT JOIN":{en:V("G3lJAxg1cy8","Learn MySQL joins in 5 minutes!","Bro Code","5:04"),hi:V("H6988OpZKTU","Complete SQL JOINS For Beginners","Rishabh Mishra","20:45")},
 "Self join":{en:V("qnYSN_7qwgg","Self join in sql server - Part 14","kudvenkat","11:19"),hi:V("6DQpvfdj6EE","Lec-45: Self Join operation with Example","Gate Smashers","14:37")},
 "UNION":{en:V("9w5uRCFOiTo","Union and union all in sql server Part 17","kudvenkat","12:41")},
 "INSERT, UPDATE, DELETE":{en:V("OB2leB2iZ6U","MySQL: How to UPDATE and DELETE data from a TABLE","Bro Code","3:32"),hi:V("4YAAgrm8_ZI","INSERT UPDATE, DELETE & ALTER Table in SQL With Example","Rishabh Mishra","6:16")},
@@ -390,7 +390,7 @@ T("sql",{
 "Views and stored procedures":{en:V("NrBJmtD0kEw","Advanced SQL Tutorial: Stored Procedures","Alex The Analyst","6:15"),hi:V("v-XBdh7Xupc","Lec-136: Procedures in PL-SQL","Gate Smashers","7:18")},
 "Transactions and ACID":{en:V("VLc4ewu6lUI","Transactions in sql server and ACID Tests Part 58","kudvenkat","9:50"),hi:V("sS4gadQw5iM","Lecture 12: ACID Properties && Transactions in DBMS","CodeHelp - by Babbar","36:39")},
 "Indexes and query plans":{en:V("YuRO9-rOgv4","How do SQL Indexes Work","kudvenkat","12:12")},
-"SQL injection":{en:V("2OPVViV-GQk","SQL Injections are scary!! (hacking tutorial for beginners)","NetworkChuck","10:14"),hi:V("I5XuDUahVHM","What is SQL INJECTION ?","WsCube Cyber Security","21:43")}});
+"SQL injection":{en:V("2OPVViV-GQk","SQL Injections are scary!! (hacking tutorial for beginners)","NetworkChuck","10:14"),hi:V("swuxmzXJjBc","[HINDI] What Is SQL Injection? Mechanism and Threats Explained","Bitten Tech","8:49")}});
 
 T("dsa",{
 "Space complexity":{en:V("mV3wrLBbuuE","Time and Space Complexity COMPLETE Tutorial - What is Big O?","Kunal Kushwaha","2:28:24"),hi:V("PwKv8fOcriM","Time & Space Complexity - DSA Series by Shradha Ma'am","Apna College","1:25:41")},
@@ -447,7 +447,7 @@ T("dsa",{
 T("frontend",{
 "Internet, servers and browsers":{en:V("zN8YNNHcaZc","How does the internet work? (Full Course)","freeCodeCamp.org","1:42:43"),hi:V("aRUhd1Wd3Sw","Understanding Internet, Networks, Web and more","CodeHelp - by Babbar","31:29")},
 "HTTP and HTTPS":{en:V("hExRDVZHhig","SSL, TLS, HTTP, HTTPS Explained","PowerCert Animated Videos","6:31"),hi:V("0yw-z6f7Mb4","How SSL Certificate Works? - HTTPS Explained","Piyush Garg","20:42")},
-"Domains, DNS and hosting":{en:V("mpQZVYPuDGU","How a DNS Server (Domain Name System) works.","PowerCert Animated Videos","6:05"),hi:V("i-2SuxPDYWI","How to Buy a Domain & Hosting for Website?","WsCube Tech","7:12")},
+"Domains, DNS and hosting":{en:V("mpQZVYPuDGU","How a DNS Server (Domain Name System) works.","PowerCert Animated Videos","6:05"),hi:V("BZISxpdl4lQ","Domain Name Server (DNS) & its types in Hindi","Gate Smashers","6:52")},
 "Browser DevTools":{en:V("gTVpBbFWry8","Chrome DevTools - Crash Course","freeCodeCamp.org","1:14:51")},
 "Semantic HTML":{en:V("kGW8Al_cga4","HTML & CSS Crash Course Tutorial #6 - HTML 5 Semantics","Net Ninja","14:14"),hi:V("FKfsmV6otEM","HTML Tutorial: Semantic Tags in HTML","CodeWithHarry","9:20")},
 "Tables and lists":{en:V("iDA0kF5lrVk","Learn HTML tables in 3 minutes","Bro Code","3:58"),hi:V("N69xumSjg5Q","HTML Tutorial: Lists and Tables","CodeWithHarry","9:58")},
@@ -484,7 +484,7 @@ T("frontend",{
 "Fetching data":{en:V("qdCHEUaFhBk","Full React Tutorial #17 - Fetching Data with useEffect","Net Ninja","7:55"),hi:V("fSFlvm56JwM","Fetching data from the News API in React","CodeWithHarry","14:23")},
 "Context and state management":{en:V("ngVvDegsAW8","State Management in React","Dave Gray","39:31"),hi:V("3u9GZQN7ZUQ","Introduction to React Context API","CodeWithHarry","10:29")},
 "Next.js basics":{hi:V("pAJTl__GQ-4","Why React Developers Should Learn Next.js in 2026","Sheryians Coding School","21:32")},
-"SEO basics":{en:V("MYE6T_gd7H0","SEO In 5 Minutes","Simplilearn","5:05"),hi:V("bLUkIgY8MTE","What is SEO and How Does it Work?","WsCube Tech","4:27")},
+"SEO basics":{en:V("xnyJQb37RRw","SEO explained - Search for Beginners Ep 8","Google Search Central","3:11"),hi:V("hEpn81UZxG0","What is SEO & its benefits? (Explained in Simplest Way)","Umar Tazkeer","18:39")},
 "Portfolio and freelancing":{en:V("FjEJ0yahkGw","Make Your First ₹10,000 Freelancing in 30 Days as a Student","Ishan Sharma","12:01"),hi:V("oFnIe-RpkE4","Personal Portfolio website using HTML, CSS and JavaScript (from scratch)","CodeWithHarry","1:14:05")}});
 
 T("fullstack",{
@@ -523,7 +523,7 @@ T("fullstack",{
 "Freelance projects":{en:V("PoFkd42WvQA","Freelance Web Developer Roadmap","Traversy Media","43:53"),hi:V("wezlUn8kVd4","How to Become a Tech Freelancer in 2026 (Complete Roadmap)","Love Babbar","15:49")}});
 
 T("android",{
-"Setup Android Studio":{en:V("6_wK_Ud8--0","The Jetpack Compose Beginner Crash Course (Android Studio Tutorial)","Philipp Lackner","48:28"),hi:V("oalCpTO1oA4","Android Kotlin - How to Setup Kotlin in Android Studio","WsCube Tech","7:39")},
+"Setup Android Studio":{en:V("6_wK_Ud8--0","The Jetpack Compose Beginner Crash Course (Android Studio Tutorial)","Philipp Lackner","48:28")},
 "Variables, types, null safety":{hi:V("I9YijlV1nok","Kotlin Null Safe Operators: Safe Call, Let, Elvis & Non-null…","Smartherd","8:59")},
 "Functions and lambdas":{en:V("Vy-dS2SVoHk","Let, Also, Apply, Run, With - Kotlin Scope Functions","Philipp Lackner","11:44"),hi:V("MHxGv4K6BsM","Kotlin Scope Functions: let, apply, run, with, and also","Smartherd","26:55")},
 "Classes, data classes, objects":{en:V("PlywDf1dAnA","Data classes - Kotlin Vocabulary","Android Developers","5:32")},
@@ -538,14 +538,14 @@ T("android",{
 "ViewModel":{en:V("9sqvBydNJSg","ViewModels & Configuration Changes - Android Basics","Philipp Lackner","18:46")},
 "Dependency injection with Hilt":{en:V("bbMsuI2p1DQ","The Ultimate Dagger-Hilt Guide (Dependency Injection)","Philipp Lackner","34:31")},
 "Kotlin Flow":{en:V("ZX8VsqNO_Ss","Flow Basics - The Ultimate Guide to Kotlin Flows (Part 1)","Philipp Lackner","17:26")},
-"JSON parsing":{hi:V("fB3oQFW--qg","Parsing JSON Response - Parse JSON Data from Web URL in Android","WsCube Tech","27:39")},
-"Room database":{en:V("bOd3wO0uFr8","The FULL Beginner Guide for Room in Android","Philipp Lackner","47:19"),hi:V("cZRBPGyLw9E","Room Database in Android","WsCube Tech","32:53")},
+"JSON parsing":{hi:V("135FpDGJeEQ","Android Retrofit Tutorial With Coroutines in Hindi","Cheezy Code","11:23")},
+"Room database":{en:V("bOd3wO0uFr8","The FULL Beginner Guide for Room in Android","Philipp Lackner","47:19"),hi:V("yPL13Iwy6oM","Room Database in Android | Introduction to Room Persistence Library","Cheezy Code","19:52")},
 "WorkManager":{en:V("A2JetouoNSc","WorkManager - Android Basics","Philipp Lackner","34:22")},
 "Permissions":{en:V("S4jkcRhembY","PERMISSIONS - Android Fundamentals","Philipp Lackner","19:00")},
-"Firebase basics":{en:V("rfdQHOB3jCU","Build a Complete Android App with Firebase - Full Course with Kotlin","freeCodeCamp.org","1:21:33"),hi:V("vx4BtrqlKCY","What is Firebase in Android? - Fully Explained","WsCube Tech","15:48")},
+"Firebase basics":{en:V("rfdQHOB3jCU","Build a Complete Android App with Firebase - Full Course with Kotlin","freeCodeCamp.org","1:21:33")},
 "Unit tests":{en:V("nDCCwyS0_MQ","The Ultimate Guide to Android Testing (Unit Tests, UI Tests,…","Philipp Lackner","1:10:15")},
 "UI tests with Compose testing":{en:V("nDCCwyS0_MQ","The Ultimate Guide to Android Testing (Unit Tests, UI Tests,…","Philipp Lackner","1:10:15")},
-"Debugging and Logcat":{en:V("ln5hc-zprEM","The Full Guide to Debugging Your Android Apps - Android Studio Tutorial","Philipp Lackner","11:28"),hi:V("DgiABhh9JYw","Debugging Kya Hai? Different Ways of Debugging Android Apps","WsCube Tech","13:19")},
+"Debugging and Logcat":{en:V("ln5hc-zprEM","The Full Guide to Debugging Your Android Apps - Android Studio Tutorial","Philipp Lackner","11:28")},
 "Performance":{en:V("CQc-QDTmCoQ","App Performance Analysis with the Android Studio Profiler","Philipp Lackner","14:48")}});
 T("ios",{
 "Variables, constants, types":{en:V("NbthZRnz1C4","Introduction to Swift: Variables and constants","Paul Hudson","3:41")},
@@ -589,7 +589,7 @@ T("data",{
 "Subqueries and CTEs":{en:V("m1KcNV-Zhmc","Advanced SQL Tutorial: Subqueries","Alex The Analyst","8:37")},
 "Window functions":{en:V("7NBt0V8ebGk","Window Functions in MySQL","Alex The Analyst","13:29"),hi:V("Wh9yXS9sgio","Window Functions in SQL Masterclass","Chai aur Code","36:26")},
 "Variables, loops, functions":{en:V("t1fQBD4B7xk","Learn Python in Under 3 Hours","Alex The Analyst","2:32:01"),hi:V("t2_Q2BRzeEE","Python Full Course: Variables & Data Types","Shradha Khapra","1:22:19")},
-"Lists and dictionaries":{en:V("QswQA1lRIQY","Python Collections: Lists, Tuples, Sets & Dictionaries","edureka!","21:09"),hi:V("eF6nK5bSlmg","Introduction to Lists in Python","CodeWithHarry","20:07")},
+"Lists and dictionaries":{en:[V("W8KRzm-HUcc","Python Tutorial for Beginners 4: Lists, Tuples, and Sets","Corey Schafer","29:05"),V("daefaLgNkw0","Python Tutorial for Beginners 5: Dictionaries","Corey Schafer","9:59")],hi:V("eF6nK5bSlmg","Introduction to Lists in Python","CodeWithHarry","20:07")},
 "Loading data":{en:V("ZyhVh-qRZPA","Python Pandas Tutorial (Part 1): Getting Started with Data Analysis","Corey Schafer","23:01"),hi:V("_BA5kFO7w44","Complete Python Pandas Data Science Tutorial","Rishabh Mishra","1:13:53")},
 "Filtering and sorting":{en:V("vmEHCJofslg","Complete Python Pandas Data Science Tutorial! (Reading CSV/Excel…","Keith Galli","1:00:27")},
 "groupby and pivot":{en:V("xPPs59pn6qU","Python Pandas Tutorial 10. Pivot table","codebasics","11:26")},
@@ -597,7 +597,7 @@ T("data",{
 "Cleaning in pandas":{en:V("bDhvCp3_lYw","Data Cleaning in Pandas","Alex The Analyst","38:37"),hi:V("E9WGC0SLPVs","Python Pandas Crash Course (2025)","CodeWithHarry","36:57")},
 "Charts with matplotlib and seaborn":{en:V("c9vhHUGdav0","Learn Matplotlib in 1 hour!","Bro Code","1:00:00"),hi:V("-jTD74eEy2I","Complete Data Visualization Course for Beginners","Sheryians AI School","2:35:08")},
 "Power BI or Looker Studio basics":{en:V("VaOhNqNtGGE","Power BI Tutorial for Beginners","Kevin Stratvert","12:11"),hi:V("6cV3OwFrOkk","Power BI tutorial for Beginners","Rishabh Mishra","44:59")},
-"Data modelling":{en:V("4ePNrdxWtY0","Learn Data Modelling & Star Schema for Power BI in 20 minutes","Chandoo","21:55"),hi:V("Z5VwDDMImic","Data Modeling in Power BI Full Tutorial for Beginners","WsCube Tech","28:02")},
+"Data modelling":{en:V("4ePNrdxWtY0","Learn Data Modelling & Star Schema for Power BI in 20 minutes","Chandoo","21:55"),hi:V("wyKLn7C_cGw","Introduction to Data Modelling in Power BI","Pavan Lalwani","18:04")},
 "DAX basics":{en:V("waG_JhBgUpM","How to use Power BI DAX - Tutorial","Kevin Stratvert","37:28"),hi:V("T0geCaVBXXE","Power BI DAX Tutorial","Rishabh Mishra","26:51")},
 "Dashboard design":{en:V("c7LrqSxjJQQ","Power BI from ZERO to Your First Dashboard (in 20 Minutes)","Leila Gharani","23:03"),hi:V("6cV3OwFrOkk","Power BI tutorial for Beginners","Rishabh Mishra","44:59")},
 "Data storytelling":{hi:V("kPXuesSTLCg","How to Explain Dashboards in a Data Analyst Interview","Mansi G.","9:57")},
@@ -606,14 +606,14 @@ T("data",{
 "Forecasting basics":{en:V("j22tLUQQDh4","Forecasting in Excel with Seasonality (Forecast Sheet)","Leila Gharani","5:42"),hi:V("ZAcdjEjrkNI","Forecasting in Excel - Must Skill for Data Analyst","Rishabh Mishra","14:58")},
 "Regression for analysts":{hi:V("cHT-qLnRm0E","Lec-3: Introduction to Regression with Real Life Examples","Gate Smashers","7:19")},
 "Git and GitHub portfolio":{hi:V("Ez8F0nW6S-w","Complete Git and GitHub Tutorial for Beginners","Apna College","1:14:17")},
-"Interview preparation":{en:V("oX5Y26O5dBE","15 SQL Interview Questions to Get You Hired","Intellipaat","24:29"),hi:V("OLVUrgQ_BbA","Tell Me About Yourself","Apna College","7:55")}});
+"Interview preparation":{en:V("cffsJjNTsH8","SQL interview questions and answers | Entry level data analyst interview","Aaron Oliver","21:53"),hi:V("OLVUrgQ_BbA","Tell Me About Yourself","Apna College","7:55")}});
 
 T("devops",{
 "Command line basics":{en:V("16d2lHc0Pe8","Linux Command Line for Beginners","Keep On Coding","59:25"),hi:V("Byx4sgLR88E","Linux for Beginners in One Video: 100 Commands [HINDI]","M Prashant","2:48:25")},
 "Permissions and users":{en:V("jwnvKOjmtEA","sudo = POWER!! (managing users in Linux)","NetworkChuck","28:19"),hi:V("4p2zkY8Q-LQ","Linux File Permissions For Beginners [HINDI]","M Prashant","17:07")},
 "Processes and services":{en:V("wOWhfNB_r-0","start, stop, restart Linux services (daemon HUNTING!!)","NetworkChuck","24:20"),hi:V("kmk3_kEiJvk","How to Manage Processes on Linux with nohup, nice, bg, fg, jobs Commands","M Prashant","17:36")},
 "Package managers":{en:V("vX3krP6JmOY","apt, dpkg, git, Python PiP (Linux Package Management)","NetworkChuck","26:05"),hi:V("XMYcB0mB0Rs","Linux Package Management","M Prashant","23:13")},
-"Bash scripting":{en:V("SPwyp2NG-bE","you need to learn BASH Scripting RIGHT NOW!! // EP 1","NetworkChuck","12:14"),hi:V("UpmAN6TNUB0","Complete Shell Scripting Course Step-by-Step","WsCube Cyber Security","3:29:33")},
+"Bash scripting":{en:V("SPwyp2NG-bE","you need to learn BASH Scripting RIGHT NOW!! // EP 1","NetworkChuck","12:14"),hi:V("TtGM9GfBuok","Master Shell Scripting in One Video for Beginners [Hindi]","M Prashant","5:10:16")},
 "IP addresses and ports":{en:V("g2fT-g9PX9o","Network Ports Explained","PowerCert Animated Videos","10:33"),hi:V("P7g--FJdUXE","What is Logical or IP Addressing","KnowledgeGATE by Sanchit Sir","16:19")},
 "DNS":{en:V("mpQZVYPuDGU","How a DNS Server (Domain Name System) works.","PowerCert Animated Videos","6:05")},
 "HTTP, HTTPS and TLS":{en:V("hExRDVZHhig","SSL, TLS, HTTP, HTTPS Explained","PowerCert Animated Videos","6:31"),hi:V("0yw-z6f7Mb4","How SSL Certificate Works? - HTTPS Explained","Piyush Garg","20:42")},
@@ -625,9 +625,9 @@ T("devops",{
 "Volumes and networks":{en:V("p2PH_YPCsis","Docker Volumes explained in 6 minutes","TechWorld with Nana","6:03"),hi:V("VbuNIZIog2w","What is Docker Volume","Piyush Garg","9:19")},
 "Docker Compose":{en:V("DM65_JyGxCo","Docker Compose will BLOW your MIND!! (a tutorial)","NetworkChuck","16:26"),hi:V("wdjPuDMeHS4","Docker tutorial in Hindi #15 Compose file","Code Step By Step","6:49")},
 "Free tier and billing alarms":{hi:V("pUhenMzai74","AWS Gave me a Bill in Free Tier – billing mistakes to avoid","TrainWithShubham","4:21")},
-"IAM":{en:V("UqKWHZ36yEM","AWS IAM Tutorial","edureka!","45:15"),hi:V("CH1EhkBzkyo","Master AWS IAM: A Beginner's Guide to Identity & Access Control [HINDI]","M Prashant","36:52")},
-"Compute: EC2 and Lambda":{en:V("8TlukLu11Yo","AWS EC2 Tutorial For Beginners","Simplilearn","22:17"),hi:V("xkXZGvuerRU","Amazon Web Services (AWS): Elastic Compute Cloud (EC2) Explained","5 Minutes Engineering","6:18")},
-"Storage: S3":{en:V("XGcoeEyt2UM","AWS S3 Tutorial For Beginners","Simplilearn","45:12"),hi:V("mRWm8Y2sV0E","Amazon Web Services (AWS): Simple Storage Service (S3) Explained","5 Minutes Engineering","7:35")},
+"IAM":{en:V("_ZCTvmaPgao","AWS IAM Core Concepts You NEED to Know","Be A Better Dev","21:40"),hi:V("CH1EhkBzkyo","Master AWS IAM: A Beginner's Guide to Identity & Access Control [HINDI]","M Prashant","36:52")},
+"Compute: EC2 and Lambda":{en:V("NfnVflt1Jxw","How to Create a Virtual Machine on AWS EC2","ProgrammingKnowledge","7:15"),hi:V("xkXZGvuerRU","Amazon Web Services (AWS): Elastic Compute Cloud (EC2) Explained","5 Minutes Engineering","6:18")},
+"Storage: S3":{en:V("tfU0JEZjcsg","AWS S3 Tutorial For Beginners","Be A Better Dev","27:18"),hi:V("mRWm8Y2sV0E","Amazon Web Services (AWS): Simple Storage Service (S3) Explained","5 Minutes Engineering","7:35")},
 "Networking: VPC":{en:V("QM63dyA_4Pc","AWS Networking Basics: VPC & Subnets","KodeKloud","18:20")},
 "Databases: RDS":{en:V("ylmwaDUMV9c","AWS RDS Tutorial: Setting up a Database in Amazon RDS","KodeKloud","15:30"),hi:V("3WdoBWdkEBA","AWS RDS Practical Guide","M Prashant","30:46")},
 "Why infrastructure as code":{en:V("POPP2WTJ8es","What is Infrastructure as Code?","TechWorld with Nana","8:04"),hi:V("lo0M1FCgC-I","What is Terraform? A Beginner's Guide to Infrastructure as Code [HINDI]","M Prashant","7:45")},
@@ -648,14 +648,14 @@ T("cyber",{
 "Encryption and hashing":{en:V("EcGmQjl6XEo","Hashing and Digital Signatures - CompTIA Security+ SY0-701 - 1.4","Professor Messer","10:25"),hi:V("qMemCPACnWw","[HINDI] What is a Cryptographic Hash?","Bitten Tech","12:21")},
 "Certificates and TLS":{en:V("hExRDVZHhig","SSL, TLS, HTTP, HTTPS Explained","PowerCert Animated Videos","6:31"),hi:V("I43NnHTeACk","SSL TLS Explained: How SSL Certificates & Encryption Keep Your Data Safe","M Prashant","25:28")},
 "Phishing and social engineering":{en:V("uMkOphesrqI","Social Engineering - How Bad Guys Hack Users","IBM Technology","14:58"),hi:V("5yfbcQw0hLY","Phishing Attack","Gate Smashers","7:47")},
-"Firewalls":{en:V("9GZlVOafYTg","What Is Firewall?","Simplilearn","5:39"),hi:V("o_vyfo3Hw0Y","Lec-93: What is Firewalls and How it Works","Gate Smashers","13:45")},
+"Firewalls":{en:V("kDEX1HXybrU","What is a Firewall?","PowerCert Animated Videos","6:26"),hi:V("o_vyfo3Hw0Y","Lec-93: What is Firewalls and How it Works","Gate Smashers","13:45")},
 "VPNs":{en:V("zMahtD8TIwc","Do VPNs Really Protect Privacy? Data & Cybersecurity Insights","IBM Technology","14:17")},
-"IDS and IPS":{en:V("dfVAi87BSEs","What Is Intrusion Detection System?","Simplilearn","10:50"),hi:V("R1mF7Mxfynk","Intrusion Detection System (IDS): Types of Intruder Explained in Hindi","5 Minutes Engineering","6:58")},
-"Wireshark":{en:V("Lb-PJl9u3z8","What Is Wireshark?","Simplilearn","13:07"),hi:V("hGV8wsiCF28","[Hindi] What is wireshark","Cyberwings Security","13:20")},
+"IDS and IPS":{en:V("l7FeR1MIRFY","IDS vs IPS vs Firewall","TechWithEase","6:02"),hi:V("R1mF7Mxfynk","Intrusion Detection System (IDS): Types of Intruder Explained in Hindi","5 Minutes Engineering","6:58")},
+"Wireshark":{en:V("OU-A2EmVrKQ","Learn Wireshark! Tutorial for BEGINNERS","Chris Greer","16:14"),hi:V("hGV8wsiCF28","[Hindi] What is wireshark","Cyberwings Security","13:20")},
 "Nmap in a lab":{en:V("4t4kBkMsDbQ","Nmap Tutorial to find Network Vulnerabilities","NetworkChuck","17:09"),hi:V("27zYf9EPhWw","Network Scanning Complete Course in Hindi","Cyberwings Security","2:32:12")},
 "OWASP Top 10":{hi:V("HE244moNuXE","OWASP Top 10 Vulnerabilities in Hindi","Cyberwings Security","17:22")},
-"Burp Suite basics":{en:V("G3hpAeoZ4ek","Burpsuite Basics (FREE Community Edition)","John Hammond","28:01"),hi:V("YrW77YPQAZw","Burp Suite Full Tutorial with Practical in 2 Hours (For Beginners)","WsCube Cyber Security","1:42:31")},
-"Injection, including SQL injection":{en:V("2OPVViV-GQk","SQL Injections are scary!! (hacking tutorial for beginners)","NetworkChuck","10:14"),hi:V("I5XuDUahVHM","What is SQL INJECTION ?","WsCube Cyber Security","21:43")},
+"Burp Suite basics":{en:V("G3hpAeoZ4ek","Burpsuite Basics (FREE Community Edition)","John Hammond","28:01"),hi:V("CsR784RXrRk","Burpsuite Course [Hindi]","VulnTech","2:35:38")},
+"Injection, including SQL injection":{en:V("2OPVViV-GQk","SQL Injections are scary!! (hacking tutorial for beginners)","NetworkChuck","10:14"),hi:V("swuxmzXJjBc","[HINDI] What Is SQL Injection? Mechanism and Threats Explained","Bitten Tech","8:49")},
 "Cross-site scripting (XSS)":{en:V("PKgw0CLZIhE","Cross-site Scripting - CompTIA Security+ SY0-701 - 2.3","Professor Messer","8:34"),hi:V("lKMivLY-ER0","[HINDI] What is Cross Site Scripting?","Bitten Tech","9:55")},
 "Broken access control":{en:V("vUFVxoV5y_I","Broken Access Control Explained: OWASP Top 10 A01","Aikido Security","7:04"),hi:V("7ZDPKqR2mwk","Broken Access Control and IDOR Vulnerabilities: A Practical Guide","Cyberwings Security","21:21")},
 "Secure coding fixes":{en:V("IEIGEjy-W4Q","Secure Coding Techniques - CompTIA Security+","Professor Messer","11:33")},

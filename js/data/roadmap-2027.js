@@ -125,7 +125,7 @@ addLevel("data",{name:"Analysis methods and business metrics",goal:"Know which a
   ["Customer segmentation and RFM","Grouping customers by recency, frequency and money spent.","What do R, F and M stand for?","How would you treat a customer with high M but low R?"],
   ["Retention and churn analysis","Who stays, who leaves and why.","How do you calculate a monthly churn rate?","Name three signs that a customer may leave soon."],
   ["Root cause analysis","Breaking a drop in a number into its parts to find the cause.","Sales fell 15% last week. List the first five things you would check.","What is a 'five whys' exercise?"]]},
- {name:"Business metrics",course:["Google Data Analytics Certificate (free to audit)","https://www.coursera.org/professional-certificates/google-data-analytics"],topics:[
+ {name:"Business metrics",course:["roadmap.sh: Data Analyst roadmap (free)","https://roadmap.sh/data-analyst"],topics:[
   ["KPIs and metric trees","Picking the few numbers that matter and how they connect.","What makes a good KPI? Give three rules.","Draw a metric tree for monthly revenue."],
   ["Revenue metrics: AOV, CLV and ROI","Average order value, customer lifetime value and return on investment.","How do you calculate average order value?","A campaign cost 2 lakh and brought 5 lakh profit. What is the ROI?"],
   ["Growth: month-on-month and year-on-year","Comparing a period with the one before, fairly.","Revenue was 80 last month and 92 this month. What is the MoM growth?","When is YoY better than MoM?"],
@@ -525,4 +525,41 @@ Object.assign(TASKLINKS,{
 SYL.sql.next=[].concat(SYL.sql.next||[],"Data Engineering (pipelines and warehouses)");
 SYL.data.next=[].concat(SYL.data.next||[],"Data Engineering (pipelines and warehouses)");
 SYL.ai.next=[].concat(SYL.ai.next||[],"Customer-facing Engineering (forward deployed roles)");
+// ===================== AI in production: observability, MCP deployment, attention maths (added 29 Nov 2026) =====================
+addTopics("ai","Transformers and LLMs",[
+ ["Attention and transformer maths","The attention formula softmax(QK^T / sqrt(d_k))V, why we divide by sqrt(d_k), temperature, cross-entropy and perplexity, KV-cache memory, LoRA size and scaling laws.","Write the scaled dot-product attention formula and say what Q, K, V and d_k are.","Why divide by the square root of d_k? What goes wrong without it?","How does the temperature T change the softmax output?","Roughly how many extra numbers does a rank-8 LoRA add to one 4096 x 4096 weight matrix?","Why does KV-cache memory grow with context length and batch size?"]]);
+addMod("ai",6,{name:"Observability and MCP in production",course:["OpenTelemetry: semantic conventions for generative AI (free)","https://opentelemetry.io/docs/specs/semconv/gen-ai/"],topics:[
+ ["Sessions, traces and spans","A session is a whole conversation, a trace is one request, a span is one step (a model call, a tool call, a search).","Explain session, trace and span with a chatbot example.","Which details should every model-call span record?"]
+,["Trace context across services and queues","Passing the trace id from service to service, through queues and background jobs, and into tool servers.","How does a trace id travel from a web request into a background job?","When would you link two traces instead of making one a child of the other?"]
+,["Sampling and content capture","Keeping traces affordable and private: sample normal traffic, keep all errors, and mask personal data in prompts.","Why not save the full prompt and answer of every request?","Design a sampling rule that keeps every failed request but only 5% of successful ones."]
+,["SLOs and alerts for AI features","Promises like '95% of answers start within 2 seconds', and alerts that fire on real problems, not noise.","Write three SLOs for an AI support assistant.","How do you avoid alert fatigue?"]
+,["Silent model upgrades and drift","When the provider changes a model behind the same name, or user questions change over time.","How would you notice that answer quality dropped after a provider update?","What is embedding drift, and how could you watch for it?"]
+,["Watching quality without labels","Online checks: sampled model-judge scores, user thumbs, retries, and complaints.","Name four signals that answers are getting worse when you have no correct answers to compare with.","Why must a quality alert check that the drop is bigger than normal day-to-day noise?"]
+,["Cost spikes and runaway agents","Catching loops and sudden cost jumps in real time, with per-user and per-task limits.","What signs show an agent is stuck in a loop?","What should happen automatically when one user's cost jumps ten times in an hour?"]
+,["Running MCP servers remotely","Local servers over standard input/output vs remote servers over HTTP, sign-in with OAuth, and keeping servers stateless so they can scale.","Why does a local stdio MCP server not work as a shared cloud service?","What must a remote MCP server check before running a tool for a user?"]
+,["Shadow, canary and blue-green releases","Ways to test a new model or prompt on real traffic safely.","What is a shadow deployment, and what can it not tell you?","Compare canary and blue-green releases for a prompt change."]
+,["Serving many fine-tuned models","Loading many small LoRA adapters on one base model instead of one GPU per model.","Why is serving 50 LoRA adapters on one base model cheaper than 50 full models?","What new risk does sharing one base model bring?"]
+,["Load testing and capacity planning for agents","Testing realistic conversations, tool calls and long contexts before launch.","Why is load testing an agent harder than load testing a normal API?","Which numbers would you collect to plan GPU or API capacity?"]]});
+setDays("ai",[18,11,18,18,18,15,46,20,32]);
+QBANK.ai.full.push(
+ "Your RAG assistant started giving outdated answers this week, but nothing in your code changed. How do you find the cause?",
+ "An agent that issues refunds sometimes refunds the wrong customer. How do you investigate and prevent it?",
+ "After a model upgrade, cost per conversation went up 40%. How do you find out why and fix it?",
+ "Response time is fine off-peak but six times slower at peak hours. What do you check?",
+ "Eval scores look great but users say the assistant is unhelpful. What could be wrong with your evals?",
+ "Design a RAG system for 10 million company documents with per-user permissions.",
+ "Design a shared LLM gateway used by many product teams: routing, limits, keys and cost reports.",
+ "Design a customer-support agent that can read orders and issue refunds safely.",
+ "Design a platform that traces and evaluates all LLM traffic in a company.",
+ "Design a release process that gates every prompt and model change on evals.",
+ "Design a real-time budget system that stops runaway agent costs.",
+ "Design a company MCP platform so internal agents can use hundreds of tools safely.",
+ "What is the difference between monitoring and observability for an AI app?",
+ "How would you trace one agent run from the user's click to every tool call?",
+ "How do you check that a model judge is not biased toward the first answer it sees?",
+ "How do you make an A/B comparison of two prompts statistically fair?",
+ "How do you serve an LLM with a 200 ms time-to-first-token target at peak load?",
+ "How do you test an agent before launch for cost, speed and safety?",
+ "Explain the attention formula and why it is divided by the square root of d_k.",
+ "What changes when you move an MCP server from a laptop to a shared cloud service?");
 })();
