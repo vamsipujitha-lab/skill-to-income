@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.resolve(__dirname, "..");
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "js/data/fields.js"), "utf8").replace(/^const /gm, "var ").replace(/^function /gm, "var fieldOf=function "), ctx);
-const { FIELDS, fieldOf } = ctx;
+const { FIELDS, fieldOf, JOB_SAFETY } = ctx;
 const SOURCES = require("./feed-sources.js");
 const PER_COMPANY = 40, TOTAL = 600, MAX_AGE_DAYS = 120, TIMEOUT = 25000;
 
@@ -74,8 +74,8 @@ const SKILLS = ["Python", "Java", "JavaScript", "TypeScript", "React", "Node.js"
   "Communication", "Hindi", "English", "Kannada", "Tamil", "Telugu", "Marathi", "Bengali"];
 const SKRE = SKILLS.map(s => [s, new RegExp("(^|[^a-z0-9+#.])" + s.replace(/[.+#]/g, m => "\\" + m) + "(?![a-z0-9+#])", "i")]);
 function skills(title, desc) { const out = []; for (const src of [title, desc]) for (const [s, r] of SKRE) { if (out.length >= 5) break; if (!out.includes(s) && r.test(src || "")) out.push(s); } return out; }
-// Never list an opening that asks the candidate for money.
-const MONEY = /\b(registration|training|joining|security|processing|application|laptop|kit|interview)\s*(fee|fees|deposit|charges?)\b|\bpay\s+(rs\.?|₹|inr)\s*\d|\brefundable deposit\b/i;
+// Never list an opening that asks the candidate for money, or that shows a phone number or email (rules in js/data/fields.js).
+const MONEY = JOB_SAFETY.money, CONTACT = JOB_SAFETY.contact;
 const PROG = [["data", /\bdata analyst|\bmis\b|business intelligence|bi (developer|analyst)/i], ["ds", /data scien/i], ["aiml", /\b(machine learning|ml|ai|genai|llm)\b.*\b(engineer|developer|scientist)/i], ["devops", /devops|sre|site reliability|cloud (engineer|ops)|platform engineer/i],
   ["cyber", /security|cyber|soc analyst|penetration/i], ["sdet", /\b(qa|sdet|test(ing)?|quality assurance)\b/i], ["mobile", /\b(android|ios|mobile|flutter|react native)\b/i], ["fullstack", /full[ -]?stack|front[ -]?end|web developer/i],
   ["sde", /\b(software|backend|back-end|sde|developer|programmer)\b/i], ["ece", /embedded|firmware|vlsi|asic|fpga|electronics|hardware|pcb/i], ["eee", /electrical|power (systems|electronics)|plc|scada|ev\b/i], ["mech", /mechanical|cad|cae|design engineer|automotive|manufacturing/i],
@@ -120,12 +120,22 @@ function toOpening(r, src, now) {
   if (!title || !okLink(link)) return null;
   const city = where(r.locs || [], r.remote, r.country); if (!city) return null;
   const desc = String(r.desc || "");
-  if (MONEY.test(title + " " + desc)) return null;
+  if (MONEY.test(title + " " + desc) || CONTACT.test(title)) return null;
   const posted = day(r.posted); if (posted && (new Date(now) - new Date(posted)) / 864e5 > MAX_AGE_DAYS) return null;
   const field = fieldOf(title), ex = experience(title, desc, r.level);
   const id = (`${src.ats.slice(0, 2)}-${slug(src.board).slice(0, 20)}-${slug(String(r.ext)).slice(0, 30)}`).replace(/-+$/, "");
   return { id, type: kind(title, r.emp), role: title, company: src.name, city, exp: ex.exp, min: ex.min, pay: clean(r.pay, 60), skills: skills(title, desc),
     field, program: progOf(title, field), link, closes: "", added: now, posted: posted || "", source: "careers" };
+}
+// The same rules as tools/check.js, so the daily list always passes the check: one odd opening is skipped, never the whole list.
+const FKEYS = new Set(FIELDS.map(f => f[0]));
+function valid(o) {
+  const txt = v => typeof v === "string" && v.trim() && v.length <= 120;
+  return /^[a-z0-9-]{3,60}$/.test(o.id) && ["job", "intern", "free"].includes(o.type) && txt(o.role) && txt(o.company) && txt(o.city) && txt(o.exp)
+    && (o.min === null || (Number.isInteger(o.min) && o.min >= 0 && o.min <= 15)) && typeof o.pay === "string" && o.pay.length <= 60
+    && Array.isArray(o.skills) && o.skills.length <= 6 && o.skills.every(x => typeof x === "string" && x.length <= 30) && FKEYS.has(o.field) && okLink(o.link)
+    && /^\d{4}-\d{2}-\d{2}$/.test(o.added) && (!o.posted || /^\d{4}-\d{2}-\d{2}$/.test(o.posted))
+    && !MONEY.test([o.role, o.company, o.pay, o.skills.join(" ")].join(" ")) && !CONTACT.test([o.role, o.company, o.city, o.pay].join(" "));
 }
 // Keep the most useful openings per company: entry-level first, then the newest.
 const rank = o => (o.min === null ? 2.5 : Math.min(o.min, 10)) * 1000 - (o.posted ? Date.parse(o.posted) / 864e5 : 0) / 1000;
@@ -140,10 +150,10 @@ async function run(opts = {}) {
   const good = sources.filter(s => !bad.includes(s));
   for (let i = 0; i < good.length; i += 4) {
     await Promise.all(good.slice(i, i + 4).map(async src => {
-      try { const rows = await read[src.ats](src.board); let kept = [];
-        for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; const key = (o.company + "|" + o.role + "|" + o.city).toLowerCase(); if (seen.has(key) || seen.has(o.id)) continue; seen.add(key); seen.add(o.id); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
+      try { const rows = await read[src.ats](src.board); let kept = [], skipped = 0;
+        for (const r of rows) { const o = toOpening(r, src, now); if (!o) continue; if (!valid(o)) { skipped++; continue; } const key = (o.company + "|" + o.role + "|" + o.city).toLowerCase(); if (seen.has(key) || seen.has(o.id)) continue; seen.add(key); seen.add(o.id); if (prev[o.id]) o.added = prev[o.id]; kept.push(o); }
         kept.sort((a, b) => rank(a) - rank(b)); const n = kept.length; kept = kept.slice(0, PER_COMPANY); items.push(...kept);
-        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n, kept: kept.length });
+        report.push({ name: src.name, ats: src.ats, ok: true, all: rows.length, india: n, kept: kept.length, skipped });
       } catch (e) { report.push({ name: src.name, ats: src.ats, ok: false, note: String(e && e.message || e).slice(0, 80) }); }
     }));
   }
@@ -158,7 +168,7 @@ function feedFile(res, stamp) {
 function reportFile(res, stamp) {
   const ok = res.report.filter(r => r.ok), no = res.report.filter(r => !r.ok);
   return `# Daily openings report\n\nUpdated ${stamp}. ${res.items.length} openings from ${new Set(res.items.map(o => o.company)).size} companies.\n\n` +
-    `| Company | System | Openings listed | In India | Shown |\n|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} |`).join("\n")}\n\n` +
+    `| Company | System | Openings listed | In India | Shown | Skipped for safety |\n|---|---|---|---|---|---|\n${ok.map(r => `| ${r.name} | ${r.ats} | ${r.all} | ${r.india} | ${r.kept} | ${r.skipped || 0} |`).join("\n")}\n\n` +
     (no.length ? `## Not working (fix or remove in tools/feed-sources.js)\n\n${no.map(r => `- ${r.name} (${r.ats}): ${r.note}`).join("\n")}\n` : "All companies worked.\n");
 }
 module.exports = { run, toOpening, experience, where, kind, skills, feedFile, reportFile, READ, text };

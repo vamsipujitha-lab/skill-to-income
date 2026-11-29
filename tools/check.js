@@ -11,7 +11,7 @@ const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
 src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null};})()");
+const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -121,7 +121,7 @@ for (const [file, LIST, feed] of [["openings", OPENINGS, false], ["feed", FEED, 
 if (!LIST || !Array.isArray(LIST.items)) { issues.push(`${file}: the list is missing (js/data/${file}.js not loaded?)`); continue; }
 if (feed && LIST.updated && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/.test(LIST.updated)) issues.push("feed: updated must look like \"2026-11-30 00:31 UTC\"");
 { const day = /^\d{4}-\d{2}-\d{2}$/, okDay = s => day.test(s) && !isNaN(new Date(s + "T12:00:00"));
-  const money = /(registration|training|joining|security|processing|laptop|kit)\s*(fee|deposit|charge)|pay\s+(rs|₹|inr)|deposit/i;
+  const money = JOB_SAFETY.money, contact = JOB_SAFETY.contact;
   LIST.items.forEach((o, i) => { const w = `${file}: item ${i + 1}${o && o.id ? " (" + o.id + ")" : ""}`;
     if (!o || typeof o !== "object") return issues.push(w + " is not an object");
     if (!/^[a-z0-9-]{3,60}$/.test(o.id || "")) issues.push(w + ": id must be 3-60 lower-case letters, digits or -");
@@ -142,7 +142,7 @@ if (feed && LIST.updated && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/.test(LIST.upd
     if (!["checked", "careers"].includes(o.source)) issues.push(w + ': source must be "checked" or "careers"');
     if (o.by !== undefined && o.by !== "" && !/^[A-Za-z0-9-]{1,39}$/.test(o.by)) issues.push(w + ": by must be a GitHub name");
     if (money.test([o.role, o.company, o.pay, (Array.isArray(o.skills) ? o.skills : [String(o.skills || "")]).join(" ")].join(" "))) issues.push(w + ": mentions a fee or deposit; never list openings that ask students for money");
-    if (/@|\+?\d[\d\s-]{9,}/.test([o.role, o.company, o.city, o.pay].join(" "))) issues.push(w + ": looks like it has an email address or phone number"); }); } }
+    if (contact.test([o.role, o.company, o.city, o.pay].join(" "))) issues.push(w + ": looks like it has an email address or phone number"); }); } }
 // 300-problem plan: every pattern in the plan has exactly that many problems, no repeats, valid slugs and difficulty.
 const plan300 = (PRACTICE.sections.find(x => x.plan) || {}).plan || [], slugs = new Set();
 plan300.forEach(([pat, n]) => { const L = DSA300[pat] || []; if (L.length !== n) issues.push(`300 plan: ${pat} has ${L.length} problems, plan says ${n}`);
