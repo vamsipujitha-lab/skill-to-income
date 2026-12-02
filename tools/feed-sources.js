@@ -88,6 +88,7 @@ module.exports = [
   { name: "Experian", ats: "smartrecruiters", board: "Experian" },
   { name: "Western Digital", ats: "smartrecruiters", board: "WesternDigital" },
   { name: "Sutherland", ats: "smartrecruiters", board: "Sutherland" },
+  { name: "Atlan", ats: "ashby", board: "atlan" },   // confirmed: atlan.com/careers loads this board (Dec 2026)
 ];
 
 // Trial boards: names we think a company uses on one of the five hiring systems. The daily run only CHECKS them and lists the
@@ -96,6 +97,5 @@ module.exports = [
 // list above (it then shows from the next morning); remove boards that are not found.
 module.exports.TRY = [
   // Board works and has India openings, but the company name is not shown by the hiring system: check before moving up.
-  { name: "Atlan", ats: "ashby", board: "atlan" },
   { name: "Composio", ats: "ashby", board: "composio" },
 ];
