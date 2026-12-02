@@ -9,9 +9,9 @@ global.localStorage = { getItem: () => null, setItem() {} }; global.location = {
 global.addEventListener = () => {}; global.matchMedia = () => ({ matches: false });
 const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim().split(/\s+/);
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
-src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
+src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed } = eval("(function(){" + src + ";return {SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null};})()");
+const { studyActs, studyModActs, aiQuestion, modAbout, hasFull, GUIDES, SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed } = eval("(function(){" + src + ";return {studyActs,studyModActs,aiQuestion,modAbout,hasFull,GUIDES,SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -186,5 +186,22 @@ Object.entries({ SYL, PROGRAMS, CAP, CERTS, PRACTICE, TASKLINKS, TOPICLINKS, COU
 // The roadmap text files build for every course and program.
 ORDER.forEach(k => { try { if (courseText(k).length < 200) issues.push(`course ${k}: roadmap text too short`); } catch (e) { issues.push(`course ${k}: roadmap text failed: ${e.message}`); } });
 PORDER.forEach(p => { try { if (programText(p).length < 200) issues.push(`program ${p}: roadmap text too short`); } catch (e) { issues.push(`program ${p}: roadmap text failed: ${e.message}`); } });
+// Study helpers (Download / Ask AI / Notes) must reach every topic and every full-course video, including videos
+// added later by us or by the weekly link check. Every YouTube address must be a plain video or playlist link.
+const YT_OK = /^https:\/\/(www\.youtube\.com\/(watch\?v=[\w-]{11}(&[\w=&.-]*)?|playlist\?list=[\w-]+|@[\w.-]+(\/[\w-]+)?|channel\/[\w-]+|c\/[\w-]+)|youtu\.be\/[\w-]{11})$/;
+const ytCheck = (where, x) => { if (x && /youtube\.com|youtu\.be/.test(x.u || "") && !YT_OK.test(x.u)) issues.push(`${where}: YouTube address is not a plain video, playlist or channel link: ${x.u}`); };
+Object.entries(VIDEOS).forEach(([id, v]) => ["en", "hi"].forEach(l => [].concat(v[l] || []).forEach(x => ytCheck(`video ${id} ${l}`, x))));
+Object.entries(MODV).forEach(([id, v]) => ["en", "hi"].forEach(l => ytCheck(`module video ${id} ${l}`, v[l])));
+for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => {
+  if (hasFull(k, m)) { const h = studyModActs(k, m); if ((h.match(/data-sm="/g) || []).length !== 3) issues.push(`${k} ${m.name}: full-course box is missing Download / Ask AI / Notes`);
+    ["explain", "quiz", "practice", "interview", "doubt"].forEach(i => { const q = aiQuestion(k, modAbout(m), i, "Telugu", "x"); if (q.length > 1500 || !q.includes(m.name)) issues.push(`${k} ${m.name}: AI question for the module is too long or lost the module name`); }); }
+  m.topics.forEach(t => { const a = t.split("|")[0], h = studyActs(k, a);
+    if ((h.match(/data-st="(dl|ai|note)"/g) || []).length !== 3) issues.push(`${k} ${a}: topic is missing Download / Ask AI / Notes`);
+    const q = aiQuestion(k, a, "explain", "Kannada", ""); if (q.length > 1500 || !q.includes(a)) issues.push(`${k} ${a}: AI question too long or lost the topic name`); });
+}));
+// Help videos: every guide needs its video and poster file, and the study script must load before app.js.
+(GUIDES || []).forEach(g => ["mp4", "jpg"].forEach(e => { if (!fs.existsSync(path.join(root, "media", `guide-${g.id}.${e}`))) issues.push(`help guide ${g.id}: media/guide-${g.id}.${e} is missing`); }));
+{ const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), a = ix.indexOf('src="js/study.js"'), b = ix.indexOf('src="js/app.js"'); if (a < 0 || a > b) issues.push("index.html must load js/study.js before js/app.js"); }
+if (!fs.existsSync(path.join(root, "watch", "index.html"))) issues.push("watch/index.html (WhatsApp share page) is missing");
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 console.log(issues.length ? "ISSUES:\n" + issues.join("\n") : "No issues found.");

@@ -17,6 +17,8 @@ const modKey=(k,m)=>"mod::"+k+"::"+m.name;
 const modLabel=m=>`${m.name} (full course)`;
 const modAbout=m=>`the whole module "${m.name}" (topics: ${m.topics.map(t=>split(t)[0]).join(", ")})`.slice(0,400);
 const isYT=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u||"");
+// A removed video is skipped, or swapped for the replacement the weekly link check found (same rule as the video buttons).
+const liveYT=u=>{if(!isYT(u))return null;if(typeof DEAD==="function"&&DEAD(u)){const r=typeof REPL==="function"&&REPL(u);return r?r.u:null}return u};
 // Weak topics: topics marked "Not yet" in the latest self-check of a module that is not passed yet.
 function weakOf(k){const out=[];Object.entries(ckAll()).forEach(([id,r])=>{if((!k||id.startsWith(k+"::"))&&r&&!ckPass(r)&&Array.isArray(r.w))r.w.forEach(t=>{if(typeof t==="string"&&!out.includes(t))out.push(t)})});return out.slice(0,6)}
 function doneIn(k){const o=[];SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>{const a=split(t)[0];if(done[tk(k,a)])o.push(a)})));return o}
@@ -42,8 +44,8 @@ function stDialog(label,html,ret){let d=document.getElementById("stdlg");if(d){t
 function stToast(msg){document.querySelectorAll(".sttoast").forEach(x=>x.remove());const t=document.createElement("div");t.className="sttoast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
 // ---- Download: the student's own YouTube app does it ----
 function stDownload(k,a,m,ret,full){const own=a&&!full?ownVids(k,a,m.name):{},mv=MODV[k+"::"+m.name]||{},ch=[];
- const add=(lab,u)=>{if(isYT(u)&&!ch.some(x=>x[1]===u))ch.push([lab,u])};
- [["English","en"],["Hindi","hi"]].forEach(([lab,l])=>{const x=[].concat(own[l]||[]).map(v=>v.u).find(isYT);if(x)add(lab,x)});
+ const add=(lab,u0)=>{const u=liveYT(u0);if(u&&!ch.some(x=>x[1]===u))ch.push([lab,u])};
+ [["English","en"],["Hindi","hi"]].forEach(([lab,l])=>{const x=[].concat(own[l]||[]).map(v=>liveYT(v.u)).find(Boolean);if(x)add(lab,x)});
  if(!ch.length)[["English","en"],["Hindi","hi"]].forEach(([lab,l])=>add(lab,mv[l]&&mv[l].u));
  const name=a||m.name,search=!ch.length;
  if(search)ch.push(["","https://www.youtube.com/results?search_query="+encodeURIComponent(`${name} ${SYL[k].short||SYL[k].name} tutorial`)]);
