@@ -326,7 +326,8 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
   <div class="apact"><label class="apsel"><span>Status</span><select data-act="status" aria-label="Status of ${esc(x.role)}">${ST_APP.map(([k,l])=>`<option value="${k}"${k===x.status?" selected":""}>${l}</option>`).join("")}</select></label>${x.link?`<a class="see" href="${U(x.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Open the opening ↗</a>`:""}<button type="button" class="linkbtn" data-act="del">Remove</button></div><p class="tst" aria-live="polite"></p></li>`};
  v.innerHTML=`<p class="eyebrow">Your progress</p><h2 class="ttl">🏆 My progress</h2>
  <p class="lead2">Your learning, practice and job applications, worked out in this browser. Nothing is sent to us. Use <b>Save progress</b> at the bottom of the page to move it to another device.</p>
- <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div>${(()=>{const c=Object.values(ckAll()),ok=c.filter(ckPass).length;return c.length?`<div><b>${ok}/${c.length}</b><span>self-checks passed</span></div>`:""})()}<div><b>${wk}/${APPLY_GOAL}</b><span>applied this week</span></div><div><b>${got}/${b.length}</b><span>badges</span></div></div>
+ <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div>${(()=>{const c=Object.values(ckAll()),ok=c.filter(ckPass).length;return c.length?`<div><b>${ok}/${c.length}</b><span>self-checks passed</span></div>`:""})()}<div><b>${wk}/${APPLY_GOAL}</b><span>applied this week</span></div><div><b>${got}/${b.length}</b><span>badges</span></div>${Object.keys(notesAll()).length?studyMeStat():""}</div>
+ ${studyMe()}
  <section class="block"><h3 class="sec">Continue learning</h3>${cont.length||progs.length?`<div class="cgrid">${progs.map(ptile).join("")}${cont.slice(0,8).map(ctile).join("")}</div>`:`<p class="hint">Tick your first topic in any <a class="see" href="#courses">course</a> or <a class="see" href="#programs">job program</a> and it will show here.</p>`}</section>
  <section class="block" id="myapps"><h3 class="sec">My applications</h3>
   <div class="apgoal"><span>Applied this week: <b>${wk} of ${APPLY_GOAL}</b></span><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(wk/APPLY_GOAL*100))}%"></i></span></div>
@@ -340,6 +341,7 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
  <section class="block"><h3 class="sec">Your course map</h3>${started.length?`<div class="cmap">${started.map(bar).join("")}</div>`:`<p class="hint">Tick your first topic in any course and it will show here.</p>`}
  <details class="rsd"><summary>All other courses (${rest.length})</summary><div class="cmap">${rest.map(bar).join("")}</div></details></section>
  <p class="rs-btns"><a class="ilink" href="#interview">Start a mock interview →</a><a class="ilink" href="#resume">Build my resume →</a><a class="ilink" href="#get-hired">Find jobs and internships →</a></p>`;
+ studyWireMe(v);
  const box=document.getElementById("myapps"),redo=focusSel=>{const y=scrollY;renderMe();scrollTo(0,y);const el=focusSel&&document.querySelector(focusSel);if(el)el.focus({preventScroll:true})};
  const upd=(id,fn)=>{const L2=appsLoad(),x=L2.find(y=>y.id===id);if(!x)return;fn(x,L2);appsSave(L2)};
  box.addEventListener("click",e=>{const f=e.target.closest("[data-apf]");if(f){meFilter=f.dataset.apf;redo(`[data-apf="${meFilter}"]`);return}
@@ -620,11 +622,11 @@ function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="re
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".
 const GUIDES=[
- {id:"overview",t:"Start here: Vamsi and Pujitha explain",len:"80 sec",s:"A short chat that explains the whole site.",d:"Pujitha has finished her degree and does not know where to start. Vamsi shows her: job programs, free courses, self-checks, mock interviews and daily job openings. With voice."},
- {id:"program",t:"A job program, start to self-check",len:"73 sec",s:"Pick a job, start phase 1, learn, tick, self-check.",d:"Real taps on the site: open Job programs, pick Data Analyst, choose your pace, start phase 1, open a course, watch a topic video, practise, tick it and take the module self-check. With voice."},
- {id:"jobs",t:"Find jobs and search",len:"56 sec",s:"Filter openings, apply safely, track, search.",d:"Real taps on the site: filter openings by field, city and experience, read an opening, apply on the official page, track it, and search any course or topic. With voice."},
- {id:"practice",t:"Practice and mock interview",len:"50 sec",s:"Mock interview, question sets, coding problems.",d:"Real taps on the site: set up a mock interview, answer out loud and rate yourself, see what to revise, open a question set and tick coding problems. With voice."},
- {id:"tools",t:"The free tools",len:"51 sec",s:"Resume, where to apply, progress, save file.",d:"Real taps on the site: build a resume and download it as PDF or Word, find official places to apply, see your progress and save it as a file. With voice."}];
+ {id:"overview",mb:"6.7",t:"Start here: Vamsi and Pujitha explain",len:"80 sec",s:"A short chat that explains the whole site.",d:"Pujitha has finished her degree and does not know where to start. Vamsi shows her: job programs, free courses, self-checks, mock interviews and daily job openings. With voice."},
+ {id:"program",mb:"3.1",t:"A job program, start to self-check",len:"73 sec",s:"Pick a job, start phase 1, learn, tick, self-check.",d:"Real taps on the site: open Job programs, pick Data Analyst, choose your pace, start phase 1, open a course, watch a topic video, practise, tick it and take the module self-check. With voice."},
+ {id:"jobs",mb:"2.0",t:"Find jobs and search",len:"56 sec",s:"Filter openings, apply safely, track, search.",d:"Real taps on the site: filter openings by field, city and experience, read an opening, apply on the official page, track it, and search any course or topic. With voice."},
+ {id:"practice",mb:"2.1",t:"Practice and mock interview",len:"50 sec",s:"Mock interview, question sets, coding problems.",d:"Real taps on the site: set up a mock interview, answer out loud and rate yourself, see what to revise, open a question set and tick coding problems. With voice."},
+ {id:"tools",mb:"2.7",t:"The free tools",len:"51 sec",s:"Resume, where to apply, progress, save file.",d:"Real taps on the site: build a resume and download it as PDF or Word, find official places to apply, see your progress and save it as a file. With voice."}];
 const guideSrc=g=>"media/guide-"+g.id;
 const NEWS={v:"2026-12-03-voice",title:"New: video guides with voice",
  items:[["🧭","Find my job program","#programs"],["📚","New: Data Engineering and Customer-facing Engineering","#courses"],["🎯","Jobs and internships","#get-hired"]]};
@@ -652,7 +654,14 @@ function renderHelp(pick){const v=document.getElementById("view");v.style.setPro
  v.innerHTML=`<h2 class="pgtitle">Help: video guides</h2><p class="hdesc">Short videos with voice that show how to use the site. Pick one below.</p>
  <div class="hlp"><div class="hlpv"><video id="hlpvid" controls playsinline preload="metadata" poster="${esc(B+guideSrc(g))}.jpg" aria-label="Video: ${esc(g.t)}, ${g.len}"><source src="${esc(B+guideSrc(g))}.mp4" type="video/mp4"></video></div>
  <div class="hlpi"><h3>${esc(g.t)} <small>${g.len}</small></h3><p>${esc(g.d)}</p>
+ <p class="hlpdl"><a class="btn" href="${esc(B+guideSrc(g))}.mp4" download="skill-to-income-${esc(g.id)}.mp4">⬇ Download video (${g.mb} MB)</a><span>Share it on WhatsApp and it plays inside the chat. iPhone: the video opens, then tap Share → Save Video.</span></p>
  <ul class="nwg hlpg" role="list">${GUIDES.map(x=>`<li><a class="nwgb" href="#help:${x.id}"${x.id===g.id?' aria-current="true"':""}><img src="${esc(B+guideSrc(x))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(x.t)}</b><small>${x.len} · ${esc(x.s)}</small></span></a></li>`).join("")}</ul>
- <p class="hlpmore">Still stuck? Every page also has a <b>“How to use this page”</b> link, and the <b>?</b> button at the top always brings you here.</p></div></div>`;
+ <p class="hlpmore">Still stuck? Every page also has a <b>“How to use this page”</b> link, and the <b>?</b> button at the top always brings you here.</p></div></div>
+ <section class="rights" aria-labelledby="rights-t"><h3 id="rights-t">Videos, AI and your rights</h3><ul>
+ <li>These help videos are made by Skill to Income Academy. You are free to download and share them.</li>
+ <li>Course videos belong to their creators. We only link to them. A video's <b>📥 Download</b> button opens it in your YouTube app, where YouTube's own Download button saves it, under YouTube's rules. We never copy or store anyone's video.</li>
+ <li><b>🤖 Ask AI</b> opens your own free AI. We use no API key, and we never see your question or the answer. AI can be wrong: check with the video or the official docs.</li>
+ <li>ChatGPT, Claude, Perplexity, Gemini and YouTube are trademarks of their owners. We are not linked to them; their names only show where a button goes.</li>
+ <li>Your notes, ticks and scores stay in your browser. Use <b>Save progress</b> to keep a copy.</li></ul></section>`;
  const vid=document.getElementById("hlpvid");toolCleanup=()=>{try{vid.pause()}catch(e){}};
  if(pick){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}}

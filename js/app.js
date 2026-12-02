@@ -357,7 +357,7 @@ function selfCheck(k,i,j){const m=SYL[k].levels[i].modules[j],Q=ckQs(k,m),id=k+"
   <form method="dialog"><button type="submit" class="ghost sm">Stop</button></form>`;
   d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(b.dataset.a==="1")yes++;else if(!miss.includes(tn))miss.push(tn);n++;n<Q.length?ask():end()});d.querySelector(".ckyes").focus()};
  const end=()=>{const pc=Math.round(yes/Q.length*100),pass=yes/Q.length>=0.8,today=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-  ckSet(id,{s:yes,t:Q.length,d:today});
+  ckSet(id,{s:yes,t:Q.length,d:today,w:miss.slice(0,10)});
   d.innerHTML=`<h2 id="ck-t">${pass?"🎉 Passed":"Good try"}: ${yes} of ${Q.length} (${pc}%)</h2>
   <p>${pass?"You know this module well. Tick any topics you have not ticked yet, then move on to the next module.":"Revise these topics, then try again. 80% or more counts as passed."}</p>
   ${miss.length?`<p class="ckrevh">Revise:</p><ul class="ckrev">${miss.map(t=>`<li><button type="button" class="linkbtn" data-rev="${esc(tk(k,t))}">${esc(t)}</button></li>`).join("")}</ul>`:""}
@@ -394,7 +394,7 @@ function renderLevels(k){
     return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
     (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span><p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
    <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
-   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul>${qq?"":ckRow(k,i,j,m)}</div></details>`}).join("");
+   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}${studyActs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul>${qq?"":ckRow(k,i,j,m)}</div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
@@ -405,6 +405,7 @@ function renderLevels(k){
   const sm=d.querySelector("summary"),top=sm.getBoundingClientRect().top,nav=(document.getElementById("nav")||{}).offsetHeight||0;
   if(top<nav||top>innerHeight)sm.scrollIntoView({block:"start"}),scrollBy(0,-nav-8)}));
  box.querySelectorAll(".selfbtn").forEach(b=>b.addEventListener("click",()=>{const [i,j]=b.dataset.ck.split("-").map(Number);selfCheck(k,i,j)}));
+ studyWire(box,k);
  box.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];save();
   cb.closest("li").classList.toggle("done",cb.checked);refresh(k)}));
  // Topic by topic / One full course: re-draw with this module still open and the pressed button focused.
@@ -502,18 +503,19 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
  document.getElementById("popen").onclick=()=>document.getElementById("pload").click();
  const st=document.getElementById("pst");
  document.getElementById("psave").onclick=()=>{const apps=appsLoad(),n=Object.keys(done).length;if(!n&&!apps.length){st.textContent="Nothing ticked or tracked yet.";return}
-  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done,...(apps.length?{apps}:{}),...(Object.keys(ckAll()).length?{checks:ckAll()}:{})}),"application/json")
+  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done,...(apps.length?{apps}:{}),...(Object.keys(ckAll()).length?{checks:ckAll()}:{}),...studySaveData()}),"application/json")
    .then(r=>{st.textContent=r==="saved"?`Saved ${n} ticks. Open this file on your other device with "Load".`:r==="declined"?"Save cancelled.":"Saving files is not allowed here. Open the site in a normal browser tab."})};
  document.getElementById("pload").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   if(f.size>512*1024){st.textContent="That file is too big to be a progress file.";return}
   f.text().then(txt=>{const data=JSON.parse(txt);if(!data||data.site!=="skill-to-income"||typeof data.progress!=="object"||Array.isArray(data.progress))throw 0;
    const ids=knownIds();let added=0,skipped=0;Object.keys(data.progress).forEach(id=>{if(!data.progress[id])return;if(!ids.has(id)){skipped++;return}if(!done[id]){done[id]=1;added++}});
    if(data.checks&&typeof data.checks==="object"&&!Array.isArray(data.checks)){const mods=new Set();ORDER.forEach(k=>SYL[k].levels.forEach(L=>L.modules.forEach(m=>mods.add(k+"::"+m.name))));const cur=ckAll();
-    Object.entries(data.checks).forEach(([id,r])=>{if(mods.has(id)&&r&&Number.isInteger(r.s)&&Number.isInteger(r.t)&&r.t>0&&r.t<=10&&r.s>=0&&r.s<=r.t&&!cur[id])cur[id]={s:r.s,t:r.t,d:typeof r.d==="string"?r.d.slice(0,12):""}});try{localStorage.setItem(CKK,JSON.stringify(cur))}catch(x){}}
+    Object.entries(data.checks).forEach(([id,r])=>{if(mods.has(id)&&r&&Number.isInteger(r.s)&&Number.isInteger(r.t)&&r.t>0&&r.t<=10&&r.s>=0&&r.s<=r.t&&!cur[id])cur[id]={s:r.s,t:r.t,d:typeof r.d==="string"?r.d.slice(0,12):"",...(Array.isArray(r.w)?{w:r.w.filter(x=>typeof x==="string").slice(0,10).map(x=>x.slice(0,120))}:{})}});try{localStorage.setItem(CKK,JSON.stringify(cur))}catch(x){}}
    if(data.plan==="one"||data.plan==="two"){plan=data.plan;try{localStorage.setItem("sti-plan",plan)}catch(x){}}
    // Applications from the file are added if this browser does not have them yet (matched by id); nothing is removed.
+   const nn=studyLoad(data,ids);
    let ap=0;if(Array.isArray(data.apps)){const L=appsLoad(),have=new Set(L.map(x=>x.id));data.apps.slice(0,300).forEach(x=>{const c=appClean(x);if(c&&!have.has(c.id)){L.push(c);have.add(c.id);ap++}});if(ap)appsSave(L)}
-   save();route();st.textContent=`Loaded: ${added} new ${added===1?"tick":"ticks"} added${ap?`, ${ap} application${ap===1?"":"s"} added`:""}${skipped?`, ${skipped} skipped (topics changed since you saved)`:""}.`})
+   save();route();st.textContent=`Loaded: ${added} new ${added===1?"tick":"ticks"} added${ap?`, ${ap} application${ap===1?"":"s"} added`:""}${nn?`, ${nn} note${nn===1?"":"s"} added`:""}${skipped?`, ${skipped} skipped (topics changed since you saved)`:""}.`})
   .catch(()=>{st.textContent="This is not a progress file from this site."})}}
 // Address: #course | #course:L | #course:L:M | #course:tab | #job-x | #practice | #practice:section.
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
