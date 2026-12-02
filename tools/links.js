@@ -220,6 +220,15 @@ async function report(site, checker = checkOne, finder = null) {
   const prev = readJson(reportFile, { broken: {} }); prev.broken = prev.broken || {};
   const prevRepl = readJson(replFile, {});
   const results = await checkAll(links, checker);
+  // Second, slower try for links that could not be reached (network hiccups, YouTube slowing the robot down).
+  // Robot-only 404s are skipped: they are known to open fine in a browser.
+  if (checker === checkOne) {
+    const again = results.map((r, n) => (r[0] === "could not reach" && !/robot/.test(r[1] || "") ? n : -1)).filter((n) => n >= 0);
+    if (again.length && again.length <= 300) {
+      await new Promise((r) => setTimeout(r, 20000));
+      for (const n of again) { results[n] = await checkOne(links[n].url); await new Promise((r) => setTimeout(r, 1500)); }
+    }
+  }
   const broken = {}, unreachable = [];
   links.forEach((l, n) => {
     const [verdict, detail] = results[n];
