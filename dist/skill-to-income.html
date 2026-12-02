@@ -2263,10 +2263,10 @@ const CERTS={
   C_("Intl","CFA Program (Level I)","CFA Institute","Advanced","Paid; serious commitment","https://www.cfainstitute.org",["Official curriculum with registration","https://www.cfainstitute.org"],["Official practice packs with registration","https://www.cfainstitute.org"],"For a career in research or fund management, not needed for personal trading.")
  ],
  testing:[
-  C_("Intl","ISTQB Certified Tester Foundation Level (CTFL v4.0)","ISTQB (India: through its member board)","Entry","Paid exam","https://istqb.org/certification/",["Official syllabus (free download)","https://istqb.org/certification/"],["Official Sample Exam A (free PDF)","https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7.pdf"],"The most asked-for testing certificate in Indian job posts."),
-  C_("Intl","ISTQB Test Automation Engineering (CTAL-TAE v2)","ISTQB","Advanced","Paid exam","https://istqb.org/certification/",["Official syllabus","https://istqb.org/certification/"],["Official sample exams on the ISTQB site","https://istqb.org/certification/"],"Matches the framework design level of this course."),
-  C_("Intl","ISTQB AI Testing (CT-AI)","ISTQB","Specialist","Paid exam","https://istqb.org/istqb-releases-certified-tester-ai-testing-v10-ct-ai/",["Official syllabus","https://istqb.org/certification/"],["Official sample exams on the ISTQB site","https://istqb.org/certification/"],"Testing AI systems and using AI in testing."),
-  C_("Intl","ISTQB Mobile Application Testing (CT-MAT)","ISTQB","Specialist","Paid exam","https://istqb.org/certification/",["Official syllabus","https://istqb.org/certification/"],["Official sample exams on the ISTQB site","https://istqb.org/certification/"],"Matches the Appium level."),
+  C_("Intl","ISTQB Certified Tester Foundation Level (CTFL v4.0)","ISTQB (India: through its member board)","Entry","Paid exam","https://istqb.org/certifications/certification-list",["Official syllabus (free download)","https://istqb.org/certifications/certification-list"],["Official Sample Exam A (free PDF)","https://www.istqb.org/wp-content/uploads/sdm-uploads/ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7.pdf"],"The most asked-for testing certificate in Indian job posts."),
+  C_("Intl","ISTQB Test Automation Engineering (CTAL-TAE v2)","ISTQB","Advanced","Paid exam","https://istqb.org/certifications/certification-list",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Matches the framework design level of this course."),
+  C_("Intl","ISTQB AI Testing (CT-AI)","ISTQB","Specialist","Paid exam","https://istqb.org/istqb-releases-certified-tester-ai-testing-v10-ct-ai/",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Testing AI systems and using AI in testing."),
+  C_("Intl","ISTQB Mobile Application Testing (CT-MAT)","ISTQB","Specialist","Paid exam","https://istqb.org/certifications/certification-list",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Matches the Appium level."),
   C_("Free","Postman API Fundamentals Student Expert","Postman","Entry","Free","https://academy.postman.com/postman-api-fundamentals-student-expert-certification-1",["Postman Academy","https://academy.postman.com/"],["Hands-on tasks inside the course","https://academy.postman.com/"],""),
   C_("Co","GitHub Actions certification","GitHub","Intermediate","Paid exam","https://resources.github.com/learn/certifications/",["GitHub Skills (free)","https://skills.github.com"],["Study guide on the certification page","https://resources.github.com/learn/certifications/"],"Proves your CI/CD skills for test pipelines."),
   C_("India","NPTEL Software Testing (IIT/IISc course)","NPTEL, Govt. of India","Entry","Course free; exam fee","https://nptel.ac.in",["Full lecture videos (free)",NPTEL],["Weekly graded assignments act as practice papers",NPTEL],"Check the current semester's course list.")
@@ -14696,6 +14696,8 @@ const modKey=(k,m)=>"mod::"+k+"::"+m.name;
 const modLabel=m=>`${m.name} (full course)`;
 const modAbout=m=>`the whole module "${m.name}" (topics: ${m.topics.map(t=>split(t)[0]).join(", ")})`.slice(0,400);
 const isYT=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u||"");
+// A removed video is skipped, or swapped for the replacement the weekly link check found (same rule as the video buttons).
+const liveYT=u=>{if(!isYT(u))return null;if(typeof DEAD==="function"&&DEAD(u)){const r=typeof REPL==="function"&&REPL(u);return r?r.u:null}return u};
 // Weak topics: topics marked "Not yet" in the latest self-check of a module that is not passed yet.
 function weakOf(k){const out=[];Object.entries(ckAll()).forEach(([id,r])=>{if((!k||id.startsWith(k+"::"))&&r&&!ckPass(r)&&Array.isArray(r.w))r.w.forEach(t=>{if(typeof t==="string"&&!out.includes(t))out.push(t)})});return out.slice(0,6)}
 function doneIn(k){const o=[];SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>{const a=split(t)[0];if(done[tk(k,a)])o.push(a)})));return o}
@@ -14721,8 +14723,8 @@ function stDialog(label,html,ret){let d=document.getElementById("stdlg");if(d){t
 function stToast(msg){document.querySelectorAll(".sttoast").forEach(x=>x.remove());const t=document.createElement("div");t.className="sttoast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
 // ---- Download: the student's own YouTube app does it ----
 function stDownload(k,a,m,ret,full){const own=a&&!full?ownVids(k,a,m.name):{},mv=MODV[k+"::"+m.name]||{},ch=[];
- const add=(lab,u)=>{if(isYT(u)&&!ch.some(x=>x[1]===u))ch.push([lab,u])};
- [["English","en"],["Hindi","hi"]].forEach(([lab,l])=>{const x=[].concat(own[l]||[]).map(v=>v.u).find(isYT);if(x)add(lab,x)});
+ const add=(lab,u0)=>{const u=liveYT(u0);if(u&&!ch.some(x=>x[1]===u))ch.push([lab,u])};
+ [["English","en"],["Hindi","hi"]].forEach(([lab,l])=>{const x=[].concat(own[l]||[]).map(v=>liveYT(v.u)).find(Boolean);if(x)add(lab,x)});
  if(!ch.length)[["English","en"],["Hindi","hi"]].forEach(([lab,l])=>add(lab,mv[l]&&mv[l].u));
  const name=a||m.name,search=!ch.length;
  if(search)ch.push(["","https://www.youtube.com/results?search_query="+encodeURIComponent(`${name} ${SYL[k].short||SYL[k].name} tutorial`)]);
