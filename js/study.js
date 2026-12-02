@@ -13,19 +13,22 @@ const AIS=[["chatgpt","ChatGPT","Opens with your question typed",q=>"https://cha
  ["gemini","Gemini","Copies your question. Paste it there",()=>"https://gemini.google.com/app"]];
 const INTENTS=[["explain","Explain simply"],["quiz","Quiz me"],["practice","Practice (hints only)"],["interview","Interview questions"],["doubt","My doubt"]];
 const ALANGS=["English","Simple English","Hindi","Telugu","Kannada","Tamil"];
+const modKey=(k,m)=>"mod::"+k+"::"+m.name;
+const modLabel=m=>`${m.name} (full course)`;
+const modAbout=m=>`the whole module "${m.name}" (topics: ${m.topics.map(t=>split(t)[0]).join(", ")})`.slice(0,400);
 const isYT=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u||"");
 // Weak topics: topics marked "Not yet" in the latest self-check of a module that is not passed yet.
 function weakOf(k){const out=[];Object.entries(ckAll()).forEach(([id,r])=>{if((!k||id.startsWith(k+"::"))&&r&&!ckPass(r)&&Array.isArray(r.w))r.w.forEach(t=>{if(typeof t==="string"&&!out.includes(t))out.push(t)})});return out.slice(0,6)}
 function doneIn(k){const o=[];SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>{const a=split(t)[0];if(done[tk(k,a)])o.push(a)})));return o}
-function aiQuestion(k,topic,intent,lang,doubt){
+function aiQuestion(k,topic,intent,lang,doubt){const tq=/^the whole module /.test(topic)?topic:`"${topic}"`;
  const fin=doneIn(k).filter(a=>a!==topic).slice(-3),weak=weakOf(k);
  const who=`I am an engineering student learning ${SYL[k].name}. ${fin.length?`I have finished: ${fin.join(", ")}.`:"I am just starting."}${weak.length?` I was weak in: ${weak.join(", ")}.`:""}`;
  const L=lang==="English"?"":lang==="Simple English"?" Use very simple English.":` Explain in ${lang}, but keep technical words and code in English.`;
- const T={explain:`Explain "${topic}" simply, with 3 short examples and one common mistake.`,
-  quiz:`Quiz me on "${topic}": ask 5 questions one at a time, wait for my answer, then tell me if I am right and why.`,
-  practice:`Give me 3 small practice tasks on "${topic}", easy to hard. Give hints only, never the full answer, unless I ask for it.`,
-  interview:`List the 5 most common fresher interview questions on "${topic}", each with a short model answer.`,
-  doubt:`I am studying "${topic}". My doubt: ${doubt||"(type your doubt here)"}\nAnswer step by step.`,
+ const T={explain:`Explain ${tq} simply, with 3 short examples and one common mistake.`,
+  quiz:`Quiz me on ${tq}: ask 5 questions one at a time, wait for my answer, then tell me if I am right and why.`,
+  practice:`Give me 3 small practice tasks on ${tq}, easy to hard. Give hints only, never the full answer, unless I ask for it.`,
+  interview:`List the 5 most common fresher interview questions on ${tq}, each with a short model answer.`,
+  doubt:`I am studying ${tq}. My doubt: ${doubt||"(type your doubt here)"}\nAnswer step by step.`,
   revise:`Make a 20-minute revision for me on what I studied this week: ${topic}. First 5 key points, then 8 quick questions, weak areas first.`};
  return `${who}\n${T[intent]||T.explain}${L}\nIf any fact may have changed, tell me to check the official website.`.slice(0,Q_MAX)}
 // One shared dialog; a bottom sheet on phones.
@@ -38,16 +41,19 @@ function stDialog(label,html,ret){let d=document.getElementById("stdlg");if(d){t
  if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");return d}
 function stToast(msg){document.querySelectorAll(".sttoast").forEach(x=>x.remove());const t=document.createElement("div");t.className="sttoast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
 // ---- Download: the student's own YouTube app does it ----
-function stDownload(k,a,m,ret){const own=ownVids(k,a,m.name),mv=MODV[k+"::"+m.name]||{};
- const pick=[...(own.en||[]),...(own.hi||[])].map(x=>x.u).find(isYT)||[mv.en&&mv.en.u,mv.hi&&mv.hi.u].find(isYT);
- const url=pick||"https://www.youtube.com/results?search_query="+encodeURIComponent(`${a} ${SYL[k].short||SYL[k].name} tutorial`);
- stDialog("Download this video",`<p>Videos are downloaded in your own <b>YouTube app</b>, with YouTube's free Download button. Then you can watch without internet.</p>
-  <ol class="stol"><li>Tap <b>Open in YouTube</b>.</li><li>${pick?"Under the video":"Pick a video, then under it"}, tap <b>Download</b>.</li><li>Choose <b>360p</b> to save data.</li></ol>
+function stDownload(k,a,m,ret,full){const own=a&&!full?ownVids(k,a,m.name):{},mv=MODV[k+"::"+m.name]||{},ch=[];
+ const add=(lab,u)=>{if(isYT(u)&&!ch.some(x=>x[1]===u))ch.push([lab,u])};
+ [["English","en"],["Hindi","hi"]].forEach(([lab,l])=>{const x=[].concat(own[l]||[]).map(v=>v.u).find(isYT);if(x)add(lab,x)});
+ if(!ch.length)[["English","en"],["Hindi","hi"]].forEach(([lab,l])=>add(lab,mv[l]&&mv[l].u));
+ const name=a||m.name,search=!ch.length;
+ if(search)ch.push(["","https://www.youtube.com/results?search_query="+encodeURIComponent(`${name} ${SYL[k].short||SYL[k].name} tutorial`)]);
+ stDialog(full||!a?"Download the full course video":"Download this video",`<p>Videos are downloaded in your own <b>YouTube app</b>, with YouTube's free Download button. Then you can watch without internet.</p>
+  <ol class="stol"><li>Tap <b>Open in YouTube</b>${ch.length>1?" (English or Hindi)":""}.</li><li>${search?"Pick a video, then under it":"Under the video"}, tap <b>Download</b>.</li><li>Choose <b>360p</b> to save data.${full||!a?" A full course is long, so download it on Wi-Fi.":""}</li></ol>
   <p class="stfine">Downloads work in the YouTube phone app and usually last 48 hours offline, then renew when you are online. On a laptop, use your phone.</p>
-  <p class="strow"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open in YouTube</a></p>
+  <p class="strow">${ch.map(([lab,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open in YouTube${lab?` (${lab})`:""}</a>`).join("")}</p>
   <p class="stfine">This site does not copy or store any video. Each video belongs to its creator, and YouTube allows downloads only in its own app.</p>`,ret)}
 // ---- Ask AI ----
-function stAsk(k,topic,ret,force){const P=aiPref();if(force)P.intent=force;let doubt="",first=true;
+function stAsk(k,topic,ret,force,nid,title){const P=aiPref();if(force)P.intent=force;let doubt="",first=true;
  const draw=()=>{const intents=force==="revise"?[["revise","Revise my week"]]:INTENTS,q=aiQuestion(k,topic,P.intent,P.lang,doubt);
   const fin=doneIn(k).filter(a=>a!==topic).slice(-3),weak=weakOf(k);
   const html=`<p class="stlab">What do you want?</p><div class="stchips">${intents.map(([v,l])=>`<button type="button" class="stchip" data-in="${v}" aria-pressed="${P.intent===v}">${l}</button>`).join("")}</div>
@@ -59,41 +65,47 @@ function stAsk(k,topic,ret,force){const P=aiPref();if(force)P.intent=force;let d
   <p class="stfine">It uses your own free account. We never see your question or the answer, and we add no name, phone number or college. AI can be wrong: check with the video or the official docs.</p>
   ${force==="revise"?"":`<p class="stfine">Got a useful answer? Keep it in <button type="button" class="ghost sm" id="stton">📝 My notes</button></p>`}`;
   let d=document.getElementById("stdlg");
-  if(first){d=stDialog(force==="revise"?"Ask AI: revise my week":`Ask AI: ${topic}`,html,ret);first=false}
+  if(first){d=stDialog(force==="revise"?"Ask AI: revise my week":`Ask AI: ${title||topic}`,html,ret);first=false}
   else{[...d.children].forEach(c=>{if(!c.classList.contains("sthead"))c.remove()});d.insertAdjacentHTML("beforeend",html)}
   const ta=d.querySelector("#stq"),sync=()=>{d.querySelector("#stqc").textContent=ta.value.length+" / "+Q_MAX;d.querySelectorAll("[data-ai]").forEach(x=>{const a=AIS.find(y=>y[0]===x.dataset.ai);x.href=a[3](ta.value)})};
   ta.oninput=sync;
   d.querySelectorAll("[data-in]").forEach(b=>b.onclick=()=>{P.intent=b.dataset.in;stSet(AIPREF_KEY,P);draw();const nb=d.querySelector(`[data-in="${P.intent}"]`);if(nb)nb.focus()});
   d.querySelector("#stlg").onchange=e=>{P.lang=e.target.value;stSet(AIPREF_KEY,P);draw();d.querySelector("#stlg").focus()};
   const db=d.querySelector("#stdb");if(db)db.oninput=()=>{doubt=db.value;ta.value=aiQuestion(k,topic,"doubt",P.lang,doubt);sync()};
-  const tn=d.querySelector("#stton");if(tn)tn.onclick=()=>{d.close();const li=[...document.querySelectorAll("#levels li.topic")].find(x=>x.dataset.tid===tk(k,topic)),nb=li&&li.querySelector('.stbtn[data-st="note"]');stNotes(k,topic,nb||ret)};
+  const tn=d.querySelector("#stton");if(tn)tn.onclick=()=>{d.close();const id2=nid||tk(k,topic),nb=[...document.querySelectorAll("#levels [data-nid]")].find(x=>x.dataset.nid===id2);stNotes(k,topic,nb||ret,nid,title)};
   d.querySelectorAll("[data-ai]").forEach(x=>x.addEventListener("click",async e=>{P.ai=x.dataset.ai;stSet(AIPREF_KEY,P);
-   if(force!=="revise"){const A=askedAll(),id=tk(k,topic);A[id]=Math.min(99,(A[id]||0)+1);stSet(ASKED_KEY,A)}
+   if(force!=="revise"){const A=askedAll(),id=nid||tk(k,topic);A[id]=Math.min(99,(A[id]||0)+1);stSet(ASKED_KEY,A)}
    if(x.dataset.ai==="gemini"){try{await navigator.clipboard.writeText(ta.value);stToast("Question copied. Paste it in Gemini.")}catch(err){e.preventDefault();ta.select();stToast("Copy did not work. Your question is selected: copy it, then open Gemini.")}}}));
  };draw()}
 // ---- My notes ----
-function stNotes(k,topic,ret){const id=tk(k,topic),N=notesAll(),cur=N[id]?N[id].t:"";
- const d=stDialog(`My notes: ${topic}`,`<p class="stfine">Paste the useful part of an AI answer, or write your own. Saved only in this browser, and included in Save progress.</p>
+function stNotes(k,topic,ret,nid,title){const id=nid||tk(k,topic),N=notesAll(),cur=N[id]?N[id].t:"";
+ const d=stDialog(`My notes: ${title||topic}`,`<p class="stfine">Paste the useful part of an AI answer, or write your own. Saved only in this browser, and included in Save progress.</p>
   <label class="stlab" for="stnt">Notes</label><textarea id="stnt" maxlength="${NOTE_MAX}" rows="8" placeholder="Example: list.append(x) adds one item at the end.">${esc(cur)}</textarea><p class="stcnt" id="stnc">${cur.length} / ${NOTE_MAX}</p>
   <p class="strow"><button type="button" class="btn" id="stns">Save notes</button>${cur?`<button type="button" class="ghost sm" id="stnd">Delete notes</button>`:""}</p>`,ret);
  const t=d.querySelector("#stnt");t.oninput=()=>d.querySelector("#stnc").textContent=t.value.length+" / "+NOTE_MAX;
  const put=v=>{const A=notesAll();if(v)A[id]={t:v.slice(0,NOTE_MAX),at:new Date().toISOString().slice(0,10)};else delete A[id];stSet(NOTES_KEY,A);
-  document.querySelectorAll(`#levels .stbtn[data-st="note"]`).forEach(b=>{if(b.closest("li").dataset.tid===id)b.innerHTML=stNoteLabel(id)})};
+  document.querySelectorAll("#levels [data-nid]").forEach(b=>{if(b.dataset.nid===id)b.innerHTML=stNoteLabel(id)})};
  d.querySelector("#stns").onclick=()=>{const v=t.value.trim();put(v);d.close();stToast(v?"Notes saved in this browser.":"Notes removed.")};
  const del=d.querySelector("#stnd");if(del)del.onclick=()=>{put("");d.close();stToast("Notes removed.")}}
 const stNoteLabel=id=>`📝 Notes${notesAll()[id]?` <b class="stn">1</b>`:""}`;
+// Buttons for a module's full-course video (One full course mode).
+function studyModActs(k,m){const id=modKey(k,m),n=askedAll()[id]||0;
+ return `<div class="stacts stmod"><button type="button" class="stbtn" data-sm="dl" aria-label="Download the full course video for ${esc(m.name)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-sm="ai" aria-label="Ask AI about the whole module ${esc(m.name)}">🤖 Ask AI</button><button type="button" class="stbtn" data-sm="note" data-nid="${esc(id)}" aria-label="My notes for the full course ${esc(m.name)}">${stNoteLabel(id)}</button></div>
+ ${n>=3?`<p class="stnudge">You asked AI ${n} times about this module. <button type="button" class="linkbtn" data-sm="quiz">Quiz me on the module</button> or take the self-check.</p>`:""}`}
 // Buttons under a topic (called from renderLevels).
 function studyActs(k,a){const id=tk(k,a),n=askedAll()[id]||0;
- return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button></div>
+ return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" data-nid="${esc(id)}" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button></div>
  ${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
 function studyWire(box,k){const byName=new Map();SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>byName.set(split(t)[0],m))));
  box.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{const li=b.closest("li.topic");if(!li)return;const a=li.dataset.tid.slice(k.length+2),m=byName.get(a);if(!m)return;
-  const s=b.dataset.st;if(s==="dl")stDownload(k,a,m,b);else if(s==="ai")stAsk(k,a,b);else if(s==="quiz")stAsk(k,a,b,"quiz");else stNotes(k,a,b)}))}
+  const s=b.dataset.st;if(s==="dl")stDownload(k,a,m,b,lmode(k)==="full"&&hasFull(k,m));else if(s==="ai")stAsk(k,a,b);else if(s==="quiz")stAsk(k,a,b,"quiz");else stNotes(k,a,b)}));
+ box.querySelectorAll("[data-sm]").forEach(b=>b.addEventListener("click",()=>{const md=b.closest("details.mod");if(!md)return;const [i,j]=md.id.slice(2).split("-").map(Number),m=SYL[k].levels[i]&&SYL[k].levels[i].modules[j];if(!m)return;
+  const s=b.dataset.sm,id=modKey(k,m);if(s==="dl")stDownload(k,null,m,b,true);else if(s==="ai"||s==="quiz")stAsk(k,modAbout(m),b,s==="quiz"?"quiz":null,id,modLabel(m));else stNotes(k,modAbout(m),b,id,modLabel(m))}))}
 // ---- Me page: notes, revise, hard topics, download ----
 function studyMeStat(){return `<div><b>${Object.keys(notesAll()).length}</b><span>notes saved</span></div>`}
-function noteRows(){const N=notesAll(),o=[];ORDER.forEach(k=>SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>{const a=split(t)[0],id=tk(k,a);if(N[id])o.push([k,a,N[id]])}))));return o}
+function noteRows(){const N=notesAll(),o=[];ORDER.forEach(k=>SYL[k].levels.forEach(L=>L.modules.forEach(m=>{const mk=modKey(k,m);if(N[mk])o.push([k,modLabel(m),N[mk]]);m.topics.forEach(t=>{const a=split(t)[0],id=tk(k,a);if(N[id])o.push([k,a,N[id]])})})));return o}
 function studyMe(){const rows=noteRows(),A=askedAll();
- const hard=Object.entries(A).filter(([id,n])=>n>=3&&!done[id]).map(([id,n])=>{const k=id.split("::")[0];return SYL[k]?[k,id.slice(k.length+2),n]:null}).filter(Boolean).slice(0,6);
+ const hard=Object.entries(A).filter(([id,n])=>n>=3&&!done[id]).map(([id,n])=>{if(id.startsWith("mod::")){const k=id.split("::")[1];return SYL[k]?[k,id.slice(k.length+7)+" (full course)",n]:null}const k=id.split("::")[0];return SYL[k]?[k,id.slice(k.length+2),n]:null}).filter(Boolean).slice(0,6);
  const wk=recentCourse();
  return `<section class="block" id="mystudy"><h3 class="sec">My notes and AI help</h3>
   ${wk?`<div class="strev"><p><b>Revise my week.</b> One question to your own AI from the topics you ticked in ${esc(SYL[wk].name)}, weak topics first.</p><button type="button" class="btn" id="strevb" data-k="${esc(wk)}">🤖 Revise my week</button></div>`:""}
@@ -111,7 +123,7 @@ function studyWireMe(v){const r=v.querySelector("#strevb");if(r)r.onclick=()=>{c
   document.body.appendChild(w);document.body.classList.add("stprinting");const done2=()=>{document.body.classList.remove("stprinting");w.remove();removeEventListener("afterprint",done2)};addEventListener("afterprint",done2);window.print();setTimeout(done2,60000)}}
 // ---- Save / load progress file ----
 function studySaveData(){const N=notesAll(),A=askedAll(),o={};if(Object.keys(N).length)o.notes=N;if(Object.keys(A).length)o.asked=A;return o}
-function studyLoad(data,ids){let n=0;if(data.notes&&typeof data.notes==="object"&&!Array.isArray(data.notes)){const cur=notesAll();
+function studyLoad(data,ids0){let n=0;const ids=new Set(ids0);ORDER.forEach(k=>SYL[k].levels.forEach(L=>L.modules.forEach(m=>ids.add(modKey(k,m)))));if(data.notes&&typeof data.notes==="object"&&!Array.isArray(data.notes)){const cur=notesAll();
   Object.entries(data.notes).forEach(([id,v])=>{if(ids.has(id)&&v&&typeof v.t==="string"&&v.t.trim()&&!cur[id]){cur[id]={t:v.t.slice(0,NOTE_MAX),at:typeof v.at==="string"?v.at.slice(0,10):""};n++}});stSet(NOTES_KEY,cur)}
  if(data.asked&&typeof data.asked==="object"&&!Array.isArray(data.asked)){const cur=askedAll();Object.entries(data.asked).forEach(([id,v])=>{if(ids.has(id)&&Number.isInteger(v)&&v>0&&v<100)cur[id]=Math.max(cur[id]||0,v)});stSet(ASKED_KEY,cur)}
  return n}
