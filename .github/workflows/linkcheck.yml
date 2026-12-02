@@ -24,6 +24,7 @@ jobs:
       - name: Check every link
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          NODE_OPTIONS: "--max-http-header-size=65536"   # YouTube video pages send very large headers
           MAX_SEARCHES: "40"
         run: node tools/links.js --report . || echo "Check finished with warnings (see the report)."
       - name: Alert the owner by GitHub issue (opens, updates or closes one issue labelled link-check)

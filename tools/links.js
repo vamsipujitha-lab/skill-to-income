@@ -129,7 +129,7 @@ async function checkOne(url) {
       }
       if (code < 400 || [401, 403, 429].includes(code)) return ["ok", String(code)];
       detail = `site error (${code})`;
-    } catch (e) { detail = e.name || "error"; }
+    } catch (e) { const c = e && e.cause; detail = (e.name || "error") + (c && (c.code || c.message) ? `: ${String(c.code || c.message).slice(0, 80)}` : ""); }
     await new Promise((r) => setTimeout(r, 3000));
   }
   return ["could not reach", detail];
