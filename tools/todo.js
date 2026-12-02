@@ -7,7 +7,7 @@ global.document = fake(); global.localStorage = { getItem: () => null, setItem()
 global.addEventListener = () => {}; global.matchMedia = () => ({ matches: false });
 const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim().split(/\s+/);
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
-src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8");
+src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const { SYL, ORDER, ownVids, QBANK } = eval("(function(){" + src + ";return {SYL,ORDER,ownVids,QBANK:typeof QBANK!=='undefined'?QBANK:{}};})()");
 
