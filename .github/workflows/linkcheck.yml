@@ -8,6 +8,7 @@ on:
   workflow_dispatch:             # "Run workflow" button in the Actions tab
 permissions:
   contents: write
+  issues: write                  # to open or update the "link-check" alert issue
 concurrency:
   group: linkcheck
   cancel-in-progress: false
@@ -25,6 +26,24 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           MAX_SEARCHES: "40"
         run: node tools/links.js --report . || echo "Check finished with warnings (see the report)."
+      - name: Alert the owner by GitHub issue (opens, updates or closes one issue labelled link-check)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          num=$(gh issue list --label link-check --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if node tools/alert.js . > /tmp/alert.md; then
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file /tmp/alert.md
+              gh issue comment "$num" --body "Updated by the weekly link check on $(date -u +%F)."
+            else
+              gh label create link-check --color FBCA04 --description "Weekly link check found a problem" --force
+              gh issue create --title "Links need attention (weekly link check)" --label link-check --body-file /tmp/alert.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All links work again ($(date -u +%F)). Closed by the weekly link check."
+          else
+            echo "All links work. No alert needed."
+          fi
       - name: Refresh the task list for contributors
         run: node tools/todo.js > GOOD-FIRST-ISSUES.md
       - name: Thank contributors (keeps the old list if GitHub cannot be reached)
