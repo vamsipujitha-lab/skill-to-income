@@ -1,42 +1,16 @@
 {
- "checked": "2026-12-02T06:41:43.389Z",
- "checkedIST": "2026-12-02",
+ "checked": "2026-12-02T19:16:11.954Z",
+ "checkedIST": "2026-12-03",
  "total": 2716,
- "brokenCount": 1,
- "unreachableCount": 26,
- "newlyBroken": [
+ "brokenCount": 0,
+ "unreachableCount": 25,
+ "newlyBroken": [],
+ "fixed": [
   "https://istqb.org/certification/"
  ],
- "fixed": [],
  "suspicious": false,
- "broken": {
-  "https://istqb.org/certification/": {
-   "since": "2026-12-02",
-   "detail": "page not found (404)",
-   "label": "ISTQB Certified Tester Foundation Level (CTFL v4.0)",
-   "where": [
-    "Manual Tester to Automation + AI Tester › Certification",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Certified Tester Foundation Level (CTFL v4.0)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Test Automation Engineering (CTAL-TAE v2)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB AI Testing (CT-AI)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Mobile Application Testing (CT-MAT)"
-   ]
-  }
- },
- "seenBroken": {
-  "https://istqb.org/certification/": {
-   "since": "2026-12-02",
-   "detail": "page not found (404)",
-   "label": "ISTQB Certified Tester Foundation Level (CTFL v4.0)",
-   "where": [
-    "Manual Tester to Automation + AI Tester › Certification",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Certified Tester Foundation Level (CTFL v4.0)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Test Automation Engineering (CTAL-TAE v2)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB AI Testing (CT-AI)",
-    "Manual Tester to Automation + AI Tester › Certification: ISTQB Mobile Application Testing (CT-MAT)"
-   ]
-  }
- },
+ "broken": {},
+ "seenBroken": {},
  "unreachable": [
   {
    "url": "https://www.youtube.com/watch?v=KlfuFFGWw64",
@@ -184,15 +158,6 @@
    "label": "EN video: PLC Basics: Ladder Logic",
    "where": [
     "PLC, SCADA and Industrial Automation › Level 2 › Ladder logic and more"
-   ]
-  },
-  {
-   "url": "https://www.solidworks.com/solidworks-certification-program",
-   "detail": "AbortError",
-   "label": "SolidWorks CSWA / CSWP",
-   "where": [
-    "Mechanical CAD and GD&T › Certification",
-    "Mechanical CAD and GD&T › Certification: SolidWorks CSWA / CSWP"
    ]
   },
   {
