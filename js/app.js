@@ -59,7 +59,7 @@ const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==
 const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
 function secOf(cur){if(cur.startsWith("job-")||cur==="programs")return "programs";if(SYL[cur]||cur==="courses")return "courses";
  if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
- if(cur==="free-tools")return "tools";return "home"}
+ if(cur==="free-tools")return "tools";if(cur==="help")return "help";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
  const sec=secOf(cur);
  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -68,6 +68,7 @@ function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick
  if(isJob&&PROGRAMS[cur.slice(4)])it.push(["",PROGRAMS[cur.slice(4)].name]);
  else if(SYL[cur])it.push(["",SYL[cur].name]);
  else if(isTool(cur)&&!["search","me","get-hired"].includes(cur))it.push(["",FREETOOLS[cur].name]);
+ else if(cur==="help")it.push(["","Help"]);
  if(it.length&&it[it.length-1][0]===`#${cur}`)it[it.length-1][0]=""; // the page itself is not a link
  const wide=isPage(cur);["view","crumbs"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("wide",wide)});
  const cr=document.getElementById("crumbs");if(!cr)return;
@@ -107,7 +108,7 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hsub">Free roadmaps that take engineering students from the first course to the first offer, with English and Hindi videos, real projects and practice.</p>
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
    <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
-   <p class="hvid"><button type="button" class="linkbtn" data-howvid="1">▶ How this site works (1-minute video)</button></p>
+   <p class="hvid"><a href="#help:overview">▶ How this site works (1-minute video)</a></p>
    <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
@@ -144,7 +145,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
   document.querySelectorAll("#clist .cgroup").forEach(g=>{g.hidden=![...g.querySelectorAll(".ctile")].some(a=>!a.hidden)});
   document.getElementById("cnone").hidden=any})}
 function renderToolsPage(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p><p><button type="button" class="linkbtn guidebtn" data-howvid="tools">▶ Watch: the free tools in 1 minute</button></p>${toolTiles()}`}
+ v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p><p><a class="guidebtn" href="#help:tools">▶ Watch: the free tools in 1 minute</a></p>${toolTiles()}`}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -200,6 +201,7 @@ const planRows=()=>((PR.sections.find(x=>x.plan)||{}).plan)||[];
 const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.prototype.hasOwnProperty.call(PROGRAMS,p);
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
+ if(k==="help")return !a||GUIDES.some(g=>g.id===a);
  if(isTool(k)||isPage(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
@@ -247,7 +249,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[];
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
-function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><button type="button" class="linkbtn guidebtn" data-howvid="${kind==="course"?"course":"program"}">▶ How to use this page (1-min video)</button><span class="status" id="dlst" aria-live="polite"></span></div>`}
+function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><a class="guidebtn" href="#help:${kind==="course"?"course":"program"}">▶ How to use this page (1-min video)</a><span class="status" id="dlst" aria-live="polite"></span></div>`}
 function wireDownload(){const b=document.getElementById("dl");if(!b)return;b.onclick=async()=>{const k=b.dataset.key,isP=b.dataset.kind==="job";
  const text="﻿"+(isP?programText(k):courseText(k)),name=`skill-to-income-${isP?"program-"+k:k}-roadmap.txt`,st=document.getElementById("dlst");
  const r=await saveFile(name,text,"text/plain;charset=utf-8");st.textContent=r==="saved"?"Roadmap file ready: check your Downloads.":r==="declined"?"Download cancelled.":"Download is not allowed here. Open the site in a normal browser tab."}}
@@ -481,6 +483,7 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
  stopTool();toolbar(key);
+ if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
  if(key==="courses"&&!a){nav(key);renderCourses();return false}
@@ -510,6 +513,5 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <button type="button" class="linkbtn" id="newsopen">▶ How this site works</button>`);document.getElementById("newsopen").onclick=()=>newsDialog(true)}}
-document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest("[data-howvid]");if(h)newsDialog(true,h.dataset.howvid==="1"?"overview":h.dataset.howvid)});
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a>`)}}
 newsDialog(false);

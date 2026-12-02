@@ -508,7 +508,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   const ap=document.getElementById("hs-app");if(ap)ap.textContent=`${appsWeek(L)} of ${APPLY_GOAL}`;
   const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}
   trust();markDead(document.getElementById("oplinks"))};
- v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p><p class="hhguide"><button type="button" class="linkbtn guidebtn" data-howvid="jobs">▶ How to use this page (1-min video)</button></p>
+ v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p><p class="hhguide"><a class="guidebtn" href="#help:jobs">▶ How to use this page (1-min video)</a></p>
   <p class="htrust" id="htrust" aria-live="polite"></p></div>
  <div class="hstrip" aria-label="Your job hunt this week"><a href="#resume"><b>${resOk?"Done":"Not yet"}</b><span>Resume</span></a><a href="#interview"><b>${Math.min(weekSum("i"),99)} of ${IV_GOAL}</b><span>Mock interviews this week</span></a><a href="#me"><b id="hs-app">0 of ${APPLY_GOAL}</b><span>Applied this week</span></a></div></div></section>
  <details class="hhow"><summary>Where do these openings come from?</summary><ul>
@@ -630,26 +630,29 @@ const NEWS={v:"2026-12-02-guides",title:"New: 1-minute video guides",
  items:[["🧭","Find my job program","#programs"],["📚","New: Data Engineering and Customer-facing Engineering","#courses"],["🎯","Jobs and internships","#get-hired"]]};
 // The offline single file has no media folder, so it plays the videos from the live site.
 const newsBase=()=>(typeof document!=="undefined"&&location.protocol==="file:"&&!document.querySelector("script[src]"))?"https://vamsipujitha-lab.github.io/skill-to-income/":"";
-function newsDialog(force,pick){if(typeof document==="undefined"||!document.body)return;
+function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
- const help=!!force;let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
- const B=newsBase();
- d.innerHTML=`<h2 id="nw-title">${help?"Help: 1-minute video guides":"▶ "+esc(NEWS.title)}</h2>
- <div class="nwv"><video id="nwvid" controls playsinline preload="none"></video></div>
- <p class="sub" id="nwdesc"></p>
- ${help?"":`<ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>`}
- <h3 class="nwgh">${help?"Pick a guide":"All guides (also under Help ? at the top)"}</h3>
- <ul class="nwg" role="list">${GUIDES.map(g=>`<li><button type="button" class="nwgb" data-g="${g.id}"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></button></li>`).join("")}</ul>
- <form method="dialog"><button type="submit" id="nwok" autofocus>${help?"Close":"OK"}</button></form>`;
- document.body.appendChild(d);
- const v=d.querySelector("video");
- const show=(id,play)=>{const g=GUIDES.find(x=>x.id===id)||GUIDES[0];v.pause();v.poster=B+guideSrc(g)+".jpg";v.src=B+guideSrc(g)+".mp4";v.setAttribute("aria-label","Video: "+g.t+", "+g.len);
-  d.querySelector("#nwdesc").textContent=g.d;d.querySelectorAll(".nwgb").forEach(b=>{const on=b.dataset.g===g.id;b.setAttribute("aria-current",on?"true":"false")});
-  if(play){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}};
- show(pick||"overview",false);
- d.querySelectorAll(".nwgb").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.g,true);d.querySelector(".nwv").scrollIntoView({block:"nearest"})}));
- const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
- d.addEventListener("close",()=>{v.pause();mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
- if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
- if(help){const h=d.querySelector("#nw-title");h.tabIndex=-1;h.focus();d.scrollTop=0}}
+ let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
+ const B=newsBase(),g0=GUIDES[0];
+ d.innerHTML=`<h2 id="nw-title">▶ ${esc(NEWS.title)}</h2>
+ <a class="nwposter" href="#help:${g0.id}" data-nw="1" aria-label="Watch: ${esc(g0.t)}, ${g0.len}"><img src="${esc(B+guideSrc(g0))}.jpg" alt="" width="540" height="960"></a>
+ <p class="sub">${esc(g0.d)}</p>
+ <ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>
+ <h3 class="nwgh">All guides (also under Help ? at the top)</h3>
+ <ul class="nwg" role="list">${GUIDES.map(g=>`<li><a class="nwgb" href="#help:${g.id}" data-nw="1"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></a></li>`).join("")}</ul>
+ <form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
+ document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
+ d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");d.scrollTop=0}
+
+// ---------- Help page: the five video guides, played large ----------
+function renderHelp(pick){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const g=GUIDES.find(x=>x.id===pick)||GUIDES[0],B=newsBase();document.title="Help: "+g.t+" | Skill to Income Academy";
+ v.innerHTML=`<h2 class="pgtitle">Help: 1-minute video guides</h2><p class="hdesc">Short videos that show how to use the site. Pick one below.</p>
+ <div class="hlp"><div class="hlpv"><video id="hlpvid" controls playsinline preload="metadata" poster="${esc(B+guideSrc(g))}.jpg" aria-label="Video: ${esc(g.t)}, ${g.len}"><source src="${esc(B+guideSrc(g))}.mp4" type="video/mp4"></video></div>
+ <div class="hlpi"><h3>${esc(g.t)} <small>${g.len}</small></h3><p>${esc(g.d)}</p>
+ <ul class="nwg hlpg" role="list">${GUIDES.map(x=>`<li><a class="nwgb" href="#help:${x.id}"${x.id===g.id?' aria-current="true"':""}><img src="${esc(B+guideSrc(x))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(x.t)}</b><small>${x.len} · ${esc(x.s)}</small></span></a></li>`).join("")}</ul>
+ <p class="hlpmore">Still stuck? Every page also has a <b>“How to use this page”</b> link, and the <b>?</b> button at the top always brings you here.</p></div></div>`;
+ const vid=document.getElementById("hlpvid");toolCleanup=()=>{try{vid.pause()}catch(e){}};
+ if(pick){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}}
