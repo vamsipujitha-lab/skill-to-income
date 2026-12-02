@@ -861,3 +861,8 @@ a.stai small{color:var(--muted);font-size:12.5px}
 .rights li{margin:4px 0}
 #stprint{display:none}
 @media print{body.stprinting>*:not(#stprint){display:none!important}body.stprinting #stprint{display:block;color:#000;font:12pt/1.5 var(--f-body)}#stprint h2{font-size:13pt;margin:14px 0 4px}#stprint p{white-space:pre-wrap;margin:0}}
+.hvid a{color:var(--gold);font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.boot{padding:32px 4px;color:var(--muted);font-size:16px}
+.bootfail{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink)}
+.bootfail p{margin:0 0 10px}
+.bootfail button{min-height:44px;background:var(--night);color:#fff;border-color:var(--night)}

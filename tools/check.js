@@ -202,6 +202,10 @@ for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => {
 // Help videos: every guide needs its video and poster file, and the study script must load before app.js.
 (GUIDES || []).forEach(g => ["mp4", "jpg"].forEach(e => { if (!fs.existsSync(path.join(root, "media", `guide-${g.id}.${e}`))) issues.push(`help guide ${g.id}: media/guide-${g.id}.${e} is missing`); }));
 { const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), a = ix.indexOf('src="js/study.js"'), b = ix.indexOf('src="js/app.js"'); if (a < 0 || a > b) issues.push("index.html must load js/study.js before js/app.js"); }
+{ const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), first = (ix.match(/<script src="([^"]+)"><\/script>/) || [])[1];
+  if (first !== "js/boot.js") issues.push("index.html must load js/boot.js first (it shows a Reload message when a file fails on slow internet)");
+  if (!ix.includes('id="boot"')) issues.push("index.html lost the loading message (#boot)"); }
+if (!fs.existsSync(path.join(root, "sw.js"))) issues.push("sw.js (offline help) is missing");
 if (!fs.existsSync(path.join(root, "watch", "index.html"))) issues.push("watch/index.html (WhatsApp share page) is missing");
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 console.log(issues.length ? "ISSUES:\n" + issues.join("\n") : "No issues found.");
