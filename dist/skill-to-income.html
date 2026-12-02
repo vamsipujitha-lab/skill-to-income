@@ -495,6 +495,19 @@ dialog#news h2{font-size:22px;margin:0 0 4px}
 .nwl{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
 .nwl li{display:flex;gap:10px;align-items:flex-start}.nwl li>span{font-size:22px;line-height:1.2}
 .nwl a{font-weight:700;color:var(--ink)}.nwl small{display:block;color:var(--muted);font-size:13.5px}
+dialog#news .nwv{margin:10px auto 8px;width:min(100%,300px);aspect-ratio:9/16;max-height:58vh;border-radius:14px;overflow:hidden;background:#0f1f3d}
+dialog#news .nwv video{display:block;width:100%;height:100%;object-fit:contain;background:#0f1f3d}
+dialog#news .nwv{max-width:calc(58vh * 9 / 16)}
+@media (max-height:900px){dialog#news .nwv{max-height:44vh;max-width:calc(44vh * 9 / 16)}}
+.nwlinks{gap:6px;margin:8px 0 14px}
+dialog#news .nwgh{font-size:16px;margin:12px 0 8px}
+.nwg{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.nwgb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:6px 10px 6px 6px;min-height:0;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.nwgb img{width:54px;height:96px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#0f1f3d}
+.nwgb b{display:block;font-size:15px;line-height:1.25}.nwgb small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.nwgb:hover{border-color:var(--ink)}.nwgb[aria-current="true"]{border:2.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+@media (max-width:480px){.nwgb img{width:40px;height:72px}}.nwlinks a{font-weight:700}
+.hvid{margin:10px 0 0}.hvid .linkbtn{color:inherit;font-weight:700;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 dialog#news form{display:flex;justify-content:flex-end}dialog#news button{min-width:110px;min-height:44px;font-size:16px}
 @media (max-width:860px){.rs-grid{grid-template-columns:minmax(0,1fr)}.rs-side{position:static}.rs-prev{max-height:none}}
 @media (max-width:520px){.quests li{grid-template-columns:minmax(0,1fr) auto}.quests li .pbar{grid-column:1/-1;grid-row:2}.tbstreak{margin-left:0;width:100%}.rs-paper{padding:18px 16px}}
@@ -606,6 +619,13 @@ dialog#news{--c:var(--l-place)}
 /* ===== v27: Get hired. Menu: Home · Job programs · Courses · Practice · Get hired · Me. ===== */
 .mainnav a.nhire{background:var(--gold);color:#10213f}.mainnav a.nhire:hover{background:#ffc53d;color:#10213f}
 .mainnav a.nhire[aria-current="page"]{color:#10213f;box-shadow:0 0 0 2px #fff}.mainnav a.nhire[aria-current="page"]::after{display:none}
+.navhelp{display:inline-flex;align-items:center;gap:7px;color:#dbe3f0;background:none;border:1.5px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 12px 8px 9px;min-height:40px;font:600 15px/1 var(--f-display);cursor:pointer}
+.navhelp:hover{color:#fff;background:rgba(255,255,255,.07)}.topbar .navhelp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:1240px){.navhelp span{display:none}.navhelp{padding:9px}}
+.mainnav a{white-space:nowrap}
+/* a crowded top bar: the streak stays on the Me page */
+@media (max-width:1080px) and (min-width:821px){.tstreak{display:none!important}}
+@media (max-width:480px){.tstreak{display:none!important}}
 .navme{display:none;color:#dbe3f0;border:1.5px solid rgba(255,255,255,.22);border-radius:10px;padding:9px;line-height:0}
 .navme:hover{color:#fff;background:rgba(255,255,255,.07)}.navme[aria-current="page"]{border-color:var(--gold);color:#fff}
 .topbar .navme:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -785,6 +805,11 @@ dialog#news{--c:var(--l-place)}
 .lfull>*{grid-column:1/-1}
 .vlab{flex-basis:100%;font:500 11px/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 @media (max-width:520px){.lsw{display:grid;grid-template-columns:1fr 1fr;width:100%}.lsw button{padding:8px 6px}}
+/* small phones: the name may wrap so the Help, Me and Search buttons always fit */
+@media (max-width:480px){.tbar{gap:8px}.logo{flex:1 1 auto;gap:8px}.logo>div,.logo>span{min-width:0}.tbrand{white-space:normal;font-size:16px;line-height:1.08}.tby{font-size:11.5px}.navhelp,.navme,.navsearch{flex:0 0 auto}}
+
+/* 1-minute video guide links on pages */
+.guidebtn{color:inherit;font-size:15px;min-height:44px;text-underline-offset:3px}.hhguide{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -794,6 +819,7 @@ dialog#news{--c:var(--l-place)}
   <a class="logo" href="#home"><svg class="roundel" viewBox="0 0 32 32" aria-hidden="true" width="34" height="34"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg><div class="lt"><h1 class="tbrand">Skill to Income Academy</h1><span class="tby">by Vamsi Pujitha<span class="hvisits" id="hvisits" hidden></span></span></div></a>
   <nav class="mainnav" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#programs" data-nav="programs">Job programs</a><a href="#courses" data-nav="courses">Courses</a><a href="#practice" data-nav="practice">Practice</a><a class="nhire" href="#get-hired" data-nav="hire">Get hired</a><a href="#me" data-nav="me">Me</a></nav>
   <a class="tstreak" id="tbstreak" href="#me" hidden></a>
+  <button type="button" class="navhelp" data-howvid="1" aria-label="Help: how this site works, 1-minute video"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="currentColor"/></svg><span>Help</span></button>
   <a class="navme" href="#me" data-nav="me" aria-label="Me: my progress and applications"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
   <a class="navsearch" href="#search" data-nav="search" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></a>
 </div></header>
@@ -14409,7 +14435,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   const ap=document.getElementById("hs-app");if(ap)ap.textContent=`${appsWeek(L)} of ${APPLY_GOAL}`;
   const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}
   trust();markDead(document.getElementById("oplinks"))};
- v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p>
+ v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p><p class="hhguide"><button type="button" class="linkbtn guidebtn" data-howvid="jobs">▶ How to use this page (1-min video)</button></p>
   <p class="htrust" id="htrust" aria-live="polite"></p></div>
  <div class="hstrip" aria-label="Your job hunt this week"><a href="#resume"><b>${resOk?"Done":"Not yet"}</b><span>Resume</span></a><a href="#interview"><b>${Math.min(weekSum("i"),99)} of ${IV_GOAL}</b><span>Mock interviews this week</span></a><a href="#me"><b id="hs-app">0 of ${APPLY_GOAL}</b><span>Applied this week</span></a></div></div></section>
  <details class="hhow"><summary>Where do these openings come from?</summary><ul>
@@ -14519,19 +14545,41 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-30-roadmaps",title:"New: 2 courses, 3 job programs, bigger roadmaps",items:[
- ["🧭","3 new job programs","Data Engineer, AI Engineer (GenAI and Agents) and Forward Deployed Engineer: full 1–2 year roadmaps.","#programs"],
- ["📚","2 new courses","Data Engineering (pipelines, Spark, Kafka) and Customer-facing Engineering (scoping, demos, clear writing).","#courses"],
- ["🛠️","Deeper courses with project labs","Python, Data Analyst, SQL, Data Science, AI and Cloud now go further, with 10 analysis projects, 12 ML projects and 10 AI projects.","#data:7"],
- ["🤝","Free and neutral","Every link is free. We are not paid by any institute and do not promote anyone.","#courses"]]};
-function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
+// Help: five 1-minute video guides. The first one also shows once as "What's new".
+const GUIDES=[
+ {id:"overview",t:"How this site works",len:"60 sec",s:"The whole site in 6 steps, start to finish.",d:"Pick your job program, follow the month-by-month plan, learn free topic by topic, practise, then apply to fresh openings. Everything is free, no login."},
+ {id:"program",t:"How to use a job program",len:"55 sec",s:"Pick a job, choose your pace, follow the phases.",d:"What a program is, how to read the job, choose your pace, follow the progress line and finish each phase. Example: Data Analyst."},
+ {id:"course",t:"How to use a course",len:"56 sec",s:"Levels, topics, videos, practice and ticks.",d:"Levels, modules and topics; the four tabs; watch, practise and tick each topic; projects and certificates. Example: Python."},
+ {id:"jobs",t:"How to use Get hired",len:"54 sec",s:"Daily openings, filters, applying safely, tracking.",d:"Where openings come from (71 companies, updated every morning), filters, reading an opening, applying safely and tracking it."},
+ {id:"tools",t:"The free tools",len:"54 sec",s:"Mock interview, resume, progress, practice, search.",d:"Mock interview, resume builder, my progress, practice hub, where to apply, search and share an opening."}];
+const guideSrc=g=>g.id==="overview"?"media/how-it-works":"media/guide-"+g.id;
+const NEWS={v:"2026-12-02-guides",title:"New: 1-minute video guides",
+ items:[["🧭","Find my job program","#programs"],["📚","New: Data Engineering and Customer-facing Engineering","#courses"],["🎯","Jobs and internships","#get-hired"]]};
+// The offline single file has no media folder, so it plays the videos from the live site.
+const newsBase=()=>(typeof document!=="undefined"&&location.protocol==="file:"&&!document.querySelector("script[src]"))?"https://vamsipujitha-lab.github.io/skill-to-income/":"";
+function newsDialog(force,pick){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
- let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
- d.innerHTML=`<h2 id="nw-title">🎉 ${esc(NEWS.title)}</h2><p class="sub">All free, no login. Your data stays in your browser.</p><ul class="nwl">${NEWS.items.map(([i,t,s,h])=>`<li><span aria-hidden="true">${i}</span><div><a href="${esc(h)}" data-nw="1">${esc(t)}</a><small>${esc(s)}</small></div></li>`).join("")}</ul><form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
- document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
- d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
- if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+ const help=!!force;let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
+ const B=newsBase();
+ d.innerHTML=`<h2 id="nw-title">${help?"Help: 1-minute video guides":"▶ "+esc(NEWS.title)}</h2>
+ <div class="nwv"><video id="nwvid" controls playsinline preload="none"></video></div>
+ <p class="sub" id="nwdesc"></p>
+ ${help?"":`<ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>`}
+ <h3 class="nwgh">${help?"Pick a guide":"All guides (also under Help ? at the top)"}</h3>
+ <ul class="nwg" role="list">${GUIDES.map(g=>`<li><button type="button" class="nwgb" data-g="${g.id}"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></button></li>`).join("")}</ul>
+ <form method="dialog"><button type="submit" id="nwok" autofocus>${help?"Close":"OK"}</button></form>`;
+ document.body.appendChild(d);
+ const v=d.querySelector("video");
+ const show=(id,play)=>{const g=GUIDES.find(x=>x.id===id)||GUIDES[0];v.pause();v.poster=B+guideSrc(g)+".jpg";v.src=B+guideSrc(g)+".mp4";v.setAttribute("aria-label","Video: "+g.t+", "+g.len);
+  d.querySelector("#nwdesc").textContent=g.d;d.querySelectorAll(".nwgb").forEach(b=>{const on=b.dataset.g===g.id;b.setAttribute("aria-current",on?"true":"false")});
+  if(play){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}};
+ show(pick||"overview",false);
+ d.querySelectorAll(".nwgb").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.g,true);d.querySelector(".nwv").scrollIntoView({block:"nearest"})}));
+ const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
+ d.addEventListener("close",()=>{v.pause();mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+ if(help){const h=d.querySelector("#nw-title");h.tabIndex=-1;h.focus();d.scrollTop=0}}
 </script>
 <script>
 // App logic: rendering, routing, progress. Data comes from js/data/*.js (loaded first).
@@ -14643,6 +14691,7 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hsub">Free roadmaps that take engineering students from the first course to the first offer, with English and Hindi videos, real projects and practice.</p>
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
    <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
+   <p class="hvid"><button type="button" class="linkbtn" data-howvid="1">▶ How this site works (1-minute video)</button></p>
    <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
@@ -14679,7 +14728,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
   document.querySelectorAll("#clist .cgroup").forEach(g=>{g.hidden=![...g.querySelectorAll(".ctile")].some(a=>!a.hidden)});
   document.getElementById("cnone").hidden=any})}
 function renderToolsPage(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p>${toolTiles()}`}
+ v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p><p><button type="button" class="linkbtn guidebtn" data-howvid="tools">▶ Watch: the free tools in 1 minute</button></p>${toolTiles()}`}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -14782,7 +14831,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[];
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
-function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><span class="status" id="dlst" aria-live="polite"></span></div>`}
+function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><button type="button" class="linkbtn guidebtn" data-howvid="${kind==="course"?"course":"program"}">▶ How to use this page (1-min video)</button><span class="status" id="dlst" aria-live="polite"></span></div>`}
 function wireDownload(){const b=document.getElementById("dl");if(!b)return;b.onclick=async()=>{const k=b.dataset.key,isP=b.dataset.kind==="job";
  const text="﻿"+(isP?programText(k):courseText(k)),name=`skill-to-income-${isP?"program-"+k:k}-roadmap.txt`,st=document.getElementById("dlst");
  const r=await saveFile(name,text,"text/plain;charset=utf-8");st.textContent=r==="saved"?"Roadmap file ready: check your Downloads.":r==="declined"?"Download cancelled.":"Download is not allowed here. Open the site in a normal browser tab."}}
@@ -15045,7 +15094,8 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <button type="button" class="linkbtn" id="newsopen">What's new</button>`);document.getElementById("newsopen").onclick=()=>newsDialog(true)}}
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <button type="button" class="linkbtn" id="newsopen">▶ How this site works</button>`);document.getElementById("newsopen").onclick=()=>newsDialog(true)}}
+document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest("[data-howvid]");if(h)newsDialog(true,h.dataset.howvid==="1"?"overview":h.dataset.howvid)});
 newsDialog(false);
 </script>
 </body>

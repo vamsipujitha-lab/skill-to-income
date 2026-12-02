@@ -508,7 +508,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   const ap=document.getElementById("hs-app");if(ap)ap.textContent=`${appsWeek(L)} of ${APPLY_GOAL}`;
   const myb=document.getElementById("hmyapps");if(myb){const due=L.filter(a=>a.status==="applied"&&!a.fu&&dayDiff(a.date)>=7).length;myb.innerHTML=L.length?`${L.length} tracked${due?` · <b>${due} need${due===1?"s":""} a follow-up</b>`:""}`:"Nothing tracked yet. Tap “I applied” on an opening, or add one yourself."}
   trust();markDead(document.getElementById("oplinks"))};
- v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p>
+ v.innerHTML=`<section class="hirehero"><div class="hhwrap"><div><h2 class="pgtitle">Get hired</h2><p class="hhsub">Jobs, internships and freelance work for every field and every stage: students, freshers and experienced people. Apply on the company's own page, and track every application in one place.</p><p class="hhguide"><button type="button" class="linkbtn guidebtn" data-howvid="jobs">▶ How to use this page (1-min video)</button></p>
   <p class="htrust" id="htrust" aria-live="polite"></p></div>
  <div class="hstrip" aria-label="Your job hunt this week"><a href="#resume"><b>${resOk?"Done":"Not yet"}</b><span>Resume</span></a><a href="#interview"><b>${Math.min(weekSum("i"),99)} of ${IV_GOAL}</b><span>Mock interviews this week</span></a><a href="#me"><b id="hs-app">0 of ${APPLY_GOAL}</b><span>Applied this week</span></a></div></div></section>
  <details class="hhow"><summary>Where do these openings come from?</summary><ul>
@@ -618,16 +618,38 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
 function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
-const NEWS={v:"2026-11-30-roadmaps",title:"New: 2 courses, 3 job programs, bigger roadmaps",items:[
- ["🧭","3 new job programs","Data Engineer, AI Engineer (GenAI and Agents) and Forward Deployed Engineer: full 1–2 year roadmaps.","#programs"],
- ["📚","2 new courses","Data Engineering (pipelines, Spark, Kafka) and Customer-facing Engineering (scoping, demos, clear writing).","#courses"],
- ["🛠️","Deeper courses with project labs","Python, Data Analyst, SQL, Data Science, AI and Cloud now go further, with 10 analysis projects, 12 ML projects and 10 AI projects.","#data:7"],
- ["🤝","Free and neutral","Every link is free. We are not paid by any institute and do not promote anyone.","#courses"]]};
-function newsDialog(force){if(typeof document==="undefined"||!document.body)return;
+// Help: five 1-minute video guides. The first one also shows once as "What's new".
+const GUIDES=[
+ {id:"overview",t:"How this site works",len:"60 sec",s:"The whole site in 6 steps, start to finish.",d:"Pick your job program, follow the month-by-month plan, learn free topic by topic, practise, then apply to fresh openings. Everything is free, no login."},
+ {id:"program",t:"How to use a job program",len:"55 sec",s:"Pick a job, choose your pace, follow the phases.",d:"What a program is, how to read the job, choose your pace, follow the progress line and finish each phase. Example: Data Analyst."},
+ {id:"course",t:"How to use a course",len:"56 sec",s:"Levels, topics, videos, practice and ticks.",d:"Levels, modules and topics; the four tabs; watch, practise and tick each topic; projects and certificates. Example: Python."},
+ {id:"jobs",t:"How to use Get hired",len:"54 sec",s:"Daily openings, filters, applying safely, tracking.",d:"Where openings come from (71 companies, updated every morning), filters, reading an opening, applying safely and tracking it."},
+ {id:"tools",t:"The free tools",len:"54 sec",s:"Mock interview, resume, progress, practice, search.",d:"Mock interview, resume builder, my progress, practice hub, where to apply, search and share an opening."}];
+const guideSrc=g=>g.id==="overview"?"media/how-it-works":"media/guide-"+g.id;
+const NEWS={v:"2026-12-02-guides",title:"New: 1-minute video guides",
+ items:[["🧭","Find my job program","#programs"],["📚","New: Data Engineering and Customer-facing Engineering","#courses"],["🎯","Jobs and internships","#get-hired"]]};
+// The offline single file has no media folder, so it plays the videos from the live site.
+const newsBase=()=>(typeof document!=="undefined"&&location.protocol==="file:"&&!document.querySelector("script[src]"))?"https://vamsipujitha-lab.github.io/skill-to-income/":"";
+function newsDialog(force,pick){if(typeof document==="undefined"||!document.body)return;
  let seen="";try{seen=localStorage.getItem(NEWSK)||""}catch(e){}
  if(!force&&(seen===NEWS.v||(typeof navigator!=="undefined"&&navigator.webdriver)))return;
- let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
- d.innerHTML=`<h2 id="nw-title">🎉 ${esc(NEWS.title)}</h2><p class="sub">All free, no login. Your data stays in your browser.</p><ul class="nwl">${NEWS.items.map(([i,t,s,h])=>`<li><span aria-hidden="true">${i}</span><div><a href="${esc(h)}" data-nw="1">${esc(t)}</a><small>${esc(s)}</small></div></li>`).join("")}</ul><form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
- document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
- d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
- if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+ const help=!!force;let d=document.getElementById("news");if(d)d.remove();d=document.createElement("dialog");d.id="news";d.setAttribute("aria-labelledby","nw-title");
+ const B=newsBase();
+ d.innerHTML=`<h2 id="nw-title">${help?"Help: 1-minute video guides":"▶ "+esc(NEWS.title)}</h2>
+ <div class="nwv"><video id="nwvid" controls playsinline preload="none"></video></div>
+ <p class="sub" id="nwdesc"></p>
+ ${help?"":`<ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>`}
+ <h3 class="nwgh">${help?"Pick a guide":"All guides (also under Help ? at the top)"}</h3>
+ <ul class="nwg" role="list">${GUIDES.map(g=>`<li><button type="button" class="nwgb" data-g="${g.id}"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></button></li>`).join("")}</ul>
+ <form method="dialog"><button type="submit" id="nwok" autofocus>${help?"Close":"OK"}</button></form>`;
+ document.body.appendChild(d);
+ const v=d.querySelector("video");
+ const show=(id,play)=>{const g=GUIDES.find(x=>x.id===id)||GUIDES[0];v.pause();v.poster=B+guideSrc(g)+".jpg";v.src=B+guideSrc(g)+".mp4";v.setAttribute("aria-label","Video: "+g.t+", "+g.len);
+  d.querySelector("#nwdesc").textContent=g.d;d.querySelectorAll(".nwgb").forEach(b=>{const on=b.dataset.g===g.id;b.setAttribute("aria-current",on?"true":"false")});
+  if(play){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}};
+ show(pick||"overview",false);
+ d.querySelectorAll(".nwgb").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.g,true);d.querySelector(".nwv").scrollIntoView({block:"nearest"})}));
+ const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
+ d.addEventListener("close",()=>{v.pause();mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+ if(help){const h=d.querySelector("#nw-title");h.tabIndex=-1;h.focus();d.scrollTop=0}}
