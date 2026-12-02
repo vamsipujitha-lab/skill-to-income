@@ -108,7 +108,7 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hsub">Free roadmaps that take engineering students from the first course to the first offer, with English and Hindi videos, real projects and practice.</p>
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
    <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
-   <p class="hvid"><a href="#help:overview">▶ How this site works (1-minute video)</a></p>
+   <p class="hvid"><a href="#help:overview">▶ How this site works (video with voice)</a></p>
    <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
@@ -145,7 +145,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
   document.querySelectorAll("#clist .cgroup").forEach(g=>{g.hidden=![...g.querySelectorAll(".ctile")].some(a=>!a.hidden)});
   document.getElementById("cnone").hidden=any})}
 function renderToolsPage(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p><p><a class="guidebtn" href="#help:tools">▶ Watch: the free tools in 1 minute</a></p>${toolTiles()}`}
+ v.innerHTML=`<h2 class="pgtitle">Free tools</h2><p class="hdesc">Everything here is free. No login, and nothing you type leaves your browser.</p><p><a class="guidebtn" href="#help:tools">▶ Watch: the free tools (video)</a></p>${toolTiles()}`}
 // Links the scheduled checker found broken (js/data/link-status.js). Missing file = nothing marked.
 const LS=(typeof LINK_STATUS!=="undefined"&&LINK_STATUS)||{checked:null,broken:{}};
 const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
@@ -249,7 +249,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[];
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
-function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><a class="guidebtn" href="#help:${kind==="course"?"course":"program"}">▶ How to use this page (1-min video)</a><span class="status" id="dlst" aria-live="polite"></span></div>`}
+function dlButton(kind,key){return `<div class="dlrow"><button type="button" class="ghost sm" id="dl" data-kind="${kind}" data-key="${esc(key)}">⬇ Download roadmap (.txt)</button><a class="guidebtn" href="#help:program">▶ How to use this page (video)</a><span class="status" id="dlst" aria-live="polite"></span></div>`}
 function wireDownload(){const b=document.getElementById("dl");if(!b)return;b.onclick=async()=>{const k=b.dataset.key,isP=b.dataset.kind==="job";
  const text="﻿"+(isP?programText(k):courseText(k)),name=`skill-to-income-${isP?"program-"+k:k}-roadmap.txt`,st=document.getElementById("dlst");
  const r=await saveFile(name,text,"text/plain;charset=utf-8");st.textContent=r==="saved"?"Roadmap file ready: check your Downloads.":r==="declined"?"Download cancelled.":"Download is not allowed here. Open the site in a normal browser tab."}}
@@ -337,6 +337,40 @@ function qItem(q){if(Array.isArray(q)){const [t,u]=q;if(/^https:\/\//i.test(u||"
 function qOwn(o,key){return o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,key)?o[key]:null}
 function topicQs(k,name){const c=qOwn(QB,k),L=c&&qOwn(c.topics,name);if(!Array.isArray(L)||!L.length)return "";
  return `<details class="tq"><summary>Practice questions (${L.length})</summary><ol class="qlist">${L.map(qItem).join("")}</ol><p class="qnote">Try each one yourself first. Links open the problem on a free practice site.</p></details>`}
+// ---------- Module self-check: the module's practice questions, one at a time, answered honestly ----------
+const CKK="sti-check-v1";
+const ckAll=()=>{try{const v=JSON.parse(localStorage.getItem(CKK)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(e){return {}}};
+const ckSet=(id,r)=>{const a=ckAll();a[id]=r;try{localStorage.setItem(CKK,JSON.stringify(a))}catch(e){}};
+const ckPass=r=>r&&r.t>0&&r.s/r.t>=0.8;
+function ckQs(k,m){const c=qOwn(QB,k),out=[];if(!c||!c.topics)return out;
+ for(const t of m.topics){const name=split(t)[0],L=qOwn(c.topics,name);if(!Array.isArray(L))continue;
+  L.slice(0,2).forEach(q=>{const txt=Array.isArray(q)?q[0]:q;if(typeof txt==="string"&&txt.trim())out.push([name,txt])})}
+ return out.slice(0,10)}
+function ckRow(k,i,j,m){const n=ckQs(k,m).length;if(n<3)return "";const r=ckAll()[k+"::"+m.name];
+ return `<div class="selfck"><button type="button" class="selfbtn" data-ck="${i}-${j}">✅ Self-check this module <small>(${n} questions)</small></button>${r?`<span class="cklast ${ckPass(r)?"ok":""}">Last score ${r.s}/${r.t}${r.d?" · "+esc(r.d):""}${ckPass(r)?" · passed":""}</span>`:`<span class="cklast">Finished the topics? Test yourself.</span>`}</div>`}
+function selfCheck(k,i,j){const m=SYL[k].levels[i].modules[j],Q=ckQs(k,m),id=k+"::"+m.name;if(Q.length<3)return;
+ let d=document.getElementById("ckdlg");if(d)d.remove();d=document.createElement("dialog");d.id="ckdlg";d.setAttribute("aria-labelledby","ck-t");document.body.appendChild(d);
+ let n=0,yes=0;const miss=[];
+ const ask=()=>{const [tn,q]=Q[n];d.innerHTML=`<p class="ckp">Question ${n+1} of ${Q.length}<span class="ckbar"><i style="width:${n/Q.length*100}%"></i></span></p><h2 id="ck-t">Self-check: ${esc(m.name)}</h2>
+  <p class="cktopic">${esc(tn)}</p><p class="ckq">${esc(q)}</p><p class="cknote">Answer out loud or on paper first. Then be honest with yourself:</p>
+  <div class="ckbtns"><button type="button" class="ckyes" data-a="1">✓ I can answer it</button><button type="button" class="ckno" data-a="0">✗ Not yet</button></div>
+  <form method="dialog"><button type="submit" class="ghost sm">Stop</button></form>`;
+  d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(b.dataset.a==="1")yes++;else if(!miss.includes(tn))miss.push(tn);n++;n<Q.length?ask():end()});d.querySelector(".ckyes").focus()};
+ const end=()=>{const pc=Math.round(yes/Q.length*100),pass=yes/Q.length>=0.8,today=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  ckSet(id,{s:yes,t:Q.length,d:today});
+  d.innerHTML=`<h2 id="ck-t">${pass?"🎉 Passed":"Good try"}: ${yes} of ${Q.length} (${pc}%)</h2>
+  <p>${pass?"You know this module well. Tick any topics you have not ticked yet, then move on to the next module.":"Revise these topics, then try again. 80% or more counts as passed."}</p>
+  ${miss.length?`<p class="ckrevh">Revise:</p><ul class="ckrev">${miss.map(t=>`<li><button type="button" class="linkbtn" data-rev="${esc(tk(k,t))}">${esc(t)}</button></li>`).join("")}</ul>`:""}
+  <div class="ckbtns"><button type="button" data-again="1">Try again</button><form method="dialog"><button type="submit" class="ghost">Close</button></form></div>`;
+  d.querySelector("[data-again]").onclick=()=>{n=0;yes=0;miss.length=0;ask()};
+  d.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{revise=b.dataset.rev;d.close()});};
+ let revise="";
+ d.addEventListener("close",()=>{d.remove();if(!document.getElementById("levels"))return;renderLevels(k);const nm=document.getElementById(`m-${i}-${j}`);if(!nm)return;nm.open=true;
+  const li=revise&&[...nm.querySelectorAll("li.topic")].find(x=>x.dataset.tid===revise);
+  if(li){scrollToEl(li);li.classList.add("flash");setTimeout(()=>li.classList.remove("flash"),2000);const cb=li.querySelector("input");if(cb)cb.focus({preventScroll:true})}
+  else{const b=nm.querySelector(".selfbtn");if(b)b.focus({preventScroll:true})}});
+ const away=()=>{if(d.open)d.close()};addEventListener("hashchange",away,{once:true});
+ ask();if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
 function courseQs(k){const c=qOwn(QB,k);if(!c)return {html:"",n:0};const arr=x=>Array.isArray(x)?x:[];const F=arr(c.full),PG=arr(c.prog),TK=arr(c.tasks),tp=c.topics&&typeof c.topics==="object"?c.topics:{};
  let tn=0;for(const t of Object.keys(tp))if(Array.isArray(tp[t]))tn+=tp[t].length;
  if(!F.length&&!PG.length&&!TK.length)return {html:"",n:0};
@@ -355,12 +389,12 @@ function renderLevels(k){
    const tops=m.topics.map(split).filter(([a,b])=>!qq||(a+" "+b+" "+m.name).toLowerCase().includes(qq));
    if(!tops.length)return "";any=true;
    const md=m.topics.filter(t=>done[tk(k,split(t)[0])]).length;
-   return `<details class="mod" id="m-${i}-${j}" ${qq?"open":""}><summary><span class="chev"></span><span class="mn">${esc(m.name)}</span><span class="cnt">${md}/${m.topics.length} topics</span></summary><div class="modbody">
+   return `<details class="mod" id="m-${i}-${j}" ${qq?"open":""}><summary><span class="chev"></span><span class="mn">${esc(m.name)}</span><span class="cnt">${md}/${m.topics.length} topics${(()=>{const r=ckAll()[k+"::"+m.name];return r?` · ${ckPass(r)?"✅":"📝"} ${r.s}/${r.t}`:""})()}</span></summary><div class="modbody">
    ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length;
     return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
     (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span><p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
    <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
-   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul></div></details>`}).join("");
+   <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul>${qq?"":ckRow(k,i,j,m)}</div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
@@ -370,6 +404,7 @@ function renderLevels(k){
   box.querySelectorAll("details.mod[open]").forEach(o=>{if(o!==d)o.open=false});
   const sm=d.querySelector("summary"),top=sm.getBoundingClientRect().top,nav=(document.getElementById("nav")||{}).offsetHeight||0;
   if(top<nav||top>innerHeight)sm.scrollIntoView({block:"start"}),scrollBy(0,-nav-8)}));
+ box.querySelectorAll(".selfbtn").forEach(b=>b.addEventListener("click",()=>{const [i,j]=b.dataset.ck.split("-").map(Number);selfCheck(k,i,j)}));
  box.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];save();
   cb.closest("li").classList.toggle("done",cb.checked);refresh(k)}));
  // Topic by topic / One full course: re-draw with this module still open and the pressed button focused.
@@ -427,7 +462,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
 // Practice and interview hub (#practice): internal question lists + outside practice sites behind the leave-site warning.
 function renderPractice(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const list=(arr,ord)=>`<${ord?"ol":"ul"} class="qlist">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</${ord?"ol":"ul"}>`;
- let h=`<div class="eyebrow">Interview preparation · for every job program</div><h2>Practice</h2><p class="lead2">Mock interviews, interview questions for every course, and the full practice hub below. No sign-up; nothing is recorded.</p>
+ let h=`<div class="eyebrow">Interview preparation · for every job program</div><h2>Practice</h2><p class="lead2">Mock interviews, interview questions for every course, and the full practice hub below. No sign-up; nothing is recorded.</p><p><a class="guidebtn" href="#help:practice">▶ How to use this page (video)</a></p>
  ${practiceBand()}<h3 class="pgtitle prhubt" id="pr-hub">Practice and interview hub</h3><p class="lead2">${esc(PR.intro||"")}</p>
  <nav class="prjump" aria-label="Sections">${PR.sections.map(s=>`<a class="ilink" href="#practice:${esc(s.id)}">${esc(s.title.split(":")[0])}</a>`).join("")}</nav>`;
  PR.sections.forEach(s=>{h+=`<section class="block prsec" id="pr-${esc(s.id)}"><h3 class="sec">${esc(s.title)}</h3><p class="sub">${esc(s.sub)}</p>`;
@@ -467,12 +502,14 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
  document.getElementById("popen").onclick=()=>document.getElementById("pload").click();
  const st=document.getElementById("pst");
  document.getElementById("psave").onclick=()=>{const apps=appsLoad(),n=Object.keys(done).length;if(!n&&!apps.length){st.textContent="Nothing ticked or tracked yet.";return}
-  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done,...(apps.length?{apps}:{})}),"application/json")
+  saveFile("skill-to-income-progress.json",JSON.stringify({site:"skill-to-income",version:1,saved:new Date().toISOString().slice(0,10),plan,progress:done,...(apps.length?{apps}:{}),...(Object.keys(ckAll()).length?{checks:ckAll()}:{})}),"application/json")
    .then(r=>{st.textContent=r==="saved"?`Saved ${n} ticks. Open this file on your other device with "Load".`:r==="declined"?"Save cancelled.":"Saving files is not allowed here. Open the site in a normal browser tab."})};
  document.getElementById("pload").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   if(f.size>512*1024){st.textContent="That file is too big to be a progress file.";return}
   f.text().then(txt=>{const data=JSON.parse(txt);if(!data||data.site!=="skill-to-income"||typeof data.progress!=="object"||Array.isArray(data.progress))throw 0;
    const ids=knownIds();let added=0,skipped=0;Object.keys(data.progress).forEach(id=>{if(!data.progress[id])return;if(!ids.has(id)){skipped++;return}if(!done[id]){done[id]=1;added++}});
+   if(data.checks&&typeof data.checks==="object"&&!Array.isArray(data.checks)){const mods=new Set();ORDER.forEach(k=>SYL[k].levels.forEach(L=>L.modules.forEach(m=>mods.add(k+"::"+m.name))));const cur=ckAll();
+    Object.entries(data.checks).forEach(([id,r])=>{if(mods.has(id)&&r&&Number.isInteger(r.s)&&Number.isInteger(r.t)&&r.t>0&&r.t<=10&&r.s>=0&&r.s<=r.t&&!cur[id])cur[id]={s:r.s,t:r.t,d:typeof r.d==="string"?r.d.slice(0,12):""}});try{localStorage.setItem(CKK,JSON.stringify(cur))}catch(x){}}
    if(data.plan==="one"||data.plan==="two"){plan=data.plan;try{localStorage.setItem("sti-plan",plan)}catch(x){}}
    // Applications from the file are added if this browser does not have them yet (matched by id); nothing is removed.
    let ap=0;if(Array.isArray(data.apps)){const L=appsLoad(),have=new Set(L.map(x=>x.id));data.apps.slice(0,300).forEach(x=>{const c=appClean(x);if(c&&!have.has(c.id)){L.push(c);have.add(c.id);ap++}});if(ap)appsSave(L)}
