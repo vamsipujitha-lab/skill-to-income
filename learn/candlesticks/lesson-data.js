@@ -42,7 +42,7 @@ window.LESSON = (function () {
     fig.innerHTML = '<div class="svgbox"><svg viewBox="0 0 320 220" role="img" aria-label="Candlestick chart">' + s + "</svg></div>" + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "candlesticks", course: "trading:1:0", pics: pics,
+    id: "candlesticks", course: "trading:1:0", topics: {trading:["Line, bar and candlestick charts"]}, pics: pics,
     code: ["Day   Open   High   Low    Close", "Mon   100    108    98     106     (green)", "Tue   106    107    99     101     (red)", "Wed   101    104    98     101.2   (doji)", "Thu   102    110    101    103     (long upper wick)"],
     en: { title: "Reading candlestick charts", crumb: "Trading › Charts › Line, bar and candlestick charts", codeh: "Prices (₹)",
       desc: "A free 8-step visual lesson in English and Hindi on reading candlestick charts: open, high, low, close, wicks and common shapes. Education only.",

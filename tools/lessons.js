@@ -5,9 +5,8 @@ const root = path.join(__dirname, ".."), dir = path.join(root, "learn"), SITE = 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = [];
 fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d => {
-  const w = {}; new Function("window", fs.readFileSync(path.join(dir, d.name, "lesson-data.js"), "utf8"))(w);
-  const L = w.LESSON, T = L.en, url = SITE + "learn/" + d.name + "/";
-  list.push({ id: d.name, title: T.title, hi: L.hi.title, desc: T.desc, steps: T.steps.length });
+  const L = require("./lesson-load.js")(d.name), T = L.en, url = SITE + "learn/" + d.name + "/";
+  list.push({ id: d.name, topics: L.topics, title: T.title, hi: L.hi ? L.hi.title : "", desc: T.desc, steps: T.steps.length });
   fs.writeFileSync(path.join(dir, d.name, "index.html"), `<!doctype html>
 <html lang="en">
 <head>
@@ -21,7 +20,7 @@ fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).forEac
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skill to Income Academy">
-<meta property="og:title" content="${esc(T.title)}: a free visual lesson (English and Hindi)">
+<meta property="og:title" content="${esc(T.title)}: a free visual lesson${L.hi ? " (English and Hindi)" : ""}">
 <meta property="og:description" content="${esc(T.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}og-image.png">
@@ -48,10 +47,18 @@ fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).forEac
 </main>
 <nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
+<script src="../anim.js"></script>
 <script src="lesson-data.js"></script>
 <script src="../lesson.js"></script>
 </body>
 </html>
 `);
 });
-console.log("lesson pages:", list.map(l => l.id).join(", "));
+// Link each lesson from its topics: rewrite the generated block in js/data/visual-links.js
+const vl = path.join(root, "js", "data", "visual-links.js"), src = fs.readFileSync(vl, "utf8");
+const A = "// BEGIN lessons (written by tools/lessons.js from each lesson's \"topics\"; do not edit by hand)\n", B = "// END lessons";
+const i = src.indexOf(A), j = src.indexOf(B);
+if (i < 0 || j < i) throw new Error("visual-links.js: generated block markers are missing");
+const block = list.filter(l => l.topics).map(l => `own(${JSON.stringify(l.id)},${JSON.stringify(l.topics)});`).join("\n");
+fs.writeFileSync(vl, src.slice(0, i + A.length) + block + "\n" + src.slice(j));
+console.log("lesson pages:", list.length, "| linked topics:", list.reduce((a, l) => a + Object.values(l.topics || {}).flat().length, 0));

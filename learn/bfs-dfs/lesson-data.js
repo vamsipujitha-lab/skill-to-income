@@ -38,7 +38,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "bfs-dfs", course: "dsa:4:0", pics: pics,
+    id: "bfs-dfs", course: "dsa:4:0", topics: {dsa:["Breadth-first search (BFS)","Depth-first search (DFS)"]}, pics: pics,
     code: ["bfs(start):", "  queue = [start], seen = {start}", "  while queue is not empty:", "    node = take from the front of queue", "    visit(node)", "    for each neighbour of node:", "      if neighbour not in seen:", "        add it to seen and to the back of queue", "", "dfs: use a stack (or recursion) instead of the queue"],
     en: { title: "BFS and DFS: two ways to explore a graph", crumb: "Data Structures & Algorithms › Graphs › Breadth-first and depth-first search", codeh: "Pseudocode",
       desc: "A free 7-step visual lesson on BFS and DFS in English and Hindi: explore a graph level by level or path by path, then practise.",

@@ -31,7 +31,7 @@ window.LESSON = (function () {
     fig.innerHTML = '<div class="svgbox"><svg viewBox="0 0 330 200" role="img" aria-label="Browser, DNS and server">' + s + "</svg></div>" + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "how-the-web-works", course: "frontend:0:0", pics: pics,
+    id: "how-the-web-works", course: "frontend:0:0", topics: {frontend:["Internet, servers and browsers","HTTP and HTTPS","Domains, DNS and hosting"],devops:["DNS","HTTP, HTTPS and TLS"],placement:["DNS, HTTP, HTTPS"]}, pics: pics,
     code: ["GET / HTTP/1.1", "Host: skill.example.com", "", "HTTP/1.1 200 OK", "Content-Type: text/html", "", "<html> ... </html>"],
     en: { title: "What happens when you open a website", crumb: "Frontend › How the web works › Internet, servers and browsers", codeh: "The request and the reply",
       desc: "A free 7-step visual lesson in English and Hindi: DNS, a secure connection, the HTTP request and reply, and status codes, drawn step by step.",

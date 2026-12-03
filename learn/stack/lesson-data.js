@@ -26,7 +26,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "stack", course: "dsa:2:1", pics: pics,
+    id: "stack", course: "dsa:2:1", topics: {dsa:["Stacks"],c:["Stacks and queues"],cpp:["stack, queue, priority_queue","Linked lists, stacks, queues"],java:["Linked lists, stacks, queues"]}, pics: pics,
     code: ["valid(s):", "  stack = []", "  for ch in s:", "    if ch is an opening bracket: push(ch)", "    else:", "      if stack is empty or top does not match ch: return false", "      pop()", "  return stack is empty"],
     en: { title: "Stack: last in, first out", crumb: "Data Structures & Algorithms › Linked lists, stacks and queues › Stacks", codeh: "Pseudocode",
       desc: "A free 8-step visual lesson on stacks in English and Hindi: push, pop, the Back button and the valid brackets question, then practise.",

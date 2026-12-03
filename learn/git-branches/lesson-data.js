@@ -30,7 +30,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "git-branches", course: "github:1:0", pics: pics,
+    id: "git-branches", course: "github:1:0", topics: {github:["Branches","Merging","Merge conflicts"],testing:["Repos, commits, branches"],ai:["Commits and branches"]}, pics: pics,
     code: ["git switch -c login        # new branch, move to it", "git add .", "git commit -m \"Add login form\"", "git switch main", "git pull                   # get teammates' work", "git merge login", "git branch -d login        # delete after merging"],
     en: { title: "Git branches: work safely side by side", crumb: "Git and GitHub › Branches and merging", codeh: "Commands",
       desc: "A free 7-step visual lesson on Git branches in English and Hindi: commits, branches, merging and conflicts, drawn step by step.",
