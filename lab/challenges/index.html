@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Challenges | Skill to Income Test Lab</title>
+<meta name="description" content="12 test automation challenges with a live status: do each task with your test, then assert that it says Passed.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="https://vamsipujitha-lab.github.io/skill-to-income/lab/challenges/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" href="../../" data-testid="site-home"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg>Skill to Income Academy</a>
+ <nav aria-label="Test Lab"><a href="../../lab/">Lab home</a><a href="../../lab/widgets/">Widgets</a><a href="../../lab/shop/">Shop</a><a href="../../lab/challenges/" aria-current="page">Challenges</a></nav>
+ <h1>Challenges</h1>
+</div></header>
+<main class="wrap" id="main">
+
+<section class="panel"><p>Do a task in the <a href="../shop/">Shop</a> or on the <a href="../widgets/">Widgets</a> page with your automated test, then open this page in the same browser and assert that the task's status says <b>Passed</b>, for example <code>expect(page.getByTestId('ch-3-status')).toHaveText('Passed')</code>.</p>
+<p class="hint">Status is saved in this browser only. A new test browser starts empty, so run the task and the check in the same test. Use "Reset lab data" at the bottom to start again.</p>
+<p><b><span id="done-count" data-testid="done-count">0</span> of <span id="total-count">12</span> passed</b></p></section>
+<div id="chlist"></div>
+
+</main>
+<footer>Everything in the Test Lab is dummy data. Nothing is sent anywhere; it stays in this browser. <button type="button" class="ghost" data-reset data-testid="reset-lab">Reset lab data</button></footer>
+<script src="../../lab/lab.js"></script>
+<script src="../../lab/challenges.js"></script>
+</body>
+</html>

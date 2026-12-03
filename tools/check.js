@@ -82,6 +82,7 @@ for (const [key, v] of [...Object.entries(MODV), ...Object.entries(VIDEOS)]) ["e
 // course/level/module/tab or practice section; outside links are https; alternatives are in the phase.
 const https = (u) => /^https:\/\//.test(u || "");
 const checkLink = (where, [label, t]) => { if (!label) issues.push(`${where}: link without a label`);
+  if (/^(lab|learn)\/[a-z0-9\/-]*$/.test(t || "")) { if (!fs.existsSync(path.join(root, t, "index.html"))) issues.push(`${where}: our page ${t} does not exist`); return; }
   if (/^#/.test(t)) { if (!validTarget(t)) issues.push(`${where}: internal link ${t} goes nowhere`); }
   else if (!https(t)) issues.push(`${where}: outside link ${t} is not https`); };
 const usedTasks = new Set();

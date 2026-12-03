@@ -210,7 +210,7 @@ function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.ex
  return CTABS.includes(a)&&b===undefined}
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 // One link chip. Outside sites get data-ext so the leave-site warning opens first.
-function linkChip([label,t]){if(/^https:\/\//i.test(t||""))return `<a class="xlink" href="${U(t)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span><span class="sr">(outside site: ${esc(host(t))})</span></a>`;
+function linkChip([label,t]){if(/^(lab|learn)\/[a-z0-9\/-]*$/.test(t||""))return `<a class="ilink" href="${esc(t)}">${esc(label)} <span aria-hidden="true">→</span></a>`;if(/^https:\/\//i.test(t||""))return `<a class="xlink" href="${U(t)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span><span class="sr">(outside site: ${esc(host(t))})</span></a>`;
  return validTarget(t)?`<a class="ilink" href="${esc(t)}">${esc(label)} <span aria-hidden="true">→</span></a>`:""}
 function siteCard([name,u,note]){return `<div class="card xcard"><a href="${U(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(name)} <span aria-hidden="true">↗</span></a><span class="xhost">${esc(host(u))}</span>${note?`<p>${esc(note)}</p>`:""}</div>`}
 // Leave-site warning: one dialog for the whole page, filled with textContent (never HTML from data).
