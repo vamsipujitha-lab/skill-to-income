@@ -5,6 +5,7 @@ Thank you for helping students. Small fixes are welcome: a broken link, a better
 Everyone whose change is merged is thanked in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Start here
+- **First time?** [FIRST-PR.md](FIRST-PR.md): add a video in 5 minutes, in your browser, by adding one line to `js/data/community-videos.js`.
 - **Pick a task:** [GOOD-FIRST-ISSUES.md](GOOD-FIRST-ISSUES.md) lists hundreds of small tasks made from the data:
   topics that need an English or Hindi video, topics that need more practice questions, and interview programs that
   need a free practice link.

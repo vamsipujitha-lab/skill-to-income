@@ -78,7 +78,7 @@ function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick
 const HOMETOOLS=[["get-hired","🎯","Jobs and internships","Checked openings, plus LinkedIn, Naukri and Indeed searches for your role and city."],["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],
  ["interview","🎤","Mock interview","Questions read aloud, at your pace. Explain your answers out loud."],["me","🏆","My progress","Streaks, badges, weekly goals and every application you track."],
  ["practice","🧩","Practice hub","300 DSA problems, interview questions and practice sites."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."],
- ["share-opening","📣","Share an opening","Saw a job post? Share it; a volunteer checks it for everyone."],["search","🔎","Search everything","Find any course, topic, question or certificate."]];
+ ["share-opening","📣","Share an opening","Saw a job post? Share it; a volunteer checks it for everyone."],["search","🔎","Search everything","Find any course, topic, question or certificate."],["contribute","🙌","Help improve this site","Add a free video or a question. Your first open-source contribution."]];
 const HOME_TOOLS=["resume","interview","get-hired","me"];
 function branchChips(label){return `<div class="bchips" role="group" aria-label="${esc(label||"Your branch")}">${BRANCHES.map(([id,lab])=>`<button type="button" class="bchip" data-br="${id}" aria-pressed="${id===branch}">${esc(id==="all"?"All branches":lab)}</button>`).join("")}</div>`}
 function bindChips(redraw){document.querySelectorAll("#view .bchip").forEach(b=>b.addEventListener("click",()=>{setBranch(b.dataset.br);redraw();
@@ -552,5 +552,5 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a>`)}}
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a> · <a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);

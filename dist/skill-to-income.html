@@ -898,6 +898,17 @@ a.stai small{color:var(--muted);font-size:12.5px}
 .bootfail{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink)}
 .bootfail p{margin:0 0 10px}
 .bootfail button{min-height:44px;background:var(--night);color:#fff;border-color:var(--night)}
+a.stsug{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.ctcard{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.ctcard h3,.ctwhy h3{margin:0 0 8px;font:700 18px/1.25 var(--f-display)}
+.ctcard p{margin:6px 0}
+.ctlist{list-style:none;margin:8px 0;padding:0}
+.ctlist li{border-top:1px solid var(--rule)}
+.ctlist a{display:flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
+.ctsteps{margin:6px 0;padding-left:20px}.ctsteps li{margin:4px 0}
+a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--rule);border-radius:10px;color:var(--ink);font-weight:700;text-decoration:none}
+.ctwhy{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -2859,7 +2870,7 @@ github:{name:"Git and GitHub",short:"GitHub",color:"var(--l-git)",days:30,perDay
    "Codespaces|A coding computer in the browser.",
    "GitHub certifications|Foundations, Actions and Copilot exams."]}]}
  ],
- repos:[["firstcontributions/first-contributions","https://github.com/firstcontributions/first-contributions","Make your first open-source pull request, step by step."],["skills/introduction-to-github","https://github.com/skills/introduction-to-github","Official hands-on GitHub course inside a repo."],["pcottle/learnGitBranching","https://github.com/pcottle/learnGitBranching","Visual, interactive Git practice."],["github/gitignore","https://github.com/github/gitignore","Ready .gitignore files for every language."]]
+ repos:[["firstcontributions/first-contributions","https://github.com/firstcontributions/first-contributions","Make your first open-source pull request, step by step."],["vamsipujitha-lab/skill-to-income","https://github.com/vamsipujitha-lab/skill-to-income/blob/main/FIRST-PR.md","Then make a real one: add a missing free video to this site in 5 minutes, in your browser. Your name goes on the thank-you list."],["skills/introduction-to-github","https://github.com/skills/introduction-to-github","Official hands-on GitHub course inside a repo."],["pcottle/learnGitBranching","https://github.com/pcottle/learnGitBranching","Visual, interactive Git practice."],["github/gitignore","https://github.com/github/gitignore","Ready .gitignore files for every language."]]
 },
 
 sap:{name:"SAP Career Starter (S/4HANA)",short:"SAP",color:"var(--l-sap)",days:90,perDay:"2 hr",group:"Careers",
@@ -5401,6 +5412,23 @@ Object.entries({
  "cad::Extrude, revolve and cut":{"m":"Part design","en":{"u":"https://www.youtube.com/watch?v=t5LDmCXYF8E","t":"AutoCAD 3D Extrude Command Tutorial Complete | Surface, Solid, Along Path, Taper Angle","ch":"CAD CAM Tutorials","len":"4:26"}}
 }).forEach(([k,v])=>{const o=VIDEOS[k]||(VIDEOS[k]={}),mv=MODV[k.split("::")[0]+"::"+v.m]||{};
  ["en","hi"].forEach(l=>{const cur=[].concat(o[l]||[]).filter(x=>!(mv[l]&&mv[l].u===x.u));if(v[l]&&!cur.length)o[l]=v[l]})});
+</script>
+<script>
+// Videos added by contributors (students, teachers, anyone). The easiest file to change: see FIRST-PR.md.
+// One line per topic, inside the list below:
+//   "course::Topic name": {en:["VIDEO_ID","Video title","Channel","12:30"]},
+//   "course::Topic name": {hi:["VIDEO_ID","Video title","Channel","12:30"]},
+// - course = the word after # in the page address (for example python in .../#python:1:2)
+// - Topic name = exactly as written on the site
+// - VIDEO_ID = the 11 letters after v= in https://www.youtube.com/watch?v=VIDEO_ID
+// - en = spoken in English, hi = spoken in Hindi. A line here replaces the topic's video in that language.
+// Only free videos that play in India; no paid courses and no institute promotion.
+(()=>{const add=list=>Object.entries(list).forEach(([k,v])=>{const cur=VIDEOS[k]||(VIDEOS[k]={});["en","hi"].forEach(l=>{if(Array.isArray(v[l]))cur[l]=yt(...v[l])})});
+add({
+  // "python::Lists": {en:["ABCDEFGHIJK","Python Lists for Beginners","Channel name","12:30"]},
+
+});
+})();
 </script>
 <script>
 // Practice and interview questions for every course. Questions only: no answers, on purpose.
@@ -14065,7 +14093,8 @@ const FREETOOLS={
  me:{name:"My progress and badges",short:"My progress",icon:"🏆"},
  apply:{name:"Where to apply",short:"Where to apply",icon:"💼"},
  "get-hired":{name:"Get hired: jobs and internships",short:"Get hired",icon:"🎯"},
- "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"}
+ "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"},
+ contribute:{name:"Help improve this site",short:"Help improve",icon:"🙌"}
 };
 const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
 const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
@@ -14673,7 +14702,7 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
  v.querySelectorAll(".prband [data-qk]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qk]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qk:b.dataset.qk});showQ(b.dataset.qk)});
  const cur=v.querySelector(".prband [data-qk][aria-pressed=true]");if(cur)showQ(cur.dataset.qk)}
 
-function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".
@@ -14821,7 +14850,7 @@ function studyModActs(k,m){const id=modKey(k,m),n=askedAll()[id]||0;
  ${n>=3?`<p class="stnudge">You asked AI ${n} times about this module. <button type="button" class="linkbtn" data-sm="quiz">Quiz me on the module</button> or take the self-check.</p>`:""}`}
 // Buttons under a topic (called from renderLevels).
 function studyActs(k,a){const id=tk(k,a),n=askedAll()[id]||0;
- return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" data-nid="${esc(id)}" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button></div>
+ return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" data-nid="${esc(id)}" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button><a class="stsug" href="${esc(suggestUrl(k,a))}" data-ext="1" target="_blank" rel="noopener noreferrer">✏️ Suggest a better video</a></div>
  ${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
 function studyWire(box,k){const byName=new Map();SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>byName.set(split(t)[0],m))));
  box.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{const li=b.closest("li.topic");if(!li)return;const a=li.dataset.tid.slice(k.length+2),m=byName.get(a);if(!m)return;
@@ -14854,6 +14883,20 @@ function studyLoad(data,ids0){let n=0;const ids=new Set(ids0);ORDER.forEach(k=>S
   Object.entries(data.notes).forEach(([id,v])=>{if(ids.has(id)&&v&&typeof v.t==="string"&&v.t.trim()&&!cur[id]){cur[id]={t:v.t.slice(0,NOTE_MAX),at:typeof v.at==="string"?v.at.slice(0,10):""};n++}});stSet(NOTES_KEY,cur)}
  if(data.asked&&typeof data.asked==="object"&&!Array.isArray(data.asked)){const cur=askedAll();Object.entries(data.asked).forEach(([id,v])=>{if(ids.has(id)&&Number.isInteger(v)&&v>0&&v<100)cur[id]=Math.max(cur[id]||0,v)});stSet(ASKED_KEY,cur)}
  return n}
+// ---- Help improve this site (contributors) ----
+const GH_REPO="https://github.com/vamsipujitha-lab/skill-to-income";
+const suggestUrl=(k,a)=>`${GH_REPO}/issues/new?template=add-video.md&title=${encodeURIComponent(`Video: ${SYL[k].name} › ${a}`.slice(0,200))}`;
+function renderContribute(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");document.title="Help improve this site | Skill to Income Academy";
+ const forms=[["broken-link.md","🔗 A link or video is not working"],["add-video.md","▶ Suggest a better free video"],["add-question.md","❓ Add practice or interview questions"],["content-fix.md","✍️ Something is wrong or outdated"]];
+ v.innerHTML=`<h2 class="pgtitle">🙌 Help improve this site</h2><p class="hdesc">This site is free and open source. Students and teachers improve it: a better video, a missing question, a broken link. Every merged change shows your name on the <a href="${GH_REPO}/blob/main/CONTRIBUTORS.md" data-ext="1" target="_blank" rel="noopener noreferrer">thank-you list</a>.</p>
+ <div class="ctgrid">
+ <section class="ctcard"><h3>1. Tell us (no coding, 1 minute)</h3><p>Pick a form on GitHub. You need a free GitHub account.</p><ul class="ctlist">${forms.map(([f,l])=>`<li><a href="${GH_REPO}/issues/new?template=${f}" data-ext="1" target="_blank" rel="noopener noreferrer">${l}</a></li>`).join("")}</ul><p class="stfine">Under every topic there is also a <b>✏️ Suggest a better video</b> link that fills in the course and topic for you.</p></section>
+ <section class="ctcard"><h3>2. Your first pull request (5 minutes, in the browser)</h3><ol class="ctsteps"><li>Pick a task: a topic that needs an English or Hindi video, or more practice questions.</li><li>Open the short file <b>community-videos.js</b> on GitHub and tap the <b>✏️ pencil</b> (Edit).</li><li>Add one line: course, topic and the YouTube video id.</li><li>Tap <b>Commit changes</b> → <b>Propose changes</b> → <b>Create pull request</b>. GitHub makes your copy for you.</li><li>The robot checks it. We review within 1–2 days.</li></ol>
+  <p class="strow"><a class="btn" href="${GH_REPO}/blob/main/FIRST-PR.md" data-ext="1" target="_blank" rel="noopener noreferrer">Step-by-step guide</a><a class="ghostlink" href="${GH_REPO}/blob/main/GOOD-FIRST-ISSUES.md" data-ext="1" target="_blank" rel="noopener noreferrer">Pick a task</a></p></section>
+ <section class="ctcard"><h3>3. For coders</h3><p>Fork the project, change the data or the code, run <code>node tools/check.js</code>, and open a pull request.</p><p><a class="see" href="${GH_REPO}/blob/main/CONTRIBUTING.md" data-ext="1" target="_blank" rel="noopener noreferrer">Contributing guide →</a></p></section>
+ </div>
+ <section class="ctwhy"><h3>Why help?</h3><ul><li><b>Your first open-source contribution</b>: put the pull request link on your resume and LinkedIn.</li><li><b>Learn Git and GitHub for real</b>: our free <a href="#github">Git and GitHub course</a> teaches every step.</li><li><b>Help other students</b> find free, good videos in English and Hindi.</li></ul>
+ <p class="stfine">Rules: only free videos and links, no promotion of any institute or paid course, and be kind. Questions only, never answers.</p></section>`}
 </script>
 <script>
 // App logic: rendering, routing, progress. Data comes from js/data/*.js (loaded first).
@@ -14936,7 +14979,7 @@ function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick
 const HOMETOOLS=[["get-hired","🎯","Jobs and internships","Checked openings, plus LinkedIn, Naukri and Indeed searches for your role and city."],["resume","📄","Resume builder","An ATS-friendly resume as PDF or Word."],
  ["interview","🎤","Mock interview","Questions read aloud, at your pace. Explain your answers out loud."],["me","🏆","My progress","Streaks, badges, weekly goals and every application you track."],
  ["practice","🧩","Practice hub","300 DSA problems, interview questions and practice sites."],["apply","💼","Where to apply","Official job and internship sites, plus scam warnings."],
- ["share-opening","📣","Share an opening","Saw a job post? Share it; a volunteer checks it for everyone."],["search","🔎","Search everything","Find any course, topic, question or certificate."]];
+ ["share-opening","📣","Share an opening","Saw a job post? Share it; a volunteer checks it for everyone."],["search","🔎","Search everything","Find any course, topic, question or certificate."],["contribute","🙌","Help improve this site","Add a free video or a question. Your first open-source contribution."]];
 const HOME_TOOLS=["resume","interview","get-hired","me"];
 function branchChips(label){return `<div class="bchips" role="group" aria-label="${esc(label||"Your branch")}">${BRANCHES.map(([id,lab])=>`<button type="button" class="bchip" data-br="${id}" aria-pressed="${id===branch}">${esc(id==="all"?"All branches":lab)}</button>`).join("")}</div>`}
 function bindChips(redraw){document.querySelectorAll("#view .bchip").forEach(b=>b.addEventListener("click",()=>{setBranch(b.dataset.br);redraw();
@@ -15410,7 +15453,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a>`)}}
+{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a> · <a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);
 </script>
 </body>

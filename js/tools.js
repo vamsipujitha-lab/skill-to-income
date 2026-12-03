@@ -9,7 +9,8 @@ const FREETOOLS={
  me:{name:"My progress and badges",short:"My progress",icon:"🏆"},
  apply:{name:"Where to apply",short:"Where to apply",icon:"💼"},
  "get-hired":{name:"Get hired: jobs and internships",short:"Get hired",icon:"🎯"},
- "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"}
+ "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"},
+ contribute:{name:"Help improve this site",short:"Help improve",icon:"🙌"}
 };
 const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
 const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
@@ -617,7 +618,7 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
  v.querySelectorAll(".prband [data-qk]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qk]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qk:b.dataset.qk});showQ(b.dataset.qk)});
  const cur=v.querySelector(".prband [data-qk][aria-pressed=true]");if(cur)showQ(cur.dataset.qk)}
 
-function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare()}
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".
