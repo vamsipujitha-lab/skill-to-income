@@ -20,6 +20,7 @@ apply
 data-science
 roadmap-2027
 project-management
+automation-csharp
 visual-links
 openings
 fields

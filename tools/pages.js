@@ -31,7 +31,7 @@ const list = a => (a || []).filter(Boolean);
 const vids = (v, l) => [].concat((v || {})[l] || []).filter(x => x && https(x.u));
 
 // Fixed addresses: a page keeps its address even if a name is edited later (add the key here first).
-const SLUG = { cad: "mechanical-cad-and-gdt" };
+const SLUG = { cad: "mechanical-cad-and-gdt", "job-sdet": "qa-automation-sdet" };
 const cSlug = k => SLUG[k] || slugify(SYL[k].name);
 const pSlug = p => SLUG["job-" + p] || slugify(PROGRAMS[p].name);
 const seen = new Map();

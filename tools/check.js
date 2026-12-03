@@ -60,6 +60,13 @@ for (const p of PORDER) for (const [plan, total] of [["two", 24], ["one", 12]]) 
   });
   if (next - 1 !== total) issues.push(`program ${p} (${plan === "two" ? "2-year" : "1-year"}): phases end in month ${next - 1}, not ${total}`);
 }
+// Internal links inside course notes must open a real course, level or program.
+for (const k of ORDER) (String(SYL[k].note || "").match(/href="#[^"]*"/g) || []).forEach(h => { const t = h.slice(6, -1); if (!validTarget(t)) issues.push(`${k} note: internal link ${t} goes nowhere`); });
+// Optional 16-week plan for working people: every phase or none, weeks 1..16 with no gap.
+for (const p of PORDER) { const ph = PROGRAMS[p].phases, n = ph.filter(x => x.pro).length;
+  if (!n) continue; if (n !== ph.length) { issues.push(`program ${p}: 16-week plan must cover every phase`); continue; }
+  let next = 1; ph.forEach((x, i) => { const m = /^Weeks? (\d+)(?:–(\d+))?$/.exec(x.pro); if (!m || +m[1] !== next) issues.push(`program ${p} phase ${i + 1} (16-week): "${x.pro}" should start in week ${next}`); if (m) next = +(m[2] || m[1]) + 1; });
+  if (next - 1 !== 16) issues.push(`program ${p} (16-week): phases end in week ${next - 1}, not 16`); }
 // Every outside link must be a full http(s) address (the page shows anything else as a dead "#" link).
 const web = (u) => /^https?:\/\//.test(u || "");
 for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => { if (!m.course || !web(m.course[1])) issues.push(`${k} › ${m.name}: free course link is missing or not http(s)`); }));
@@ -207,7 +214,7 @@ Object.entries(VIDEOS).forEach(([key, v]) => { ["en", "hi"].forEach(l => [].conc
 Object.entries(MODV).forEach(([key, v]) => { ["en", "hi"].forEach(l => v[l] && vcheck(`module ${key} ${l}`, v[l])); });
 // Safety for contributions: no HTML or script addresses anywhere in the data. Only course notes may use
 // <strong>, <b>, <i>, <em>, <br> and plain https links. (The page escapes text, but this stops mistakes early.)
-const NOTE_OK = /^(?:[^<]|<\/?(?:strong|b|i|em)>|<br\s*\/?>|<a href="https:\/\/[^"<>\s]+"(?: target="_blank" rel="noopener noreferrer")?>|<\/a>)*$/;
+const NOTE_OK = /^(?:[^<]|<\/?(?:strong|b|i|em)>|<br\s*\/?>|<a href="https:\/\/[^"<>\s]+"(?: target="_blank" rel="noopener noreferrer")?>|<a href="#[a-z0-9:-]+">|<\/a>)*$/;
 const walk = (v, where, key) => {
   if (typeof v === "string") {
     if (/javascript:|data:text|vbscript:/i.test(v)) issues.push(`${where}: script-like address in text`);
