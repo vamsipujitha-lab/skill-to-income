@@ -20,6 +20,7 @@ apply
 data-science
 roadmap-2027
 project-management
+visual-links
 openings
 fields
 feed

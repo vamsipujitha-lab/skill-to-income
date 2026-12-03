@@ -879,3 +879,5 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .ctwhy{margin:8px 0 0}
 .ctgrid>.ctcard:last-child{grid-column:1/-1}
 .fpages a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.stvis{margin:4px 0 2px;font-size:13.5px;color:var(--muted)}
+.stvis a{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:32px}
