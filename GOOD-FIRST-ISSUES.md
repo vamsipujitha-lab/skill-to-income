@@ -10,10 +10,10 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 
 | Task | How many are open |
 |---|---|
-| Add an English video for a topic | 702 |
-| Add a Hindi video for a topic | 967 |
-| Add practice questions to a topic (it has fewer than 3) | 1610 |
-| Find a free practice page for an interview program | 370 |
+| Add an English video for a topic | 703 |
+| Add a Hindi video for a topic | 992 |
+| Add practice questions to a topic (it has fewer than 3) | 1657 |
+| Find a free practice page for an interview program | 378 |
 
 ## 1. Add an English video for a topic
 
@@ -688,6 +688,12 @@ These topics only show the module's video or a YouTube search. Add one good free
 - [ ] ROI and payback – level 4, Delivery and trust (page `#client:3:0`)
 - [ ] Change management and hand-over – level 4, Delivery and trust (page `#client:3:0`)
 - [ ] Feedback to the product team – level 4, Delivery and trust (page `#client:3:0`)
+
+</details>
+
+<details><summary><b>Project Management (Agile, Scrum and Jira)</b> (1)</summary>
+
+- [ ] PM interview prep – level 5, Closing, certificates and interviews (page `#pm:4:1`)
 
 </details>
 
@@ -1821,6 +1827,36 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] ROI and payback – level 4, Delivery and trust (page `#client:3:0`)
 - [ ] Change management and hand-over – level 4, Delivery and trust (page `#client:3:0`)
 - [ ] Feedback to the product team – level 4, Delivery and trust (page `#client:3:0`)
+
+</details>
+
+<details><summary><b>Project Management (Agile, Scrum and Jira)</b> (25)</summary>
+
+- [ ] Triple constraint: scope, time and cost – level 1, What project managers do (page `#pm:0:0`)
+- [ ] Project charter – level 2, Scope and schedule (page `#pm:1:0`)
+- [ ] Estimating time and effort – level 2, Scope and schedule (page `#pm:1:0`)
+- [ ] Gantt charts and milestones – level 2, Scope and schedule (page `#pm:1:0`)
+- [ ] Budget and cost estimate – level 2, Cost, risk and quality (page `#pm:1:1`)
+- [ ] Earned value (EV, PV, AC) – level 2, Cost, risk and quality (page `#pm:1:1`)
+- [ ] Risk register – level 2, Cost, risk and quality (page `#pm:1:1`)
+- [ ] Communication plan – level 2, Cost, risk and quality (page `#pm:1:1`)
+- [ ] Kanban boards and WIP limits – level 3, Kanban and scaling (page `#pm:2:1`)
+- [ ] Scrum vs Kanban – level 3, Kanban and scaling (page `#pm:2:1`)
+- [ ] Confluence pages and meeting notes – level 4, Jira and Confluence (page `#pm:3:0`)
+- [ ] MS Project and GanttProject – level 4, Plans, trackers and AI (page `#pm:3:1`)
+- [ ] Excel or Google Sheets trackers – level 4, Plans, trackers and AI (page `#pm:3:1`)
+- [ ] Trello and Asana basics – level 4, Plans, trackers and AI (page `#pm:3:1`)
+- [ ] Status reports and dashboards – level 4, Plans, trackers and AI (page `#pm:3:1`)
+- [ ] AI tools for project managers – level 4, Plans, trackers and AI (page `#pm:3:1`)
+- [ ] Leading without authority – level 5, People and stakeholders (page `#pm:4:0`)
+- [ ] Stakeholder management – level 5, People and stakeholders (page `#pm:4:0`)
+- [ ] Running good meetings – level 5, People and stakeholders (page `#pm:4:0`)
+- [ ] Handling conflict and change – level 5, People and stakeholders (page `#pm:4:0`)
+- [ ] Vendor and contract basics – level 5, People and stakeholders (page `#pm:4:0`)
+- [ ] Project closure and lessons learned – level 5, Closing, certificates and interviews (page `#pm:4:1`)
+- [ ] Project metrics and KPIs – level 5, Closing, certificates and interviews (page `#pm:4:1`)
+- [ ] Certifications: CAPM, PSM I, PMP – level 5, Closing, certificates and interviews (page `#pm:4:1`)
+- [ ] PM interview prep – level 5, Closing, certificates and interviews (page `#pm:4:1`)
 
 </details>
 
@@ -3586,6 +3622,58 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
+<details><summary><b>Project Management (Agile, Scrum and Jira)</b> (47)</summary>
+
+- [ ] What is a project? (2 questions)
+- [ ] Project life cycle (2 questions)
+- [ ] Triple constraint: scope, time and cost (2 questions)
+- [ ] Stakeholders (2 questions)
+- [ ] Roles: coordinator, project manager, scrum master, product owner (2 questions)
+- [ ] Waterfall, Agile and hybrid (2 questions)
+- [ ] Project charter (2 questions)
+- [ ] Requirements and scope statement (2 questions)
+- [ ] Work breakdown structure (WBS) (2 questions)
+- [ ] Estimating time and effort (2 questions)
+- [ ] Gantt charts and milestones (2 questions)
+- [ ] Critical path method (CPM) (2 questions)
+- [ ] PERT (2 questions)
+- [ ] Budget and cost estimate (2 questions)
+- [ ] Earned value (EV, PV, AC) (2 questions)
+- [ ] Risk register (2 questions)
+- [ ] RACI matrix (2 questions)
+- [ ] Communication plan (2 questions)
+- [ ] Quality planning (2 questions)
+- [ ] Agile Manifesto and principles (2 questions)
+- [ ] Scrum roles (2 questions)
+- [ ] Scrum events (2 questions)
+- [ ] Scrum artifacts (2 questions)
+- [ ] User stories and acceptance criteria (2 questions)
+- [ ] Story points and velocity (2 questions)
+- [ ] Burndown charts (2 questions)
+- [ ] Kanban boards and WIP limits (2 questions)
+- [ ] Scrum vs Kanban (2 questions)
+- [ ] Scaling Agile (SAFe basics) (2 questions)
+- [ ] Jira projects, epics and issues (2 questions)
+- [ ] Jira boards and sprints (2 questions)
+- [ ] Jira reports and dashboards (2 questions)
+- [ ] Confluence pages and meeting notes (2 questions)
+- [ ] MS Project and GanttProject (2 questions)
+- [ ] Excel or Google Sheets trackers (2 questions)
+- [ ] Trello and Asana basics (2 questions)
+- [ ] Status reports and dashboards (2 questions)
+- [ ] AI tools for project managers (2 questions)
+- [ ] Leading without authority (2 questions)
+- [ ] Stakeholder management (2 questions)
+- [ ] Running good meetings (2 questions)
+- [ ] Handling conflict and change (2 questions)
+- [ ] Vendor and contract basics (2 questions)
+- [ ] Project closure and lessons learned (2 questions)
+- [ ] Project metrics and KPIs (2 questions)
+- [ ] Certifications: CAPM, PSM I, PMP (2 questions)
+- [ ] PM interview prep (2 questions)
+
+</details>
+
 <details><summary><b>Embedded Systems and IoT</b> (29)</summary>
 
 - [ ] Voltage, current and Ohm's law (2 questions)
@@ -4266,6 +4354,19 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Write a small script that compares two exports and lists added, removed and changed rows
 - [ ] Write a webhook receiver that checks an HMAC signature before accepting data
 - [ ] Write Python that redacts phone numbers and emails from text before sending it to an AI model
+
+</details>
+
+<details><summary><b>Project Management (Agile, Scrum and Jira)</b> (8)</summary>
+
+- [ ] Build a Gantt chart in Excel or Google Sheets with start dates, durations and conditional-format bars
+- [ ] Find the critical path and total float for a network of 8 activities by hand, then check it in GanttProject
+- [ ] Calculate PERT expected time and standard deviation for 5 tasks, and the chance of finishing in 30 days
+- [ ] Make an earned value sheet that calculates SV, CV, SPI, CPI and EAC from PV, EV and AC
+- [ ] Write Jira JQL to find all open bugs in the current sprint, sorted by priority
+- [ ] Write Jira JQL to list issues blocked for more than 3 days, and save it as a filter
+- [ ] Build a risk register with a probability × impact score and a heat map in Excel
+- [ ] Build a sprint burndown chart in Google Sheets from daily remaining story points
 
 </details>
 

@@ -1,6 +1,6 @@
 # Skill to Income Academy
 
-Free, job-oriented learning roadmaps: 16 job programs (1–2 years) built from 37 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
+Free, job-oriented learning roadmaps: 17 job programs (1–2 years) built from 38 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
 
 ## Open it
 
@@ -412,7 +412,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 - **Pages:**
   - `#home`: banner with the route map, branch choice and buttons, then "Continue where you left off", 6 job programs, the 6 free tools and "How it works".
   - `#programs`: all job programs as metro lines. Branch chips put "Made for your branch" first.
-  - `#courses`: all 37 courses grouped, with branch chips and a "Find a course" box.
+  - `#courses`: all 38 courses grouped, with branch chips and a "Find a course" box.
   - `#free-tools`: the 6 tools as big tiles.
   - Unknown addresses open Home. Save and Load progress moved to the footer.
 - **Mock interview:**
@@ -429,7 +429,7 @@ A new bar under the course picker opens five free tools. None of them need a log
   - Phones: the bottom tab bar has Home, Programs, Courses, Practice and Get hired. Me is the person icon in the top bar.
   - Free tools is no longer in the menu. Its page (`#free-tools`) still works and is linked from Home and the footer.
   - Mock interview belongs to Practice. Resume builder, Where to apply and Share an opening belong to Get hired.
-- **Home:** all 16 job programs as small tiles (branch chips filter them), 8 popular courses, 4 tools, "How it works" in 4 steps.
+- **Home:** all 17 job programs as small tiles (branch chips filter them), 8 popular courses, 4 tools, "How it works" in 4 steps.
   The full metro lines stay on the Job programs page, so Home does not repeat it.
 - **Get hired (`#get-hired`):**
   - This week: resume done or not, mock interviews (goal 3) and applications (goal 10).
@@ -479,7 +479,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 
 ## A page for every course and job program (for Google)
 
-- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 37 courses and 16 job programs, plus list pages:
+- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 38 courses and 17 job programs, plus list pages:
   - `courses/data-science-and-machine-learning/`, `programs/data-scientist/` and so on, with `courses/` and `programs/` as the lists.
   - Each page has its own title and description, the full roadmap (levels, topics, English and Hindi video names), projects, certificates and interview questions.
   - Each page also has structured data for Google (Course or EducationalOccupationalProgram, and breadcrumbs) and a button that opens the same course in the app.
