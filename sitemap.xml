@@ -3,6 +3,7 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/watch/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/arrays/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/auto-wait/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/backtracking/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/best-worst-case/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/bfs-dfs/</loc></url>
@@ -37,6 +38,7 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/c-structs/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/c-variables/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/candlesticks/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/ci-pipeline/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/counting-sort/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/cycle-detection/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/dijkstra/</loc></url>
@@ -60,16 +62,22 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/lcs/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/linked-lists/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/lis/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/llm-judge/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/lru-cache/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/matrix/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/mcp-agent/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/merge-sort/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/monotonic-stack/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/mst/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/nunit-lifecycle/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/permutations/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/pom-csharp/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/prefix-sums/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/problem-approach/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/prompt-injection/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/queues/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/quick-sort/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/rag-eval/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/recursion/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/reverse-merge/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/segment-tree/</loc></url>
@@ -80,6 +88,7 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/stack/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/string-patterns/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/subsets/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/test-agents/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/top-k/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/topo-sort/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/learn/traversals/</loc></url>
@@ -93,6 +102,7 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/software-development-engineer/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/full-stack-web-developer/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/qa-automation-sdet/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/qa-automation-sdet-c-sharp-and-net-track/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/data-analyst/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/data-scientist/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/programs/data-engineer/</loc></url>
@@ -112,6 +122,8 @@
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/ai-tools-hub/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/ai-video-and-animation/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/manual-tester-to-automation-ai-tester/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/c-sharp-automation-testing/</loc></url>
+<url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/ai-in-testing/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/ai-with-projects/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/claude-beginner-to-power-user/</loc></url>
 <url><loc>https://vamsipujitha-lab.github.io/skill-to-income/courses/data-science-and-machine-learning/</loc></url>

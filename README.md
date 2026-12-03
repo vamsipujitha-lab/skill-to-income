@@ -1,6 +1,6 @@
 # Skill to Income Academy
 
-Free, job-oriented learning roadmaps: 17 job programs (1–2 years) built from 38 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
+Free, job-oriented learning roadmaps: 18 job programs (1–2 years) built from 40 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
 
 ## Open it
 
@@ -412,7 +412,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 - **Pages:**
   - `#home`: banner with the route map, branch choice and buttons, then "Continue where you left off", 6 job programs, the 6 free tools and "How it works".
   - `#programs`: all job programs as metro lines. Branch chips put "Made for your branch" first.
-  - `#courses`: all 38 courses grouped, with branch chips and a "Find a course" box.
+  - `#courses`: all 40 courses grouped, with branch chips and a "Find a course" box.
   - `#free-tools`: the 6 tools as big tiles.
   - Unknown addresses open Home. Save and Load progress moved to the footer.
 - **Mock interview:**
@@ -429,7 +429,7 @@ A new bar under the course picker opens five free tools. None of them need a log
   - Phones: the bottom tab bar has Home, Programs, Courses, Practice and Get hired. Me is the person icon in the top bar.
   - Free tools is no longer in the menu. Its page (`#free-tools`) still works and is linked from Home and the footer.
   - Mock interview belongs to Practice. Resume builder, Where to apply and Share an opening belong to Get hired.
-- **Home:** all 17 job programs as small tiles (branch chips filter them), 8 popular courses, 4 tools, "How it works" in 4 steps.
+- **Home:** all 18 job programs as small tiles (branch chips filter them), 8 popular courses, 4 tools, "How it works" in 4 steps.
   The full metro lines stay on the Job programs page, so Home does not repeat it.
 - **Get hired (`#get-hired`):**
   - This week: resume done or not, mock interviews (goal 3) and applications (goal 10).
@@ -469,6 +469,14 @@ A new bar under the course picker opens five free tools. None of them need a log
   - "Ready to apply?" from a job program picks that program's field and uses its words for the LinkedIn, Naukri and Indeed searches.
 - No LinkedIn, Naukri, Instagram or WhatsApp content is copied. Those stay as search buttons and as shares checked by volunteers.
 
+## Java and C# QA tracks, AI in Testing and a 16-week plan (3 Dec 2026)
+- Testers now pick a track: **QA Automation / SDET: Java track** (`#job-sdet`, address unchanged) or **C# and .NET track** (`#job-sdetcs`).
+- Two new courses in `js/data/automation-csharp.js`: **C# Automation Testing** (`csqa`: C#, NUnit, Playwright for .NET, framework, Reqnroll, RestSharp, Appium, Azure DevOps, Selenium) and **AI in Testing** (`aitest`: AI tools, MCP agents, testing LLM apps with Promptfoo, DeepEval and RAGAS). Both QA programs use AI in Testing.
+- A phase can have `pro:"Weeks 1–3"`. When every phase of a program has it, the program shows a third button, **16-week plan (working testers)**; `tools/check.js` checks the weeks run 1–16 with no gap.
+- Framework video series are the module videos of the framework modules and are linked from the program tasks.
+- Nine new animated lessons: `pom-csharp`, `nunit-lifecycle`, `auto-wait`, `ci-pipeline`, `mcp-agent`, `test-agents`, `llm-judge`, `rag-eval`, `prompt-injection`.
+- Course notes may link inside the site (`<a href="#csqa">`); check.js makes sure the link opens something real.
+
 ## Sharing preview and search engines (28 Nov 2026)
 
 - `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.
@@ -479,7 +487,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 
 ## A page for every course and job program (for Google)
 
-- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 38 courses and 17 job programs, plus list pages:
+- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 40 courses and 18 job programs, plus list pages:
   - `courses/data-science-and-machine-learning/`, `programs/data-scientist/` and so on, with `courses/` and `programs/` as the lists.
   - Each page has its own title and description, the full roadmap (levels, topics, English and Hindi video names), projects, certificates and interview questions.
   - Each page also has structured data for Google (Course or EducationalOccupationalProgram, and breadcrumbs) and a button that opens the same course in the app.
