@@ -25,7 +25,7 @@ function listLinks(root = path.resolve(__dirname, "..")) {
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
   const D = eval("(function(){" + src + ";return {SYL,ORDER,CAP,CERTS,MODV,VIDEOS," +
     "EARN:typeof EARN!=='undefined'?EARN:[],TOOLS:typeof TOOLS!=='undefined'?TOOLS:[],IDEAS:typeof IDEAS!=='undefined'?IDEAS:[]," +
-    "PRACTICE:typeof PRACTICE!=='undefined'?PRACTICE:{sections:[]},TASKLINKS:typeof TASKLINKS!=='undefined'?TASKLINKS:{},COURSE_PRACTICE:typeof COURSE_PRACTICE!=='undefined'?COURSE_PRACTICE:{},TOPICLINKS:typeof TOPICLINKS!=='undefined'?TOPICLINKS:{},QBANK:typeof QBANK!=='undefined'?QBANK:{},APPLY:typeof APPLY!=='undefined'?APPLY:{sections:[]}};})()");
+    "PRACTICE:typeof PRACTICE!=='undefined'?PRACTICE:{sections:[]},TASKLINKS:typeof TASKLINKS!=='undefined'?TASKLINKS:{},COURSE_PRACTICE:typeof COURSE_PRACTICE!=='undefined'?COURSE_PRACTICE:{},VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TOPICLINKS:typeof TOPICLINKS!=='undefined'?TOPICLINKS:{},QBANK:typeof QBANK!=='undefined'?QBANK:{},APPLY:typeof APPLY!=='undefined'?APPLY:{sections:[]}};})()");
 
   const links = new Map();
   // video = what is needed to find a replacement: language, topic words, search words, channel, title
@@ -63,6 +63,7 @@ src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
   D.PRACTICE.sections.forEach((sc) => (sc.outside || []).forEach((x) => add(x[1], "Practice hub › " + sc.title, x[0])));
   Object.entries(D.TASKLINKS).forEach(([t, ls]) => ls.forEach((x) => add(x[1], "Job program task › " + t, x[0])));
   Object.entries(D.TOPICLINKS).forEach(([t, ls]) => ls.forEach((x) => add(x[1], "Topic › " + t, x[0])));
+  Object.entries(D.VISUAL || {}).forEach(([id, ls]) => { const [k, t] = id.split("::"); ls.forEach((x) => add(x[1], (D.SYL[k] ? D.SYL[k].name : k) + " › " + t + " › See it step by step", x[0])); });
   Object.entries(D.COURSE_PRACTICE).forEach(([k, ls]) => ls.forEach((x) => add(x[1], (D.SYL[k] ? D.SYL[k].name : k) + " › Practice sites", x[0])));
   Object.entries(D.QBANK).forEach(([k, c]) => { const nm = D.SYL[k] ? D.SYL[k].name : k;
     (c.full || []).forEach((q) => { if (Array.isArray(q)) add(q[1], nm + " › Interview questions", q[0]); });

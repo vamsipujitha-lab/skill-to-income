@@ -94,10 +94,13 @@ const stNoteLabel=id=>`📝 Notes${notesAll()[id]?` <b class="stn">1</b>`:""}`;
 function studyModActs(k,m){const id=modKey(k,m),n=askedAll()[id]||0;
  return `<div class="stacts stmod"><button type="button" class="stbtn" data-sm="dl" aria-label="Download the full course video for ${esc(m.name)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-sm="ai" aria-label="Ask AI about the whole module ${esc(m.name)}">🤖 Ask AI</button><button type="button" class="stbtn" data-sm="note" data-nid="${esc(id)}" aria-label="My notes for the full course ${esc(m.name)}">${stNoteLabel(id)}</button></div>
  ${n>=3?`<p class="stnudge">You asked AI ${n} times about this module. <button type="button" class="linkbtn" data-sm="quiz">Quiz me on the module</button> or take the self-check.</p>`:""}`}
+// "See it step by step": links to free visual lessons (Algo Lab, VisuAlgo), credited and opened on their own sites.
+function visRow(id){const L=typeof VISUAL!=="undefined"&&VISUAL[id];if(!L||!L.length)return "";const seen={};
+ return `<p class="stvis"><span aria-hidden="true">👁</span> See it step by step: ${L.map(([n,u])=>{seen[n]=(seen[n]||0)+1;return `<a href="${esc(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(n)}${seen[n]>1?" (part "+seen[n]+")":""}</a>`}).join(" · ")}</p>`}
 // Buttons under a topic (called from renderLevels).
 function studyActs(k,a){const id=tk(k,a),n=askedAll()[id]||0;
  return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" data-nid="${esc(id)}" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button><a class="stsug" href="${esc(suggestUrl(k,a))}" data-ext="1" target="_blank" rel="noopener noreferrer">✏️ Suggest a better video</a></div>
- ${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
+ ${visRow(id)}${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
 function studyWire(box,k){const byName=new Map();SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>byName.set(split(t)[0],m))));
  box.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{const li=b.closest("li.topic");if(!li)return;const a=li.dataset.tid.slice(k.length+2),m=byName.get(a);if(!m)return;
   const s=b.dataset.st;if(s==="dl")stDownload(k,a,m,b,lmode(k)==="full"&&hasFull(k,m));else if(s==="ai")stAsk(k,a,b);else if(s==="quiz")stAsk(k,a,b,"quiz");else stNotes(k,a,b)}));
