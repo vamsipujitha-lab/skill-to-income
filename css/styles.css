@@ -892,9 +892,10 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .gtable th{font-size:13px;color:var(--muted)}
 .gway{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .g-first .gway{border-color:var(--c);color:var(--c)}
-.g-skip td{color:var(--muted)}
+.g-skip td,.g-opt td{color:var(--muted)}
 .gtip{margin:10px 0 4px;font-size:14.5px}
 .pguide .tlinks{margin-bottom:12px}
 .gph{margin:12px 0 6px;font-weight:700;font-size:15px}
 @media (max-width:600px){.gtable,.gtable tbody{display:block}.gtable thead{display:none}.gtable tr{display:block;padding:8px 10px;border-bottom:1px solid var(--line)}.gtable td{display:block;border:0;padding:2px 0}
-.gtable td:nth-child(3)::before{content:"Time a day: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Total: ";color:var(--muted)}}
+.gtable td:nth-child(3)::before{content:"Hours: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Average a day: ";color:var(--muted)}}
+.gsum{margin:2px 0 10px;font-size:15px}

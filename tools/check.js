@@ -81,7 +81,9 @@ const usedTasks = new Set();
 // Phase study guides: known order words, real links, and something to practise.
 PORDER.forEach(p => PROGRAMS[p].phases.forEach((ph, i) => { const g = ph.guide; if (!g) return; const w = `program ${p} phase ${i + 1} guide`;
   if (!Array.isArray(g.rows) || !g.rows.length || !g.tip || !Array.isArray(g.practice) || !g.practice.length) issues.push(`${w}: needs rows, a tip and practice links`);
-  (g.rows || []).forEach(r => { if (r.length !== 5 || !["first", "then", "side", "last", "skip"].includes(r[2])) issues.push(`${w}: bad row ${JSON.stringify(r)}`); checkLink(w, [r[0], r[1]]); });
+  (g.rows || []).forEach(r => { String(r[3] || "").split(";").filter(Boolean).forEach(x => { const [c, q] = x.split(":"); const n = SYL[c] ? SYL[c].levels.length : 0;
+    if (!n || !q || q.split(",").some(z => { const [a, b] = z.split("-").map(Number); return !(a >= 1 && (b || a) >= a && (b || a) <= n); })) issues.push(`${w}: levels "${x}" are not valid`); });
+    if (r.length !== 4 || !["first", "then", "side", "last", "skip", "opt"].includes(r[2])) issues.push(`${w}: bad row ${JSON.stringify(r)}`); checkLink(w, [r[0], r[1]]); });
   (g.practice || []).forEach(l => checkLink(w, l)); }));
 PORDER.forEach(p => PROGRAMS[p].phases.forEach((ph, i) => {
   ph.tasks.forEach(t => { usedTasks.add(t); if (!(TASKLINKS[t] || []).length) issues.push(`program ${p} phase ${i + 1}: task "${t}" has no practice link`); });

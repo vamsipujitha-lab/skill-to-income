@@ -924,12 +924,13 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .gtable th{font-size:13px;color:var(--muted)}
 .gway{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .g-first .gway{border-color:var(--c);color:var(--c)}
-.g-skip td{color:var(--muted)}
+.g-skip td,.g-opt td{color:var(--muted)}
 .gtip{margin:10px 0 4px;font-size:14.5px}
 .pguide .tlinks{margin-bottom:12px}
 .gph{margin:12px 0 6px;font-weight:700;font-size:15px}
 @media (max-width:600px){.gtable,.gtable tbody{display:block}.gtable thead{display:none}.gtable tr{display:block;padding:8px 10px;border-bottom:1px solid var(--line)}.gtable td{display:block;border:0;padding:2px 0}
-.gtable td:nth-child(3)::before{content:"Time a day: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Total: ";color:var(--muted)}}
+.gtable td:nth-child(3)::before{content:"Hours: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Average a day: ";color:var(--muted)}}
+.gsum{margin:2px 0 10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -14431,7 +14432,7 @@ QBANK.aitest={
 // Java and C# testers follow different programs. Both use the AI in Testing course.
 Object.assign(PROGRAMS.sdet,{name:"QA Automation / SDET: Java track (with AI)",
  forWho:"Students and manual testers who like finding problems and improving quality, aiming at companies that use Java (most service companies). Working in a .NET company? Take the C# track instead."});
-PROGRAMS.sdet.phases.forEach((ph,i)=>{ph.pro=["Weeks 1–3","Weeks 4–7","Weeks 8–11","Weeks 12–16"][i]});
+PROGRAMS.sdet.phases.forEach((ph,i)=>{ph.pro=["Weeks 1–5","Weeks 6–9","Weeks 10–12","Weeks 13–16"][i]});
 {const P=PROGRAMS.sdet.phases;
  P[1].courses.push("aitest");P[1].parts.aitest=[1,2];P[1].tasks.push("Write tests faster with an AI assistant, then review every line","Follow a full framework build video series (Java)");
  P[3].courses.splice(1,0,"aitest");P[3].parts.aitest=[3,6];P[3].tasks.splice(1,0,"Test a chatbot with Promptfoo and DeepEval");}
@@ -14439,11 +14440,11 @@ PROGRAMS.sdetcs={name:"QA Automation / SDET: C# and .NET track (with AI)",color:
  forWho:"Manual testers and freshers aiming at .NET companies: banks, insurance, healthcare and Microsoft-stack product teams. Check job posts in your city: if most ask for C#, Azure DevOps or .NET, this is your track; if they ask for Java, take the Java track.",
  hires:"Banks and insurance companies, GCCs (global capability centres) on the Microsoft stack, healthcare and product companies. Titles: QA Automation Engineer (C#), SDET (.NET), Test Engineer (Playwright/C#).",
  phases:[
-  {name:"Testing basics, C# and NUnit",two:"Months 1–5",one:"Months 1–2",pro:"Weeks 1–3",courses:["testing","csqa","sql","aitest"],parts:{testing:[1,1],csqa:[1,2],sql:[1,2],aitest:[1,1]},pick:"Testing level 1 gives the manual-testing base. Then C# and NUnit from the C# course, SQL for test data, and AI basics so you use AI safely from day one. Skip what you already know.",tasks:["ISTQB Foundation exam","Foundational C# with Microsoft (free certificate)","Write 20 small C# programs (strings, lists, dictionaries)"],milestone:"Write good test cases and bug reports; comfortable with C#, NUnit and SQL."},
-  {name:"Web automation and your framework",two:"Months 6–10",one:"Months 3–5",pro:"Weeks 4–7",courses:["csqa","aitest"],parts:{csqa:[3,4],aitest:[2,2]},tasks:["Follow the full framework build video series (C#)","Playwright C# framework on GitHub with page objects, config, logs and reports","Use an AI assistant to write and fix tests, then review every line"],milestone:"A Playwright C# framework with BDD on GitHub that anyone can run."},
-  {name:"API, mobile and Azure DevOps",two:"Months 11–14",one:"Months 6–7",pro:"Weeks 8–11",courses:["csqa","aitest"],parts:{csqa:[5,7],aitest:[3,3]},tasks:["RestSharp API tests in the same framework","Appium C# tests for an Android demo app","Azure Pipelines: tests on every pull request and every night","Explore and test a demo app with Playwright MCP and test agents"],milestone:"One UI + API + mobile framework running in Azure DevOps, with AI agents in your toolkit."},
-  {name:"Testing AI apps",two:"Months 15–19",one:"Months 8–10",pro:"Weeks 12–14",courses:["aitest"],parts:{aitest:[4,6]},tasks:["Test a chatbot with Promptfoo and DeepEval","AI QA portfolio project with a public report"],milestone:"Can test chatbots, RAG apps and agents, and run AI evals in CI."},
-  {name:"Selenium and get hired",two:"Months 20–24",one:"Months 11–12",pro:"Weeks 15–16",courses:["csqa","placement"],parts:{csqa:[8,9],placement:[[1,1],[3,5]]},tasks:["Selenium C# version of 5 of your tests","Framework design interview practice","Mock interviews"],milestone:"Interview-ready for C# automation, SDET (.NET) and AI QA roles."}],
+  {name:"Testing basics, C# and NUnit",two:"Months 1–5",one:"Months 1–3",pro:"Weeks 1–3",courses:["testing","csqa","sql","aitest"],parts:{testing:[1,1],csqa:[1,2],sql:[1,2],aitest:[1,1]},pick:"Testing level 1 gives the manual-testing base. Then C# and NUnit from the C# course, SQL for test data, and AI basics so you use AI safely from day one. Skip what you already know.",tasks:["ISTQB Foundation exam","Foundational C# with Microsoft (free certificate)","Write 20 small C# programs (strings, lists, dictionaries)"],milestone:"Write good test cases and bug reports; comfortable with C#, NUnit and SQL."},
+  {name:"Web automation and your framework",two:"Months 6–10",one:"Months 4–5",pro:"Weeks 4–7",courses:["csqa","aitest"],parts:{csqa:[3,4],aitest:[2,2]},tasks:["Follow the full framework build video series (C#)","Playwright C# framework on GitHub with page objects, config, logs and reports","Use an AI assistant to write and fix tests, then review every line"],milestone:"A Playwright C# framework with BDD on GitHub that anyone can run."},
+  {name:"API, mobile and Azure DevOps",two:"Months 11–15",one:"Months 6–8",pro:"Weeks 8–11",courses:["csqa","aitest"],parts:{csqa:[5,7],aitest:[3,3]},tasks:["RestSharp API tests in the same framework","Appium C# tests for an Android demo app","Azure Pipelines: tests on every pull request and every night","Explore and test a demo app with Playwright MCP and test agents"],milestone:"One UI + API + mobile framework running in Azure DevOps, with AI agents in your toolkit."},
+  {name:"Testing AI apps",two:"Months 16–18",one:"Month 9",pro:"Weeks 12–14",courses:["aitest"],parts:{aitest:[4,6]},tasks:["Test a chatbot with Promptfoo and DeepEval","AI QA portfolio project with a public report"],milestone:"Can test chatbots, RAG apps and agents, and run AI evals in CI."},
+  {name:"Selenium and get hired",two:"Months 19–24",one:"Months 10–12",pro:"Weeks 15–16",courses:["csqa","placement"],parts:{csqa:[8,9],placement:[[1,1],[3,5]]},tasks:["Selenium C# version of 5 of your tests","Framework design interview practice","Mock interviews"],milestone:"Interview-ready for C# automation, SDET (.NET) and AI QA roles."}],
  interview:["Testing concepts and test design","C# coding (strings, collections, LINQ)","Framework design: explain your Playwright C# framework","API, SQL and Azure DevOps pipeline questions","AI in testing questions","HR round"],
  branch:["cse","ece","eee","mech","civil"]};
 PORDER.splice(PORDER.indexOf("sdet")+1,0,"sdetcs");
@@ -14467,37 +14468,38 @@ Object.assign(TASKLINKS,{
 SYL.testing.note=(SYL.testing.note?SYL.testing.note+" ":"")+"<strong>Work in a .NET company?</strong> This course teaches TypeScript and Java. For C#, NUnit, Playwright for .NET and Azure DevOps, take the <a href=\"#csqa\">C# Automation Testing</a> course and the <a href=\"#job-sdetcs\">C# QA program</a>. For deeper AI skills, add <a href=\"#aitest\">AI in Testing</a>.";
 
 // "How to study this phase": what comes first, what runs side by side, time a day and total hours (3 Dec 2026).
-// Row: [what, link, way, time a day on the 16-week plan, total hours]. way: first | then | side | skip | last.
-// Time a day assumes 3–4 hours a day (16-week plan). On the 1- and 2-year plans, keep the same order and split.
+// Row: [what, link, way, levels]. way: first | then | side | last | skip (freshers only) | opt (optional). levels: "course:from-to" (1-based), several joined by ";"
+// ("placement:1,4" = levels 1 and 4). Hours come from the course data (level days × hours a day), and the page divides them
+// by the length of the phase in the plan the student picked, so the time a day always matches the plan.
 {const G=(k,o)=>{PROGRAMS[k].phases.forEach((ph,i)=>{if(o[i])ph.guide=o[i]})};
 G("sdetcs",[
- {rows:[["C# for testers (C# level 1)","#csqa:0","first","2–2.5 hrs","20 hrs"],["NUnit (C# level 2)","#csqa:1","then","2 hrs","10 hrs"],["AI basics for testers","#aitest:0","side","30–45 min","12 hrs"],["SQL levels 1–2","#sql:0","side","30 min, 3–4 days a week","19 hrs"],["Testing foundations","#testing:0","skip","Freshers: 1 hr","26 hrs (freshers)"]],
+ {rows:[["C# for testers (C# level 1)","#csqa:0","first","csqa:1"],["NUnit (C# level 2)","#csqa:1","then","csqa:2"],["AI basics for testers","#aitest:0","side","aitest:1"],["SQL levels 1–2","#sql:0","side","sql:1-2"],["Testing foundations","#testing:0","skip","testing:1"]],
   tip:"In order: C#, then NUnit (NUnit uses the classes and methods you just learned). Side by side: AI basics and SQL are separate skills, so a short session each day works well. Most time: C#. Least: AI basics. Already a tester? Skip Testing foundations and only tick what you know.",
   practice:[["C# interview programs and topic questions","#csqa:questions"],["Exercism C# track (free)","https://exercism.org/tracks/csharp"],["SQL practice questions","#sql:questions"],["AI basics questions","#aitest:questions"],["Testing questions (for freshers)","#testing:questions"]]},
- {rows:[["Playwright for .NET (C# level 3)","#csqa:2","first","2.5 hrs","30 hrs"],["Framework design and Reqnroll (C# level 4)","#csqa:3","then","2.5 hrs","30 hrs"],["AI coding assistants","#aitest:1","side","45 min (from week 2)","16 hrs"]],
-  tip:"In order: Playwright first, then build the framework (a framework is made of Playwright tests). Watch the framework video series while you build your own, one part a day. Side by side: AI coding assistants, used on the same tests. Most time: the framework (plan two weeks). Least: Reqnroll.",
+ {rows:[["Playwright for .NET (C# level 3)","#csqa:2","first","csqa:3"],["Framework design and Reqnroll (C# level 4)","#csqa:3","then","csqa:4"],["AI coding assistants","#aitest:1","side","aitest:2"]],
+  tip:"In order: Playwright first, then build the framework (a framework is made of Playwright tests). Watch the framework video series while you build your own, one part a day. Side by side: AI coding assistants, used on the same tests. Most time: the framework (about half of this phase). Least: Reqnroll.",
   practice:[["Sauce Demo (practice shop)","https://www.saucedemo.com"],["The Internet (practice pages)","https://the-internet.herokuapp.com"],["C# Testing questions","#csqa:questions"],["Framework design questions","#practice:qa"],["Framework project","#csqa:projects"]]},
- {rows:[["API testing in C# (C# level 5)","#csqa:4","first","2 hrs","16 hrs"],["Appium (C# level 6)","#csqa:5","then","2 hrs + setup buffer","22 hrs"],["Azure DevOps (C# level 7)","#csqa:6","side","1 hr","20 hrs"],["Agentic testing with MCP","#aitest:2","side","45 min","20 hrs"]],
+ {rows:[["API testing in C# (C# level 5)","#csqa:4","first","csqa:5"],["Appium (C# level 6)","#csqa:5","then","csqa:6"],["Azure DevOps (C# level 7)","#csqa:6","side","csqa:7"],["Agentic testing with MCP","#aitest:2","side","aitest:3"]],
   tip:"In order: API first (fast, and it gives test data for UI tests), then Appium. Side by side: put your web and API tests in an Azure pipeline while you set up Appium, and try Playwright MCP on the same app. Most time: Appium (emulator and driver setup is slow, so keep extra days). Least: API testing.",
   practice:[["ReqRes (free practice API)","https://reqres.in"],["C# Testing questions","#csqa:questions"],["MCP and agent questions","#aitest:questions"],["Mobile and hybrid projects","#csqa:projects"],["AI agent project","#aitest:projects"]]},
- {rows:[["Python for AI testers","#aitest:3","first","2.5 hrs","12 hrs"],["Testing LLM and AI apps","#aitest:4","then","2.5–3 hrs","24 hrs"],["AI QA career","#aitest:5","last","1 hr","6 hrs"],["Keep your framework running","#csqa:6","side","30 min","—"]],
+ {rows:[["Python for AI testers","#aitest:3","first","aitest:4"],["Testing LLM and AI apps","#aitest:4","then","aitest:5"],["AI QA career","#aitest:5","last","aitest:6"],["Keep your framework running","#csqa:6","side",""]],
   tip:"In order: Python, then testing AI apps (Promptfoo, DeepEval and RAGAS need basic Python), then the AI QA portfolio. Side by side: keep your C# framework green in the pipeline. Most time: Testing LLM and AI apps. Least: AI QA career.",
   practice:[["AI in Testing questions","#aitest:questions"],["Test a RAG chatbot project","#aitest:projects"],["Gandalf prompt-injection game","https://gandalf.lakera.ai/"],["Promptfoo (free)","https://www.promptfoo.dev/docs/intro"]]},
- {rows:[["Selenium with C# (C# level 8)","#csqa:7","first","1.5 hrs","12 hrs"],["Get hired (C# level 9)","#csqa:8","side","1.5 hrs","20 hrs"],["Placements: Interviews level","#placement:4","side","1 hr","15 hrs"],["Placements: aptitude and company tests","#placement:0","skip","Freshers only","60 hrs (freshers)"]],
+ {rows:[["Selenium with C# (C# level 8)","#csqa:7","first","csqa:8"],["Get hired (C# level 9)","#csqa:8","side","csqa:9"],["Placements: Interviews level","#placement:4","side","placement:5"],["Placements: aptitude and company tests","#placement:0","skip","placement:1,4"]],
   tip:"In order: Selenium in week 1 (quick, because the ideas are the same as Playwright). Side by side: README, resume and interview practice every day. Most time: interview practice. Least: Selenium. Working testers skip aptitude; freshers in campus drives do it.",
   practice:[["Framework design questions","#practice:qa"],["Mock interview","#interview"],["Weekly mock tests","#practice:mock"],["HR questions","#practice:hr"],["C# Testing questions","#csqa:questions"]]}]);
 G("sdet",[
- {rows:[["Java levels 1–3","#java:0","first","2 hrs","71 hrs"],["Testing level 2: Git, web basics, JS/TS","#testing:1","side","1 hr","30 hrs"],["SQL levels 1–2","#sql:0","side","30 min, 3–4 days a week","19 hrs"],["Testing foundations","#testing:0","skip","Freshers: 1 hr","26 hrs (freshers)"]],
+ {rows:[["Java levels 1–3","#java:0","first","java:1-3"],["Testing level 2: Git, web basics, JS/TS","#testing:1","side","testing:2"],["SQL levels 1–2","#sql:0","side","sql:1-2"],["Testing foundations","#testing:0","skip","testing:1"]],
   tip:"This phase is heavy on the 16-week plan. In order: Java basics, then OOP, then core APIs. Side by side: Git and web basics (CSS selectors, XPath, DevTools) and SQL. Most time: Java. Least: Git. Working testers: skip Testing foundations and finish Java level 3 in phase 2 if needed.",
   practice:[["Java questions","#java:questions"],["Exercism Java track (free)","https://exercism.org/tracks/java"],["SQL practice questions","#sql:questions"],["Testing questions (for freshers)","#testing:questions"]]},
- {rows:[["Playwright with AI and MCP (Testing level 3)","#testing:2","first","2 hrs","42 hrs"],["Selenium with AI and MCP (Testing level 4)","#testing:3","then","2 hrs","24 hrs"],["AI basics and AI coding assistants","#aitest:0","side","45 min","28 hrs"]],
+ {rows:[["Playwright with AI and MCP (Testing level 3)","#testing:2","first","testing:3"],["Selenium with AI and MCP (Testing level 4)","#testing:3","then","testing:4"],["AI basics and AI coding assistants","#aitest:0","side","aitest:1-2"]],
   tip:"In order: Playwright, then Selenium (the same ideas, older tool). Side by side: AI basics and AI coding assistants, used on these tests. Most time: Playwright. Least: AI basics.",
   practice:[["Sauce Demo (practice shop)","https://www.saucedemo.com"],["The Internet (practice pages)","https://the-internet.herokuapp.com"],["Testing questions","#testing:questions"],["Framework design questions","#practice:qa"]]},
- {rows:[["API testing (Testing level 5)","#testing:4","first","2 hrs","20 hrs"],["Mobile with Appium (Testing level 6)","#testing:5","then","2 hrs + setup buffer","40 hrs"],["Framework design (Testing level 7)","#testing:6","side","1 hr","22 hrs"]],
+ {rows:[["API testing (Testing level 5)","#testing:4","first","testing:5"],["Mobile with Appium (Testing level 6)","#testing:5","then","testing:6"],["Framework design (Testing level 7)","#testing:6","side","testing:7"]],
   tip:"In order: API, then Appium. Side by side: framework design, because you add API and mobile to the same framework as you go. Most time: Appium. Least: API basics.",
   practice:[["ReqRes (free practice API)","https://reqres.in"],["Testing questions","#testing:questions"],["Hybrid framework project","#testing:projects"],["Framework design questions","#practice:qa"]]},
- {rows:[["Advanced skills: CI/CD, AI and MCP (Testing level 8)","#testing:7","first","1.5 hrs","26 hrs"],["Agentic testing with MCP","#aitest:2","then","1.5 hrs","20 hrs"],["Python and testing AI apps","#aitest:3","then","2 hrs","42 hrs"],["DSA levels 1–2","#dsa:0","side","30 min (product companies)","64 hrs"],["Career, interviews and placements","#testing:8","last","1 hr","20 hrs"]],
-  tip:"The biggest phase. In order: CI/CD and MCP, then Python and testing AI apps, then interviews. Side by side: 30 minutes of easy DSA a day only if you target product companies. Working testers skip aptitude and CS core in Placements. Most time: testing AI apps. Least: career.",
+ {rows:[["Advanced skills: CI/CD, AI and MCP (Testing level 8)","#testing:7","first","testing:8"],["Agentic testing with MCP","#aitest:2","then","aitest:3"],["Python and testing AI apps","#aitest:3","then","aitest:4-6"],["DSA levels 1–2 (product companies only)","#dsa:0","opt","dsa:1-2"],["Career, interviews and placements","#testing:8","last","testing:9;placement:5"]],
+  tip:"The biggest phase. In order: CI/CD and MCP, then Python and testing AI apps, then interviews. Optional: easy DSA (30 minutes a day) only if you target product companies. Working testers skip aptitude and CS core in Placements. Most time: testing AI apps. Least: career.",
   practice:[["AI in Testing questions","#aitest:questions"],["DSA 300-problem plan","#practice:dsa"],["Framework design questions","#practice:qa"],["Mock interview","#interview"],["HR questions","#practice:hr"]]}]);}
 
 // Module videos (one full video or playlist per module; the framework modules link the full framework-building series)
@@ -16064,7 +16066,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[],pl=planOf(P);
  o.push(LINE,"SKILL TO INCOME ACADEMY - JOB PROGRAM ROADMAP",P.name,LINE,`Plan: ${PLANS[pl].lab}`,`The job: ${P.role}`,`Who it's for: ${P.forWho}`,`Who hires: ${P.hires}`,"");
  P.phases.forEach((ph,i)=>{o.push(`PHASE ${i+1}: ${ph.name}  (${ph[pl]})`);
   if(ph.pick)o.push(`  Note: ${ph.pick}`);
-  if(ph.guide){o.push("  How to study this phase (time a day on the 16-week plan):");ph.guide.rows.forEach(([w,t,way,d,h])=>o.push(`    - ${w}: ${WAY[way]||way}, ${d}, total ${h}`));o.push(`    Tip: ${ph.guide.tip}`,`    Practice: ${ph.guide.practice.map(x=>x[0]).join("; ")}`)}
+  if(ph.guide){const C=guideCalc(ph.guide,ph[pl]);o.push(`  How to study this phase: about ${hrsTxt(C.tot)} in ${ph[pl]} = about ${perDayTxt(C.tot/C.days)} a day`);C.rows.forEach(r=>o.push(`    - ${r.w}: ${WAY[r.way]||r.way}, ${r.h?hrsTxt(r.h)+(r.way==="skip"?" (freshers)":r.way==="opt"?" (optional)":""):"-"}${r.h&&r.way!=="skip"&&r.way!=="opt"?", about "+perDayTxt(r.h/C.days)+" a day":""}`));o.push(`    Tip: ${ph.guide.tip}`,`    Practice: ${ph.guide.practice.map(x=>x[0]).join("; ")}`)}
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
@@ -16247,12 +16249,20 @@ const hasPro=P=>P.phases.every(ph=>ph.pro);
 const planOf=P=>plan==="pro"&&!hasPro(P)?"two":plan;
 // Phase progress = ticked topics of its courses (alternatives: the one in use) + ticked tasks.
 function phaseProgress(pk,ph,i){let a=0,b=0;phaseCourses(ph).forEach(c=>{const [x,y]=pcounts(c,ph);a+=x;b+=y});ph.tasks.forEach((t,j)=>{b++;if(done[`job-${pk}::${i}::${j}`])a++});return [a,b]}
-// "How to study this phase": order, side-by-side work, time a day and total hours, then where to practise.
-const WAY={first:"Start here",then:"Next, in order",side:"Side by side",last:"Last",skip:"Skip if you already test"};
-function guideBox(g,pl){if(!g)return "";
+// "How to study this phase": order, side-by-side work and time. Hours come from the course data (level days × hours a day);
+// time a day = those hours spread over this phase in the plan the student picked, so it always matches the plan.
+const WAY={first:"Start here",then:"Next, in order",side:"Side by side",last:"Last",skip:"Skip if you already test",opt:"Optional"};
+function specHours(sp){let h=0;String(sp||"").split(";").filter(Boolean).forEach(x=>{const [c,r]=x.split(":"),S=SYL[c];if(!S||!r)return;
+ r.split(",").forEach(q=>{const [a,b]=q.split("-").map(Number);for(let l=a;l<=(b||a);l++){const L=S.levels[l-1];if(L)h+=lvDays(L)*parseFloat(S.perDay)*(/min/.test(S.perDay)?1/60:1)}})});return h}
+function phaseDays(s){const m=/(Months?|Weeks?) (\d+)(?:–(\d+))?/.exec(s||"");if(!m)return 0;const n=+(m[3]||m[2])-(+m[2])+1;return /Week/.test(m[1])?n*7:n*30}
+const perDayTxt=h=>h<0.92?`${Math.max(5,Math.round(h*60/5)*5)} min`:`${Math.round(h*2)/2} ${Math.round(h*2)/2===1?"hr":"hrs"}`;
+const hrsTxt=h=>`${Math.round(h)} hrs`;
+function guideCalc(g,when){const days=phaseDays(when);let tot=0;const rows=g.rows.map(([w,t,way,sp])=>{const h=specHours(sp);if(way!=="skip"&&way!=="opt")tot+=h;return {w,t,way,h}});return {days,tot,rows}}
+function guideBox(g,when,pl){if(!g)return "";const C=guideCalc(g,when);
  return `<details class="pguide" ${pl==="pro"?"open":""}><summary>How to study this phase: order, time and practice</summary>
- <div class="tablewrap"><table class="gtable"><thead><tr><th>What</th><th>How</th><th>Time a day${pl==="pro"?"":" (16-week plan)"}</th><th>Total</th></tr></thead><tbody>${g.rows.map(([w,t,way,d,h])=>`<tr class="g-${esc(way)}"><td>${validTarget(t)?`<a href="${esc(t)}">${esc(w)}</a>`:esc(w)}</td><td><span class="gway">${esc(WAY[way]||way)}</span></td><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join("")}</tbody></table></div>
- <p class="gtip">${esc(g.tip)}</p>${pl==="pro"?"":`<p class="hint">On the ${pl==="two"?"2-year":"1-year"} plan, keep the same order and split; just spread it over more days.</p>`}
+ <p class="gsum"><b>This phase: about ${hrsTxt(C.tot)} of study in ${esc(when.replace(/^.*\((.*)\)$/,"$1"))} = about ${perDayTxt(C.tot/C.days)} a day</b> on the ${esc(PLANS[pl].lab)}.</p>
+ <div class="tablewrap"><table class="gtable"><thead><tr><th>What</th><th>How</th><th>Hours</th><th>Average a day</th></tr></thead><tbody>${C.rows.map(r=>`<tr class="g-${esc(r.way)}"><td>${validTarget(r.t)?`<a href="${esc(r.t)}">${esc(r.w)}</a>`:esc(r.w)}</td><td><span class="gway">${esc(WAY[r.way]||r.way)}</span></td><td>${r.h?hrsTxt(r.h)+(r.way==="skip"?" (freshers)":r.way==="opt"?" (optional)":""):"—"}</td><td>${r.h&&r.way!=="skip"&&r.way!=="opt"?perDayTxt(r.h/C.days):"—"}</td></tr>`).join("")}</tbody></table></div>
+ <p class="gtip">${esc(g.tip)}</p><p class="hint">Hours come from the courses (for example, a level of 10 days at 2 hr a day is 20 hrs). A course page shows its own pace; here the plan you picked spreads the same hours over this phase. Do the "Start here" part first: on those days it takes most of your time.</p>
  <p class="gph">Practice for this phase</p><div class="tlinks">${g.practice.map(linkChip).filter(Boolean).join("")}</div></details>`}
 function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"),pl=planOf(P),PL=PLANS[pl];v.style.setProperty("--c",P.color);
  const lv=new Map();P.phases.forEach(ph=>phaseCourses(ph).forEach(c=>{if(!lv.has(c))lv.set(c,new Set());partIdx(ph,c).forEach(i=>lv.get(c).add(i))}));
@@ -16275,7 +16285,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
-  ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}${guideBox(ph.guide,pl)}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
+  ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}${guideBox(ph.guide,ph[pl],pl)}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
   <h4 class="pgtitle">Also do in this phase</h4><p class="hint">Tick a task when it is done. Use the links under it to open the matching course part or a practice site.</p><ul class="topics ptasks">${ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return `<li class="topic ${done[id]?"done":""}"><input type="checkbox" id="t-${i}-${j}" data-id="${esc(id)}" ${done[id]?"checked":""}><div><label class="tname" for="t-${i}-${j}">${esc(t)}</label>${taskLinks(t)}</div></li>`}).join("")}</ul>
   <div class="milestone"><b>Milestone:</b> ${esc(ph.milestone)}</div></section>`).join("")}</div>
  <section class="block"><h3 class="sec">Typical interview rounds for this role</h3><ol class="rounds">${P.interview.map(r=>`<li>${esc(r)}</li>`).join("")}</ol><p class="sub">Prepare for each round with the <a class="see" href="#placement">Placement Preparation</a> course and the <a class="see" href="#practice">Practice and interview hub</a>.</p></section>
