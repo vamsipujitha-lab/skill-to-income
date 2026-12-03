@@ -96,6 +96,17 @@
       });
       return { nodes: nodes };
     },
+    // memory boxes: items [key, name, value, address, class]; name under the box, address above
+    mem: function (items, o) {
+      o = o || {}; var w = o.w || 84, g = o.gap == null ? 14 : o.gap, x0 = o.x == null ? Math.round((W - (items.length * (w + g) - g)) / 2) : o.x, y = o.y == null ? 60 : o.y, nodes = [];
+      items.forEach(function (it, i) { var x = x0 + i * (w + g);
+        nodes.push({ k: "m:" + it[0], s: "box", x: x, y: y, w: w, h: o.h || 48, t: it[2], c: "wide " + (it[4] || ""), sub: it[3] });
+        if (it[1] != null) nodes.push({ k: "m:" + it[0] + ":n", s: "label", x: x - 10, y: y + (o.h || 48) + 4, w: w + 20, h: 20, t: it[1], c: "an-ptr" }); });
+      if (o.title) nodes.push({ k: "m:title:" + (o.kp || ""), s: "label", x: 0, y: y - 48, w: W, h: 22, t: o.title, c: "an-title an-center" });
+      return { nodes: nodes };
+    },
+    // a console / terminal box showing program output
+    out: function (text, o) { o = o || {}; return { nodes: [{ k: o.k || "console" + (o.y == null ? 200 : o.y), s: "box", x: o.x == null ? 20 : o.x, y: o.y == null ? 200 : o.y, w: o.w || 440, h: o.h || 44, t: text, c: "code console " + (o.c || "") }] }; },
     // x that centres a row of n cells
     cx: function (n, w, g) { w = w || CW; g = g == null ? GAP : g; return Math.round((W - (n * (w + g) - g)) / 2); },
     // where cell i of a row is (for arrows)

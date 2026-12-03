@@ -124,3 +124,6 @@ table.mini td.nul{color:var(--c4);font-style:italic}
 [hidden]{display:none!important}
 .an.sm{font-size:13px;padding:0 2px}
 .an-label.an-hl{color:var(--c2)}
+.an.console{background:#0f1f3d;color:#e8eef8;border-color:#0f1f3d;font-size:15px;white-space:pre;justify-content:flex-start;padding:0 12px;text-align:left}
+.an.console.tiny{font-size:12.5px;padding:0 8px}
+.an.code.tiny{font-size:12px;padding:0 6px}
