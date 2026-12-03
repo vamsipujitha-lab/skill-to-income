@@ -866,3 +866,14 @@ a.stai small{color:var(--muted);font-size:12.5px}
 .bootfail{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink)}
 .bootfail p{margin:0 0 10px}
 .bootfail button{min-height:44px;background:var(--night);color:#fff;border-color:var(--night)}
+a.stsug{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.ctcard{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.ctcard h3,.ctwhy h3{margin:0 0 8px;font:700 18px/1.25 var(--f-display)}
+.ctcard p{margin:6px 0}
+.ctlist{list-style:none;margin:8px 0;padding:0}
+.ctlist li{border-top:1px solid var(--rule)}
+.ctlist a{display:flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
+.ctsteps{margin:6px 0;padding-left:20px}.ctsteps li{margin:4px 0}
+a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--rule);border-radius:10px;color:var(--ink);font-weight:700;text-decoration:none}
+.ctwhy{margin:8px 0 0}

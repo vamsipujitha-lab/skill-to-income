@@ -14,7 +14,7 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 
 ## 1. Add an English video for a topic
 
-These topics only show the module's video or a YouTube search. Add one good free video in `js/data/topic-videos.js` (rules in CONTRIBUTING.md).
+These topics only show the module's video or a YouTube search. Add one good free video as one line in `js/data/community-videos.js` (easy guide: FIRST-PR.md; rules in CONTRIBUTING.md).
 
 <details><summary><b>Placement Preparation</b> (1)</summary>
 

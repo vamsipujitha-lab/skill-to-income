@@ -106,7 +106,7 @@ github:{name:"Git and GitHub",short:"GitHub",color:"var(--l-git)",days:30,perDay
    "Codespaces|A coding computer in the browser.",
    "GitHub certifications|Foundations, Actions and Copilot exams."]}]}
  ],
- repos:[["firstcontributions/first-contributions","https://github.com/firstcontributions/first-contributions","Make your first open-source pull request, step by step."],["skills/introduction-to-github","https://github.com/skills/introduction-to-github","Official hands-on GitHub course inside a repo."],["pcottle/learnGitBranching","https://github.com/pcottle/learnGitBranching","Visual, interactive Git practice."],["github/gitignore","https://github.com/github/gitignore","Ready .gitignore files for every language."]]
+ repos:[["firstcontributions/first-contributions","https://github.com/firstcontributions/first-contributions","Make your first open-source pull request, step by step."],["vamsipujitha-lab/skill-to-income","https://github.com/vamsipujitha-lab/skill-to-income/blob/main/FIRST-PR.md","Then make a real one: add a missing free video to this site in 5 minutes, in your browser. Your name goes on the thank-you list."],["skills/introduction-to-github","https://github.com/skills/introduction-to-github","Official hands-on GitHub course inside a repo."],["pcottle/learnGitBranching","https://github.com/pcottle/learnGitBranching","Visual, interactive Git practice."],["github/gitignore","https://github.com/github/gitignore","Ready .gitignore files for every language."]]
 },
 
 sap:{name:"SAP Career Starter (S/4HANA)",short:"SAP",color:"var(--l-sap)",days:90,perDay:"2 hr",group:"Careers",

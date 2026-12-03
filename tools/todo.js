@@ -41,7 +41,7 @@ out.push("# Good first issues", "",
   `| Add an English video for a topic | ${nEn} |`, `| Add a Hindi video for a topic | ${nHi} |`,
   `| Add practice questions to a topic (it has fewer than 3) | ${nQ} |`, `| Find a free practice page for an interview program | ${nL} |`, "");
 block("1. Add an English video for a topic",
-  "These topics only show the module's video or a YouTube search. Add one good free video in `js/data/topic-videos.js` (rules in CONTRIBUTING.md).",
+  "These topics only show the module's video or a YouTube search. Add one good free video as one line in `js/data/community-videos.js` (easy guide: FIRST-PR.md; rules in CONTRIBUTING.md).",
   noEn, x => x);
 block("2. Add a Hindi video for a topic",
   "Same as above, but the video must be spoken in Hindi.", noHi, x => x);

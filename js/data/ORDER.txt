@@ -14,6 +14,7 @@ module-videos
 topic-videos
 more-videos
 extra-topic-videos
+community-videos
 questions
 apply
 data-science

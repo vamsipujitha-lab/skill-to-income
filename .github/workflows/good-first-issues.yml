@@ -1,0 +1,44 @@
+# Opens small "good first issue" tasks on GitHub so beginners can find them (GitHub and sites like goodfirstissue.dev
+# list issues with this label). Run it by hand: Actions tab → "Good first issues" → Run workflow.
+# Tasks come from the data (tools/issues.js); a title that already exists (open or closed) is skipped.
+name: Good first issues
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many new issues to open (1-40)"
+        default: "15"
+permissions:
+  contents: read
+  issues: write
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Open the issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          case "$COUNT" in ''|*[!0-9]*) COUNT=15;; esac
+          gh label create "good first issue" --color 7057ff --description "Small task for a first contribution" --force
+          gh label create "help wanted" --color 008672 --force
+          gh label create "video" --color 1d76db --force
+          gh issue list --state all --limit 1000 --json title -q '.[].title' > /tmp/have.txt
+          node tools/issues.js "$((COUNT + 40))" > /tmp/tasks.json
+          made=0
+          for i in $(seq 0 $((COUNT + 39))); do
+            [ "$made" -ge "$COUNT" ] && break
+            title=$(node -e "const a=require('/tmp/tasks.json');process.stdout.write(a[$i]?a[$i].title:'')")
+            [ -z "$title" ] && break
+            if grep -Fxq "$title" /tmp/have.txt; then continue; fi
+            node -e "process.stdout.write(require('/tmp/tasks.json')[$i].body)" > /tmp/body.md
+            gh issue create --title "$title" --body-file /tmp/body.md --label "good first issue" --label "help wanted" --label "video"
+            made=$((made + 1)); sleep 2
+          done
+          echo "Opened $made new issues."
