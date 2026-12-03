@@ -246,6 +246,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[],pl=planOf(P);
  o.push(LINE,"SKILL TO INCOME ACADEMY - JOB PROGRAM ROADMAP",P.name,LINE,`Plan: ${PLANS[pl].lab}`,`The job: ${P.role}`,`Who it's for: ${P.forWho}`,`Who hires: ${P.hires}`,"");
  P.phases.forEach((ph,i)=>{o.push(`PHASE ${i+1}: ${ph.name}  (${ph[pl]})`);
   if(ph.pick)o.push(`  Note: ${ph.pick}`);
+  if(ph.guide){o.push("  How to study this phase (time a day on the 16-week plan):");ph.guide.rows.forEach(([w,t,way,d,h])=>o.push(`    - ${w}: ${WAY[way]||way}, ${d}, total ${h}`));o.push(`    Tip: ${ph.guide.tip}`,`    Practice: ${ph.guide.practice.map(x=>x[0]).join("; ")}`)}
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
@@ -428,6 +429,13 @@ const hasPro=P=>P.phases.every(ph=>ph.pro);
 const planOf=P=>plan==="pro"&&!hasPro(P)?"two":plan;
 // Phase progress = ticked topics of its courses (alternatives: the one in use) + ticked tasks.
 function phaseProgress(pk,ph,i){let a=0,b=0;phaseCourses(ph).forEach(c=>{const [x,y]=pcounts(c,ph);a+=x;b+=y});ph.tasks.forEach((t,j)=>{b++;if(done[`job-${pk}::${i}::${j}`])a++});return [a,b]}
+// "How to study this phase": order, side-by-side work, time a day and total hours, then where to practise.
+const WAY={first:"Start here",then:"Next, in order",side:"Side by side",last:"Last",skip:"Skip if you already test"};
+function guideBox(g,pl){if(!g)return "";
+ return `<details class="pguide" ${pl==="pro"?"open":""}><summary>How to study this phase: order, time and practice</summary>
+ <div class="tablewrap"><table class="gtable"><thead><tr><th>What</th><th>How</th><th>Time a day${pl==="pro"?"":" (16-week plan)"}</th><th>Total</th></tr></thead><tbody>${g.rows.map(([w,t,way,d,h])=>`<tr class="g-${esc(way)}"><td>${validTarget(t)?`<a href="${esc(t)}">${esc(w)}</a>`:esc(w)}</td><td><span class="gway">${esc(WAY[way]||way)}</span></td><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join("")}</tbody></table></div>
+ <p class="gtip">${esc(g.tip)}</p>${pl==="pro"?"":`<p class="hint">On the ${pl==="two"?"2-year":"1-year"} plan, keep the same order and split; just spread it over more days.</p>`}
+ <p class="gph">Practice for this phase</p><div class="tlinks">${g.practice.map(linkChip).filter(Boolean).join("")}</div></details>`}
 function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"),pl=planOf(P),PL=PLANS[pl];v.style.setProperty("--c",P.color);
  const lv=new Map();P.phases.forEach(ph=>phaseCourses(ph).forEach(c=>{if(!lv.has(c))lv.set(c,new Set());partIdx(ph,c).forEach(i=>lv.get(c).add(i))}));
  const allC=[...lv.keys()];let td=0,tn=0;lv.forEach((s,c)=>s.forEach(i=>{const [a,b]=counts(c,SYL[c].levels[i]);td+=a;tn+=b}));
@@ -449,7 +457,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
-  ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
+  ${ph.pick?`<p class="pick">${esc(ph.pick)}</p>`:""}${guideBox(ph.guide,pl)}<div class="pcourses">${ph.courses.map(c=>card(c,ph)).join("")}</div>
   <h4 class="pgtitle">Also do in this phase</h4><p class="hint">Tick a task when it is done. Use the links under it to open the matching course part or a practice site.</p><ul class="topics ptasks">${ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return `<li class="topic ${done[id]?"done":""}"><input type="checkbox" id="t-${i}-${j}" data-id="${esc(id)}" ${done[id]?"checked":""}><div><label class="tname" for="t-${i}-${j}">${esc(t)}</label>${taskLinks(t)}</div></li>`}).join("")}</ul>
   <div class="milestone"><b>Milestone:</b> ${esc(ph.milestone)}</div></section>`).join("")}</div>
  <section class="block"><h3 class="sec">Typical interview rounds for this role</h3><ol class="rounds">${P.interview.map(r=>`<li>${esc(r)}</li>`).join("")}</ol><p class="sub">Prepare for each round with the <a class="see" href="#placement">Placement Preparation</a> course and the <a class="see" href="#practice">Practice and interview hub</a>.</p></section>
