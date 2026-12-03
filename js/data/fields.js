@@ -20,7 +20,7 @@ const FIELDS=[
  ["research","Research, consulting and analysis","business analyst",/\b(analyst|consultant|consulting|research(er)?|strategy|strategist|advisory|economist|associate|survey|insights|business analyst|ba|sme|transformation)\b/i],
  ["other","Other","fresher",/./]];
 // Job programs belong to a field, so "Ready to apply?" from a program opens the right field.
-const PROG_FIELD={sde:"it",fullstack:"it",sdet:"it",mobile:"it",devops:"it",cyber:"it",data:"data",ds:"data",aiml:"data",ece:"core",eee:"core",mech:"core",civil:"core"};
+const PROG_FIELD={sde:"it",fullstack:"it",sdet:"it",mobile:"it",devops:"it",cyber:"it",data:"data",ds:"data",aiml:"data",ece:"core",eee:"core",mech:"core",civil:"core",pm:"product"};
 // Clear job names decide the field before general words do: "Product Manager - Voice AI" is Product, not AI;
 // "SDE III (CRM)" is Software, not Marketing; "CST - Associate" (customer support team) is Support, not Research.
 const FIELD_FIRST=[
