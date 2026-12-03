@@ -246,7 +246,7 @@ function programText(pk){const P=PROGRAMS[pk],o=[],pl=planOf(P);
  o.push(LINE,"SKILL TO INCOME ACADEMY - JOB PROGRAM ROADMAP",P.name,LINE,`Plan: ${PLANS[pl].lab}`,`The job: ${P.role}`,`Who it's for: ${P.forWho}`,`Who hires: ${P.hires}`,"");
  P.phases.forEach((ph,i)=>{o.push(`PHASE ${i+1}: ${ph.name}  (${ph[pl]})`);
   if(ph.pick)o.push(`  Note: ${ph.pick}`);
-  if(ph.guide){const C=guideCalc(ph.guide,ph[pl]);o.push(`  How to study this phase: about ${hrsTxt(C.tot)} in ${ph[pl]} = about ${perDayTxt(C.tot/C.days)} a day`);C.rows.forEach(r=>o.push(`    - ${r.w}: ${WAY[r.way]||r.way}, ${r.h?hrsTxt(r.h)+(r.way==="skip"?" (freshers)":r.way==="opt"?" (optional)":""):"-"}${r.h&&r.way!=="skip"&&r.way!=="opt"?", about "+perDayTxt(r.h/C.days)+" a day":""}`));o.push(`    Tip: ${ph.guide.tip}`,`    Practice: ${ph.guide.practice.map(x=>x[0]).join("; ")}`)}
+  if(ph.guide){const C=guideCalc(ph.guide,ph[pl]);o.push(`  How to study this phase: about ${hrsTxt(C.tot)} in ${ph[pl]} = about ${perDayTxt(C.tot/C.days)} a day`);C.rows.forEach(r=>o.push(`    - ${r.w}: ${WAY[r.way]||r.way}, ${r.h?hrsTxt(r.h)+(NOTE[r.way]||""):"-"}${r.h&&!NOCOUNT[r.way]?", about "+perDayTxt(r.h/C.days)+" a day":""}`));o.push(`    Tip: ${ph.guide.tip}`,`    Practice: ${ph.guide.practice.map(x=>x[0]).join("; ")}`)}
   o.push("  Courses:");ph.courses.forEach(c=>{const S=SYL[c],[a,b]=pcounts(c,ph),ix=partIdx(ph,c);o.push(`    - ${S.name}${isPart(ph,c)?` (levels ${lvLabel(ix)} of ${S.levels.length})`:""}: ${pdays(c,ph)} days, ${ix.length} levels (${a}/${b} topics done)${altOf(ph,c)?"  [choose one: "+altOf(ph,c).map(x=>SYL[x].short).join(" or ")+"]":""}`);partIdx(ph,c).forEach(j=>{const L=S.levels[j];o.push(`        Level ${j+1}: ${L.name} (${L.days})`)})});
   o.push("  Also do in this phase:");ph.tasks.forEach((t,j)=>o.push(`    ${tickMark(`job-${pk}::${i}::${j}`)} ${t}`));o.push(`  Milestone: ${ph.milestone}`,"")});
  o.push("Typical interview rounds:",...P.interview.map((r,i)=>`  ${i+1}. ${r}`),"","No course can honestly guarantee a job. Finish every phase and milestone to be ready for this role's tests and interviews.");return o.join(NL)}
@@ -431,17 +431,18 @@ const planOf=P=>plan==="pro"&&!hasPro(P)?"two":plan;
 function phaseProgress(pk,ph,i){let a=0,b=0;phaseCourses(ph).forEach(c=>{const [x,y]=pcounts(c,ph);a+=x;b+=y});ph.tasks.forEach((t,j)=>{b++;if(done[`job-${pk}::${i}::${j}`])a++});return [a,b]}
 // "How to study this phase": order, side-by-side work and time. Hours come from the course data (level days × hours a day);
 // time a day = those hours spread over this phase in the plan the student picked, so it always matches the plan.
-const WAY={first:"Start here",then:"Next, in order",side:"Side by side",last:"Last",skip:"Skip if you already test",opt:"Optional"};
+const WAY={first:"Start here",then:"Next, in order",side:"Side by side",last:"Last",skip:"Skip if you already test",opt:"Optional",alt:"Or this one instead"};
+const NOCOUNT={skip:1,opt:1,alt:1},NOTE={skip:" (freshers)",opt:" (optional)",alt:" (if you pick it)"};
 function specHours(sp){let h=0;String(sp||"").split(";").filter(Boolean).forEach(x=>{const [c,r]=x.split(":"),S=SYL[c];if(!S||!r)return;
  r.split(",").forEach(q=>{const [a,b]=q.split("-").map(Number);for(let l=a;l<=(b||a);l++){const L=S.levels[l-1];if(L)h+=lvDays(L)*parseFloat(S.perDay)*(/min/.test(S.perDay)?1/60:1)}})});return h}
 function phaseDays(s){const m=/(Months?|Weeks?) (\d+)(?:–(\d+))?/.exec(s||"");if(!m)return 0;const n=+(m[3]||m[2])-(+m[2])+1;return /Week/.test(m[1])?n*7:n*30}
 const perDayTxt=h=>h<0.92?`${Math.max(5,Math.round(h*60/5)*5)} min`:`${Math.round(h*2)/2} ${Math.round(h*2)/2===1?"hr":"hrs"}`;
 const hrsTxt=h=>`${Math.round(h)} hrs`;
-function guideCalc(g,when){const days=phaseDays(when);let tot=0;const rows=g.rows.map(([w,t,way,sp])=>{const h=specHours(sp);if(way!=="skip"&&way!=="opt")tot+=h;return {w,t,way,h}});return {days,tot,rows}}
+function guideCalc(g,when){const days=phaseDays(when);let tot=0;const rows=g.rows.map(([w,t,way,sp])=>{const h=specHours(sp);if(!NOCOUNT[way])tot+=h;return {w,t,way,h}});return {days,tot,rows}}
 function guideBox(g,when,pl){if(!g)return "";const C=guideCalc(g,when);
  return `<details class="pguide" ${pl==="pro"?"open":""}><summary>How to study this phase: order, time and practice</summary>
  <p class="gsum"><b>This phase: about ${hrsTxt(C.tot)} of study in ${esc(when.replace(/^.*\((.*)\)$/,"$1"))} = about ${perDayTxt(C.tot/C.days)} a day</b> on the ${esc(PLANS[pl].lab)}.</p>
- <div class="tablewrap"><table class="gtable"><thead><tr><th>What</th><th>How</th><th>Hours</th><th>Average a day</th></tr></thead><tbody>${C.rows.map(r=>`<tr class="g-${esc(r.way)}"><td>${validTarget(r.t)?`<a href="${esc(r.t)}">${esc(r.w)}</a>`:esc(r.w)}</td><td><span class="gway">${esc(WAY[r.way]||r.way)}</span></td><td>${r.h?hrsTxt(r.h)+(r.way==="skip"?" (freshers)":r.way==="opt"?" (optional)":""):"—"}</td><td>${r.h&&r.way!=="skip"&&r.way!=="opt"?perDayTxt(r.h/C.days):"—"}</td></tr>`).join("")}</tbody></table></div>
+ <div class="tablewrap"><table class="gtable"><thead><tr><th>What</th><th>How</th><th>Hours</th><th>Average a day</th></tr></thead><tbody>${C.rows.map(r=>`<tr class="g-${esc(r.way)}"><td>${validTarget(r.t)?`<a href="${esc(r.t)}">${esc(r.w)}</a>`:esc(r.w)}</td><td><span class="gway">${esc(WAY[r.way]||r.way)}</span></td><td>${r.h?hrsTxt(r.h)+(NOTE[r.way]||""):"—"}</td><td>${r.h&&!NOCOUNT[r.way]?perDayTxt(r.h/C.days):"—"}</td></tr>`).join("")}</tbody></table></div>
  <p class="gtip">${esc(g.tip)}</p><p class="hint">Hours come from the courses (for example, a level of 10 days at 2 hr a day is 20 hrs). A course page shows its own pace; here the plan you picked spreads the same hours over this phase. Do the "Start here" part first: on those days it takes most of your time.</p>
  <p class="gph">Practice for this phase</p><div class="tlinks">${g.practice.map(linkChip).filter(Boolean).join("")}</div></details>`}
 function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"),pl=planOf(P),PL=PLANS[pl];v.style.setProperty("--c",P.color);

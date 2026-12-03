@@ -6,40 +6,40 @@ Object.assign(PROGRAMS,{
   forWho:"ECE, EEE and instrumentation students from 1st or 2nd year who want core electronics jobs.",
   hires:"Semiconductor companies and their India design centres, automotive and consumer electronics firms, defence and IoT startups.",
   phases:[
-   {name:"Programming and electronics base",two:"Semester 1 (Months 1–6)",one:"Months 1–2",courses:["c","python","github"],parts:{python:[1,2],github:[1,3]},tasks:["Digital electronics and circuits revision","Solve 50 easy C problems","Put every program on GitHub"],milestone:"Comfortable with C, digital logic and Git."},
-   {name:"Embedded systems and PCB",two:"Semester 2 (Months 7–12)",one:"Months 3–6",courses:["embedded","pcb"],tasks:["Build 3 projects in Wokwi, then on a real board","Design and order your first PCB","Embedded C interview questions"],milestone:"Two working embedded projects and one PCB you designed."},
-   {name:"Chip design",two:"Semester 3 (Months 13–18)",one:"Months 7–9",courses:["vlsi"],tasks:["Finish the HDLBits problem set","Verify a small design with SystemVerilog","Internship at an electronics or chip company"],milestone:"Verilog designs with testbenches on GitHub."},
-   {name:"Placement readiness",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],tasks:["Core interview questions for ECE","50 easy coding problems (for IT company tests)","Mock interviews"],milestone:"Ready for core electronics and IT company interviews."}
+   {name:"Programming and electronics base",two:"Months 1–5",one:"Months 1–3",courses:["c","python","github"],parts:{python:[1,2],github:[1,3]},tasks:["Digital electronics and circuits revision","Solve 50 easy C problems","Put every program on GitHub"],milestone:"Comfortable with C, digital logic and Git."},
+   {name:"Embedded systems and PCB",two:"Months 6–14",one:"Months 4–7",courses:["embedded","pcb"],tasks:["Build 3 projects in Wokwi, then on a real board","Design and order your first PCB","Embedded C interview questions"],milestone:"Two working embedded projects and one PCB you designed."},
+   {name:"Chip design",two:"Months 15–19",one:"Months 8–10",courses:["vlsi"],tasks:["Finish the HDLBits problem set","Verify a small design with SystemVerilog","Internship at an electronics or chip company"],milestone:"Verilog designs with testbenches on GitHub."},
+   {name:"Placement readiness",two:"Months 20–24",one:"Months 11–12",courses:["placement"],tasks:["Core interview questions for ECE","50 easy coding problems (for IT company tests)","Mock interviews"],milestone:"Ready for core electronics and IT company interviews."}
   ],
   interview:["Aptitude and technical MCQs (digital, analog, C)","Technical round: digital electronics, microcontrollers, protocols","Project and hardware demo discussion","Verilog or embedded C coding round","HR round"]},
  eee:{name:"Electrical Engineer (Power / EV / Automation)",color:"var(--l-eee)",role:"Keeps power flowing and machines running: power systems, electric vehicles and factory automation.",
   forWho:"EEE and instrumentation students from 1st or 2nd year who want core electrical jobs.",
   hires:"Power utilities and PSUs, EV and battery makers, solar companies, automation system integrators and electrical design consultancies.",
   phases:[
-   {name:"Tools and power basics",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["python","powerev"],parts:{python:[1,3],powerev:[1,2]},tasks:["Electrical machines revision","MATLAB and Simulink Onramp certificates"],milestone:"Can model machines and converters in Simulink."},
-   {name:"Industrial automation",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["plc"],tasks:["Ladder logic practice in OpenPLC","Industrial visit or plant internship"],milestone:"A PLC project with an HMI, tested in simulation."},
-   {name:"EV and controllers",two:"Semester 3 (Months 13–18)",one:"Months 7–9",courses:["powerev","embedded"],parts:{powerev:[3,5],embedded:[1,3]},tasks:["EV or solar project","NPTEL EV or power electronics certificate"],milestone:"One EV or renewable-energy project with a report."},
-   {name:"Placement readiness",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Core interview questions for EEE","Electrical safety and standards","Mock interviews"],milestone:"Ready for core electrical, EV and automation interviews."}
+   {name:"Tools and power basics",two:"Months 1–6",one:"Months 1–3",courses:["python","powerev"],parts:{python:[1,3],powerev:[1,2]},tasks:["Electrical machines revision","MATLAB and Simulink Onramp certificates"],milestone:"Can model machines and converters in Simulink."},
+   {name:"Industrial automation",two:"Months 7–11",one:"Months 4–6",courses:["plc"],tasks:["Ladder logic practice in OpenPLC","Industrial visit or plant internship"],milestone:"A PLC project with an HMI, tested in simulation."},
+   {name:"EV and controllers",two:"Months 12–19",one:"Months 7–10",courses:["powerev","embedded"],parts:{powerev:[3,5],embedded:[1,3]},tasks:["EV or solar project","NPTEL EV or power electronics certificate"],milestone:"One EV or renewable-energy project with a report."},
+   {name:"Placement readiness",two:"Months 20–24",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Core interview questions for EEE","Electrical safety and standards","Mock interviews"],milestone:"Ready for core electrical, EV and automation interviews."}
   ],
   interview:["Aptitude and technical MCQs","Technical: machines, power systems, power electronics","Automation or EV project discussion","Safety and standards questions","HR round"]},
  mech:{name:"Mechanical Design Engineer (CAD / CAE)",color:"var(--l-mech)",role:"Designs and tests mechanical products on the computer before they are made.",
   forWho:"Mechanical, production and automobile students from 1st or 2nd year.",
   hires:"Automotive and aerospace companies, engineering services firms, industrial machinery makers and their India design centres.",
   phases:[
-   {name:"Drawing and CAD",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["cad"],tasks:["Engineering drawing practice","Model 20 real objects in CAD"],milestone:"Can model and draw any simple part and assembly."},
-   {name:"Simulation",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["cae"],tasks:["Check every FEA result by hand","Ansys Innovation Courses badges"],milestone:"Three validated FEA/CFD studies with reports."},
-   {name:"Manufacturing and automation",two:"Semester 3 (Months 13–18)",one:"Months 7–9",courses:["mfg","python"],parts:{python:[1,4]},tasks:["Shop-floor internship","Python for engineering calculations"],milestone:"Understands how designs are made and can automate calculations."},
-   {name:"Placement readiness",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Design portfolio","Core interview questions for Mechanical","Mock interviews"],milestone:"Portfolio of designs and analyses; interview-ready."}
+   {name:"Drawing and CAD",two:"Months 1–5",one:"Months 1–3",courses:["cad"],tasks:["Engineering drawing practice","Model 20 real objects in CAD"],milestone:"Can model and draw any simple part and assembly."},
+   {name:"Simulation",two:"Months 6–11",one:"Months 4–6",courses:["cae"],tasks:["Check every FEA result by hand","Ansys Innovation Courses badges"],milestone:"Three validated FEA/CFD studies with reports."},
+   {name:"Manufacturing and automation",two:"Months 12–19",one:"Months 7–10",courses:["mfg","python"],parts:{python:[1,4]},tasks:["Shop-floor internship","Python for engineering calculations"],milestone:"Understands how designs are made and can automate calculations."},
+   {name:"Placement readiness",two:"Months 20–24",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Design portfolio","Core interview questions for Mechanical","Mock interviews"],milestone:"Portfolio of designs and analyses; interview-ready."}
   ],
   interview:["Aptitude and technical MCQs","Technical: strength of materials, thermodynamics, materials, manufacturing","CAD test or drawing reading","Portfolio and project discussion","HR round"]},
  civil:{name:"Civil Engineer (Structural / BIM / Site)",color:"var(--l-civil)",role:"Plans, designs and builds buildings and infrastructure.",
   forWho:"Civil engineering students from 1st or 2nd year and diploma holders.",
   hires:"Construction and infrastructure companies, structural design consultancies, BIM service firms, and government departments through exams.",
   phases:[
-   {name:"Drawing and estimation",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["civilcad"],tasks:["Draw a full house drawing set","Visit a construction site every month"],milestone:"Can draw and estimate a small building."},
-   {name:"Structural design",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["structural"],tasks:["Hand-design before using software","NPTEL RCC design certificate"],milestone:"A G+2 building analysed and designed with calculation sheets."},
-   {name:"BIM and planning",two:"Semester 3 (Months 13–18)",one:"Months 7–9",courses:["bim"],tasks:["Revit model of a real building","Site or planning internship"],milestone:"A coordinated Revit model and a project schedule."},
-   {name:"Placement readiness",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Portfolio of drawings and designs","Core interview questions for Civil","Mock interviews"],milestone:"Ready for site, design and BIM interviews."}
+   {name:"Drawing and estimation",two:"Months 1–5",one:"Months 1–2",courses:["civilcad"],tasks:["Draw a full house drawing set","Visit a construction site every month"],milestone:"Can draw and estimate a small building."},
+   {name:"Structural design",two:"Months 6–12",one:"Months 3–6",courses:["structural"],tasks:["Hand-design before using software","NPTEL RCC design certificate"],milestone:"A G+2 building analysed and designed with calculation sheets."},
+   {name:"BIM and planning",two:"Months 13–18",one:"Months 7–9",courses:["bim"],tasks:["Revit model of a real building","Site or planning internship"],milestone:"A coordinated Revit model and a project schedule."},
+   {name:"Placement readiness",two:"Months 19–24",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Portfolio of drawings and designs","Core interview questions for Civil","Mock interviews"],milestone:"Ready for site, design and BIM interviews."}
   ],
   interview:["Aptitude and technical MCQs","Technical: RCC, soil mechanics, surveying, estimation","Software test (AutoCAD, STAAD or Revit)","Site and project discussion","HR round"]}
 });

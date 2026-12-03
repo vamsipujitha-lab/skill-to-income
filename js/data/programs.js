@@ -113,80 +113,80 @@ const PROGRAMS={
   forWho:"CS/IT/ECE students from 1st or 2nd year, or anyone aiming for coding jobs.",
   hires:"Product companies (higher bar, DSA-heavy) and service companies (TCS, Infosys, Wipro, Accenture and others).",
   phases:[
-   {name:"Programming foundation",two:"Semester 1 (Months 1–6)",one:"Months 1–2",courses:["cpp","c","github"],alt:[["cpp","c"]],parts:{cpp:[1,4],c:[1,4]},pick:"Choose one first language: C++ (best for DSA and placements) or C (if your college teaches it first). Data structures come in phase 2 with the DSA course.",tasks:["Solve 50 easy problems on loops, arrays, strings","Git and GitHub basics","Start a daily coding habit (1 problem a day)"],milestone:"Write any small program without looking up syntax."},
-   {name:"Data structures and algorithms",two:"Semester 2 (Months 7–12)",one:"Months 3–5",courses:["dsa"],tasks:["150 problems by pattern","Weekly contest on LeetCode or CodeChef","NPTEL DSA course for the certificate"],milestone:"Solve most easy and many medium problems in 30 minutes."},
-   {name:"Development skill",two:"Semester 3 (Months 13–18)",one:"Months 6–9",courses:["java","python","sql","fullstack"],alt:[["java","python"]],parts:{java:[1,5]},pick:"Choose one backend language: Java (Spring Boot, used by most service companies) or Python (Django and FastAPI for web, plus rich libraries like pandas, NumPy and scikit-learn that also open data and AI roles). Both are fine for placements.",tasks:["Build 2 full-stack projects and deploy them","Keep solving 4 DSA problems a week","Apply for internships"],milestone:"Two live projects on GitHub with READMEs."},
-   {name:"Placement readiness",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement","devops"],parts:{devops:[1,3]},tasks:["300 DSA problems total","OS, DBMS, CN, OOP revision","Weekly mock tests and mock interviews","System design basics"],milestone:"Ready for online assessments and interviews at both service and product companies."}
+   {name:"Programming foundation",two:"Months 1–3",one:"Months 1–2",courses:["cpp","c","github"],alt:[["cpp","c"]],parts:{cpp:[1,4],c:[1,4]},pick:"Choose one first language: C++ (best for DSA and placements) or C (if your college teaches it first). Data structures come in phase 2 with the DSA course.",tasks:["Solve 50 easy problems on loops, arrays, strings","Git and GitHub basics","Start a daily coding habit (1 problem a day)"],milestone:"Write any small program without looking up syntax."},
+   {name:"Data structures and algorithms",two:"Months 4–9",one:"Months 3–5",courses:["dsa"],tasks:["150 problems by pattern","Weekly contest on LeetCode or CodeChef","NPTEL DSA course for the certificate"],milestone:"Solve most easy and many medium problems in 30 minutes."},
+   {name:"Development skill",two:"Months 10–18",one:"Months 6–9",courses:["java","python","sql","fullstack"],alt:[["java","python"]],parts:{java:[1,5]},pick:"Choose one backend language: Java (Spring Boot, used by most service companies) or Python (Django and FastAPI for web, plus rich libraries like pandas, NumPy and scikit-learn that also open data and AI roles). Both are fine for placements.",tasks:["Build 2 full-stack projects and deploy them","Keep solving 4 DSA problems a week","Apply for internships"],milestone:"Two live projects on GitHub with READMEs."},
+   {name:"Placement readiness",two:"Months 19–24",one:"Months 10–12",courses:["placement","devops"],parts:{devops:[1,3]},tasks:["300 DSA problems total","OS, DBMS, CN, OOP revision","Weekly mock tests and mock interviews","System design basics"],milestone:"Ready for online assessments and interviews at both service and product companies."}
   ],
   interview:["Online assessment: 2–3 DSA problems","Technical round 1: DSA and your projects","Technical round 2: OOP, DBMS, OS, CN","System design basics (product companies)","HR / managerial round"]},
  fullstack:{name:"Full Stack Web Developer",color:"var(--l-full)",role:"Builds complete web apps: front end, back end and database.",
   forWho:"Students and career-changers who like building visible products.",
   hires:"Startups, product companies, agencies and freelance clients.",
   phases:[
-   {name:"Programming foundation",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["frontend","github"],tasks:["10 small HTML/CSS/JS projects","Git and GitHub daily"],milestone:"A responsive portfolio website online."},
-   {name:"Full stack core",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["fullstack","sql"],tasks:["Build the RealWorld app end to end","Learn testing with Playwright"],milestone:"One complete app with login and database, deployed."},
-   {name:"Problem solving",two:"Semester 3 (Months 13–18)",one:"Months 7–9",courses:["dsa"],parts:{dsa:[1,3]},tasks:["75 DSA problems (easy and medium)","Freelance or internship project","Open-source contributions"],milestone:"Clear easy/medium coding rounds; real user-facing work."},
-   {name:"Ship and get hired",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["devops","placement"],parts:{devops:[1,3]},tasks:["Docker + CI for your projects","Mock interviews","Apply to startups with project links"],milestone:"Portfolio of 3 deployed apps and interview-ready."}
+   {name:"Programming foundation",two:"Months 1–6",one:"Months 1–3",courses:["frontend","github"],tasks:["10 small HTML/CSS/JS projects","Git and GitHub daily"],milestone:"A responsive portfolio website online."},
+   {name:"Full stack core",two:"Months 7–14",one:"Months 4–7",courses:["fullstack","sql"],tasks:["Build the RealWorld app end to end","Learn testing with Playwright"],milestone:"One complete app with login and database, deployed."},
+   {name:"Problem solving",two:"Months 15–18",one:"Months 8–9",courses:["dsa"],parts:{dsa:[1,3]},tasks:["75 DSA problems (easy and medium)","Freelance or internship project","Open-source contributions"],milestone:"Clear easy/medium coding rounds; real user-facing work."},
+   {name:"Ship and get hired",two:"Months 19–24",one:"Months 10–12",courses:["devops","placement"],parts:{devops:[1,3]},tasks:["Docker + CI for your projects","Mock interviews","Apply to startups with project links"],milestone:"Portfolio of 3 deployed apps and interview-ready."}
   ],
   interview:["Take-home or live build task","JavaScript, React and API questions","Database and system design basics","DSA round (easy/medium)","HR round"]},
  sdet:{name:"QA Automation / SDET (with AI)",color:"var(--l-testing)",role:"Tests software and builds automation frameworks; increasingly uses AI and MCP tools.",
   forWho:"Students and manual testers who like finding problems and improving quality.",
   hires:"Service companies, product companies, testing firms and freelance platforms.",
   phases:[
-   {name:"Testing basics and coding",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["testing","java","sql"],parts:{testing:[1,2],java:[1,3],sql:[1,2]},pick:"The Testing course is the main course of this program: its levels are spread over all four phases, in order. Its level 2 gives a quick start in Java; Java levels 1–3 go deeper (strings, collections, OOP) because SDET interviews ask Java programs. SQL levels 1–2 cover the queries testers use.",tasks:["ISTQB Foundation exam","OOP practice in Java","SQL queries for test data"],milestone:"Write good test cases and bug reports; comfortable with Java OOP and SQL."},
-   {name:"Web automation with AI",two:"Semester 2 (Months 7–12)",one:"Months 4–5",courses:["testing"],parts:{testing:[3,4]},tasks:["Playwright and Selenium frameworks"],milestone:"A Playwright and a Selenium framework on GitHub."},
-   {name:"API, mobile and framework design",two:"Semester 3 (Months 13–18)",one:"Months 6–8",courses:["testing"],parts:{testing:[5,7]},tasks:["API tests with Postman and REST Assured","Appium framework for Android and iOS","Paid testing sites for real experience"],milestone:"One hybrid UI + API + mobile framework on GitHub."},
-   {name:"CI/CD, AI and placement",two:"Semester 4 (Months 19–24)",one:"Months 9–12",courses:["testing","dsa","placement"],parts:{testing:[8,9],dsa:[1,2]},tasks:["AI + MCP test generation project","50 easy coding problems (for product-company SDET rounds)","Framework design interview questions","Mock interviews"],milestone:"Framework runs in CI with AI features; interview-ready for QA automation and SDET roles."}
+   {name:"Testing basics and coding",two:"Months 1–7",one:"Months 1–3",courses:["testing","java","sql"],parts:{testing:[1,2],java:[1,3],sql:[1,2]},pick:"The Testing course is the main course of this program: its levels are spread over all four phases, in order. Its level 2 gives a quick start in Java; Java levels 1–3 go deeper (strings, collections, OOP) because SDET interviews ask Java programs. SQL levels 1–2 cover the queries testers use.",tasks:["ISTQB Foundation exam","OOP practice in Java","SQL queries for test data"],milestone:"Write good test cases and bug reports; comfortable with Java OOP and SQL."},
+   {name:"Web automation with AI",two:"Months 8–12",one:"Months 4–6",courses:["testing"],parts:{testing:[3,4]},tasks:["Playwright and Selenium frameworks"],milestone:"A Playwright and a Selenium framework on GitHub."},
+   {name:"API, mobile and framework design",two:"Months 13–17",one:"Months 7–8",courses:["testing"],parts:{testing:[5,7]},tasks:["API tests with Postman and REST Assured","Appium framework for Android and iOS","Paid testing sites for real experience"],milestone:"One hybrid UI + API + mobile framework on GitHub."},
+   {name:"CI/CD, AI and placement",two:"Months 18–24",one:"Months 9–12",courses:["testing","dsa","placement"],parts:{testing:[8,9],dsa:[1,2]},tasks:["AI + MCP test generation project","50 easy coding problems (for product-company SDET rounds)","Framework design interview questions","Mock interviews"],milestone:"Framework runs in CI with AI features; interview-ready for QA automation and SDET roles."}
   ],
   interview:["Testing concepts and test design","Automation framework design","Live coding (Java/Python, easy DSA)","API and SQL questions","HR round"]},
  data:{name:"Data Analyst",color:"var(--l-data)",role:"Turns data into answers and dashboards for business decisions.",
   forWho:"Students from any branch who enjoy numbers and explaining insights.",
   hires:"Almost every industry: banks, e-commerce, consulting, healthcare, startups.",
   phases:[
-   {name:"Foundations",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["data","sql"],parts:{data:[1,2]},tasks:["Excel practice on real datasets","50 SQL questions"],milestone:"Answer business questions with SQL and Excel."},
-   {name:"Analysis",two:"Semester 2 (Months 7–12)",one:"Months 4–6",courses:["data"],parts:{data:[4,6]},tasks:["3 analysis projects with real data","Power BI dashboard"],milestone:"A portfolio of 3 analyses and 1 dashboard."},
-   {name:"Advanced and AI",two:"Semester 3 (Months 13–18)",one:"Months 7–10",courses:["ai","claude"],parts:{ai:[2,3],claude:[1,5]},tasks:["Machine learning basics project","PL-300 or Google Data Analytics certificate"],milestone:"One prediction project and one certificate."},
-   {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Case-study practice","SQL and Excel tests","Mock interviews"],milestone:"Ready for analyst interviews."}
+   {name:"Foundations",two:"Months 1–6",one:"Months 1–3",courses:["data","sql"],parts:{data:[1,2]},tasks:["Excel practice on real datasets","50 SQL questions"],milestone:"Answer business questions with SQL and Excel."},
+   {name:"Analysis",two:"Months 7–14",one:"Months 4–7",courses:["data"],parts:{data:[4,6]},tasks:["3 analysis projects with real data","Power BI dashboard"],milestone:"A portfolio of 3 analyses and 1 dashboard."},
+   {name:"Advanced and AI",two:"Months 15–19",one:"Months 8–9",courses:["ai","claude"],parts:{ai:[2,3],claude:[1,5]},tasks:["Machine learning basics project","PL-300 or Google Data Analytics certificate"],milestone:"One prediction project and one certificate."},
+   {name:"Get hired",two:"Months 20–24",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Case-study practice","SQL and Excel tests","Mock interviews"],milestone:"Ready for analyst interviews."}
   ],
   interview:["SQL test","Excel or Power BI task","Case study / guesstimate","Statistics questions","HR round"]},
  aiml:{name:"AI / ML Engineer",color:"var(--l-ai)",role:"Builds AI features: models, RAG apps and agents.",
   forWho:"Students strong in maths and coding who want the fastest-growing field.",
   hires:"AI startups, product companies, GCCs (global capability centres) in India.",
   phases:[
-   {name:"Programming and maths",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["python","dsa"],parts:{python:[1,4],dsa:[1,3]},tasks:["Linear algebra and probability basics","100 DSA problems"],milestone:"Strong Python and problem solving."},
-   {name:"Data and ML",two:"Semester 2 (Months 7–12)",one:"Months 4–5",courses:["data"],parts:{data:[2,4]},tasks:["2 ML projects with real data","Kaggle beginner competitions"],milestone:"Clean data, train and evaluate models."},
-   {name:"GenAI and agents",two:"Semester 3 (Months 13–18)",one:"Months 6–8",courses:["ai","claude"],parts:{ai:[3,8]},tasks:["RAG app and research agent capstones","Hugging Face Agents certificate"],milestone:"Two deployed AI apps."},
-   {name:"Production and hiring",two:"Semester 4 (Months 19–24)",one:"Months 9–12",courses:["devops","placement"],parts:{devops:[1,4]},tasks:["Deploy with Docker and monitoring","Cloud AI certificate (AWS or Microsoft)","Mock interviews"],milestone:"Interview-ready with production-style AI projects."}
+   {name:"Programming and maths",two:"Months 1–5",one:"Months 1–2",courses:["python","dsa"],parts:{python:[1,4],dsa:[1,3]},tasks:["Linear algebra and probability basics","100 DSA problems"],milestone:"Strong Python and problem solving."},
+   {name:"Data and ML",two:"Months 6–9",one:"Months 3–4",courses:["data"],parts:{data:[2,4]},tasks:["2 ML projects with real data","Kaggle beginner competitions"],milestone:"Clean data, train and evaluate models."},
+   {name:"GenAI and agents",two:"Months 10–16",one:"Months 5–8",courses:["ai","claude"],parts:{ai:[3,8]},tasks:["RAG app and research agent capstones","Hugging Face Agents certificate"],milestone:"Two deployed AI apps."},
+   {name:"Production and hiring",two:"Months 17–24",one:"Months 9–12",courses:["devops","placement"],parts:{devops:[1,4]},tasks:["Deploy with Docker and monitoring","Cloud AI certificate (AWS or Microsoft)","Mock interviews"],milestone:"Interview-ready with production-style AI projects."}
   ],
   interview:["Coding round (DSA)","ML and statistics concepts","GenAI: RAG, agents, evaluation","Project deep dive","System design for AI apps"]},
  mobile:{name:"Mobile App Developer (Android / iOS)",color:"var(--l-android)",role:"Builds apps for phones and tablets.",
   forWho:"Students who want to build apps people carry every day. iOS needs a Mac.",
   hires:"Product companies, startups, agencies and freelance.",
   phases:[
-   {name:"Programming",two:"Semester 1 (Months 1–6)",one:"Months 1–2",courses:["java"],parts:{java:[1,2]},tasks:["OOP practice","Kotlin or Swift basics"],milestone:"Comfortable with OOP."},
-   {name:"App development",two:"Semester 2 (Months 7–12)",one:"Months 3–6",courses:["android","ios"],alt:[["android","ios"]],pick:"Choose one platform: Android (most phones in India, more jobs) or iOS (needs a Mac). Learn the other later if you want.",tasks:["Pick Android or iOS as your main platform","3 apps of growing difficulty"],milestone:"One app published on Google Play or TestFlight."},
-   {name:"Backend and problem solving",two:"Semester 3 (Months 13–18)",one:"Months 7–10",courses:["fullstack","dsa"],parts:{fullstack:[2,4],dsa:[1,3]},tasks:["Build an API for your app","75 DSA problems (easy and medium)"],milestone:"App with your own backend; coding rounds manageable."},
-   {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 11–12",courses:["placement"],tasks:["Mobile testing with Appium (optional)","Mock interviews"],milestone:"Published apps + interview-ready."}
+   {name:"Programming",two:"Months 1–3",one:"Month 1",courses:["java"],parts:{java:[1,2]},tasks:["OOP practice","Kotlin or Swift basics"],milestone:"Comfortable with OOP."},
+   {name:"App development",two:"Months 4–10",one:"Months 2–5",courses:["android","ios"],alt:[["android","ios"]],pick:"Choose one platform: Android (most phones in India, more jobs) or iOS (needs a Mac). Learn the other later if you want.",tasks:["Pick Android or iOS as your main platform","3 apps of growing difficulty"],milestone:"One app published on Google Play or TestFlight."},
+   {name:"Backend and problem solving",two:"Months 11–18",one:"Months 6–9",courses:["fullstack","dsa"],parts:{fullstack:[2,4],dsa:[1,3]},tasks:["Build an API for your app","75 DSA problems (easy and medium)"],milestone:"App with your own backend; coding rounds manageable."},
+   {name:"Get hired",two:"Months 19–24",one:"Months 10–12",courses:["placement"],tasks:["Mobile testing with Appium (optional)","Mock interviews"],milestone:"Published apps + interview-ready."}
   ],
   interview:["Kotlin/Swift and platform questions","App architecture (MVVM)","Live coding (DSA easy/medium)","Project and store release discussion","HR round"]},
  devops:{name:"Cloud / DevOps Engineer",color:"var(--l-devops)",role:"Builds pipelines and runs apps reliably in the cloud.",
   forWho:"Students who enjoy systems, Linux and automation.",
   hires:"Product companies, cloud consultancies, service companies, GCCs.",
   phases:[
-   {name:"Foundations",two:"Semester 1 (Months 1–6)",one:"Months 1–2",courses:["devops","python","github"],parts:{devops:[1,1],python:[1,4]},tasks:["Linux daily use","Bash scripting"],milestone:"Comfortable on the command line, with Python scripts and Git."},
-   {name:"DevOps core and cloud",two:"Semester 2 (Months 7–12)",one:"Months 3–5",courses:["devops","cloud"],parts:{devops:[2,4],cloud:[1,2]},tasks:["AWS Cloud Practitioner","Docker + CI project"],milestone:"App containerised and deployed to the cloud by a pipeline."},
-   {name:"Scale, automate and secure",two:"Semester 3 (Months 13–18)",one:"Months 6–9",courses:["devops","cloud","cyber"],parts:{devops:[5,7],cloud:[3,5],cyber:[2,3]},tasks:["Kubernetes project with monitoring","Terraform Associate or CKA"],milestone:"Kubernetes app built with Terraform, with dashboards and alerts."},
-   {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],tasks:["Scripting programs in Python and Bash","Troubleshooting scenario practice","Mock interviews"],milestone:"Interview-ready with 2 cloud projects and a certificate."}
+   {name:"Foundations",two:"Months 1–6",one:"Months 1–3",courses:["devops","python","github"],parts:{devops:[1,1],python:[1,4]},tasks:["Linux daily use","Bash scripting"],milestone:"Comfortable on the command line, with Python scripts and Git."},
+   {name:"DevOps core and cloud",two:"Months 7–11",one:"Months 4–5",courses:["devops","cloud"],parts:{devops:[2,4],cloud:[1,2]},tasks:["AWS Cloud Practitioner","Docker + CI project"],milestone:"App containerised and deployed to the cloud by a pipeline."},
+   {name:"Scale, automate and secure",two:"Months 12–19",one:"Months 6–9",courses:["devops","cloud","cyber"],parts:{devops:[5,7],cloud:[3,5],cyber:[2,3]},tasks:["Kubernetes project with monitoring","Terraform Associate or CKA"],milestone:"Kubernetes app built with Terraform, with dashboards and alerts."},
+   {name:"Get hired",two:"Months 20–24",one:"Months 10–12",courses:["placement"],tasks:["Scripting programs in Python and Bash","Troubleshooting scenario practice","Mock interviews"],milestone:"Interview-ready with 2 cloud projects and a certificate."}
   ],
   interview:["Linux and networking","CI/CD and Docker","Cloud services (AWS/Azure)","Kubernetes scenarios","Troubleshooting round"]},
  cyber:{name:"Cyber Security Analyst",color:"var(--l-cyber)",role:"Protects systems: monitoring, testing and responding to attacks.",
   forWho:"Students curious about how attacks work and how to stop them (legally).",
   hires:"Banks, security firms, SOCs, consultancies, government.",
   phases:[
-   {name:"Foundations",two:"Semester 1 (Months 1–6)",one:"Months 1–2",courses:["devops","placement","python"],parts:{devops:[1,1],placement:[2,2],python:[1,3]},tasks:["Networking and OS from the Placement course","Linux daily use"],milestone:"Strong Linux, networking and OS basics; can script in Python."},
-   {name:"Security core",two:"Semester 2 (Months 7–12)",one:"Months 3–5",courses:["cyber"],tasks:["Home lab","PortSwigger labs","ISC2 CC or Security+"],milestone:"Lab write-ups and one entry certification."},
-   {name:"Cloud and web",two:"Semester 3 (Months 13–18)",one:"Months 6–9",courses:["cloud","fullstack"],parts:{fullstack:[2,4]},tasks:["Cloud security basics","Secure code review project"],milestone:"Can secure a web app and its cloud setup."},
-   {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 10–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["CTF competitions","Mock interviews for SOC and security roles"],milestone:"Portfolio of lab reports and CTF results."}
+   {name:"Foundations",two:"Months 1–5",one:"Months 1–2",courses:["devops","placement","python"],parts:{devops:[1,1],placement:[2,2],python:[1,3]},tasks:["Networking and OS from the Placement course","Linux daily use"],milestone:"Strong Linux, networking and OS basics; can script in Python."},
+   {name:"Security core",two:"Months 6–13",one:"Months 3–6",courses:["cyber"],tasks:["Home lab","PortSwigger labs","ISC2 CC or Security+"],milestone:"Lab write-ups and one entry certification."},
+   {name:"Cloud and web",two:"Months 14–20",one:"Months 7–10",courses:["cloud","fullstack"],parts:{fullstack:[2,4]},tasks:["Cloud security basics","Secure code review project"],milestone:"Can secure a web app and its cloud setup."},
+   {name:"Get hired",two:"Months 21–24",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["CTF competitions","Mock interviews for SOC and security roles"],milestone:"Portfolio of lab reports and CTF results."}
   ],
   interview:["Networking and OS","OWASP Top 10 and web attacks","Incident response scenarios","Tools: Wireshark, Nmap, Burp, SIEM","HR round"]}
 };

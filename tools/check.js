@@ -62,6 +62,13 @@ for (const p of PORDER) for (const [plan, total] of [["two", 24], ["one", 12]]) 
 }
 // Internal links inside course notes must open a real course, level or program.
 for (const k of ORDER) (String(SYL[k].note || "").match(/href="#[^"]*"/g) || []).forEach(h => { const t = h.slice(6, -1); if (!validTarget(t)) issues.push(`${k} note: internal link ${t} goes nowhere`); });
+// Phase lengths must match their workload: in each plan, the busiest phase may ask at most 3 times the daily time of the lightest.
+{ const lvH = (c, l) => { const S = SYL[c], L = S && S.levels[l - 1]; if (!L) return 0; const m = (L.days || "").match(/\d+/g) || []; return (m.length ? +m[m.length - 1] - +m[0] + 1 : 0) * parseFloat(S.perDay) * (/min/.test(S.perDay) ? 1 / 60 : 1); };
+  const spH = sp => String(sp || "").split(";").filter(Boolean).reduce((h, x) => { const [c, q] = x.split(":"); return h + String(q || "").split(",").reduce((s, z) => { const [a, b] = z.split("-").map(Number); let t = 0; for (let l = a; l <= (b || a); l++) t += lvH(c, l); return s + t; }, 0); }, 0);
+  const pDays = s => { const m = /(Months?|Weeks?) (\d+)(?:–(\d+))?/.exec(s || ""); return m ? (+(m[3] || m[2]) - +m[2] + 1) * (/Week/.test(m[1]) ? 7 : 30) : 0; };
+  PORDER.forEach(p => { const ph = PROGRAMS[p].phases; if (!ph.every(x => x.guide)) return;
+    ["two", "one", "pro"].forEach(pl => { if (!ph.every(x => x[pl])) return; const r = ph.map(x => x.guide.rows.filter(z => !["skip", "opt", "alt"].includes(z[2])).reduce((h, z) => h + spH(z[3]), 0) / (pDays(x[pl]) || 1));
+      if (Math.max(...r) > 3 * Math.min(...r)) issues.push(`program ${p} (${pl}): phase lengths do not match their work (${r.map(x => (x * 60).toFixed(0) + " min").join(", ")} a day)`); }); }); }
 // Optional 16-week plan for working people: every phase or none, weeks 1..16 with no gap.
 for (const p of PORDER) { const ph = PROGRAMS[p].phases, n = ph.filter(x => x.pro).length;
   if (!n) continue; if (n !== ph.length) { issues.push(`program ${p}: 16-week plan must cover every phase`); continue; }
@@ -83,7 +90,7 @@ PORDER.forEach(p => PROGRAMS[p].phases.forEach((ph, i) => { const g = ph.guide; 
   if (!Array.isArray(g.rows) || !g.rows.length || !g.tip || !Array.isArray(g.practice) || !g.practice.length) issues.push(`${w}: needs rows, a tip and practice links`);
   (g.rows || []).forEach(r => { String(r[3] || "").split(";").filter(Boolean).forEach(x => { const [c, q] = x.split(":"); const n = SYL[c] ? SYL[c].levels.length : 0;
     if (!n || !q || q.split(",").some(z => { const [a, b] = z.split("-").map(Number); return !(a >= 1 && (b || a) >= a && (b || a) <= n); })) issues.push(`${w}: levels "${x}" are not valid`); });
-    if (r.length !== 4 || !["first", "then", "side", "last", "skip", "opt"].includes(r[2])) issues.push(`${w}: bad row ${JSON.stringify(r)}`); checkLink(w, [r[0], r[1]]); });
+    if (r.length !== 4 || !["first", "then", "side", "last", "skip", "opt", "alt"].includes(r[2])) issues.push(`${w}: bad row ${JSON.stringify(r)}`); checkLink(w, [r[0], r[1]]); });
   (g.practice || []).forEach(l => checkLink(w, l)); }));
 PORDER.forEach(p => PROGRAMS[p].phases.forEach((ph, i) => {
   ph.tasks.forEach(t => { usedTasks.add(t); if (!(TASKLINKS[t] || []).length) issues.push(`program ${p} phase ${i + 1}: task "${t}" has no practice link`); });

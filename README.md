@@ -477,6 +477,11 @@ A new bar under the course picker opens five free tools. None of them need a log
 - Nine new animated lessons: `pom-csharp`, `nunit-lifecycle`, `auto-wait`, `ci-pipeline`, `mcp-agent`, `test-agents`, `llm-judge`, `rag-eval`, `prompt-injection`.
 - Course notes may link inside the site (`<a href="#csqa">`); check.js makes sure the link opens something real.
 
+## Study guide for every program phase, and aligned timelines (4 Dec 2026)
+- Every phase of every job program has a "How to study this phase" box: what to start with, what runs side by side, what is optional or "choose one", hours from the course data, the average time a day for the plan the student picked, a tip, and practice links.
+- The two QA programs' guides are in `js/data/automation-csharp.js`; all other programs' guides are in `js/data/study-guides.js` (made by a script from the course data).
+- Phase lengths (2-year and 1-year, and the 16-week plan) are now set from the work in each phase, so the daily time stays about the same from phase to phase. `tools/check.js` fails if, in any plan, one phase asks more than 3 times the daily time of another.
+
 ## Sharing preview and search engines (28 Nov 2026)
 
 - `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.

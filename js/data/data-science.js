@@ -227,10 +227,10 @@ PROGRAMS.ds={name:"Data Scientist",color:"var(--l-ds)",role:"Finds patterns in d
  forWho:"Students from any branch who like maths, statistics and coding.",
  hires:"Product companies, banks and fintech, e-commerce, consulting, healthcare and GCCs (global capability centres) in India.",
  phases:[
-  {name:"Python, maths and statistics",two:"Semester 1 (Months 1–6)",one:"Months 1–3",courses:["ds","github"],parts:{ds:[1,3],github:[1,3]},tasks:["50 SQL questions","Statistics practice on Khan Academy"],milestone:"Comfortable with Python, SQL and the statistics behind data science."},
-  {name:"Data analysis and machine learning",two:"Semester 2 (Months 7–12)",one:"Months 4–7",courses:["ds"],parts:{ds:[4,5]},tasks:["3 end-to-end ML projects on real data","Kaggle beginner competitions"],milestone:"Three ML projects with clean notebooks and honest evaluation."},
-  {name:"Deep learning, GenAI and deployment",two:"Semester 3 (Months 13–18)",one:"Months 8–10",courses:["ds","ai"],parts:{ds:[6,7],ai:[5,5]},tasks:["Deploy a model as a web app or API","IBM Data Science or Google Advanced Data Analytics certificate"],milestone:"One deployed model and one recognised certificate."},
-  {name:"Get hired",two:"Semester 4 (Months 19–24)",one:"Months 11–12",courses:["dsa","placement"],parts:{dsa:[1,2],placement:[[1,1],[3,5]]},tasks:["Case-study practice","SQL, statistics and ML interview practice","Mock interviews"],milestone:"Ready for data scientist interviews."}
+  {name:"Python, maths and statistics",two:"Months 1–5",one:"Months 1–3",courses:["ds","github"],parts:{ds:[1,3],github:[1,3]},tasks:["50 SQL questions","Statistics practice on Khan Academy"],milestone:"Comfortable with Python, SQL and the statistics behind data science."},
+  {name:"Data analysis and machine learning",two:"Months 6–12",one:"Months 4–7",courses:["ds"],parts:{ds:[4,5]},tasks:["3 end-to-end ML projects on real data","Kaggle beginner competitions"],milestone:"Three ML projects with clean notebooks and honest evaluation."},
+  {name:"Deep learning, GenAI and deployment",two:"Months 13–17",one:"Months 8–9",courses:["ds","ai"],parts:{ds:[6,7],ai:[5,5]},tasks:["Deploy a model as a web app or API","IBM Data Science or Google Advanced Data Analytics certificate"],milestone:"One deployed model and one recognised certificate."},
+  {name:"Get hired",two:"Months 18–24",one:"Months 10–12",courses:["dsa","placement"],parts:{dsa:[1,2],placement:[[1,1],[3,5]]},tasks:["Case-study practice","SQL, statistics and ML interview practice","Mock interviews"],milestone:"Ready for data scientist interviews."}
  ],
  interview:["Python and SQL coding round","Statistics and probability questions","Machine learning concepts, or a take-home case study","Project deep dive","HR round"],branch:["cse","ece","eee","mech","civil"]};
 PORDER.splice(PORDER.indexOf("data")+1,0,"ds");
