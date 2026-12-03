@@ -59,3 +59,35 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3b82
 .chart svg{width:100%;height:100%;display:block}
 @media(max-width:600px){.chart{height:130px}.tiles i{width:11px;height:11px}.lane{padding:6px;grid-template-columns:78px minmax(0,1fr) 52px}}
 @media(prefers-reduced-motion:reduce){.lane{transition:none}}
+/* Shared pictures for the other lessons (draw.js) */
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:40px}
+.cell b{display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:500 17px "JetBrains Mono",ui-monospace,monospace;transition:background .25s,border-color .25s,opacity .25s}
+.cell small{font-size:11.5px;color:var(--soft);font-family:"JetBrains Mono",ui-monospace,monospace}
+.cell .ptr{font-size:12px;font-weight:700;color:var(--ink);min-height:18px;white-space:nowrap}
+.cell.out b{opacity:.3}
+.cell.in b{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 14%,var(--card))}
+.cell.win b{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 18%,var(--card))}
+.cell.hit b{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 22%,var(--card));font-weight:700}
+.cell.bad b{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 14%,var(--card))}
+.cell.cur b{box-shadow:0 0 0 3px var(--gold)}
+@supports not (background:color-mix(in srgb,red 10%,white)){.cell.in b,.cell.win b,.cell.hit b,.cell.bad b{background:var(--hl)}}
+.say{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--hl);font-weight:700}
+.figh{font-weight:700;margin:4px 0 6px;font-size:15px}
+.kv{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font:500 15px "JetBrains Mono",ui-monospace,monospace}
+.kv span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.stack{display:flex;flex-direction:column-reverse;gap:6px;min-height:200px;justify-content:flex-start;border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:8px;width:min(220px,100%);margin:8px auto}
+.stack b{display:block;text-align:center;padding:8px;border-radius:8px;background:var(--bg);border:2px solid var(--line);font:500 18px "JetBrains Mono",ui-monospace,monospace}
+.stack b.tp{border-color:var(--c1);background:var(--hl)}
+.svgbox svg{width:100%;height:auto;display:block}
+.svgbox text{font-family:"JetBrains Mono",ui-monospace,monospace}
+table.mini{border-collapse:collapse;font:14px "JetBrains Mono",ui-monospace,monospace;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+table.mini th{background:var(--bg)}
+table.mini tr.hit td{background:var(--hl)}
+table.mini tr.null td{color:var(--soft)}
+table.mini td.nul{color:var(--c4);font-style:italic}
+.tables{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.tables>div{overflow-x:auto;max-width:100%}
+@media(max-width:600px){.cells{gap:3px}.cell,.cell b{min-width:28px}.cell b{height:34px;font-size:14px;padding:0 3px;border-radius:8px}.cell small,.cell .ptr{font-size:10.5px}}
+.cell .ptr{width:0;overflow:visible;display:flex;justify-content:center}

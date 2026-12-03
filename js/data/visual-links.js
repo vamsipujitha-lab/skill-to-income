@@ -62,4 +62,16 @@ add("c",{"Big-O notation":[OWN("big-o"),AL("big-o")],"Linked lists":[AL("linked-
 add("cpp",{"Complexity analysis":[OWN("big-o"),AL("big-o")]});
 add("java",{"Big-O":[OWN("big-o"),AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
+// Our own lessons on more topics: put "Our lesson" first, keep any outside links after it.
+const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
+own("binary-search",{dsa:["Binary search"]});
+own("two-pointers",{dsa:["Two pointers"],cpp:["Arrays, strings, two pointers"]});
+own("sliding-window",{dsa:["Sliding window"]});
+own("stack",{dsa:["Stacks"],c:["Stacks and queues"],cpp:["stack, queue, priority_queue","Linked lists, stacks, queues"],java:["Linked lists, stacks, queues"]});
+own("bfs-dfs",{dsa:["Breadth-first search (BFS)","Depth-first search (DFS)"]});
+own("dp-intro",{dsa:["Memoisation and tabulation","1D DP"],cpp:["Dynamic programming"],java:["Dynamic programming basics"]});
+own("sql-joins",{sql:["INNER JOIN","LEFT and RIGHT JOIN","FULL OUTER and CROSS JOIN"],data:["JOINs"],ds:["Joins"]});
+own("git-branches",{github:["Branches","Merging","Merge conflicts"],testing:["Repos, commits, branches"],ai:["Commits and branches"]});
+own("how-the-web-works",{frontend:["Internet, servers and browsers","HTTP and HTTPS","Domains, DNS and hosting"],devops:["DNS","HTTP, HTTPS and TLS"],placement:["DNS, HTTP, HTTPS"]});
+own("candlesticks",{trading:["Line, bar and candlestick charts"]});
 })();
