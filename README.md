@@ -482,6 +482,12 @@ A new bar under the course picker opens five free tools. None of them need a log
 - The two QA programs' guides are in `js/data/automation-csharp.js`; all other programs' guides are in `js/data/study-guides.js` (made by a script from the course data).
 - Phase lengths (2-year and 1-year, and the 16-week plan) are now set from the work in each phase, so the daily time stays about the same from phase to phase. `tools/check.js` fails if, in any plan, one phase asks more than 3 times the daily time of another.
 
+## Test Lab: our own practice pages for automation (4 Dec 2026)
+- `lab/` holds static practice pages: `lab/widgets/` (24 tricky elements), `lab/shop/` (a dummy shop with login, search, cart, coupons and checkout) and `lab/challenges/` (12 tasks whose status a test can assert).
+- All data is dummy and stays in the browser (`localStorage` key `sti-lab`). No inline scripts; the same safety rules as the lessons.
+- Linked from Practice (`#practice:lab`) and from the QA programs' study guides. Links to our own pages can be written as `lab/...` or `learn/...`; `tools/check.js` checks the page exists.
+- We link to the free QATools playground but do not copy it (it has no open licence).
+
 ## Sharing preview and search engines (28 Nov 2026)
 
 - `og-image.png` (1200×630): the picture WhatsApp, LinkedIn, X and Facebook show when the link is shared, in the metro-map style.

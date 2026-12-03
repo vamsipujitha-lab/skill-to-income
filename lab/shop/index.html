@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop | Skill to Income Test Lab</title>
+<meta name="description" content="A dummy online shop for test automation practice: search, filters, sorting, pages, cart, coupons, wishlist, login and checkout with form checks.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="https://vamsipujitha-lab.github.io/skill-to-income/lab/shop/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" href="../../" data-testid="site-home"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg>Skill to Income Academy</a>
+ <nav aria-label="Test Lab"><a href="../../lab/">Lab home</a><a href="../../lab/widgets/">Widgets</a><a href="../../lab/shop/" aria-current="page">Shop</a><a href="../../lab/challenges/">Challenges</a></nav>
+ <h1>Shop</h1>
+</div></header>
+<main class="wrap" id="main">
+
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><nav class="row" aria-label="Shop"><a class="btn ghost" href="#/" data-testid="nav-products">Products</a><a class="btn ghost" href="#/wishlist" data-testid="nav-wishlist">Wishlist (<span id="wish-count" data-testid="wish-count">0</span>)</a><a class="btn ghost" href="#/cart" data-testid="nav-cart">Cart (<span id="cart-count" data-testid="cart-count">0</span>)</a><a class="btn ghost" href="#/orders" data-testid="nav-orders">My orders</a></nav><span id="who" data-testid="who"></span></div>
+<div id="view" aria-live="polite"></div>
+<noscript><p>Please turn on JavaScript to use the shop.</p></noscript>
+
+</main>
+<footer>Everything in the Test Lab is dummy data. Nothing is sent anywhere; it stays in this browser. <button type="button" class="ghost" data-reset data-testid="reset-lab">Reset lab data</button></footer>
+<script src="../../lab/lab.js"></script>
+<script src="../../lab/shop.js"></script>
+</body>
+</html>

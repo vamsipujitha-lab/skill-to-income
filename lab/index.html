@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Lab | Skill to Income Test Lab</title>
+<meta name="description" content="Free practice pages for test automation: a dummy shop, 24 tricky widgets and 12 challenges that check your tests. Works with Playwright, Selenium and Cypress. No signup.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="https://vamsipujitha-lab.github.io/skill-to-income/lab/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../lab/lab.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" href="../" data-testid="site-home"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg>Skill to Income Academy</a>
+ <nav aria-label="Test Lab"><a href="../lab/" aria-current="page">Lab home</a><a href="../lab/widgets/">Widgets</a><a href="../lab/shop/">Shop</a><a href="../lab/challenges/">Challenges</a></nav>
+ <h1>Test Lab</h1>
+</div></header>
+<main class="wrap" id="main">
+
+<section class="panel"><h2>Practise automation on pages built to be tested</h2>
+<p>Free, no signup, no real data. Write tests in Playwright, Selenium, Cypress or any tool, in any language (Java, C#, TypeScript, Python).</p>
+<div class="note">Base URL for your tests: <code data-testid="base-url">https://vamsipujitha-lab.github.io/skill-to-income/lab/</code></div></section>
+<div class="grid">
+ <section class="panel"><h2>Widgets</h2><p>24 tricky UI elements in one page: waits, frames, alerts, drag and drop, shadow DOM, dynamic ids, tables, uploads and more.</p><a class="btn" href="widgets/" data-testid="open-widgets">Open widgets</a></section>
+ <section class="panel"><h2>Shop</h2><p>A small online store: search, filters, sorting, pages, cart, coupons, wishlist, login and checkout with form checks.</p><a class="btn" href="shop/" data-testid="open-shop">Open the shop</a></section>
+ <section class="panel"><h2>Challenges</h2><p>12 tasks with a live status. Do the task with your test, then assert that its status says <b>Passed</b>.</p><a class="btn" href="challenges/" data-testid="open-challenges">See challenges</a></section>
+</div>
+<section class="panel"><h2>Logins for the shop</h2>
+<div class="tablewrap"><table><thead><tr><th>User</th><th>Email</th><th>Password</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Demo user</td><td><code>demo@lab.test</code></td><td><code>Demo@1234</code></td><td>Logs in</td></tr>
+<tr><td>Locked user</td><td><code>locked@lab.test</code></td><td><code>Demo@1234</code></td><td>Shows "This account is locked"</td></tr>
+<tr><td>Slow user</td><td><code>slow@lab.test</code></td><td><code>Demo@1234</code></td><td>Logs in after 4 seconds (practise waits)</td></tr>
+</tbody></table></div>
+<p class="hint">Coupons: <code>SAVE10</code> (10% off), <code>FREESHIP</code> (no delivery charge). Anything else shows an error.</p></section>
+<section class="panel"><h2>Good locators</h2><p>Every important element has a <code>data-testid</code>. Also practise role, label and text locators, CSS and XPath. Some ids change on every load on purpose: do not use them.</p></section>
+
+</main>
+<footer>Everything in the Test Lab is dummy data. Nothing is sent anywhere; it stays in this browser. <button type="button" class="ghost" data-reset data-testid="reset-lab">Reset lab data</button></footer>
+<script src="../lab/lab.js"></script>
+
+</body>
+</html>
