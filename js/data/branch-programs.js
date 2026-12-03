@@ -28,7 +28,7 @@ Object.assign(PROGRAMS,{
   phases:[
    {name:"Drawing and CAD",two:"Months 1–5",one:"Months 1–3",courses:["cad"],tasks:["Engineering drawing practice","Model 20 real objects in CAD"],milestone:"Can model and draw any simple part and assembly."},
    {name:"Simulation",two:"Months 6–11",one:"Months 4–6",courses:["cae"],tasks:["Check every FEA result by hand","Ansys Innovation Courses badges"],milestone:"Three validated FEA/CFD studies with reports."},
-   {name:"Manufacturing and automation",two:"Months 12–19",one:"Months 7–10",courses:["mfg","python"],parts:{python:[1,4]},tasks:["Shop-floor internship","Python for engineering calculations"],milestone:"Understands how designs are made and can automate calculations."},
+   {name:"Manufacturing and automation",two:"Months 12–19",one:"Months 7–10",courses:["mfg","python"],parts:{python:[1,4]},tasks:["Shop-floor internship","Write 5 Python scripts for engineering calculations (beam, shaft, heat transfer)"],milestone:"Understands how designs are made and can automate calculations."},
    {name:"Placement readiness",two:"Months 20–24",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["Design portfolio","Core interview questions for Mechanical","Mock interviews"],milestone:"Portfolio of designs and analyses; interview-ready."}
   ],
   interview:["Aptitude and technical MCQs","Technical: strength of materials, thermodynamics, materials, manufacturing","CAD test or drawing reading","Portfolio and project discussion","HR round"]},
@@ -90,7 +90,7 @@ Object.assign(TASKLINKS,{
  "Check every FEA result by hand":[["CAE course: checking results","#cae:1"]],
  "Ansys Innovation Courses badges":[["CAE certificates","#cae:certs"],["Ansys free courses","https://www.ansys.com/academic/learning-resources"]],
  "Shop-floor internship":[["AICTE Internship portal","https://internship.aicte-india.org"],["Internshala","https://internshala.com"]],
- "Python for engineering calculations":[["Python course","#python"]],
+ "Write 5 Python scripts for engineering calculations (beam, shaft, heat transfer)":[["Python course","#python"]],
  "Design portfolio":[["CAD course: portfolio","#cad:4"],["Put work on GitHub","#cad:projects"]],
  "Core interview questions for Mechanical":[["Mechanical interview questions","#practice:core"],["NPTEL","https://nptel.ac.in"]],
  "Draw a full house drawing set":[["Civil CAD projects","#civilcad:projects"],["Civil CAD course: AutoCAD","#civilcad:1"]],

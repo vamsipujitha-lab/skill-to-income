@@ -56,7 +56,7 @@ const TASKLINKS={
  "OOP practice":[["Java course: OOP","#java:1"],["HackerRank Java","https://www.hackerrank.com/domains/java"]],
  // SDE
  "Solve 50 easy problems on loops, arrays, strings":[["DSA course: arrays and strings","#dsa:1:0"],["HackerRank problem solving","https://www.hackerrank.com/domains/algorithms"],["CodeChef practice","https://www.codechef.com/practice"]],
- "Git and GitHub basics":[["Git and GitHub course","#github"]],
+ "Put every program you write on GitHub, with a README":[["Git and GitHub course","#github"],["GitHub Skills (free)","https://skills.github.com"]],
  "Start a daily coding habit (1 problem a day)":[["GeeksforGeeks Problem of the Day","https://www.geeksforgeeks.org/problem-of-the-day"],["LeetCode problems","https://leetcode.com/problemset/"]],
  "150 problems by pattern":[["300-problem plan","#practice:dsa"],["DSA course","#dsa"],["NeetCode 150","https://neetcode.io/practice"]],
  "Weekly contest on LeetCode or CodeChef":[["LeetCode contests","https://leetcode.com/contest/"],["CodeChef contests","https://www.codechef.com/contests"]],
@@ -70,7 +70,7 @@ const TASKLINKS={
  "System design basics":[["Concepts and 15 questions","#practice:sd"],["System Design Primer","https://github.com/donnemartin/system-design-primer"]],
  // Full stack
  "10 small HTML/CSS/JS projects":[["Frontend projects","#frontend:projects"],["Frontend Mentor challenges","https://www.frontendmentor.io/challenges"]],
- "Git and GitHub daily":[["Git and GitHub course","#github"]],
+ "Push every project to GitHub with a README and a live link":[["Git and GitHub course","#github"],["GitHub Pages (free hosting)","https://pages.github.com/"]],
  "Build the RealWorld app end to end":[["Full Stack projects","#fullstack:projects"],["RealWorld app specs","https://github.com/gothinkster/realworld"]],
  "Learn testing with Playwright":[["Testing course: Playwright","#testing:2:0"],["Playwright docs","https://playwright.dev/docs/intro"]],
  "75 DSA problems (easy and medium)":[["300-problem plan","#practice:dsa"],["NeetCode 150","https://neetcode.io/practice"]],
@@ -122,11 +122,11 @@ const TASKLINKS={
  "Scripting programs in Python and Bash":[["DevOps course: interview programs","#devops:questions"],["Python course: automation","#python:3"],["Exercism Bash track","https://exercism.org/tracks/bash"]],
  "Troubleshooting scenario practice":[["SadServers (Linux troubleshooting)","https://sadservers.com"]],
  // Cyber
- "Networking and OS from the Placement course":[["Operating systems","#placement:1:1"],["Computer networks","#placement:1:3"]],
+ "Capture and read your own network traffic with Wireshark":[["Computer networks","#placement:1:3"],["Wireshark (free)","https://www.wireshark.org/"]],
  "Home lab":[["Cyber projects","#cyber:projects"]],
  "PortSwigger labs":[["Cyber course: web security","#cyber:3"],["PortSwigger Web Security Academy","https://portswigger.net/web-security"]],
  "ISC2 CC or Security+":[["Cyber certificates","#cyber:certs"]],
- "Cloud security basics":[["Cloud course: security and cost","#cloud:3"],["Cyber course: defence and response","#cyber:4"]],
+ "Lock down a free-tier cloud account: MFA, least-privilege access, billing alert":[["Cloud course: security and cost","#cloud:3"],["Cyber course: defence and response","#cyber:4"]],
  "Secure code review project":[["Cyber projects","#cyber:projects"],["OWASP Cheat Sheets","https://cheatsheetseries.owasp.org"]],
  "CTF competitions":[["picoCTF (beginner CTF)","https://picoctf.org"],["CTFtime (all CTF events)","https://ctftime.org"]],
  "Mock interviews for SOC and security roles":[["Mock test plan","#practice:mock"],["HR questions","#practice:hr"]]
