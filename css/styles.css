@@ -881,3 +881,4 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .fpages a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .stvis{margin:4px 0 2px;font-size:13.5px;color:var(--muted)}
 .stvis a{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:32px}
+.stvis a.stown{background:var(--gold);color:#14213d;text-decoration:none;border-radius:999px;padding:0 12px;margin:2px 0}

@@ -1,11 +1,11 @@
 // "See it step by step": free visual lessons made by others, linked (never copied) from matching topics.
 // Algo Lab by Dilum Sanjaya (byte-sized-algorithms.vercel.app), VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
-// Each topic gets up to two links. Our own step-by-step lessons (js/visual.js) are added on top when they exist.
+// Our own lessons (folder learn/<name>/, written by us) come first as "Our lesson"; then up to two outside links.
 const VISUAL={};
-(()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s];
+(()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s],OWN=s=>["Our lesson","learn/"+s+"/"];
 const add=(course,map)=>Object.entries(map).forEach(([t,l])=>{VISUAL[course+"::"+t]=l});
 add("dsa",{
- "Time complexity and Big-O":[AL("big-o")],
+ "Time complexity and Big-O":[OWN("big-o"),AL("big-o")],
  "Space complexity":[AL("memory")],
  "Bit manipulation basics":[AL("bits-and-masks"),VA("bitmask")],
  "Arrays and dynamic arrays":[AL("dynamic-arrays"),VA("array")],
@@ -58,8 +58,8 @@ add("dsa",{
  "Subsequences and knapsack":[AL("knapsack")],
  "DP on strings":[AL("edit-distance")],
  "Longest increasing subsequence":[AL("longest-increasing-subsequence")]});
-add("c",{"Big-O notation":[AL("big-o")],"Linked lists":[AL("linked-lists")],"Stacks and queues":[AL("stacks")],"Hash tables":[AL("hash-tables")],"Binary trees":[AL("binary-trees")],"Pointers":[AL("memory")]});
-add("cpp",{"Complexity analysis":[AL("big-o")]});
-add("java",{"Big-O":[AL("big-o")]});
+add("c",{"Big-O notation":[OWN("big-o"),AL("big-o")],"Linked lists":[AL("linked-lists")],"Stacks and queues":[AL("stacks")],"Hash tables":[AL("hash-tables")],"Binary trees":[AL("binary-trees")],"Pointers":[AL("memory")]});
+add("cpp",{"Complexity analysis":[OWN("big-o"),AL("big-o")]});
+add("java",{"Big-O":[OWN("big-o"),AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
 })();
