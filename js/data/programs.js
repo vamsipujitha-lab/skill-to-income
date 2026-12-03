@@ -113,7 +113,7 @@ const PROGRAMS={
   forWho:"CS/IT/ECE students from 1st or 2nd year, or anyone aiming for coding jobs.",
   hires:"Product companies (higher bar, DSA-heavy) and service companies (TCS, Infosys, Wipro, Accenture and others).",
   phases:[
-   {name:"Programming foundation",two:"Months 1–3",one:"Months 1–2",courses:["cpp","c","github"],alt:[["cpp","c"]],parts:{cpp:[1,4],c:[1,4]},pick:"Choose one first language: C++ (best for DSA and placements) or C (if your college teaches it first). Data structures come in phase 2 with the DSA course.",tasks:["Solve 50 easy problems on loops, arrays, strings","Git and GitHub basics","Start a daily coding habit (1 problem a day)"],milestone:"Write any small program without looking up syntax."},
+   {name:"Programming foundation",two:"Months 1–3",one:"Months 1–2",courses:["cpp","c","github"],alt:[["cpp","c"]],parts:{cpp:[1,4],c:[1,4]},pick:"Choose one first language: C++ (best for DSA and placements) or C (if your college teaches it first). Data structures come in phase 2 with the DSA course.",tasks:["Solve 50 easy problems on loops, arrays, strings","Put every program you write on GitHub, with a README","Start a daily coding habit (1 problem a day)"],milestone:"Write any small program without looking up syntax."},
    {name:"Data structures and algorithms",two:"Months 4–9",one:"Months 3–5",courses:["dsa"],tasks:["150 problems by pattern","Weekly contest on LeetCode or CodeChef","NPTEL DSA course for the certificate"],milestone:"Solve most easy and many medium problems in 30 minutes."},
    {name:"Development skill",two:"Months 10–18",one:"Months 6–9",courses:["java","python","sql","fullstack"],alt:[["java","python"]],parts:{java:[1,5]},pick:"Choose one backend language: Java (Spring Boot, used by most service companies) or Python (Django and FastAPI for web, plus rich libraries like pandas, NumPy and scikit-learn that also open data and AI roles). Both are fine for placements.",tasks:["Build 2 full-stack projects and deploy them","Keep solving 4 DSA problems a week","Apply for internships"],milestone:"Two live projects on GitHub with READMEs."},
    {name:"Placement readiness",two:"Months 19–24",one:"Months 10–12",courses:["placement","devops"],parts:{devops:[1,3]},tasks:["300 DSA problems total","OS, DBMS, CN, OOP revision","Weekly mock tests and mock interviews","System design basics"],milestone:"Ready for online assessments and interviews at both service and product companies."}
@@ -123,7 +123,7 @@ const PROGRAMS={
   forWho:"Students and career-changers who like building visible products.",
   hires:"Startups, product companies, agencies and freelance clients.",
   phases:[
-   {name:"Programming foundation",two:"Months 1–6",one:"Months 1–3",courses:["frontend","github"],tasks:["10 small HTML/CSS/JS projects","Git and GitHub daily"],milestone:"A responsive portfolio website online."},
+   {name:"Programming foundation",two:"Months 1–6",one:"Months 1–3",courses:["frontend","github"],tasks:["10 small HTML/CSS/JS projects","Push every project to GitHub with a README and a live link"],milestone:"A responsive portfolio website online."},
    {name:"Full stack core",two:"Months 7–14",one:"Months 4–7",courses:["fullstack","sql"],tasks:["Build the RealWorld app end to end","Learn testing with Playwright"],milestone:"One complete app with login and database, deployed."},
    {name:"Problem solving",two:"Months 15–18",one:"Months 8–9",courses:["dsa"],parts:{dsa:[1,3]},tasks:["75 DSA problems (easy and medium)","Freelance or internship project","Open-source contributions"],milestone:"Clear easy/medium coding rounds; real user-facing work."},
    {name:"Ship and get hired",two:"Months 19–24",one:"Months 10–12",courses:["devops","placement"],parts:{devops:[1,3]},tasks:["Docker + CI for your projects","Mock interviews","Apply to startups with project links"],milestone:"Portfolio of 3 deployed apps and interview-ready."}
@@ -183,9 +183,9 @@ const PROGRAMS={
   forWho:"Students curious about how attacks work and how to stop them (legally).",
   hires:"Banks, security firms, SOCs, consultancies, government.",
   phases:[
-   {name:"Foundations",two:"Months 1–5",one:"Months 1–2",courses:["devops","placement","python"],parts:{devops:[1,1],placement:[2,2],python:[1,3]},tasks:["Networking and OS from the Placement course","Linux daily use"],milestone:"Strong Linux, networking and OS basics; can script in Python."},
+   {name:"Foundations",two:"Months 1–5",one:"Months 1–2",courses:["devops","placement","python"],parts:{devops:[1,1],placement:[2,2],python:[1,3]},tasks:["Capture and read your own network traffic with Wireshark","Linux daily use"],milestone:"Strong Linux, networking and OS basics; can script in Python."},
    {name:"Security core",two:"Months 6–13",one:"Months 3–6",courses:["cyber"],tasks:["Home lab","PortSwigger labs","ISC2 CC or Security+"],milestone:"Lab write-ups and one entry certification."},
-   {name:"Cloud and web",two:"Months 14–20",one:"Months 7–10",courses:["cloud","fullstack"],parts:{fullstack:[2,4]},tasks:["Cloud security basics","Secure code review project"],milestone:"Can secure a web app and its cloud setup."},
+   {name:"Cloud and web",two:"Months 14–20",one:"Months 7–10",courses:["cloud","fullstack"],parts:{fullstack:[2,4]},tasks:["Lock down a free-tier cloud account: MFA, least-privilege access, billing alert","Secure code review project"],milestone:"Can secure a web app and its cloud setup."},
    {name:"Get hired",two:"Months 21–24",one:"Months 11–12",courses:["placement"],parts:{placement:[[1,1],[3,5]]},tasks:["CTF competitions","Mock interviews for SOC and security roles"],milestone:"Portfolio of lab reports and CTF results."}
   ],
   interview:["Networking and OS","OWASP Top 10 and web attacks","Incident response scenarios","Tools: Wireshark, Nmap, Burp, SIEM","HR round"]}
