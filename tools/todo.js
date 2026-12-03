@@ -34,6 +34,8 @@ const block = (title, how, map, fmt) => {
   }
 };
 out.push("# Good first issues", "",
+  "> **New here? Start with a ready-made task:** [open issues labelled *good first issue*](https://github.com/vamsipujitha-lab/skill-to-income/labels/good%20first%20issue).",
+  "> Each one names the course, the topic and the exact line to add. Easy guide: [FIRST-PR.md](FIRST-PR.md) (5 minutes, in your browser).", "",
   "Small, real tasks that help students straight away. Pick one, say in an issue that you are working on it,",
   "then follow [CONTRIBUTING.md](CONTRIBUTING.md). Every pull request is checked automatically.", "",
   "This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, so it is always up to date after a merge.", "",

@@ -59,7 +59,7 @@ const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==
 const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
 function secOf(cur){if(cur.startsWith("job-")||cur==="programs")return "programs";if(SYL[cur]||cur==="courses")return "courses";
  if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
- if(cur==="free-tools")return "tools";if(cur==="help")return "help";return "home"}
+ if(cur==="free-tools")return "tools";if(cur==="help")return "help";if(cur==="contribute")return "contribute";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
  const sec=secOf(cur);
  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
