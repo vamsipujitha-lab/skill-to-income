@@ -5,7 +5,7 @@ const VISUAL={};
 (()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s],OWN=s=>["Our lesson","learn/"+s+"/"];
 const add=(course,map)=>Object.entries(map).forEach(([t,l])=>{VISUAL[course+"::"+t]=l});
 add("dsa",{
- "Time complexity and Big-O":[OWN("big-o"),AL("big-o")],
+ "Time complexity and Big-O":[AL("big-o")],
  "Space complexity":[AL("memory")],
  "Bit manipulation basics":[AL("bits-and-masks"),VA("bitmask")],
  "Arrays and dynamic arrays":[AL("dynamic-arrays"),VA("array")],
@@ -58,20 +58,74 @@ add("dsa",{
  "Subsequences and knapsack":[AL("knapsack")],
  "DP on strings":[AL("edit-distance")],
  "Longest increasing subsequence":[AL("longest-increasing-subsequence")]});
-add("c",{"Big-O notation":[OWN("big-o"),AL("big-o")],"Linked lists":[AL("linked-lists")],"Stacks and queues":[AL("stacks")],"Hash tables":[AL("hash-tables")],"Binary trees":[AL("binary-trees")],"Pointers":[AL("memory")]});
-add("cpp",{"Complexity analysis":[OWN("big-o"),AL("big-o")]});
-add("java",{"Big-O":[OWN("big-o"),AL("big-o")]});
+add("c",{"Big-O notation":[AL("big-o")],"Linked lists":[AL("linked-lists")],"Stacks and queues":[AL("stacks")],"Hash tables":[AL("hash-tables")],"Binary trees":[AL("binary-trees")],"Pointers":[AL("memory")]});
+add("cpp",{"Complexity analysis":[AL("big-o")]});
+add("java",{"Big-O":[AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
-// Our own lessons on more topics: put "Our lesson" first, keep any outside links after it.
+// Our own lessons: "Our lesson" goes first, any outside links stay after it.
 const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
-own("binary-search",{dsa:["Binary search"]});
-own("two-pointers",{dsa:["Two pointers"],cpp:["Arrays, strings, two pointers"]});
-own("sliding-window",{dsa:["Sliding window"]});
-own("stack",{dsa:["Stacks"],c:["Stacks and queues"],cpp:["stack, queue, priority_queue","Linked lists, stacks, queues"],java:["Linked lists, stacks, queues"]});
-own("bfs-dfs",{dsa:["Breadth-first search (BFS)","Depth-first search (DFS)"]});
-own("dp-intro",{dsa:["Memoisation and tabulation","1D DP"],cpp:["Dynamic programming"],java:["Dynamic programming basics"]});
-own("sql-joins",{sql:["INNER JOIN","LEFT and RIGHT JOIN","FULL OUTER and CROSS JOIN"],data:["JOINs"],ds:["Joins"]});
-own("git-branches",{github:["Branches","Merging","Merge conflicts"],testing:["Repos, commits, branches"],ai:["Commits and branches"]});
-own("how-the-web-works",{frontend:["Internet, servers and browsers","HTTP and HTTPS","Domains, DNS and hosting"],devops:["DNS","HTTP, HTTPS and TLS"],placement:["DNS, HTTP, HTTPS"]});
-own("candlesticks",{trading:["Line, bar and candlestick charts"]});
+// BEGIN lessons (written by tools/lessons.js from each lesson's "topics"; do not edit by hand)
+own("arrays",{"dsa":["Arrays and dynamic arrays"],"c":["Arrays"]});
+own("backtracking",{"dsa":["Backtracking"]});
+own("best-worst-case",{"dsa":["Best, average, worst case"]});
+own("bfs-dfs",{"dsa":["Breadth-first search (BFS)","Depth-first search (DFS)"]});
+own("big-o",{"dsa":["Time complexity and Big-O"],"c":["Big-O notation"],"cpp":["Complexity analysis"],"java":["Big-O"]});
+own("binary-search",{"dsa":["Binary search"]});
+own("binary-search-answer",{"dsa":["Binary search on answer"]});
+own("binary-trees",{"dsa":["Binary trees"],"c":["Binary trees"]});
+own("bits",{"dsa":["Bit manipulation basics"]});
+own("bst",{"dsa":["Binary search trees"]});
+own("candlesticks",{"trading":["Line, bar and candlestick charts"]});
+own("counting-sort",{"dsa":["Counting and radix sort"]});
+own("cycle-detection",{"dsa":["Cycle detection"]});
+own("dijkstra",{"dsa":["Shortest paths"]});
+own("dp-intro",{"dsa":["Memoisation and tabulation","1D DP"],"cpp":["Dynamic programming"],"java":["Dynamic programming basics"]});
+own("dp-stocks",{"dsa":["DP on stocks and partitions"]});
+own("dsa-maths",{"dsa":["Basic maths for DSA"]});
+own("fast-slow",{"dsa":["Fast and slow pointers"]});
+own("git-branches",{"github":["Branches","Merging","Merge conflicts"],"testing":["Repos, commits, branches"],"ai":["Commits and branches"]});
+own("graph-representation",{"dsa":["Graph basics and representation"]});
+own("greedy",{"dsa":["Greedy algorithms"]});
+own("grid-dp",{"dsa":["2D and grid DP"]});
+own("hashing",{"dsa":["Hashing with maps and sets"],"c":["Hash tables"]});
+own("heaps",{"dsa":["Heaps and priority queues"]});
+own("how-the-web-works",{"frontend":["Internet, servers and browsers","HTTP and HTTPS","Domains, DNS and hosting"],"devops":["DNS","HTTP, HTTPS and TLS"],"placement":["DNS, HTTP, HTTPS"]});
+own("huffman",{"dsa":["Huffman coding"]});
+own("intervals",{"dsa":["Interval problems"]});
+own("islands",{"dsa":["Connected components and islands"]});
+own("kadane",{"dsa":["Kadane's algorithm"]});
+own("knapsack",{"dsa":["Subsequences and knapsack"]});
+own("lca",{"dsa":["Lowest common ancestor"]});
+own("lcs",{"dsa":["DP on strings"]});
+own("linked-lists",{"dsa":["Singly and doubly linked lists"],"c":["Linked lists"]});
+own("lis",{"dsa":["Longest increasing subsequence"]});
+own("lru-cache",{"dsa":["LRU cache"]});
+own("matrix",{"dsa":["Matrix problems"]});
+own("merge-sort",{"dsa":["Merge sort","Divide and conquer"]});
+own("monotonic-stack",{"dsa":["Monotonic stack"]});
+own("mst",{"dsa":["Minimum spanning tree"]});
+own("permutations",{"dsa":["Permutations and combinations"]});
+own("prefix-sums",{"dsa":["Prefix sums"]});
+own("problem-approach",{"dsa":["How to approach a problem"]});
+own("queues",{"dsa":["Queues and deques"]});
+own("quick-sort",{"dsa":["Quick sort"]});
+own("recursion",{"dsa":["How recursion works"],"c":["Recursion"],"python":["Recursion"]});
+own("reverse-merge",{"dsa":["Reversing and merging lists"]});
+own("segment-tree",{"dsa":["Segment trees and Fenwick trees"]});
+own("simple-sorts",{"dsa":["Bubble, selection, insertion sort"],"c":["Sorting and searching"]});
+own("sliding-window",{"dsa":["Sliding window"]});
+own("space-complexity",{"dsa":["Space complexity"]});
+own("sql-joins",{"sql":["INNER JOIN","LEFT and RIGHT JOIN","FULL OUTER and CROSS JOIN"],"data":["JOINs"],"ds":["Joins"]});
+own("stack",{"dsa":["Stacks"],"c":["Stacks and queues"],"cpp":["stack, queue, priority_queue","Linked lists, stacks, queues"],"java":["Linked lists, stacks, queues"]});
+own("string-patterns",{"dsa":["String basics and patterns"]});
+own("subsets",{"dsa":["Recursion patterns"]});
+own("top-k",{"dsa":["Top-K problems"]});
+own("topo-sort",{"dsa":["Topological sort"]});
+own("traversals",{"dsa":["Traversals"]});
+own("tree-height",{"dsa":["Height, diameter and paths"]});
+own("tries",{"dsa":["Tries"]});
+own("two-pointers",{"dsa":["Two pointers"],"cpp":["Arrays, strings, two pointers"]});
+own("union-find",{"dsa":["Disjoint set union"]});
+own("what-is-dsa",{"dsa":["What DSA is and why companies test it"]});
+// END lessons
 })();

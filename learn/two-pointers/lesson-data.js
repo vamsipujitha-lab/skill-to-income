@@ -27,7 +27,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "two-pointers", course: "dsa:1:0", pics: pics,
+    id: "two-pointers", course: "dsa:1:0", topics: {dsa:["Two pointers"],cpp:["Arrays, strings, two pointers"]}, pics: pics,
     code: ["pair_sum(a, target):      # a is sorted", "  L = 0, R = len(a) - 1", "  while L < R:", "    s = a[L] + a[R]", "    if s == target: return (L, R)", "    if s < target: L = L + 1", "    else: R = R - 1", "  return none"],
     en: { title: "Two pointers: walk from both ends", crumb: "Data Structures & Algorithms › Arrays and strings › Two pointers", codeh: "Pseudocode",
       desc: "A free 6-step visual lesson on the two pointers pattern in English and Hindi: find a pair with a target sum in one pass, then practise.",

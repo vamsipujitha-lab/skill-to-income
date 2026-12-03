@@ -30,7 +30,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "dp-intro", course: "dsa:5:0", pics: pics,
+    id: "dp-intro", course: "dsa:5:0", topics: {dsa:["Memoisation and tabulation","1D DP"],cpp:["Dynamic programming"],java:["Dynamic programming basics"]}, pics: pics,
     code: ["ways(n):", "  dp = new list of size n + 1", "  dp[0] = 1, dp[1] = 1", "  for i from 2 to n:", "    dp[i] = dp[i - 1] + dp[i - 2]", "  return dp[n]"],
     en: { title: "Dynamic programming: never solve the same thing twice", crumb: "Data Structures & Algorithms › Dynamic programming › Memoisation and tabulation", codeh: "Pseudocode",
       desc: "A free 8-step visual lesson introducing dynamic programming in English and Hindi: climbing stairs, memoisation and tabulation, then practise.",

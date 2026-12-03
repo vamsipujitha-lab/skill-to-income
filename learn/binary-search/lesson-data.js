@@ -23,7 +23,7 @@ window.LESSON = (function () {
       (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "binary-search", course: "dsa:1:1", pics: pics,
+    id: "binary-search", course: "dsa:1:1", topics: {dsa:["Binary search"]}, pics: pics,
     code: ["search(a, x):", "  lo = 0, hi = len(a) - 1", "  while lo <= hi:", "    mid = lo + (hi - lo) // 2", "    if a[mid] == x: return mid", "    if a[mid] < x: lo = mid + 1", "    else: hi = mid - 1", "  return -1"],
     en: { title: "Binary search: halve it every time", crumb: "Data Structures & Algorithms › Sorting and searching › Binary search", codeh: "Pseudocode",
       desc: "A free 7-step visual lesson on binary search in English and Hindi: watch the search range halve until the answer is found, then practise.",

@@ -15,14 +15,21 @@
   };
   function load() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) {} }
-  var all = load(), mine = all[Lx.id] || {}, lang = all.lang === "hi" ? "hi" : "en";
+  // Lessons with "scenes" use the shared animated picture (anim.js); lessons without Hindi hide the language switch.
+  if (!Lx.mount && Lx.scenes && window.ANIM) {
+    var st;
+    Lx.mount = function (el) { el.innerHTML = '<div id="anh"></div><p class="say figsay" id="fsay" hidden></p>'; st = ANIM.stage(el.firstChild); };
+    Lx.update = function (a) { st.show(Lx.scenes[a.step]); var f = $("fsay"); f.hidden = !a.S.say; f.textContent = a.S.say || ""; };
+  }
+  var all = load(), mine = all[Lx.id] || {}, lang = all.lang === "hi" && Lx.hi ? "hi" : "en";
+  if (!Lx.hi) { var lg = document.querySelector(".lang"); if (lg) lg.hidden = true; }
   var step = Number.isInteger(mine.step) ? mine.step : 0;
   // Where to go back to: "?from=dsa:0:0" (course:level:module). Anything else falls back to the lesson's own course.
   var from = (new URLSearchParams(location.search).get("from") || "");
   if (!/^[a-z0-9-]{1,40}(:\d{1,2}){0,2}$/.test(from)) from = Lx.course;
   var back = "../../#" + from;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  var api = { get lang() { return lang; }, get step() { return step; }, get S() { return Lx[lang].steps[step]; }, get P() { return (Lx.pics || [])[step] || {}; }, get T() { return Lx[lang]; } };
+  var api = { get lang() { return lang; }, get step() { return step; }, get S() { return Lx[lang].steps[step]; }, get P() { return (Lx.pics || Lx.scenes || [])[step] || {}; }, get T() { return Lx[lang]; } };
   function render() {
     var T = Lx[lang], U = UI[lang], S = T.steps[step], last = step === T.steps.length - 1;
     document.documentElement.lang = lang;
@@ -53,7 +60,7 @@
   });
   $("back").addEventListener("click", function () { go(step - 1); });
   $("len").addEventListener("click", function () { lang = "en"; render(); });
-  $("lhi").addEventListener("click", function () { lang = "hi"; render(); });
+  $("lhi").addEventListener("click", function () { if (Lx.hi) { lang = "hi"; render(); } });
   addEventListener("keydown", function (e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft" && step > 0) go(step - 1);

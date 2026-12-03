@@ -29,7 +29,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "sliding-window", course: "dsa:1:0", pics: pics,
+    id: "sliding-window", course: "dsa:1:0", topics: {dsa:["Sliding window"]}, pics: pics,
     code: ["max_sum(a, k):", "  s = a[0] + a[1] + ... + a[k-1]", "  best = s", "  for r from k to len(a) - 1:", "    s = s + a[r] - a[r - k]", "    best = max(best, s)", "  return best"],
     en: { title: "Sliding window: reuse the last answer", crumb: "Data Structures & Algorithms › Arrays and strings › Sliding window", codeh: "Pseudocode",
       desc: "A free 7-step visual lesson on the sliding window pattern in English and Hindi: one number joins, one leaves, and the work drops to O(n).",

@@ -93,14 +93,24 @@ Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(
 ["lesson.js", "lesson.css"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", f))) issues.push(`learn/${f} is missing`); });
 if (fs.existsSync(path.join(root, "learn"))) fs.readdirSync(path.join(root, "learn"), { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d => {
   const f = path.join(root, "learn", d.name, "lesson-data.js"); if (!fs.existsSync(f)) { issues.push(`learn/${d.name}: lesson-data.js missing`); return; }
-  let Lx; try { const w = {}; new Function("window", fs.readFileSync(f, "utf8"))(w); Lx = w.LESSON; } catch (e) { issues.push(`learn/${d.name}: lesson file has an error: ${e.message}`); return; }
+  let Lx; try { Lx = require("./lesson-load.js")(d.name); } catch (e) { issues.push(`learn/${d.name}: lesson file has an error: ${e.message}`); return; }
   if (!Lx || Lx.id !== d.name) { issues.push(`learn/${d.name}: LESSON.id must be "${d.name}"`); return; }
-  ["en", "hi"].forEach(l => { if (!Lx[l] || !Array.isArray(Lx[l].steps) || Lx[l].steps.length < 3) issues.push(`learn/${d.name}: ${l} steps missing`); });
+  // English is required; Hindi is optional, but when present it must have the same steps.
+  ["en", "hi"].forEach(l => { if ((l === "en" || Lx[l]) && (!Lx[l] || !Array.isArray(Lx[l].steps) || Lx[l].steps.length < 3)) issues.push(`learn/${d.name}: ${l} steps missing`); });
+  if (!Lx.en || !Lx.en.title || !Lx.en.desc) issues.push(`learn/${d.name}: English title and desc are needed`);
+  if (Lx.scenes && Lx.en && Lx.scenes.length !== Lx.en.steps.length) issues.push(`learn/${d.name}: ${Lx.scenes.length} scenes for ${Lx.en.steps.length} steps`);
+  if (Lx.pics && Lx.en && Lx.pics.length !== Lx.en.steps.length) issues.push(`learn/${d.name}: ${Lx.pics.length} pictures for ${Lx.en.steps.length} steps`);
+  if (!Lx.topics || !Object.keys(Lx.topics).length) issues.push(`learn/${d.name}: add "topics" so students can find the lesson`);
+  else Object.entries(Lx.topics).forEach(([k, ts]) => ts.forEach(t => { if (!SYL[k] || !SYL[k].levels.some(L => L.modules.some(m => m.topics.some(x => x.split("|")[0] === t)))) issues.push(`learn/${d.name}: topic ${k} › ${t} does not exist`); }));
+  if (!Lx.scenes && typeof Lx.mount !== "function") issues.push(`learn/${d.name}: needs scenes or its own picture code`);
   if (Lx.en && Lx.hi && Lx.en.steps.length !== Lx.hi.steps.length) issues.push(`learn/${d.name}: English and Hindi have a different number of steps`);
   const [ck, cl, cm] = String(Lx.course || "").split(":"); if (!SYL[ck] || (cl !== undefined && !(SYL[ck].levels[+cl] && SYL[ck].levels[+cl].modules[+(cm || 0)]))) issues.push(`learn/${d.name}: course route ${Lx.course} does not exist`);
-  const html = fs.readFileSync(path.join(root, "learn", d.name, "index.html"), "utf8");
+  const hf = path.join(root, "learn", d.name, "index.html");
+  if (!fs.existsSync(hf)) { issues.push(`learn/${d.name}/index.html is missing: run node tools/lessons.js`); return; }
+  const html = fs.readFileSync(hf, "utf8");
+  if (!/anim\.js/.test(html)) issues.push(`learn/${d.name}/index.html is old: run node tools/lessons.js`);
   if (!/script-src 'self'/.test(html) || /<script>/.test(html)) issues.push(`learn/${d.name}/index.html: keep the safety rule (no inline scripts)`);
-  (Lx.en.steps.concat(Lx.hi.steps)).forEach((S, i) => { if (/<(script|iframe|img|a )|on\w+=/i.test(S.b + (S.note || ""))) issues.push(`learn/${d.name}: step ${i + 1} text may only use simple tags (p, b, code)`); });
+  (Lx.en.steps.concat(Lx.hi ? Lx.hi.steps : [])).forEach((S, i) => { if (/<(script|iframe|img|a )|on\w+=/i.test(S.b + (S.note || ""))) issues.push(`learn/${d.name}: step ${i + 1} text may only use simple tags (p, b, code)`); });
 });
 // Practice and interview questions: every course has them, topics must exist, links go only to known practice sites.
 const QHOSTS = /^(leetcode\.com|exercism\.org|hdlbits\.01xz\.net|learngitbranching\.js\.org|www\.saucedemo\.com|the-internet\.herokuapp\.com|overthewire\.org|portswigger\.net|datalemur\.com)$/;

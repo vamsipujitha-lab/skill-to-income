@@ -32,7 +32,7 @@ window.LESSON = (function () {
     fig.innerHTML = h + (S.say ? '<p class="say">' + S.say + "</p>" : "");
   }
   return {
-    id: "sql-joins", course: "sql:1:0", pics: pics,
+    id: "sql-joins", course: "sql:1:0", topics: {sql:["INNER JOIN","LEFT and RIGHT JOIN","FULL OUTER and CROSS JOIN"],data:["JOINs"],ds:["Joins"]}, pics: pics,
     code: ["SELECT s.name, m.score", "FROM students s", "INNER JOIN marks m", "  ON s.id = m.student_id;", "-- LEFT JOIN: every student, score or NULL", "-- RIGHT JOIN: every mark, name or NULL", "-- FULL OUTER JOIN: everything from both sides"],
     en: { title: "SQL joins: matching rows from two tables", crumb: "SQL › Joins › INNER, LEFT, RIGHT and FULL JOIN", codeh: "SQL",
       desc: "A free 7-step visual lesson on SQL joins in English and Hindi: INNER, LEFT, RIGHT and FULL OUTER JOIN on two tiny tables, then practise.",

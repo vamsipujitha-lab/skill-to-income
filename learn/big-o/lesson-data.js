@@ -36,7 +36,7 @@ window.LESSON = (function () {
     el.innerHTML = '<svg viewBox="0 0 ' + Wd + " " + H + '" aria-hidden="true">' + s + "</svg>";
   }
   return {
-    id: "big-o", course: "dsa:0:0",
+    id: "big-o", course: "dsa:0:0", topics: {dsa:["Time complexity and Big-O"],c:["Big-O notation"],cpp:["Complexity analysis"],java:["Big-O"]},
     code: ["first(a):", "  return a[0]", "", "search(a, x):", "  look at the middle, keep one half, repeat", "", "total(a):", "  for each item in a:", "    add it to the sum", "", "any_pair(a):", "  for each item in a:", "    for each other item in a:", "      compare the two"],
     en: { title: "Big-O: how work grows", crumb: "Data Structures & Algorithms › Basics › Time complexity and Big-O", codeh: "Pseudocode",
       desc: "A free 7-step visual lesson on Big-O (time complexity) in English and Hindi: count steps, see O(1), O(log n), O(n) and O(n²) grow, then practise.",
