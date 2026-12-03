@@ -1,6 +1,7 @@
 // Runs one of our own step-by-step lessons. The lesson file (for example learn/big-o/lesson-data.js) sets window.LESSON:
-//   {id, course, topic, en:{...}, hi:{...}, code:[lines], mount(fig, api), update(api)}
-// Each language has: title, crumb, codeh, steps:[{h, t, b, note, line:[code lines to highlight]}], end.
+//   {id, course, en:{...}, hi:{...}, code:[lines], pics:[picture state per step, optional], mount(fig, api), update(api)}
+// Each language has: title, crumb, codeh, steps:[{h, t, b, note, line}], end. line = code lines to highlight
+// (or put line in pics[step], which both languages share).
 // Progress (step, language, finished) stays only in this browser.
 (function () {
   "use strict";
@@ -21,7 +22,7 @@
   if (!/^[a-z0-9-]{1,40}(:\d{1,2}){0,2}$/.test(from)) from = Lx.course;
   var back = "../../#" + from;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  var api = { get lang() { return lang; }, get step() { return step; }, get S() { return Lx[lang].steps[step]; }, get T() { return Lx[lang]; } };
+  var api = { get lang() { return lang; }, get step() { return step; }, get S() { return Lx[lang].steps[step]; }, get P() { return (Lx.pics || [])[step] || {}; }, get T() { return Lx[lang]; } };
   function render() {
     var T = Lx[lang], U = UI[lang], S = T.steps[step], last = step === T.steps.length - 1;
     document.documentElement.lang = lang;
@@ -36,7 +37,7 @@
       (last ? "<p>" + T.end + '</p><div class="done"><a href="' + esc(back) + '" id="prac">' + U.prac + '</a></div>' +
         (mine.done ? '<p class="fine">' + U.done + "</p>" : "") : "");
     $("dots").innerHTML = T.steps.map(function (_, i) { return '<button type="button" aria-label="' + U.step + " " + (i + 1) + '"' + (i === step ? ' aria-current="step"' : "") + ' data-i="' + i + '">' + (i + 1) + "</button>"; }).join("");
-    $("code").innerHTML = Lx.code.map(function (c, i) { return '<span class="' + ((S.line || []).indexOf(i + 1) >= 0 ? "hl" : "") + '">' + (esc(c) || " ") + "</span>"; }).join("");
+    $("code").innerHTML = Lx.code.map(function (c, i) { return '<span class="' + ((S.line || api.P.line || []).indexOf(i + 1) >= 0 ? "hl" : "") + '">' + (esc(c) || " ") + "</span>"; }).join("");
     $("back").disabled = step === 0; $("back").textContent = U.back;
     $("next").textContent = last ? (mine.done ? U.again : U.fin) : U.next + T.steps[step + 1].h;
     Lx.update(api);

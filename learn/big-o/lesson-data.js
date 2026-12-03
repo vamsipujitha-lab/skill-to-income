@@ -39,6 +39,7 @@ window.LESSON = (function () {
     id: "big-o", course: "dsa:0:0",
     code: ["first(a):", "  return a[0]", "", "search(a, x):", "  look at the middle, keep one half, repeat", "", "total(a):", "  for each item in a:", "    add it to the sum", "", "any_pair(a):", "  for each item in a:", "    for each other item in a:", "      compare the two"],
     en: { title: "Big-O: how work grows", crumb: "Data Structures & Algorithms › Basics › Time complexity and Big-O", codeh: "Pseudocode",
+      desc: "A free 7-step visual lesson on Big-O (time complexity) in English and Hindi: count steps, see O(1), O(log n), O(n) and O(n²) grow, then practise.",
       end: "You finished the lesson. Now practise the same idea on real questions.",
       steps: [
         {h:"Count the steps, not the seconds",t:"c",n:2,b:"<p>A program's speed in seconds depends on the computer. So we count <b>steps</b> instead, and ask: how does the number of steps change when the input size <b>n</b> grows?</p><p>Here are four small programs, each working on <b>2 items</b>. Every square is one step. Right now they all look cheap.</p>",note:"Small inputs hide the difference. Watch what happens as n grows."},

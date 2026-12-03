@@ -1,0 +1,57 @@
+// Builds learn/<name>/index.html for each of our own lessons from its lesson-data.js (title and description),
+// so every lesson page has the same safety rules, fonts and layout. Run: node tools/lessons.js
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, ".."), dir = path.join(root, "learn"), SITE = "https://vamsipujitha-lab.github.io/skill-to-income/";
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const list = [];
+fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d => {
+  const w = {}; new Function("window", fs.readFileSync(path.join(dir, d.name, "lesson-data.js"), "utf8"))(w);
+  const L = w.LESSON, T = L.en, url = SITE + "learn/" + d.name + "/";
+  list.push({ id: d.name, title: T.title, hi: L.hi.title, desc: T.desc, steps: T.steps.length });
+  fs.writeFileSync(path.join(dir, d.name, "index.html"), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(T.title)} | Skill to Income Academy</title>
+<meta name="description" content="${esc(T.desc)}">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Vamsi Pujitha">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skill to Income Academy">
+<meta property="og:title" content="${esc(T.title)}: a free visual lesson (English and Hindi)">
+<meta property="og:description" content="${esc(T.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" id="homel" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg><span id="homet">Skill to Income Academy</span></a>
+ <div class="crumb" id="crumb">${esc(T.crumb)}</div>
+ <h1 id="ttl">${esc(T.title)}</h1>
+ <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
+</div></header>
+<main class="wrap">
+ <section class="panel" id="fig" aria-label="Picture"></section>
+ <div class="side">
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel"><p class="codeh" id="codeh">${esc(T.codeh)}</p><pre id="code"></pre></section>
+ </div>
+ <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+</main>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<script src="../draw.js"></script>
+<script src="lesson-data.js"></script>
+<script src="../lesson.js"></script>
+</body>
+</html>
+`);
+});
+console.log("lesson pages:", list.map(l => l.id).join(", "));
