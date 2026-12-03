@@ -187,7 +187,7 @@ function coursesIndex() {
 const pages = [programsIndex(), coursesIndex(), ...PORDER.map(programPage), ...ORDER.map(coursePage)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "watch/", ...pages.map(p => p.url)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
+${["", "watch/", ...(fs.existsSync(path.join(root, "learn")) ? fs.readdirSync(path.join(root, "learn"), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => "learn/" + d.name + "/") : []), ...pages.map(p => p.url)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
 </urlset>
 `;
 const files = new Map([...pages.map(p => [p.url + "index.html", p.html]), ["sitemap.xml", sitemap]]);

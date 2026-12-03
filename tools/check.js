@@ -83,7 +83,25 @@ Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(
 // "See it step by step" links must point at a real topic and only at the two free visual sites we credit.
 { const real = new Set(); ORDER.forEach(k => SYL[k].levels.forEach(L => L.modules.forEach(m => m.topics.forEach(t => real.add(k + "::" + t.split("|")[0])))));
   Object.entries(VISUAL).forEach(([id, ls]) => { if (!real.has(id)) issues.push(`visual lesson link for unknown topic ${id}`);
-    (ls || []).forEach(([n, u]) => { if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
+    (ls || []).forEach(([n, u]) => {
+      const own = /^learn\/([a-z0-9-]+)\/$/.exec(u);
+      if (own) { // our own lesson: the page, its lesson file and the shared engine must exist
+        ["index.html", "lesson-data.js"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", own[1], f))) issues.push(`visual ${id}: our lesson file learn/${own[1]}/${f} is missing`); });
+        return; }
+      if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
+// Our own lessons: shared engine present; each lesson has English and Hindi steps of the same length and a back route that exists.
+["lesson.js", "lesson.css"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", f))) issues.push(`learn/${f} is missing`); });
+if (fs.existsSync(path.join(root, "learn"))) fs.readdirSync(path.join(root, "learn"), { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d => {
+  const f = path.join(root, "learn", d.name, "lesson-data.js"); if (!fs.existsSync(f)) { issues.push(`learn/${d.name}: lesson-data.js missing`); return; }
+  let Lx; try { const w = {}; new Function("window", fs.readFileSync(f, "utf8"))(w); Lx = w.LESSON; } catch (e) { issues.push(`learn/${d.name}: lesson file has an error: ${e.message}`); return; }
+  if (!Lx || Lx.id !== d.name) { issues.push(`learn/${d.name}: LESSON.id must be "${d.name}"`); return; }
+  ["en", "hi"].forEach(l => { if (!Lx[l] || !Array.isArray(Lx[l].steps) || Lx[l].steps.length < 3) issues.push(`learn/${d.name}: ${l} steps missing`); });
+  if (Lx.en && Lx.hi && Lx.en.steps.length !== Lx.hi.steps.length) issues.push(`learn/${d.name}: English and Hindi have a different number of steps`);
+  const [ck, cl, cm] = String(Lx.course || "").split(":"); if (!SYL[ck] || (cl !== undefined && !(SYL[ck].levels[+cl] && SYL[ck].levels[+cl].modules[+(cm || 0)]))) issues.push(`learn/${d.name}: course route ${Lx.course} does not exist`);
+  const html = fs.readFileSync(path.join(root, "learn", d.name, "index.html"), "utf8");
+  if (!/script-src 'self'/.test(html) || /<script>/.test(html)) issues.push(`learn/${d.name}/index.html: keep the safety rule (no inline scripts)`);
+  (Lx.en.steps.concat(Lx.hi.steps)).forEach((S, i) => { if (/<(script|iframe|img|a )|on\w+=/i.test(S.b + (S.note || ""))) issues.push(`learn/${d.name}: step ${i + 1} text may only use simple tags (p, b, code)`); });
+});
 // Practice and interview questions: every course has them, topics must exist, links go only to known practice sites.
 const QHOSTS = /^(leetcode\.com|exercism\.org|hdlbits\.01xz\.net|learngitbranching\.js\.org|www\.saucedemo\.com|the-internet\.herokuapp\.com|overthewire\.org|portswigger\.net|datalemur\.com)$/;
 if (!QBANK || typeof QBANK !== "object") issues.push("questions: QBANK is missing (js/data/questions.js not loaded?)");
