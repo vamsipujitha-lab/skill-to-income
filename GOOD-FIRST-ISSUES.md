@@ -11,9 +11,9 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 | Task | How many are open |
 |---|---|
 | Add an English video for a topic | 703 |
-| Add a Hindi video for a topic | 992 |
-| Add practice questions to a topic (it has fewer than 3) | 1657 |
-| Find a free practice page for an interview program | 378 |
+| Add a Hindi video for a topic | 1132 |
+| Add practice questions to a topic (it has fewer than 3) | 1797 |
+| Find a free practice page for an interview program | 394 |
 
 ## 1. Add an English video for a topic
 
@@ -1087,6 +1087,156 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Portfolio and README – level 9, Get hired or get clients (page `#testing:8:0`)
 - [ ] Paid testing sites – level 9, Get hired or get clients (page `#testing:8:0`)
 - [ ] Upwork and Fiverr profiles – level 9, Get hired or get clients (page `#testing:8:0`)
+
+</details>
+
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (84)</summary>
+
+- [ ] Install .NET SDK, VS Code and Visual Studio – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Variables, types and strings – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Conditions and loops – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Methods and parameters – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Classes, objects and properties – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Inheritance and interfaces – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Lists, dictionaries and LINQ basics – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Exceptions and using – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] async and await – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] NuGet packages and the dotnet CLI – level 1, C# for testers (page `#csqa:0:0`)
+- [ ] Create a test project and the first test – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] SetUp, TearDown and OneTimeSetUp – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] Assertions with Assert.That – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] Data-driven tests: TestCase and TestCaseSource – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] Categories, filters and dotnet test – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] Parallel tests in NUnit – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] xUnit and MSTest: what's different – level 2, NUnit essentials (page `#csqa:1:0`)
+- [ ] Install Playwright for .NET – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] First test with PageTest – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Locators: GetByRole, GetByText, CSS and XPath – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Actions: click, fill, select and upload – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Web-first assertions and auto-waiting – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Codegen and the Inspector – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Trace Viewer, screenshots and video – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Browser contexts and login once – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Network mocking and waiting for responses – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Parallel and cross-browser runs – level 3, Playwright for .NET (page `#csqa:2:0`)
+- [ ] Frames, popups and new tabs – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Tables, dropdowns and dynamic lists – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] File downloads and uploads – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Flaky tests: causes and fixes – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Framework layers and folder structure – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Page Object Model in C# – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Base test class and fixtures – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Configuration with appsettings.json – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Test data from JSON and Excel – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Logging with Serilog – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Reports with Allure and ExtentReports – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Retries and handling flaky tests – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Code review checklist for test code – level 4, Build the framework (page `#csqa:3:0`)
+- [ ] Gherkin: Given, When, Then – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] Feature files and step definitions – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] Hooks and context injection – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] Reqnroll with Playwright – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] Moving from SpecFlow to Reqnroll – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] HTTP and REST refresher – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] HttpClient basics – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] RestSharp requests and authentication – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] JSON with System.Text.Json – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Schema and contract checks – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Playwright API testing – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Set up test data through the API – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Mock services with WireMock.Net – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Appium 2 setup and drivers – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Android emulator and adb – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Appium Inspector and mobile locators – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] First Android test in C# – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Gestures, scrolling and waits – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Screen Object pattern – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] iOS basics with XCUITest – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Real devices and device clouds – level 6, Appium with C# (page `#csqa:5:0`)
+- [ ] Git branches and pull requests for test code – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Azure Repos and Boards – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Azure Test Plans: cases, suites and runs – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Azure Pipelines YAML basics – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Run dotnet test in a pipeline – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Publish test results and reports – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Scheduled, PR and nightly runs – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] GitHub Actions for .NET tests – level 7, Azure DevOps for testers (page `#csqa:6:0`)
+- [ ] Check results in the database with SQL – level 7, Quality extras (page `#csqa:6:1`)
+- [ ] Performance basics with k6 or JMeter – level 7, Quality extras (page `#csqa:6:1`)
+- [ ] Accessibility checks with axe – level 7, Quality extras (page `#csqa:6:1`)
+- [ ] Visual comparison testing – level 7, Quality extras (page `#csqa:6:1`)
+- [ ] Selenium setup in C# – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Locators and explicit waits – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Page Object Model with Selenium – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Alerts, frames and windows – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Selenium Grid and parallel runs – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Selenium vs Playwright – level 8, Selenium with C# (page `#csqa:7:0`)
+- [ ] Framework on GitHub with a clear README – level 9, Portfolio and interviews (page `#csqa:8:0`)
+- [ ] C# coding questions for testers – level 9, Portfolio and interviews (page `#csqa:8:0`)
+- [ ] Framework design interview questions – level 9, Portfolio and interviews (page `#csqa:8:0`)
+- [ ] Resume for .NET automation roles – level 9, Portfolio and interviews (page `#csqa:8:0`)
+- [ ] ISTQB and other certificates – level 9, Portfolio and interviews (page `#csqa:8:0`)
+
+</details>
+
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (56)</summary>
+
+- [ ] How LLMs work, simply – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Prompting for testing – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Test cases from user stories – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Test data with AI – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Bug reports and summaries with AI – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Company AI policy, privacy and secrets – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Checking what AI gives you – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Claude Code and GitHub Copilot setup – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Manual test cases to automation code – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Page objects and tests with AI – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Explain and fix failing tests – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Refactor a framework with AI – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Reviewing AI-written test code – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Project instructions: CLAUDE.md and Copilot instructions – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] What MCP is – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Playwright MCP: AI drives the browser – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Playwright test agents: planner, generator, healer – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Exploratory testing with an AI agent – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Self-healing locators – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] AI visual testing – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] AI failure triage – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Mobile MCP and Appium agents – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Limits and risks of AI agents – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Python setup and basics – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] Functions, lists and dictionaries – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] pytest basics – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] Call an LLM API from Python – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] Virtual environments and pip – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] How AI apps fail – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Test strategy for an AI feature – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Golden datasets and expected behaviour – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Promptfoo: evals in YAML – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] LLM-as-a-judge and its biases – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] DeepEval: pytest-style AI tests – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] RAGAS: testing RAG answers – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Red teaming and prompt injection – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Bias, safety and toxicity checks – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Testing AI agents and tool calls – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] AI evals in CI – level 5, Testing AI systems (page `#aitest:4:0`)
+- [ ] Temperature, top-p and seeds – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Structured outputs and function calling – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Embeddings, chunking and vector databases – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Retrieval metrics: Recall@K, Precision@K, MRR, NDCG – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Agent trajectory evaluation – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Multi-turn conversation testing – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] OWASP Top 10 for LLM apps and excessive agency – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Red-team tools: PyRIT and Garak – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Multimodal AI testing – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Prompt and model versioning, regression and go/no-go – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Production monitoring: drift, latency, cost and traces – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Synthetic test data and privacy – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] Classic ML metrics: precision, recall, F1 – level 6, Reliability and agent evals (page `#aitest:5:0`)
+- [ ] AI QA portfolio project – level 7, AI QA portfolio and interviews (page `#aitest:6:0`)
+- [ ] System design basics for test engineers – level 7, AI QA portfolio and interviews (page `#aitest:6:0`)
+- [ ] AI testing interview questions – level 7, AI QA portfolio and interviews (page `#aitest:6:0`)
+- [ ] ISTQB AI certificates: CT-AI and CT-GenAI – level 7, AI QA portfolio and interviews (page `#aitest:6:0`)
 
 </details>
 
@@ -2459,6 +2609,156 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Paid testing sites (2 questions)
 - [ ] Upwork and Fiverr profiles (2 questions)
 - [ ] Proposals and pricing (2 questions)
+
+</details>
+
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (84)</summary>
+
+- [ ] Install .NET SDK, VS Code and Visual Studio (2 questions)
+- [ ] Variables, types and strings (2 questions)
+- [ ] Conditions and loops (2 questions)
+- [ ] Methods and parameters (2 questions)
+- [ ] Classes, objects and properties (2 questions)
+- [ ] Inheritance and interfaces (2 questions)
+- [ ] Lists, dictionaries and LINQ basics (2 questions)
+- [ ] Exceptions and using (2 questions)
+- [ ] async and await (2 questions)
+- [ ] NuGet packages and the dotnet CLI (2 questions)
+- [ ] Create a test project and the first test (2 questions)
+- [ ] SetUp, TearDown and OneTimeSetUp (2 questions)
+- [ ] Assertions with Assert.That (2 questions)
+- [ ] Data-driven tests: TestCase and TestCaseSource (2 questions)
+- [ ] Categories, filters and dotnet test (2 questions)
+- [ ] Parallel tests in NUnit (2 questions)
+- [ ] xUnit and MSTest: what's different (2 questions)
+- [ ] Install Playwright for .NET (2 questions)
+- [ ] First test with PageTest (2 questions)
+- [ ] Locators: GetByRole, GetByText, CSS and XPath (2 questions)
+- [ ] Actions: click, fill, select and upload (2 questions)
+- [ ] Web-first assertions and auto-waiting (2 questions)
+- [ ] Codegen and the Inspector (2 questions)
+- [ ] Trace Viewer, screenshots and video (2 questions)
+- [ ] Browser contexts and login once (2 questions)
+- [ ] Network mocking and waiting for responses (2 questions)
+- [ ] Parallel and cross-browser runs (2 questions)
+- [ ] Frames, popups and new tabs (2 questions)
+- [ ] Tables, dropdowns and dynamic lists (2 questions)
+- [ ] File downloads and uploads (2 questions)
+- [ ] Flaky tests: causes and fixes (2 questions)
+- [ ] Framework layers and folder structure (2 questions)
+- [ ] Page Object Model in C# (2 questions)
+- [ ] Base test class and fixtures (2 questions)
+- [ ] Configuration with appsettings.json (2 questions)
+- [ ] Test data from JSON and Excel (2 questions)
+- [ ] Logging with Serilog (2 questions)
+- [ ] Reports with Allure and ExtentReports (2 questions)
+- [ ] Retries and handling flaky tests (2 questions)
+- [ ] Code review checklist for test code (2 questions)
+- [ ] Gherkin: Given, When, Then (2 questions)
+- [ ] Feature files and step definitions (2 questions)
+- [ ] Hooks and context injection (2 questions)
+- [ ] Reqnroll with Playwright (2 questions)
+- [ ] Moving from SpecFlow to Reqnroll (2 questions)
+- [ ] HTTP and REST refresher (2 questions)
+- [ ] HttpClient basics (2 questions)
+- [ ] RestSharp requests and authentication (2 questions)
+- [ ] JSON with System.Text.Json (2 questions)
+- [ ] Schema and contract checks (2 questions)
+- [ ] Playwright API testing (2 questions)
+- [ ] Set up test data through the API (2 questions)
+- [ ] Mock services with WireMock.Net (2 questions)
+- [ ] Appium 2 setup and drivers (2 questions)
+- [ ] Android emulator and adb (2 questions)
+- [ ] Appium Inspector and mobile locators (2 questions)
+- [ ] First Android test in C# (2 questions)
+- [ ] Gestures, scrolling and waits (2 questions)
+- [ ] Screen Object pattern (2 questions)
+- [ ] iOS basics with XCUITest (2 questions)
+- [ ] Real devices and device clouds (2 questions)
+- [ ] Git branches and pull requests for test code (2 questions)
+- [ ] Azure Repos and Boards (2 questions)
+- [ ] Azure Test Plans: cases, suites and runs (2 questions)
+- [ ] Azure Pipelines YAML basics (2 questions)
+- [ ] Run dotnet test in a pipeline (2 questions)
+- [ ] Publish test results and reports (2 questions)
+- [ ] Scheduled, PR and nightly runs (2 questions)
+- [ ] GitHub Actions for .NET tests (2 questions)
+- [ ] Check results in the database with SQL (2 questions)
+- [ ] Performance basics with k6 or JMeter (2 questions)
+- [ ] Accessibility checks with axe (2 questions)
+- [ ] Visual comparison testing (2 questions)
+- [ ] Selenium setup in C# (2 questions)
+- [ ] Locators and explicit waits (2 questions)
+- [ ] Page Object Model with Selenium (2 questions)
+- [ ] Alerts, frames and windows (2 questions)
+- [ ] Selenium Grid and parallel runs (2 questions)
+- [ ] Selenium vs Playwright (2 questions)
+- [ ] Framework on GitHub with a clear README (2 questions)
+- [ ] C# coding questions for testers (2 questions)
+- [ ] Framework design interview questions (2 questions)
+- [ ] Resume for .NET automation roles (2 questions)
+- [ ] ISTQB and other certificates (2 questions)
+
+</details>
+
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (56)</summary>
+
+- [ ] How LLMs work, simply (2 questions)
+- [ ] Prompting for testing (2 questions)
+- [ ] Test cases from user stories (2 questions)
+- [ ] Test data with AI (2 questions)
+- [ ] Bug reports and summaries with AI (2 questions)
+- [ ] Company AI policy, privacy and secrets (2 questions)
+- [ ] Checking what AI gives you (2 questions)
+- [ ] Claude Code and GitHub Copilot setup (2 questions)
+- [ ] Manual test cases to automation code (2 questions)
+- [ ] Page objects and tests with AI (2 questions)
+- [ ] Explain and fix failing tests (2 questions)
+- [ ] Refactor a framework with AI (2 questions)
+- [ ] Reviewing AI-written test code (2 questions)
+- [ ] Project instructions: CLAUDE.md and Copilot instructions (2 questions)
+- [ ] What MCP is (2 questions)
+- [ ] Playwright MCP: AI drives the browser (2 questions)
+- [ ] Playwright test agents: planner, generator, healer (2 questions)
+- [ ] Exploratory testing with an AI agent (2 questions)
+- [ ] Self-healing locators (2 questions)
+- [ ] AI visual testing (2 questions)
+- [ ] AI failure triage (2 questions)
+- [ ] Mobile MCP and Appium agents (2 questions)
+- [ ] Limits and risks of AI agents (2 questions)
+- [ ] Python setup and basics (2 questions)
+- [ ] Functions, lists and dictionaries (2 questions)
+- [ ] pytest basics (2 questions)
+- [ ] Call an LLM API from Python (2 questions)
+- [ ] Virtual environments and pip (2 questions)
+- [ ] How AI apps fail (2 questions)
+- [ ] Test strategy for an AI feature (2 questions)
+- [ ] Golden datasets and expected behaviour (2 questions)
+- [ ] Promptfoo: evals in YAML (2 questions)
+- [ ] LLM-as-a-judge and its biases (2 questions)
+- [ ] DeepEval: pytest-style AI tests (2 questions)
+- [ ] RAGAS: testing RAG answers (2 questions)
+- [ ] Red teaming and prompt injection (2 questions)
+- [ ] Bias, safety and toxicity checks (2 questions)
+- [ ] Testing AI agents and tool calls (2 questions)
+- [ ] AI evals in CI (2 questions)
+- [ ] Temperature, top-p and seeds (2 questions)
+- [ ] Structured outputs and function calling (2 questions)
+- [ ] Embeddings, chunking and vector databases (2 questions)
+- [ ] Retrieval metrics: Recall@K, Precision@K, MRR, NDCG (2 questions)
+- [ ] Agent trajectory evaluation (2 questions)
+- [ ] Multi-turn conversation testing (2 questions)
+- [ ] OWASP Top 10 for LLM apps and excessive agency (2 questions)
+- [ ] Red-team tools: PyRIT and Garak (2 questions)
+- [ ] Multimodal AI testing (2 questions)
+- [ ] Prompt and model versioning, regression and go/no-go (2 questions)
+- [ ] Production monitoring: drift, latency, cost and traces (2 questions)
+- [ ] Synthetic test data and privacy (2 questions)
+- [ ] Classic ML metrics: precision, recall, F1 (2 questions)
+- [ ] AI QA portfolio project (2 questions)
+- [ ] System design basics for test engineers (2 questions)
+- [ ] AI testing interview questions (2 questions)
+- [ ] ISTQB AI certificates: CT-AI and CT-GenAI (2 questions)
 
 </details>
 
@@ -4021,6 +4321,32 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Write a program to find the second largest number in an array
 - [ ] Write XPath and CSS locators for ten elements on a given page
 - [ ] Write a Jenkins or GitHub Actions job that runs the test suite every night
+
+</details>
+
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (8)</summary>
+
+- [ ] Reverse a string in C# without Reverse()
+- [ ] Count the occurrences of each character with a Dictionary
+- [ ] Find duplicates in an integer array using LINQ
+- [ ] Check whether a string is a palindrome, ignoring case and spaces
+- [ ] Read a JSON file of users into a List of objects with System.Text.Json
+- [ ] Sort a list of products by price and print the top 3 with LINQ
+- [ ] Write an NUnit TestCaseSource test that reads data from a JSON file
+- [ ] Write a Playwright C# test that checks a table column is sorted
+
+</details>
+
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (8)</summary>
+
+- [ ] Write a Python function that calls an LLM API and returns the answer text
+- [ ] Write a pytest test that checks an LLM answer contains a required phrase
+- [ ] Write a Promptfoo config that compares two prompts on 5 test questions
+- [ ] Write a DeepEval test for answer relevancy with a threshold of 0.7
+- [ ] Write a Python script that runs 20 prompt-injection attempts and logs which ones worked
+- [ ] Write a Python script that reads a golden dataset from CSV and reports the pass rate
+- [ ] Write a CLAUDE.md for a test framework with 5 clear rules
+- [ ] Write a prompt that turns a user story into test cases in a fixed table format
 
 </details>
 

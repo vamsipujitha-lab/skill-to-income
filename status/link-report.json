@@ -1,20 +1,38 @@
 {
- "checked": "2026-12-02T19:16:11.954Z",
- "checkedIST": "2026-12-03",
- "total": 2716,
- "brokenCount": 0,
- "unreachableCount": 25,
- "newlyBroken": [],
- "fixed": [
-  "https://istqb.org/certification/"
+ "checked": "2026-12-05T21:49:57.472Z",
+ "checkedIST": "2026-12-06",
+ "total": 3068,
+ "brokenCount": 1,
+ "unreachableCount": 22,
+ "newlyBroken": [
+  "https://playwright.dev/dotnet/docs/best-practices"
  ],
+ "fixed": [],
  "suspicious": false,
- "broken": {},
- "seenBroken": {},
+ "broken": {
+  "https://playwright.dev/dotnet/docs/best-practices": {
+   "since": "2026-12-06",
+   "detail": "page not found (404)",
+   "label": "Free course: Playwright for .NET: best practices",
+   "where": [
+    "C# Automation Testing (.NET, Playwright, Azure DevOps) › Level 3 › Real-world web scenarios"
+   ]
+  }
+ },
+ "seenBroken": {
+  "https://playwright.dev/dotnet/docs/best-practices": {
+   "since": "2026-12-06",
+   "detail": "page not found (404)",
+   "label": "Free course: Playwright for .NET: best practices",
+   "where": [
+    "C# Automation Testing (.NET, Playwright, Azure DevOps) › Level 3 › Real-world web scenarios"
+   ]
+  }
+ },
  "unreachable": [
   {
    "url": "https://www.youtube.com/watch?v=KlfuFFGWw64",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: How to apply for Off-Campus Internships",
    "where": [
     "Placement Preparation › Level 3 › Resume, GitHub, LinkedIn › Internships and hackathons"
@@ -22,25 +40,15 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=oCSaZu4uqno",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: What are the different asset classes?",
    "where": [
     "Trading for Beginners to Pro › Level 1 › Money basics › Asset types"
    ]
   },
   {
-   "url": "https://www.youtube.com/@ZerodhaVarsityHindi",
-   "detail": "TypeError",
-   "label": "HI video: Varsity Hindi channel – search this topic",
-   "where": [
-    "Trading for Beginners to Pro › Level 4 › Futures",
-    "Trading for Beginners to Pro › Level 4 › Greeks and volatility",
-    "Trading for Beginners to Pro › Level 4 › Option strategies"
-   ]
-  },
-  {
    "url": "https://www.youtube.com/watch?v=fIMySI_gZJU",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: Day-9 – Git and GitHub",
    "where": [
     "Manual Tester to Automation + AI Tester › Level 2 › Git and GitHub › What version control is"
@@ -48,7 +56,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=ZoOdwgxmw4U",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: What is GIT in Hindi/Urdu",
    "where": [
     "Manual Tester to Automation + AI Tester › Level 2 › Git and GitHub › What version control is"
@@ -65,7 +73,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=P7W4GwXR16E",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: How to Manage Claude AI Privacy Settings [2026 Full Guide]",
    "where": [
     "Claude: Beginner to Power User › Level 1 › Claude 101 › Privacy settings"
@@ -73,7 +81,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=JXiJNCtWmcA",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: How to add, commit in Git and push to GitHub (Hindi)",
    "where": [
     "Git and GitHub › Level 1 › Git on your computer › init, add and commit"
@@ -81,7 +89,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=Q1kHG842HoI",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: Git Branching and Merging – Detailed Tutorial",
    "where": [
     "Git and GitHub › Level 2 › Branching and merging"
@@ -98,7 +106,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=xBWmBPVTums",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: Day-3 | Terraform Modules | Write your First Module | #terraform #abhishekveeramalla",
    "where": [
     "DevOps & Cloud › Level 5 › Terraform and Ansible › Variables and modules"
@@ -106,7 +114,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=OKYJCHHSWb4",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: Day-18 | AWS Cost Optimization | Most Popular Cloud and DevOps project| Event Driven Serve",
    "where": [
     "DevOps & Cloud › Level 7 › Observability › Cloud cost control"
@@ -114,7 +122,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=uyJO0j0rSoM",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: Mastering OSI Model Basics | Cyber Security Tutorial Part 9 In Hindi | NewVersionHacker",
    "where": [
     "Cyber Security › Level 1 › Systems and networks › Networking models"
@@ -122,7 +130,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=139Obv9Im20",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: Cost Center Accounting in SAP FICO",
    "where": [
     "SAP Career Starter (S/4HANA) › Level 3 › Finance (FICO) › Controlling and cost centres"
@@ -130,7 +138,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=VXi3Q8KMlyU",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: How to Create GCP Free Tier Account-Hindi/Urdu | Lec-06 | Google cloud platform Free trial",
    "where": [
     "Cloud Computing (AWS, Azure, Google Cloud) › Level 1 › Cloud concepts › Pricing and the free tier"
@@ -138,7 +146,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=90OvVqkm-f8",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: Google cloud VPC Network-Hindi/Urdu | Lec-25| Google Cloud Networking l Google Cloud VPC B",
    "where": [
     "Cloud Computing (AWS, Azure, Google Cloud) › Level 2 › AWS hands-on › VPC networking"
@@ -146,7 +154,7 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=gDRzBZAW5hM",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "HI video: Cloud Run Overview-Hindi/Urdu | Lec-43 | What is Cloud Run | Cloud Run vs App engine | GCP",
    "where": [
     "Cloud Computing (AWS, Azure, Google Cloud) › Level 3 › Google Cloud › Cloud Run"
@@ -154,31 +162,15 @@
   },
   {
    "url": "https://www.youtube.com/watch?v=1WQ70KJu6EY",
-   "detail": "TypeError",
+   "detail": "YouTube did not confirm the video status",
    "label": "EN video: PLC Basics: Ladder Logic",
    "where": [
     "PLC, SCADA and Industrial Automation › Level 2 › Ladder logic and more"
    ]
   },
   {
-   "url": "https://gemini.google.com",
-   "detail": "TypeError",
-   "label": "Gemini",
-   "where": [
-    "AI Tools Hub › Open any AI tool"
-   ]
-  },
-  {
-   "url": "https://www.youtube.com/@ByteByteGo",
-   "detail": "TypeError",
-   "label": "ByteByteGo on YouTube",
-   "where": [
-    "Practice hub › System design basics"
-   ]
-  },
-  {
    "url": "https://data.gov.in",
-   "detail": "TypeError",
+   "detail": "TypeError: ECONNREFUSED",
    "label": "Open Government Data India",
    "where": [
     "Job program task › 3 analysis projects with real data"
@@ -186,7 +178,7 @@
   },
   {
    "url": "https://nats.education.gov.in/",
-   "detail": "TypeError",
+   "detail": "TypeError: UND_ERR_CONNECT_TIMEOUT",
    "label": "NATS: National Apprenticeship Training Scheme",
    "where": [
     "Where to apply › Government and official (free)"
@@ -210,7 +202,7 @@
   },
   {
    "url": "https://cybercrime.gov.in/",
-   "detail": "TypeError",
+   "detail": "TypeError: UND_ERR_CONNECT_TIMEOUT",
    "label": "Report cyber fraud (National Cyber Crime Portal)",
    "where": [
     "Where to apply › Stay safe from job scams"
