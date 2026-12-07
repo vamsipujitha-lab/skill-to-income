@@ -4,7 +4,6 @@
 const VZ="https://zerodha.com/varsity/chapter/";
 const vz=(slug,t)=>({t,u:VZ+slug+"/",ch:"Zerodha Varsity (video + notes)"});
 const HI_CH={t:"Varsity Hindi channel – search this topic",u:"https://www.youtube.com/@ZerodhaVarsityHindi",ch:"Zerodha Varsity Hindi (official)",chan:true};
-const PK_LIST={t:"Stock Market classes (27 lessons)",u:"https://www.youtube.com/playlist?list=PLFQ0hRWyH11RS4KUPadj6aoC2KtEHVIfN",ch:"Pranjal Kamra"};
 const PK_L1={t:"Lesson 1: Stock Market Basics for Beginners",u:"https://www.youtube.com/watch?v=RieqxXMds64",ch:"Pranjal Kamra",len:"16:42"};
 const ZV_HI_OPT={t:"Buy Call or Sell Put? Options for Beginners in Hindi",u:"https://www.youtube.com/watch?v=0EutlIjlhCM",ch:"Zerodha Varsity"};
 const FA_MOD={t:"Fundamental Analysis video series",u:"https://zerodha.com/varsity/module/fundamental-analysis-2/",ch:"Zerodha Varsity (video + notes)"};

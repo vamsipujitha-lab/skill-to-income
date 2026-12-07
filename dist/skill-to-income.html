@@ -404,9 +404,11 @@ details.tq .qlist{font-size:14.5px;margin:4px 0 6px;overflow-wrap:anywhere}
 .byline b{color:var(--ink)}
 .fbrand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink)}
 .fbrand a{color:var(--ink);font-weight:700}
-.visits{margin-left:auto;font:500 13px/1.3 var(--f-mono);color:var(--muted)}
+.fbmore{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-left:auto}
+@media (max-width:640px){.fbmore{margin-left:0;width:100%}}
+.visits{font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--muted)}
 .byline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.hvisits{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font:600 13px/1.3 var(--f-mono);color:var(--ink)}
+.hvisits{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-weight:600;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ink)}
 .hvisits::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .hvisits[hidden]{display:none}
 
@@ -544,7 +546,7 @@ dialog#news{--c:var(--l-place)}
  .tabbar a[aria-current="page"]{color:#fff;box-shadow:inset 0 3px 0 var(--gold)}.tabbar a[aria-current="page"] span{filter:none}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
 .crumbs{padding-top:16px;margin-bottom:6px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;font-size:14px;color:var(--muted)}
-.crumbs li+li::before{content:"/";margin-right:6px;color:var(--muted)}.crumbs a{color:var(--ink);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+.crumbs li:not(:last-child)::after{content:"/";margin-left:6px;color:var(--muted)}.crumbs a{color:var(--ink);text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
 .crumbs li[aria-current]{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
 /* Hero: full width, night blue, with the route map */
 .hero{width:100vw;margin-left:calc(50% - 50vw);margin-top:-20px;background:var(--night) radial-gradient(rgba(255,255,255,.07) 1.1px,transparent 1.4px) 0 0/22px 22px;color:var(--on-night);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -946,7 +948,7 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><b>Skill to Income Academy</b> · by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a><span class="visits" id="visits" hidden></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Version 29, 3 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Version 29, 3 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Loads first. Two jobs for students on slow or broken internet:
 // 1. If a part of the site fails to download, show a clear message with a Reload button instead of a blank page.
@@ -1613,7 +1615,6 @@ tools:{name:"AI Tools Hub",short:"AI Tools",color:"var(--l-tools)",days:24,perDa
 const VZ="https://zerodha.com/varsity/chapter/";
 const vz=(slug,t)=>({t,u:VZ+slug+"/",ch:"Zerodha Varsity (video + notes)"});
 const HI_CH={t:"Varsity Hindi channel – search this topic",u:"https://www.youtube.com/@ZerodhaVarsityHindi",ch:"Zerodha Varsity Hindi (official)",chan:true};
-const PK_LIST={t:"Stock Market classes (27 lessons)",u:"https://www.youtube.com/playlist?list=PLFQ0hRWyH11RS4KUPadj6aoC2KtEHVIfN",ch:"Pranjal Kamra"};
 const PK_L1={t:"Lesson 1: Stock Market Basics for Beginners",u:"https://www.youtube.com/watch?v=RieqxXMds64",ch:"Pranjal Kamra",len:"16:42"};
 const ZV_HI_OPT={t:"Buy Call or Sell Put? Options for Beginners in Hindi",u:"https://www.youtube.com/watch?v=0EutlIjlhCM",ch:"Zerodha Varsity"};
 const FA_MOD={t:"Fundamental Analysis video series",u:"https://zerodha.com/varsity/module/fundamental-analysis-2/",ch:"Zerodha Varsity (video + notes)"};
@@ -2628,7 +2629,7 @@ SYL.placement={name:"Placement Preparation",short:"Placements",color:"var(--l-pl
  repos:[["jwasham/coding-interview-university",GH("jwasham/coding-interview-university"),"Self-study plan for interviews."],["kdn251/interviews",GH("kdn251/interviews"),"Interview topics and questions in one place."]]
 };
 // Placement videos, checked topic by topic (9 Nov 2026): every video plays, and EN/HI was confirmed from YouTube's auto-generated captions. A topic can list more than one video per language.
-const CR=(id,t,len)=>yt(id,t,"CareerRide",len), CSS=(id,t)=>yt(id,t,"Code Step By Step"), GS=(id,t,len)=>yt(id,t,"Gate Smashers",len);
+const CR=(id,t,len)=>yt(id,t,"CareerRide",len), CSBS=(id,t)=>yt(id,t,"Code Step By Step"), GS=(id,t,len)=>yt(id,t,"Gate Smashers",len);
 Object.assign(MODV,{
  "placement::Quantitative aptitude":M(P.apt,yt("S-Ji7aayH3A","Numerical Ability One Shot (TCS NQT)","Yash Jain (KG)","11:50:57")),
  "placement::Logical reasoning and verbal":M(null,yt("sWJfscVkhLI","Reasoning Ability One Shot (TCS NQT)","Yash Jain (KG)","11:30:38")),
@@ -2638,18 +2639,18 @@ Object.assign(MODV,{
 });
 Object.assign(VIDEOS,{
  // Quantitative aptitude: exact videos from the CareerRide playlist (EN) and Code Step By Step series (HI)
- "placement::Number system, HCF and LCM":{en:CR("xyyejJYeILM","HCF and LCM"),hi:CSS("39Hbzfik_zw","Number System")},
+ "placement::Number system, HCF and LCM":{en:CR("xyyejJYeILM","HCF and LCM"),hi:CSBS("39Hbzfik_zw","Number System")},
  "placement::Percentages, profit and loss":{en:[CR("RWdNhJWwzSs","Percentage"),CR("T2odvmxqi1I","Profit and Loss")]},
- "placement::Ratio, averages and mixtures":{en:[CR("jfoJBivWlnQ","Ratio and Proportion"),CR("rhSxQ4ieAYc","Averages"),CR("OKSJDDAyqP0","Mixture and Alligation")],hi:CSS("UzH3Q2vqAxc","Ratio and Proportion")},
- "placement::Time, speed and distance; time and work":{en:[CR("jzNxXm5twx4","Speed, Distance and Time"),CR("KE7tQf9spPg","Time and Work")],hi:[CSS("S9FNu8vrvI4","Time and Distance"),CSS("o7pY9hCqDZk","Time and Work")]},
- "placement::Simple and compound interest":{en:[CR("jvRq87ZWzIk","Simple Interest"),CR("PbUZnzncmR4","Compound Interest")],hi:[CSS("193rcgrkUcI","Simple Interest"),CSS("SCF44DHpFuY","Compound Interest")]},
- "placement::Permutations, combinations, probability":{en:[CR("ETiRE7N7pEI","Permutation and Combination"),CR("ximxxERGSUc","Probability")],hi:[CSS("9pqePR1hAxQ","Permutation and Combination"),CSS("8Q-uhgxvV5s","Probability")]},
+ "placement::Ratio, averages and mixtures":{en:[CR("jfoJBivWlnQ","Ratio and Proportion"),CR("rhSxQ4ieAYc","Averages"),CR("OKSJDDAyqP0","Mixture and Alligation")],hi:CSBS("UzH3Q2vqAxc","Ratio and Proportion")},
+ "placement::Time, speed and distance; time and work":{en:[CR("jzNxXm5twx4","Speed, Distance and Time"),CR("KE7tQf9spPg","Time and Work")],hi:[CSBS("S9FNu8vrvI4","Time and Distance"),CSBS("o7pY9hCqDZk","Time and Work")]},
+ "placement::Simple and compound interest":{en:[CR("jvRq87ZWzIk","Simple Interest"),CR("PbUZnzncmR4","Compound Interest")],hi:[CSBS("193rcgrkUcI","Simple Interest"),CSBS("SCF44DHpFuY","Compound Interest")]},
+ "placement::Permutations, combinations, probability":{en:[CR("ETiRE7N7pEI","Permutation and Combination"),CR("ximxxERGSUc","Probability")],hi:[CSBS("9pqePR1hAxQ","Permutation and Combination"),CSBS("8Q-uhgxvV5s","Probability")]},
  "placement::Data interpretation":{en:[CR("fA8cQW-nmIw","Pie Chart (DI)"),CR("LEM2xQEVYGo","Bar Graph (DI)"),CR("wLTYn8MVIrA","Line Graph and Table (DI)")]},
  // Logical reasoning and verbal
- "placement::Series and coding-decoding":{en:[CR("gXBuL_FyahE","Series","1:00:13"),CR("wwN3mJ-b4FY","Coding and Decoding","58:50")],hi:[CSS("nfovdgA2tuw","Number Series"),CSS("ZXcULvjpQlM","Coding-Decoding")]},
- "placement::Blood relations and directions":{en:[CR("LRdLhfDupMU","Blood Relations","42:18"),CR("x0WkptLF6oE","Direction Sense Test","51:05")],hi:[CSS("6DNzpn8uhwc","Blood Relations"),CSS("_Xj2Ux_RO8o","Direction Sense Test")]},
- "placement::Seating arrangement and puzzles":{en:CR("GYe98jwCn7g","Seating Arrangement","58:06"),hi:CSS("qZeIDdAVvTQ","Sitting Arrangement")},
- "placement::Syllogisms and statements":{en:[CR("knFLfSr35wU","Syllogism","1:24:51"),CR("8ZZp9LwXPDI","Statement and Conclusion","35:58")],hi:CSS("mStJh_0mO0s","Syllogism")},
+ "placement::Series and coding-decoding":{en:[CR("gXBuL_FyahE","Series","1:00:13"),CR("wwN3mJ-b4FY","Coding and Decoding","58:50")],hi:[CSBS("nfovdgA2tuw","Number Series"),CSBS("ZXcULvjpQlM","Coding-Decoding")]},
+ "placement::Blood relations and directions":{en:[CR("LRdLhfDupMU","Blood Relations","42:18"),CR("x0WkptLF6oE","Direction Sense Test","51:05")],hi:[CSBS("6DNzpn8uhwc","Blood Relations"),CSBS("_Xj2Ux_RO8o","Direction Sense Test")]},
+ "placement::Seating arrangement and puzzles":{en:CR("GYe98jwCn7g","Seating Arrangement","58:06"),hi:CSBS("qZeIDdAVvTQ","Sitting Arrangement")},
+ "placement::Syllogisms and statements":{en:[CR("knFLfSr35wU","Syllogism","1:24:51"),CR("8ZZp9LwXPDI","Statement and Conclusion","35:58")],hi:CSBS("mStJh_0mO0s","Syllogism")},
  "placement::Reading comprehension":{en:yt("4Ns1jYVuJ7s","Reading Comprehension Tricks: Eliminating Options","Ananta Chhajer","9:24"),hi:yt("SP-ItSWNfIc","Reading Comprehension: Tips and Tricks","Nimisha Bansal","38:26")},
  "placement::Grammar and sentence correction":{en:CR("9pzQhtEKepw","Spot the Error: Articles","18:34"),hi:yt("GDAVuWg0G8M","Verbal Ability One Shot (TCS NQT)","Yash Jain (KG)","11:35:12")},
  // OOP (Java)
@@ -15061,8 +15062,10 @@ const LINK_STATUS={"checked":"2026-12-06","broken":{"https://playwright.dev/dotn
     fetch(BASE + "/counter/TOTAL.json", { credentials: "omit", referrerPolicy: "no-referrer" })
       .then(r => r.ok ? r.json() : null)
       .then(j => {
-        const n = j && typeof j.count === "string" ? j.count.trim() : "";
-        if (!/^[0-9][0-9,.  ]{0,14}$/.test(n) || !/[1-9]/.test(n)) return;
+        // GoatCounter sends the number with spaces ("1 225"); keep only the digits and show it Indian style ("1,225").
+        const d = j && typeof j.count === "string" ? j.count.replace(/\D/g, "") : "";
+        if (!/^[1-9][0-9]{0,11}$/.test(d)) return;
+        const n = Number(d).toLocaleString("en-IN");
         const h = document.getElementById("hvisits");
         if (h) { h.textContent = n + " visits so far"; h.hidden = false; }
         if (!(toggled || skip)) { el.textContent = n + " visits"; el.hidden = false; }
@@ -15118,7 +15121,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  if(t&&t.matches&&t.matches("input[type=checkbox][data-id]")&&t.checked)logAct("t")},true);
 
 // ---------- Tool bar under the header ----------
-function toolbar(cur){const el=document.getElementById("toolbar");if(!el){toolbarStreak();return}
+function drawToolbar(cur){const el=document.getElementById("toolbar");if(!el){toolbarStreak();return}
  const it=[["practice","🧩","Practice hub"],...Object.keys(FREETOOLS).map(k=>[k,FREETOOLS[k].icon,FREETOOLS[k].short])];
  el.innerHTML=`<span class="tblab">Free tools</span>${it.map(([k,i,l])=>`<a class="tbl" href="#${k}"${k===cur?' aria-current="page"':""}><span aria-hidden="true">${i}</span> ${esc(l)}</a>`).join("")}<span class="tbstreak" id="tbstreak" hidden></span>`;
  toolbarStreak()}
@@ -15452,7 +15455,6 @@ const REPO="https://github.com/vamsipujitha-lab/skill-to-income";
 const SHARE_FORM="";
 const OPTYPES=[["job","Jobs","job"],["intern","Internships","internship"],["free","Freelance","freelance gig"]];
 const ST_APP=[["applied","Applied"],["heard","Heard back"],["interview","Interview"],["offer","Offer"],["noreply","No reply"]];
-const CITIES=["Remote","Bengaluru","Hyderabad","Chennai","Pune","Mumbai","Delhi NCR","Kolkata","Ahmedabad","Kochi","Coimbatore","Jaipur","Indore","Bhubaneswar","Visakhapatnam"];
 const EXPS=[["any","Any experience"],["0","Freshers"],["1","Up to 1 year"],["3","Up to 3 years"],["5","Up to 5 years"]];
 // Search words for each job program, used for the "Search more sites" links.
 const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
@@ -15500,7 +15502,6 @@ function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.star
  return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:typeof p.city==="string"&&/^[A-Za-z .()-]{2,30}$/.test(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",ns:p.ns!==false,co:typeof p.co==="string"&&p.co.length<=80&&!/[<>]/.test(p.co)?p.co:"",sort:p.sort==="new"?"new":"best",q:""}}
 // "Ready to apply?" from a job program: choose that program's field and use its words for searches.
 const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
-const fieldName=k=>{const x=typeof FIELDS!=="undefined"&&FIELDS.find(f=>f[0]===k);return x?x[1]:""};
 // Search links carry the chosen role, city and experience. Only links whose address format is stable are deep links.
 function hireLinks(f){const e=encodeURIComponent,slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const fw=typeof FIELDS!=="undefined"&&FIELDS.find(x=>x[0]===f.field),base=ROLEQ[f.prog]||(fw&&fw[0]!=="other"?fw[2]:"")||"fresher";
@@ -15948,11 +15949,6 @@ const brName=id=>(BRANCHES.find(x=>x[0]===id)||[id,id])[1];
 // Courses in picker order for the chosen branch: its own courses first, then the ones for every branch.
 const courseOwn=()=>ORDER.filter(k=>(SYL[k].branch||[]).includes(branch)).sort((a,b)=>((SYL[a].branch||[])[0]===branch?0:1)-((SYL[b].branch||[])[0]===branch?0:1));
 const courseAny=()=>ORDER.filter(k=>(SYL[k].branch||[]).includes("any"));
-const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(branch==="all"?"placement":(courseOwn()[0]||courseAny()[0]||ORDER[0]));
-// Picker, three steps: 1) your branch, 2) Job Programs or Courses, 3) the list for that branch.
-// With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
-const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
-const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
 // Main navigation (v26). The top bar (desktop) and the tab bar (phones) link to the main sections;
 // nav() marks the current section and writes the breadcrumb. Programs, courses and tools each have their own page.
 const SECTIONS={programs:["#programs","Job programs"],courses:["#courses","Courses"],practice:["#practice","Practice"],hire:["#get-hired","Get hired"],me:["#me","Me"],tools:["#free-tools","Free tools"],search:["#search","Search"]};
@@ -16445,7 +16441,7 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
- stopTool();toolbar(key);
+ stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
@@ -16476,7 +16472,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a> · <a href="#contribute">🙌 Help improve this site</a>`)}}
+{const fb=document.querySelector("footer .fbmore");if(fb){fb.insertAdjacentHTML("beforeend",`<a href="#help" id="newsopen">▶ Help videos</a><a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);
 </script>
 </body>

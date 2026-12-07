@@ -37,7 +37,7 @@ SYL.placement={name:"Placement Preparation",short:"Placements",color:"var(--l-pl
  repos:[["jwasham/coding-interview-university",GH("jwasham/coding-interview-university"),"Self-study plan for interviews."],["kdn251/interviews",GH("kdn251/interviews"),"Interview topics and questions in one place."]]
 };
 // Placement videos, checked topic by topic (9 Nov 2026): every video plays, and EN/HI was confirmed from YouTube's auto-generated captions. A topic can list more than one video per language.
-const CR=(id,t,len)=>yt(id,t,"CareerRide",len), CSS=(id,t)=>yt(id,t,"Code Step By Step"), GS=(id,t,len)=>yt(id,t,"Gate Smashers",len);
+const CR=(id,t,len)=>yt(id,t,"CareerRide",len), CSBS=(id,t)=>yt(id,t,"Code Step By Step"), GS=(id,t,len)=>yt(id,t,"Gate Smashers",len);
 Object.assign(MODV,{
  "placement::Quantitative aptitude":M(P.apt,yt("S-Ji7aayH3A","Numerical Ability One Shot (TCS NQT)","Yash Jain (KG)","11:50:57")),
  "placement::Logical reasoning and verbal":M(null,yt("sWJfscVkhLI","Reasoning Ability One Shot (TCS NQT)","Yash Jain (KG)","11:30:38")),
@@ -47,18 +47,18 @@ Object.assign(MODV,{
 });
 Object.assign(VIDEOS,{
  // Quantitative aptitude: exact videos from the CareerRide playlist (EN) and Code Step By Step series (HI)
- "placement::Number system, HCF and LCM":{en:CR("xyyejJYeILM","HCF and LCM"),hi:CSS("39Hbzfik_zw","Number System")},
+ "placement::Number system, HCF and LCM":{en:CR("xyyejJYeILM","HCF and LCM"),hi:CSBS("39Hbzfik_zw","Number System")},
  "placement::Percentages, profit and loss":{en:[CR("RWdNhJWwzSs","Percentage"),CR("T2odvmxqi1I","Profit and Loss")]},
- "placement::Ratio, averages and mixtures":{en:[CR("jfoJBivWlnQ","Ratio and Proportion"),CR("rhSxQ4ieAYc","Averages"),CR("OKSJDDAyqP0","Mixture and Alligation")],hi:CSS("UzH3Q2vqAxc","Ratio and Proportion")},
- "placement::Time, speed and distance; time and work":{en:[CR("jzNxXm5twx4","Speed, Distance and Time"),CR("KE7tQf9spPg","Time and Work")],hi:[CSS("S9FNu8vrvI4","Time and Distance"),CSS("o7pY9hCqDZk","Time and Work")]},
- "placement::Simple and compound interest":{en:[CR("jvRq87ZWzIk","Simple Interest"),CR("PbUZnzncmR4","Compound Interest")],hi:[CSS("193rcgrkUcI","Simple Interest"),CSS("SCF44DHpFuY","Compound Interest")]},
- "placement::Permutations, combinations, probability":{en:[CR("ETiRE7N7pEI","Permutation and Combination"),CR("ximxxERGSUc","Probability")],hi:[CSS("9pqePR1hAxQ","Permutation and Combination"),CSS("8Q-uhgxvV5s","Probability")]},
+ "placement::Ratio, averages and mixtures":{en:[CR("jfoJBivWlnQ","Ratio and Proportion"),CR("rhSxQ4ieAYc","Averages"),CR("OKSJDDAyqP0","Mixture and Alligation")],hi:CSBS("UzH3Q2vqAxc","Ratio and Proportion")},
+ "placement::Time, speed and distance; time and work":{en:[CR("jzNxXm5twx4","Speed, Distance and Time"),CR("KE7tQf9spPg","Time and Work")],hi:[CSBS("S9FNu8vrvI4","Time and Distance"),CSBS("o7pY9hCqDZk","Time and Work")]},
+ "placement::Simple and compound interest":{en:[CR("jvRq87ZWzIk","Simple Interest"),CR("PbUZnzncmR4","Compound Interest")],hi:[CSBS("193rcgrkUcI","Simple Interest"),CSBS("SCF44DHpFuY","Compound Interest")]},
+ "placement::Permutations, combinations, probability":{en:[CR("ETiRE7N7pEI","Permutation and Combination"),CR("ximxxERGSUc","Probability")],hi:[CSBS("9pqePR1hAxQ","Permutation and Combination"),CSBS("8Q-uhgxvV5s","Probability")]},
  "placement::Data interpretation":{en:[CR("fA8cQW-nmIw","Pie Chart (DI)"),CR("LEM2xQEVYGo","Bar Graph (DI)"),CR("wLTYn8MVIrA","Line Graph and Table (DI)")]},
  // Logical reasoning and verbal
- "placement::Series and coding-decoding":{en:[CR("gXBuL_FyahE","Series","1:00:13"),CR("wwN3mJ-b4FY","Coding and Decoding","58:50")],hi:[CSS("nfovdgA2tuw","Number Series"),CSS("ZXcULvjpQlM","Coding-Decoding")]},
- "placement::Blood relations and directions":{en:[CR("LRdLhfDupMU","Blood Relations","42:18"),CR("x0WkptLF6oE","Direction Sense Test","51:05")],hi:[CSS("6DNzpn8uhwc","Blood Relations"),CSS("_Xj2Ux_RO8o","Direction Sense Test")]},
- "placement::Seating arrangement and puzzles":{en:CR("GYe98jwCn7g","Seating Arrangement","58:06"),hi:CSS("qZeIDdAVvTQ","Sitting Arrangement")},
- "placement::Syllogisms and statements":{en:[CR("knFLfSr35wU","Syllogism","1:24:51"),CR("8ZZp9LwXPDI","Statement and Conclusion","35:58")],hi:CSS("mStJh_0mO0s","Syllogism")},
+ "placement::Series and coding-decoding":{en:[CR("gXBuL_FyahE","Series","1:00:13"),CR("wwN3mJ-b4FY","Coding and Decoding","58:50")],hi:[CSBS("nfovdgA2tuw","Number Series"),CSBS("ZXcULvjpQlM","Coding-Decoding")]},
+ "placement::Blood relations and directions":{en:[CR("LRdLhfDupMU","Blood Relations","42:18"),CR("x0WkptLF6oE","Direction Sense Test","51:05")],hi:[CSBS("6DNzpn8uhwc","Blood Relations"),CSBS("_Xj2Ux_RO8o","Direction Sense Test")]},
+ "placement::Seating arrangement and puzzles":{en:CR("GYe98jwCn7g","Seating Arrangement","58:06"),hi:CSBS("qZeIDdAVvTQ","Sitting Arrangement")},
+ "placement::Syllogisms and statements":{en:[CR("knFLfSr35wU","Syllogism","1:24:51"),CR("8ZZp9LwXPDI","Statement and Conclusion","35:58")],hi:CSBS("mStJh_0mO0s","Syllogism")},
  "placement::Reading comprehension":{en:yt("4Ns1jYVuJ7s","Reading Comprehension Tricks: Eliminating Options","Ananta Chhajer","9:24"),hi:yt("SP-ItSWNfIc","Reading Comprehension: Tips and Tricks","Nimisha Bansal","38:26")},
  "placement::Grammar and sentence correction":{en:CR("9pzQhtEKepw","Spot the Error: Articles","18:34"),hi:yt("GDAVuWg0G8M","Verbal Ability One Shot (TCS NQT)","Yash Jain (KG)","11:35:12")},
  // OOP (Java)

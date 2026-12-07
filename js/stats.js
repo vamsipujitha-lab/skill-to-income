@@ -61,8 +61,10 @@
     fetch(BASE + "/counter/TOTAL.json", { credentials: "omit", referrerPolicy: "no-referrer" })
       .then(r => r.ok ? r.json() : null)
       .then(j => {
-        const n = j && typeof j.count === "string" ? j.count.trim() : "";
-        if (!/^[0-9][0-9,.  ]{0,14}$/.test(n) || !/[1-9]/.test(n)) return;
+        // GoatCounter sends the number with spaces ("1 225"); keep only the digits and show it Indian style ("1,225").
+        const d = j && typeof j.count === "string" ? j.count.replace(/\D/g, "") : "";
+        if (!/^[1-9][0-9]{0,11}$/.test(d)) return;
+        const n = Number(d).toLocaleString("en-IN");
         const h = document.getElementById("hvisits");
         if (h) { h.textContent = n + " visits so far"; h.hidden = false; }
         if (!(toggled || skip)) { el.textContent = n + " visits"; el.hidden = false; }
