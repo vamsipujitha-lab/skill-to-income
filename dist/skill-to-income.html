@@ -13937,6 +13937,18 @@ QBANK.ai.full.push(
  "How do you test an agent before launch for cost, speed and safety?",
  "Explain the attention formula and why it is divided by the square root of d_k.",
  "What changes when you move an MCP server from a laptop to a shared cloud service?");
+// ===================== Gaps found against a public 25-topic AI engineering roadmap (added 7 Dec 2026) =====================
+// The roadmap was used only as a checklist; these lines are written in our own words.
+addTopics("ai","What AI is",[
+ ["AI engineer vs ML engineer: roles and career paths","An AI engineer builds products on top of ready models (prompts, RAG, agents, evals); an ML engineer trains and serves models. Paths: applied AI, ML infrastructure, AI product engineering.","What does an AI engineer do in a normal week?","How is an AI engineer different from an ML engineer and a data scientist?"]]);
+addTopics("ai","RAG: chat with your documents",[
+ ["Embeddings beyond search: classification, clustering, recommendations","The same vectors can group support tickets, suggest similar products, spot unusual items and label text without training a new model.","Give two uses of embeddings other than search.","How would you group 10,000 support tickets by topic using embeddings?"],
+ ["RAG frameworks: LangChain, LlamaIndex, Haystack and DSPy","Libraries that give ready loaders, splitters, retrievers and pipelines. Learn plain RAG first, then use a framework when it saves real work.","When would you build RAG without a framework?","What does LlamaIndex give you that a plain vector database does not?"]]);
+addTopics("ai","Frameworks and protocols",[
+ ["Agent SDKs compared: OpenAI Agents SDK, Claude Agent SDK, Google ADK, CrewAI","Each gives tools, handoffs, memory and tracing in a slightly different way. Pick by the model you use, the language and how much control you need.","Name two agent SDKs and one difference between them.","What would make you write your own agent loop instead of using an SDK?"]]);
+addTopics("ai","Observability and MCP in production",[
+ ["Incident response for AI features","What to do when the AI feature goes wrong in production: switch to a safe fallback, roll back the prompt or model, tell users, find the cause, and add the case to your evals.","Your chatbot starts giving wrong refund amounts. List your first five steps.","What should a post-incident review of an AI failure include?"]]);
+setDays("ai",[18,11,18,18,19,16,46,20,32]);
 })();
 </script>
 <script>
@@ -14983,7 +14995,7 @@ const OPENINGS={
 </script>
 <script>
 // Written automatically by tools/links.js --report (scheduled link check). Do not edit by hand.
-const LINK_STATUS={"checked":"2026-12-03","broken":{},"replaced":{}};
+const LINK_STATUS={"checked":"2026-12-06","broken":{"https://playwright.dev/dotnet/docs/best-practices":{"since":"2026-12-06"}},"replaced":{}};
 </script>
 <script>
 // Visitor count with GoatCounter (free, open source, no cookies, no personal data, no cookie banner needed).
