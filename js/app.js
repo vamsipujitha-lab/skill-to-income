@@ -45,11 +45,6 @@ const brName=id=>(BRANCHES.find(x=>x[0]===id)||[id,id])[1];
 // Courses in picker order for the chosen branch: its own courses first, then the ones for every branch.
 const courseOwn=()=>ORDER.filter(k=>(SYL[k].branch||[]).includes(branch)).sort((a,b)=>((SYL[a].branch||[])[0]===branch?0:1)-((SYL[b].branch||[])[0]===branch?0:1));
 const courseAny=()=>ORDER.filter(k=>(SYL[k].branch||[]).includes("any"));
-const firstIn=tab=>tab==="job"?"job-"+(progOrder().find(inBranch)||PORDER[0]):(branch==="all"?"placement":(courseOwn()[0]||courseAny()[0]||ORDER[0]));
-// Picker, three steps: 1) your branch, 2) Job Programs or Courses, 3) the list for that branch.
-// With a branch chosen, the list has two parts: items made for the branch, then items that suit every branch.
-const pOwn=p=>(PROGRAMS[p].branch||[])[0]===branch;
-const isOwn=cur=>cur.startsWith("job-")?pOwn(cur.slice(4)):(SYL[cur].branch||[]).includes(branch);
 // Main navigation (v26). The top bar (desktop) and the tab bar (phones) link to the main sections;
 // nav() marks the current section and writes the breadcrumb. Programs, courses and tools each have their own page.
 const SECTIONS={programs:["#programs","Job programs"],courses:["#courses","Courses"],practice:["#practice","Practice"],hire:["#get-hired","Get hired"],me:["#me","Me"],tools:["#free-tools","Free tools"],search:["#search","Search"]};
@@ -542,7 +537,7 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
- stopTool();toolbar(key);
+ stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
@@ -573,5 +568,5 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
 // "What's new": once per update; the footer link opens it again.
-{const fb=document.querySelector("footer .fbrand");if(fb){fb.insertAdjacentHTML("beforeend",` · <a href="#help" id="newsopen">▶ Help videos</a> · <a href="#contribute">🙌 Help improve this site</a>`)}}
+{const fb=document.querySelector("footer .fbmore");if(fb){fb.insertAdjacentHTML("beforeend",`<a href="#help" id="newsopen">▶ Help videos</a><a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);

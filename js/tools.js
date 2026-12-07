@@ -43,7 +43,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
  if(t&&t.matches&&t.matches("input[type=checkbox][data-id]")&&t.checked)logAct("t")},true);
 
 // ---------- Tool bar under the header ----------
-function toolbar(cur){const el=document.getElementById("toolbar");if(!el){toolbarStreak();return}
+function drawToolbar(cur){const el=document.getElementById("toolbar");if(!el){toolbarStreak();return}
  const it=[["practice","🧩","Practice hub"],...Object.keys(FREETOOLS).map(k=>[k,FREETOOLS[k].icon,FREETOOLS[k].short])];
  el.innerHTML=`<span class="tblab">Free tools</span>${it.map(([k,i,l])=>`<a class="tbl" href="#${k}"${k===cur?' aria-current="page"':""}><span aria-hidden="true">${i}</span> ${esc(l)}</a>`).join("")}<span class="tbstreak" id="tbstreak" hidden></span>`;
  toolbarStreak()}
@@ -377,7 +377,6 @@ const REPO="https://github.com/vamsipujitha-lab/skill-to-income";
 const SHARE_FORM="";
 const OPTYPES=[["job","Jobs","job"],["intern","Internships","internship"],["free","Freelance","freelance gig"]];
 const ST_APP=[["applied","Applied"],["heard","Heard back"],["interview","Interview"],["offer","Offer"],["noreply","No reply"]];
-const CITIES=["Remote","Bengaluru","Hyderabad","Chennai","Pune","Mumbai","Delhi NCR","Kolkata","Ahmedabad","Kochi","Coimbatore","Jaipur","Indore","Bhubaneswar","Visakhapatnam"];
 const EXPS=[["any","Any experience"],["0","Freshers"],["1","Up to 1 year"],["3","Up to 3 years"],["5","Up to 5 years"]];
 // Search words for each job program, used for the "Search more sites" links.
 const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
@@ -425,7 +424,6 @@ function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.star
  return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:typeof p.city==="string"&&/^[A-Za-z .()-]{2,30}$/.test(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",ns:p.ns!==false,co:typeof p.co==="string"&&p.co.length<=80&&!/[<>]/.test(p.co)?p.co:"",sort:p.sort==="new"?"new":"best",q:""}}
 // "Ready to apply?" from a job program: choose that program's field and use its words for searches.
 const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
-const fieldName=k=>{const x=typeof FIELDS!=="undefined"&&FIELDS.find(f=>f[0]===k);return x?x[1]:""};
 // Search links carry the chosen role, city and experience. Only links whose address format is stable are deep links.
 function hireLinks(f){const e=encodeURIComponent,slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const fw=typeof FIELDS!=="undefined"&&FIELDS.find(x=>x[0]===f.field),base=ROLEQ[f.prog]||(fw&&fw[0]!=="other"?fw[2]:"")||"fresher";
