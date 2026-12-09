@@ -162,7 +162,7 @@ function renderResume(){const v=document.getElementById("view");v.style.setPrope
   return `<ul class="rsugg">${ks.flatMap(k=>(CAP[k]||[]).map((c,j)=>[k,j,c])).slice(0,24).map(([k,j,c])=>`<li><span><b>${e(c.t)}</b> <small>${e(SYL[k].short)} · ${e(c.lv||"")}</small></span><button type="button" class="ghost sm" data-cap="${e(k)}" data-j="${j}"${r.proj.some(p=>p.src===k&&p.name===c.t)?" disabled":""}>Add</button></li>`).join("")}</ul>`};
  const draw=()=>{v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">📄 Resume builder</h2>
  <p class="lead2">Make a clean, ATS-friendly resume (one column, standard headings) and download it as PDF, Word or text. What you type stays only in this browser.</p>
- <div class="rs-grid"><form class="rs-form" id="rsf" autocomplete="on" onsubmit="return false">
+ <div class="rs-grid"><form class="rs-form" id="rsf" autocomplete="on">
   <section class="block"><h3 class="sec">About you</h3>${fld("name","Full name","Priya Sharma")}${fld("head","Headline","Final-year CSE student | Java, SQL, Selenium")}${fld("email","Email","priya@example.com","email")}${fld("phone","Phone","+91 98765 43210","tel")}${fld("city","City","Bengaluru")}${fld("linkedin","LinkedIn","https://www.linkedin.com/in/your-name","url")}${fld("github","GitHub profile","https://github.com/your-name","url")}${fld("site","Portfolio (optional)","https://your-site.com","url")}</section>
   <section class="block"><h3 class="sec">Summary</h3>${fld("summary","2–3 lines about what you do and want","Final-year student who builds and tests web apps. Looking for an entry-level QA automation role.","text",true)}</section>
   <section class="block"><h3 class="sec">Skills</h3>${fld("skills","Skills (separate with commas)","Java, SQL, Selenium, Git, Postman","text",true)}
@@ -208,6 +208,9 @@ function renderResume(){const v=document.getElementById("view");v.style.setPrope
  toolCleanup=()=>{ac.abort();clearTimeout(tm);const p=document.getElementById("printarea");if(p)p.remove()}}
 const fname=(r,ext)=>((r.name.trim()||"My").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"My")+"-Resume."+ext;
 
+// Forms on this site never send anything to a server: stop the browser's own submit (Enter key) everywhere.
+// (An inline is blocked by the security policy, so it is done here.)
+if(typeof document!=="undefined")document.addEventListener("submit",e=>{if(!e.target.getAttribute("action"))e.preventDefault()});
 // ---------- 3. Mock interview ----------
 function ivPool(k,src){const c=hasOwn(QB,k)?QB[k]:null;if(!c)return [];if(!SIDX)buildIdx();
  const q=(x,h,lab)=>Array.isArray(x)?{t:x[0],u:x[1],h,lab}:{t:x,h,lab};const o=[];
@@ -239,7 +242,7 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
  const setup=()=>{clearInterval(timer);hush();stopRec();clearAudio();
   v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
   <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>
-  <form class="ivset block" id="ivset" onsubmit="return false">
+  <form class="ivset block" id="ivset">
    <label class="rf"><span>Course</span><select id="ivk">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(k=>SYL[k].group===g).map(k=>`<option value="${esc(k)}"${k===last?" selected":""}>${esc(SYL[k].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
    <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Coding questions (explain your approach)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
    <label class="rf"><span>How many</span><select id="ivn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
@@ -334,7 +337,7 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
   <div class="apgoal"><span>Applied this week: <b>${wk} of ${APPLY_GOAL}</b></span><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(wk/APPLY_GOAL*100))}%"></i></span></div>
   ${L.length?`<div class="segb wraps" role="group" aria-label="Show applications">${[["all","All"],...ST_APP].map(([k,l])=>`<button type="button" data-apf="${k}" aria-pressed="${k===meFilter}">${l} · ${cnt(k)}</button>`).join("")}</div>
   ${shown.length?`<ul class="aplist">${shown.map(row).join("")}</ul>`:`<p class="hint">No applications with this status.</p>`}`:`<p class="hint">Nothing tracked yet. Tap <b>I applied</b> on an opening in <a class="see" href="#get-hired">Get hired</a>, or add one you applied to somewhere else.</p>`}
-  <details class="apadd"${L.length?"":" open"}><summary>Add an application</summary><form class="apform" onsubmit="return false"><label class="rf"><span>Role</span><input id="ap-role" maxlength="120" autocomplete="off" placeholder="Junior Data Analyst"></label><label class="rf"><span>Company</span><input id="ap-co" maxlength="120" autocomplete="off"></label><label class="rf"><span>Link <small class="opt">(optional)</small></span><input id="ap-link" type="url" maxlength="300" autocomplete="off" placeholder="https://"></label><label class="rf"><span>Applied on</span><input id="ap-date" type="date" value="${dkey()}" max="${dkey()}"></label><button type="button" id="ap-add">Add</button><p class="tst" id="ap-st" aria-live="polite"></p></form></details>
+  <details class="apadd"${L.length?"":" open"}><summary>Add an application</summary><form class="apform"><label class="rf"><span>Role</span><input id="ap-role" maxlength="120" autocomplete="off" placeholder="Junior Data Analyst"></label><label class="rf"><span>Company</span><input id="ap-co" maxlength="120" autocomplete="off"></label><label class="rf"><span>Link <small class="opt">(optional)</small></span><input id="ap-link" type="url" maxlength="300" autocomplete="off" placeholder="https://"></label><label class="rf"><span>Applied on</span><input id="ap-date" type="date" value="${dkey()}" max="${dkey()}"></label><button type="button" id="ap-add">Add</button><p class="tst" id="ap-st" aria-live="polite"></p></form></details>
   <p class="hint">After 7 days with no reply you get a ready follow-up message. After 21 days an application moves to No reply by itself, so your list stays fresh.</p></section>
  <section class="block"><h3 class="sec">Last 14 days</h3><div class="days14" role="img" aria-label="${last14.filter(x=>x[1]).length} of the last 14 days had learning">${last14.map(([k,on])=>`<span class="${on?"on":""}" title="${esc(k)}"></span>`).join("")}</div><p class="hint">A day counts when you tick a topic or answer a mock-interview question.</p></section>
  <section class="block"><h3 class="sec">This week's quests</h3><ul class="quests">${weekQuests().map(([kind,goal,t])=>{const n=Math.min(goal,weekSum(kind));return `<li class="${n>=goal?"done":""}"><span>${n>=goal?"✅":"🎯"} ${esc(t)}</span><span class="pbar"><i style="width:${Math.round(n/goal*100)}%"></i></span><small>${n}/${goal}</small></li>`}).join("")}</ul><p class="hint">New quests every Monday.</p></section>
@@ -379,7 +382,7 @@ const OPTYPES=[["job","Jobs","job"],["intern","Internships","internship"],["free
 const ST_APP=[["applied","Applied"],["heard","Heard back"],["interview","Interview"],["offer","Offer"],["noreply","No reply"]];
 const EXPS=[["any","Any experience"],["0","Freshers"],["1","Up to 1 year"],["3","Up to 3 years"],["5","Up to 5 years"]];
 // Search words for each job program, used for the "Search more sites" links.
-const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
+const ROLEQ={sde:"software engineer",fullstack:"full stack developer",sdet:"QA automation tester",sdetcs:"C# automation tester",data:"data analyst",ds:"data scientist",aiml:"machine learning engineer",mobile:"android developer",devops:"devops engineer",cyber:"cyber security analyst",ece:"embedded engineer",eee:"electrical engineer",mech:"mechanical design engineer",civil:"civil engineer"};
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(new Date(s+"T00:00:00"));
 // Whole days from a to b (both "YYYY-MM-DD"; b defaults to today).
 const dayDiff=(a,b)=>Math.round((new Date((b||dkey())+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
@@ -558,7 +561,7 @@ const SH_SEEN=["LinkedIn post","Instagram","WhatsApp or Telegram group","Company
 function renderShare(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const fld=(id,lab,opt,attrs,hint)=>`<label class="rf" for="${id}"><span>${lab}${opt?` <small class="opt">(${opt})</small>`:""}</span>${hint?`<small class="rfh">${hint}</small>`:""}<input id="${id}" ${attrs}></label>`;
  v.innerHTML=`<h2 class="pgtitle">Share an opening</h2><p class="hdesc">Saw a job, internship or freelance gig on LinkedIn, Instagram, WhatsApp or a company site? Share it here. A volunteer checks it, then it shows on Get hired for everyone.</p>
- <div class="shgrid"><form class="block shform" id="shform" novalidate onsubmit="return false">
+ <div class="shgrid"><form class="block shform" id="shform" novalidate>
   <fieldset class="rf shtype"><legend>1. Type</legend><div class="segb" role="group">${OPTYPES.map(([k,,s],i)=>`<label><input type="radio" name="shtype" value="${k}"${i?"":" checked"}><span>${esc(s[0].toUpperCase()+s.slice(1))}</span></label>`).join("")}</div></fieldset>
   ${fld("sh-role","2. Role","",'maxlength="120" autocomplete="off" placeholder="Junior Data Analyst" required')}
   ${fld("sh-co","3. Company","",'maxlength="120" autocomplete="off" placeholder="Company name" required')}

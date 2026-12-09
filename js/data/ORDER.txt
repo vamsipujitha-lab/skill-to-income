@@ -21,6 +21,7 @@ data-science
 roadmap-2027
 project-management
 automation-csharp
+testing-tools
 study-guides
 visual-links
 openings

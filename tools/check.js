@@ -135,7 +135,7 @@ if (fs.existsSync(path.join(root, "learn"))) fs.readdirSync(path.join(root, "lea
   (Lx.en.steps.concat(Lx.hi ? Lx.hi.steps : [])).forEach((S, i) => { if (/<(script|iframe|img|a )|on\w+=/i.test(S.b + (S.note || ""))) issues.push(`learn/${d.name}: step ${i + 1} text may only use simple tags (p, b, code)`); });
 });
 // Practice and interview questions: every course has them, topics must exist, links go only to known practice sites.
-const QHOSTS = /^(leetcode\.com|exercism\.org|hdlbits\.01xz\.net|learngitbranching\.js\.org|www\.saucedemo\.com|the-internet\.herokuapp\.com|overthewire\.org|portswigger\.net|datalemur\.com)$/;
+const QHOSTS = /^(leetcode\.com|exercism\.org|hdlbits\.01xz\.net|learngitbranching\.js\.org|www\.saucedemo\.com|the-internet\.herokuapp\.com|overthewire\.org|portswigger\.net|datalemur\.com|restful-booker\.herokuapp\.com|jsonplaceholder\.typicode\.com|petstore\.swagger\.io)$/;
 if (!QBANK || typeof QBANK !== "object") issues.push("questions: QBANK is missing (js/data/questions.js not loaded?)");
 else {
   Object.keys(QBANK).forEach(k => { if (!SYL[k]) issues.push(`questions for unknown course ${k}`); });

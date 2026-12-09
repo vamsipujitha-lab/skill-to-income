@@ -518,3 +518,21 @@ A new bar under the course picker opens five free tools. None of them need a log
 - No courses or videos from paid coaching or training institutes, no "free for a limited time" offers, and no tracking or affiliate links.
 - Official exams (AWS, Microsoft, ISTQB and so on) may be listed as information, always marked "paid exam".
 - The site says this on every course and program page: we are not paid by any institute and do not promote anyone.
+
+## Jenkins, REST API and REST Assured for both testing tracks (9 Dec 2026)
+
+All in `js/data/testing-tools.js` (loads right after `automation-csharp.js`):
+
+- **Java track** (Testing course, QA Automation / SDET program): 8 new REST topics in *API basics* (path and query
+  parameters, headers, auth incl. OAuth 2.0, REST principles, PUT vs PATCH, pagination and 429, REST vs SOAP vs
+  GraphQL, Swagger/OpenAPI), a new module *API automation with REST Assured (Java)* (12 topics) in level 5, and a new
+  module *Jenkins CI for test automation* (13 topics) in level 8. Course is now 128 days.
+- **C# track** (C# Automation Testing course, C# SDET program): 4 more API topics (OAuth, Swagger, data-driven NUnit
+  API tests, CRUD chains) and a new module *Jenkins for .NET tests* (6 topics) in level 7. Course is now 94 days.
+- Every new topic has 2 practice questions, which also go into the mock interview. New interview questions, coding
+  questions (Restful Booker, JSONPlaceholder, Swagger Petstore) and practical tasks; new program tasks, interview
+  rounds and study-guide rows. Videos were checked as embeddable (YouTube oEmbed) on 9 Dec 2026.
+- Jobs: daily openings that mention C#/.NET with QA/SDET/testing go to the C# program; job cards can now show
+  Appium, Jenkins, Postman, REST Assured, TestNG, Cypress and JMeter as skills; "Ready to apply" from the C# program
+  now searches for "C# automation tester".
+- Fix: removed inline `onsubmit` attributes (blocked by the site's CSP); one listener in `tools.js` stops form submits.

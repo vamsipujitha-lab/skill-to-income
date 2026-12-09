@@ -92,14 +92,14 @@ function kind(title, emp) {
   return "job";
 }
 const SKILLS = ["Python", "Java", "JavaScript", "TypeScript", "React", "Node.js", "Angular", "SQL", "Excel", "Power BI", "Tableau", "AWS", "Azure", "GCP", "Docker", "Kubernetes", "Linux", "Git", "C++", "C#", ".NET", "Go", "Kotlin", "Swift", "Flutter",
-  "Android", "iOS", "Selenium", "Playwright", "Machine Learning", "Spark", "Salesforce", "SAP", "Tally", "GST", "AutoCAD", "SolidWorks", "CATIA", "MATLAB", "PLC", "Embedded C", "Verilog", "Figma", "Photoshop", "SEO", "Google Ads", "CRM",
+  "Android", "iOS", "Selenium", "Playwright", "Appium", "Jenkins", "Postman", "REST Assured", "TestNG", "Cypress", "JMeter", "Machine Learning", "Spark", "Salesforce", "SAP", "Tally", "GST", "AutoCAD", "SolidWorks", "CATIA", "MATLAB", "PLC", "Embedded C", "Verilog", "Figma", "Photoshop", "SEO", "Google Ads", "CRM",
   "Communication", "Hindi", "English", "Kannada", "Tamil", "Telugu", "Marathi", "Bengali"];
 const SKRE = SKILLS.map(s => [s, new RegExp("(^|[^a-z0-9+#.])" + s.replace(/[.+#]/g, m => "\\" + m) + "(?![a-z0-9+#])", "i")]);
 function skills(title, desc) { const out = []; for (const src of [title, desc]) for (const [s, r] of SKRE) { if (out.length >= 5) break; if (!out.includes(s) && r.test(src || "")) out.push(s); } return out; }
 // Never list an opening that asks the candidate for money, or that shows a phone number or email (rules in js/data/fields.js).
 const MONEY = JOB_SAFETY.money, CONTACT = JOB_SAFETY.contact;
 const PROG = [["data", /\bdata analyst|\bmis\b|business intelligence|bi (developer|analyst)/i], ["ds", /data scien/i], ["aiml", /\b(machine learning|ml|ai|genai|llm)\b.*\b(engineer|developer|scientist)/i], ["devops", /devops|sre|site reliability|cloud (engineer|ops)|platform engineer/i],
-  ["cyber", /security|cyber|soc analyst|penetration/i], ["sdet", /\b(qa|sdet|test(ing)?|quality assurance)\b/i], ["mobile", /\b(android|ios|mobile|flutter|react native)\b/i], ["fullstack", /full[ -]?stack|front[ -]?end|web developer/i],
+  ["cyber", /security|cyber|soc analyst|penetration/i], ["sdetcs", /\b(qa|sdet|test(ing)?|automation)\b.*(c#|\.net)|(c#|\.net).*\b(qa|sdet|test(ing)?|automation)\b/i], ["sdet", /\b(qa|sdet|test(ing)?|quality assurance)\b/i], ["mobile", /\b(android|ios|mobile|flutter|react native)\b/i], ["fullstack", /full[ -]?stack|front[ -]?end|web developer/i],
   ["sde", /\b(software|backend|back-end|sde|developer|programmer)\b/i], ["ece", /embedded|firmware|vlsi|asic|fpga|electronics|hardware|pcb/i], ["eee", /electrical|power (systems|electronics)|plc|scada|ev\b/i], ["mech", /mechanical|cad|cae|design engineer|automotive|manufacturing/i],
   ["civil", /\bcivil|structural|site engineer|construction|bim/i]];
 const progOf = (title, field) => { if (!["it", "data", "core"].includes(field)) return ""; const h = PROG.find(([, r]) => r.test(title)); return h ? h[0] : ""; };
