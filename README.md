@@ -536,3 +536,13 @@ All in `js/data/testing-tools.js` (loads right after `automation-csharp.js`):
   Appium, Jenkins, Postman, REST Assured, TestNG, Cypress and JMeter as skills; "Ready to apply" from the C# program
   now searches for "C# automation tester".
 - Fix: removed inline `onsubmit` attributes (blocked by the site's CSP); one listener in `tools.js` stops form submits.
+
+## Animated system design lessons (9 Dec 2026)
+
+Five new lessons of our own in `learn/` (English), in the step-by-step animated style: `sd-scaling` (scale up vs
+out, load balancer, health checks, auto scaling, stateless servers), `sd-caching` (cache-aside, TTL, stale data,
+LRU eviction, CDN), `sd-queues` (fast replies, workers, spikes, retries, dead-letter queue, idempotency),
+`sd-database` (indexes, replicas, replication lag, sharding, hot spots) and `sd-url-shortener` (the classic interview
+question in interview order). Every lesson ends with "What to test", for testers. They show on the matching course
+topics (via `tools/lessons.js`) and on Practice › System design basics. The idea of animated system design walk-
+throughs came from looking at a paid course; nothing was copied: all text, pictures and examples are our own.
