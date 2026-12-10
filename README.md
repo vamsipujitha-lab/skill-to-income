@@ -546,3 +546,13 @@ LRU eviction, CDN), `sd-queues` (fast replies, workers, spikes, retries, dead-le
 question in interview order). Every lesson ends with "What to test", for testers. They show on the matching course
 topics (via `tools/lessons.js`) and on Practice › System design basics. The idea of animated system design walk-
 throughs came from looking at a paid course; nothing was copied: all text, pictures and examples are our own.
+
+## SQL depth + Well-Structured Queries links (10 Dec 2026)
+
+`js/data/sql-depth.js` (loads after `testing-tools.js`) adds 16 SQL topics found missing when we compared our SQL course
+with the free interactive course **Well-Structured Queries** by Dilum Sanjaya: query run order, COUNT(*) vs COUNT(column),
+row explosion, the WHERE that undoes a LEFT JOIN, INTERSECT/EXCEPT, foreign keys and cascades, upserts, many-to-many,
+choosing keys, denormalising, composite indexes, locks and isolation, and a new module *Databases in real apps* (drivers
+and ORMs, N+1 queries, keyset pagination, live schema changes). SQL course: 48 → 58 days. We only link that course:
+"See it step by step" links on 50 SQL topics (`visual-links.js`) and the practice lists of the SQL, Data Analyst, Data
+Science and Data Engineering courses. Nothing was copied.

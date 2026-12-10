@@ -3767,13 +3767,13 @@ const COURSE_PRACTICE={
  cpp:[["HackerRank C++","https://www.hackerrank.com/domains/cpp","Free C++ problems by difficulty."]],
  java:[["HackerRank Java","https://www.hackerrank.com/domains/java","Free Java problems by difficulty."]],
  python:[["HackerRank Python","https://www.hackerrank.com/domains/python","Free Python problems by difficulty."],["Exercism Python","https://exercism.org/tracks/python","Free exercises with mentor feedback."]],
- sql:[["SQLBolt","https://sqlbolt.com","Interactive lessons in the browser."],["HackerRank SQL","https://www.hackerrank.com/domains/sql","Free SQL problems."],["DataLemur","https://datalemur.com/sql-interview-questions","Real SQL interview questions."]],
+ sql:[["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."],["SQLBolt","https://sqlbolt.com","Interactive lessons in the browser."],["HackerRank SQL","https://www.hackerrank.com/domains/sql","Free SQL problems."],["DataLemur","https://datalemur.com/sql-interview-questions","Real SQL interview questions."]],
  dsa:[["Striver's A2Z DSA Sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z","About 450 problems in learning order."],["NeetCode 150","https://neetcode.io/practice","150 problems by pattern."],["LeetCode","https://leetcode.com/problemset/","The main interview practice site."]],
  frontend:[["Frontend Mentor","https://www.frontendmentor.io/challenges","Real designs to build, free tier."]],
  fullstack:[["RealWorld app specs","https://github.com/gothinkster/realworld","Build the same app as thousands of developers."]],
  android:[["Android codelabs","https://developer.android.com/get-started/codelabs","Official step-by-step labs."]],
  ios:[["100 Days of SwiftUI","https://www.hackingwithswift.com/100/swiftui","Free daily lessons and projects."]],
- data:[["Kaggle datasets","https://www.kaggle.com/datasets","Real data for projects."],["DataLemur","https://datalemur.com/sql-interview-questions","SQL interview questions."]],
+ data:[["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."],["Kaggle datasets","https://www.kaggle.com/datasets","Real data for projects."],["DataLemur","https://datalemur.com/sql-interview-questions","SQL interview questions."]],
  devops:[["Killercoda","https://killercoda.com","Free Linux, Docker and Kubernetes labs in the browser."],["SadServers","https://sadservers.com","Fix broken Linux servers: troubleshooting practice."]],
  cyber:[["PortSwigger Web Security Academy","https://portswigger.net/web-security","Free web security labs."],["picoCTF","https://picoctf.org","Beginner capture-the-flag challenges."],["OverTheWire Bandit","https://overthewire.org/wargames/bandit/","Learn Linux by playing a game."]],
  github:[["Learn Git Branching","https://learngitbranching.js.org","Visual Git practice in the browser."],["GitHub Skills","https://skills.github.com","Hands-on GitHub courses."],["Good First Issue","https://goodfirstissue.dev","Beginner issues in real open-source projects."]],
@@ -14868,6 +14868,54 @@ tip(g,"put your web and API tests in an Azure pipeline","put your web and API te
 })();
 </script>
 <script>
+// SQL depth (Dec 2026): topics that working developers and testers meet in real apps, found missing when we compared
+// our SQL course with the free "Well-Structured Queries" course by Dilum Sanjaya (well-structured-queries.vercel.app).
+// We only LINK to that course (see visual-links.js and COURSE_PRACTICE); every word below is our own.
+// Old topics are never renamed, so everyone's ticks stay. A topic = ["Name","what it is","question 1","question 2"].
+(()=>{
+const D="–";
+const addTopics=(k,mname,ts)=>{const m=SYL[k].levels.flatMap(L=>L.modules).find(x=>x.name===mname);
+ if(!m)throw new Error("no module "+k+" › "+mname);ts.forEach(t=>{m.topics.push(t[0]+"|"+t[1]);QBANK[k].topics[t[0]]=t.slice(2)});};
+const addMod=(k,li,m)=>{SYL[k].levels[li].modules.push({name:m.name,course:m.course,topics:m.topics.map(t=>t[0]+"|"+t[1])});m.topics.forEach(t=>{QBANK[k].topics[t[0]]=t.slice(2)});};
+const setDays=(k,n)=>{let d=1;SYL[k].levels.forEach((L,i)=>{L.days=n[i]===1?"Day "+d:"Days "+d+D+(d+n[i]-1);d+=n[i]});SYL[k].days=d-1;};
+
+// Level 2 · Working with data
+addTopics("sql","More query tools",[
+ ["The order a query runs in","You write SELECT first, but the database runs FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT in that order.","Why can't you use a column alias from SELECT inside WHERE?","Put these in the order they run: SELECT, WHERE, ORDER BY, GROUP BY, FROM."],
+ ["COUNT(*) vs COUNT(column)","COUNT(*) counts rows; COUNT(column) skips NULLs; COUNT(DISTINCT column) counts different values.","A table has 10 rows and 3 have NULL email. What do COUNT(*) and COUNT(email) return?","Count how many different cities customers live in."],
+ ["Row explosion: joins that multiply rows","Joining two one-to-many tables at once repeats rows, so SUM and COUNT come out too big.","An order has 3 items and 2 payments. How many rows does joining both give, and why is SUM(amount) wrong?","How do you fix totals after a join that multiplies rows?"],
+ ["The WHERE that undoes a LEFT JOIN","A filter on the right table in WHERE throws away the NULL rows the LEFT JOIN kept; put it in ON instead.","Why does this LEFT JOIN return only matching rows: ... LEFT JOIN orders o ON ... WHERE o.status = 'paid'?","Rewrite it so customers with no paid orders still appear."],
+ ["INTERSECT and EXCEPT","Rows that are in both results (INTERSECT), or in the first but not the second (EXCEPT).","Find customers who ordered in 2025 but not in 2026.","How would you write EXCEPT in a database that does not support it?"]]);
+// Level 3 · Changing data and design
+addTopics("sql","DDL and DML",[
+ ["Foreign keys and cascades","A foreign key stops orphan rows; ON DELETE CASCADE removes children with the parent, RESTRICT blocks it.","What happens when you delete a customer who has orders, with RESTRICT and with CASCADE?","When is ON DELETE SET NULL a better choice?"],
+ ["Upserts: insert or update","Insert a row, or update it if the key already exists, in one statement (ON CONFLICT / MERGE).","Write an upsert that adds a product or updates its price if the id exists.","Why is 'check if it exists, then insert' unsafe with two users at once?"],
+ ["One-to-many and many-to-many tables","One customer has many orders (a foreign key); students and courses need a link table in between.","Design tables for students, courses and enrolments.","Where does the foreign key go in a one-to-many relationship?"],
+ ["Choosing keys: natural, surrogate, UUID","A natural key is real data (email); a surrogate key is a made-up id; UUIDs are unique across systems.","Why is email a risky primary key?","Name one advantage and one cost of UUID keys."],
+ ["When to denormalise","Copying some data to avoid joins makes reads faster but risks copies going out of step.","Give one example where storing order_total on the orders table makes sense.","What must the app do to keep a denormalised copy correct?"]]);
+addTopics("sql","Advanced",[
+ ["Composite indexes and column order","An index on (city, name) helps WHERE city = ... and city + name, but not name alone.","Will an index on (last_name, first_name) help WHERE first_name = 'Ravi'? Why?","Which column should come first in a composite index?"],
+ ["Two users at once: locks and isolation levels","When two transactions change the same rows, locks and isolation levels decide who waits and what each one sees.","Two people buy the last ticket at the same moment. How do you stop both from getting it?","What is a dirty read, and which isolation level prevents it?"]]);
+// Level 4 · Advanced SQL: a new module on databases inside real apps
+addMod("sql",3,{name:"Databases in real apps",course:["Well-Structured Queries: Databases in real apps (free, interactive)","https://well-structured-queries.vercel.app/app-db/1"],topics:[
+ ["How apps send queries: drivers and ORMs","The app opens a connection, sends SQL with parameters and turns rows into objects; an ORM writes the SQL for you.","What does an ORM do, and when would you still write raw SQL?","Why should queries always use parameters instead of joining strings?"],
+ ["N+1 queries","Loading a list, then running one more query per row: 1 + N calls. Fix it with a join or one IN (...) query.","A page shows 50 orders and runs 51 queries. What is wrong and how do you fix it?","How can a tester spot N+1 queries?"],
+ ["Pagination: OFFSET vs keyset","OFFSET 100000 makes the database skip rows every time; keyset pagination continues from the last id seen.","Why does page 5,000 load slowly with LIMIT/OFFSET?","Write a keyset query for the next 20 orders after id 981."],
+ ["Changing a live schema safely","Add columns that allow NULL, fill them in steps, then switch the code: no long locks, no downtime.","How do you rename a column without breaking the running app?","What can go wrong when adding a NOT NULL column to a big table?"]]});
+setDays("sql",[7,14,10,13,14]);
+// The data courses also get the free interactive SQL course in their practice list.
+["ds","de"].forEach(k=>{if(COURSE_PRACTICE[k])COURSE_PRACTICE[k].unshift(["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."])});
+
+QBANK.sql.full.push(
+ "In which order does the database run the parts of a SELECT query?",
+ "What is the difference between COUNT(*) and COUNT(column)?",
+ "Why can a filter in WHERE turn a LEFT JOIN into an INNER JOIN?",
+ "What is an N+1 query problem, and how do you fix it?",
+ "OFFSET pagination vs keyset pagination: which is faster for deep pages, and why?",
+ "What is an upsert?");
+})();
+</script>
+<script>
 // "How to study this phase" for every job program except the two QA programs (those are in automation-csharp.js).
 // Built by a script from the course data (4 Dec 2026). Row: [what, link, way, levels]; see automation-csharp.js for the format.
 // way: first | then | side | last | alt (the other choice in "choose one") | opt (optional). Practice: question tabs of the
@@ -14893,7 +14941,7 @@ G("pm",[{"rows":[["Project Management: Project basics and Planning a project","#
 </script>
 <script>
 // "See it step by step": free visual lessons made by others, linked (never copied) from matching topics.
-// Algo Lab by Dilum Sanjaya (byte-sized-algorithms.vercel.app), VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
+// Algo Lab and Well-Structured Queries by Dilum Sanjaya, VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
 // Our own lessons (folder learn/<name>/, written by us) come first as "Our lesson"; then up to two outside links.
 const VISUAL={};
 (()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s],OWN=s=>["Our lesson","learn/"+s+"/"];
@@ -14956,6 +15004,18 @@ add("c",{"Big-O notation":[AL("big-o")],"Linked lists":[AL("linked-lists")],"Sta
 add("cpp",{"Complexity analysis":[AL("big-o")]});
 add("java",{"Big-O":[AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
+// Well-Structured Queries by Dilum Sanjaya (well-structured-queries.vercel.app): free interactive SQL lessons, linked only.
+const WSQ=s=>["Well-Structured Queries","https://well-structured-queries.vercel.app/"+s+"/1"];
+add("sql",{"What a database is":[WSQ("app-db"),WSQ("tables")],"SELECT and FROM":[WSQ("select")],"WHERE":[WSQ("where")],"ORDER BY and LIMIT":[WSQ("order-limit")],"DISTINCT and aliases":[WSQ("distinct")],
+ "Aggregate functions":[WSQ("aggregates")],"GROUP BY and HAVING":[WSQ("group-by"),WSQ("where-having")],"INNER JOIN":[WSQ("inner-join")],"LEFT and RIGHT JOIN":[WSQ("left-join"),WSQ("right-full-join")],"Self join":[WSQ("self-join")],"UNION":[WSQ("union")],
+ "FULL OUTER and CROSS JOIN":[WSQ("right-full-join"),WSQ("cross-join")],"String, date and number functions":[WSQ("dates")],"NULL handling: COALESCE and NULLIF":[WSQ("null")],"EXISTS and correlated subqueries":[WSQ("exists"),WSQ("correlated")],"UNION ALL vs UNION":[WSQ("union")],
+ "The order a query runs in":[WSQ("query-order")],"COUNT(*) vs COUNT(column)":[WSQ("count-null")],"Row explosion: joins that multiply rows":[WSQ("row-explosion")],"The WHERE that undoes a LEFT JOIN":[WSQ("left-join-where")],"INTERSECT and EXCEPT":[WSQ("intersect-except")],
+ "INSERT, UPDATE, DELETE":[WSQ("changing-data")],"Data types":[WSQ("data-types")],"Keys and constraints":[WSQ("keys"),WSQ("constraints")],"Normalisation":[WSQ("normalization")],
+ "Foreign keys and cascades":[WSQ("foreign-keys")],"Upserts: insert or update":[WSQ("upsert")],"One-to-many and many-to-many tables":[WSQ("many-to-many")],"Choosing keys: natural, surrogate, UUID":[WSQ("choosing-keys")],"When to denormalise":[WSQ("denormalize")],
+ "Subqueries":[WSQ("subquery")],"CTEs":[WSQ("cte")],"Window functions":[WSQ("window-vs-group"),WSQ("partition-by")],"CASE expressions":[WSQ("case")],"Views and stored procedures":[WSQ("views")],"Transactions and ACID":[WSQ("transactions")],
+ "Indexes and query plans":[WSQ("index-basics"),WSQ("btrees")],"SQL injection":[WSQ("sql-injection")],"Composite indexes and column order":[WSQ("composite-index")],"Two users at once: locks and isolation levels":[WSQ("two-users")],
+ "How apps send queries: drivers and ORMs":[WSQ("app-db")],"N+1 queries":[WSQ("n-plus-one")],"Pagination: OFFSET vs keyset":[WSQ("pagination")],"Changing a live schema safely":[WSQ("live-schema")],
+ "Top N per group":[WSQ("top-n")],"ROW_NUMBER vs RANK vs DENSE_RANK":[WSQ("ranking")],"LAG and LEAD":[WSQ("lag-lead")],"Running totals and moving averages":[WSQ("running-totals")],"Conditional aggregation":[WSQ("pivot")],"Recursive CTEs":[WSQ("recursive")],"Reading a query plan":[WSQ("query-plan")]});
 // Our own lessons: "Our lesson" goes first, any outside links stay after it.
 const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
 // BEGIN lessons (written by tools/lessons.js from each lesson's "topics"; do not edit by hand)

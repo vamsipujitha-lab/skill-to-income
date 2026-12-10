@@ -1,5 +1,5 @@
 // "See it step by step": free visual lessons made by others, linked (never copied) from matching topics.
-// Algo Lab by Dilum Sanjaya (byte-sized-algorithms.vercel.app), VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
+// Algo Lab and Well-Structured Queries by Dilum Sanjaya, VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
 // Our own lessons (folder learn/<name>/, written by us) come first as "Our lesson"; then up to two outside links.
 const VISUAL={};
 (()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s],OWN=s=>["Our lesson","learn/"+s+"/"];
@@ -62,6 +62,18 @@ add("c",{"Big-O notation":[AL("big-o")],"Linked lists":[AL("linked-lists")],"Sta
 add("cpp",{"Complexity analysis":[AL("big-o")]});
 add("java",{"Big-O":[AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
+// Well-Structured Queries by Dilum Sanjaya (well-structured-queries.vercel.app): free interactive SQL lessons, linked only.
+const WSQ=s=>["Well-Structured Queries","https://well-structured-queries.vercel.app/"+s+"/1"];
+add("sql",{"What a database is":[WSQ("app-db"),WSQ("tables")],"SELECT and FROM":[WSQ("select")],"WHERE":[WSQ("where")],"ORDER BY and LIMIT":[WSQ("order-limit")],"DISTINCT and aliases":[WSQ("distinct")],
+ "Aggregate functions":[WSQ("aggregates")],"GROUP BY and HAVING":[WSQ("group-by"),WSQ("where-having")],"INNER JOIN":[WSQ("inner-join")],"LEFT and RIGHT JOIN":[WSQ("left-join"),WSQ("right-full-join")],"Self join":[WSQ("self-join")],"UNION":[WSQ("union")],
+ "FULL OUTER and CROSS JOIN":[WSQ("right-full-join"),WSQ("cross-join")],"String, date and number functions":[WSQ("dates")],"NULL handling: COALESCE and NULLIF":[WSQ("null")],"EXISTS and correlated subqueries":[WSQ("exists"),WSQ("correlated")],"UNION ALL vs UNION":[WSQ("union")],
+ "The order a query runs in":[WSQ("query-order")],"COUNT(*) vs COUNT(column)":[WSQ("count-null")],"Row explosion: joins that multiply rows":[WSQ("row-explosion")],"The WHERE that undoes a LEFT JOIN":[WSQ("left-join-where")],"INTERSECT and EXCEPT":[WSQ("intersect-except")],
+ "INSERT, UPDATE, DELETE":[WSQ("changing-data")],"Data types":[WSQ("data-types")],"Keys and constraints":[WSQ("keys"),WSQ("constraints")],"Normalisation":[WSQ("normalization")],
+ "Foreign keys and cascades":[WSQ("foreign-keys")],"Upserts: insert or update":[WSQ("upsert")],"One-to-many and many-to-many tables":[WSQ("many-to-many")],"Choosing keys: natural, surrogate, UUID":[WSQ("choosing-keys")],"When to denormalise":[WSQ("denormalize")],
+ "Subqueries":[WSQ("subquery")],"CTEs":[WSQ("cte")],"Window functions":[WSQ("window-vs-group"),WSQ("partition-by")],"CASE expressions":[WSQ("case")],"Views and stored procedures":[WSQ("views")],"Transactions and ACID":[WSQ("transactions")],
+ "Indexes and query plans":[WSQ("index-basics"),WSQ("btrees")],"SQL injection":[WSQ("sql-injection")],"Composite indexes and column order":[WSQ("composite-index")],"Two users at once: locks and isolation levels":[WSQ("two-users")],
+ "How apps send queries: drivers and ORMs":[WSQ("app-db")],"N+1 queries":[WSQ("n-plus-one")],"Pagination: OFFSET vs keyset":[WSQ("pagination")],"Changing a live schema safely":[WSQ("live-schema")],
+ "Top N per group":[WSQ("top-n")],"ROW_NUMBER vs RANK vs DENSE_RANK":[WSQ("ranking")],"LAG and LEAD":[WSQ("lag-lead")],"Running totals and moving averages":[WSQ("running-totals")],"Conditional aggregation":[WSQ("pivot")],"Recursive CTEs":[WSQ("recursive")],"Reading a query plan":[WSQ("query-plan")]});
 // Our own lessons: "Our lesson" goes first, any outside links stay after it.
 const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
 // BEGIN lessons (written by tools/lessons.js from each lesson's "topics"; do not edit by hand)

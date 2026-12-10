@@ -102,7 +102,7 @@ const secIds = new Set();
 PRACTICE.sections.forEach(sct => { if (secIds.has(sct.id)) issues.push(`practice section ${sct.id} repeated`); secIds.add(sct.id);
   (sct.inside || []).forEach(l => checkLink(`practice ${sct.id}`, l)); (sct.outside || []).forEach(([n, u]) => checkLink(`practice ${sct.id}`, [n, u])); });
 Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(`practice sites for unknown course ${k}`); ls.forEach(([n, u]) => checkLink(`course ${k} practice`, [n, u])); });
-// "See it step by step" links must point at a real topic and only at the two free visual sites we credit.
+// "See it step by step" links must point at a real topic and only at the free visual sites we credit (Algo Lab, VisuAlgo, Well-Structured Queries).
 { const real = new Set(); ORDER.forEach(k => SYL[k].levels.forEach(L => L.modules.forEach(m => m.topics.forEach(t => real.add(k + "::" + t.split("|")[0])))));
   Object.entries(VISUAL).forEach(([id, ls]) => { if (!real.has(id)) issues.push(`visual lesson link for unknown topic ${id}`);
     (ls || []).forEach(([n, u]) => {
@@ -110,7 +110,7 @@ Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(
       if (own) { // our own lesson: the page, its lesson file and the shared engine must exist
         ["index.html", "lesson-data.js"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", own[1], f))) issues.push(`visual ${id}: our lesson file learn/${own[1]}/${f} is missing`); });
         return; }
-      if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
+      if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+|well-structured-queries\.vercel\.app\/[a-z0-9-]+\/1)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
 // Our own lessons: shared engine present; each lesson has English and Hindi steps of the same length and a back route that exists.
 ["lesson.js", "lesson.css"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", f))) issues.push(`learn/${f} is missing`); });
 if (fs.existsSync(path.join(root, "learn"))) fs.readdirSync(path.join(root, "learn"), { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d => {
