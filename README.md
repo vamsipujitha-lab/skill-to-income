@@ -556,3 +556,11 @@ choosing keys, denormalising, composite indexes, locks and isolation, and a new 
 and ORMs, N+1 queries, keyset pagination, live schema changes). SQL course: 48 → 58 days. We only link that course:
 "See it step by step" links on 50 SQL topics (`visual-links.js`) and the practice lists of the SQL, Data Analyst, Data
 Science and Data Engineering courses. Nothing was copied.
+
+## Video check and refresh (10 Dec 2026)
+
+All 215 videos in the C# Automation Testing, AI in Testing and Claude courses were checked on YouTube (online,
+embeddable, upload date, views). `js/data/video-refresh.js` (loads after `sql-depth.js`) swaps 11 videos that taught
+the wrong language (JavaScript on C# topics), an old tool version (SpecFlow instead of Reqnroll, RestSharp before
+v107, Playwright before GetByRole, 2018 Azure Boards) or no longer played on other sites, and fills 27 topics that had
+none, using Anthropic's own AI Fluency and Claude videos first. It also notes that Cowork and chat are now one Claude.
