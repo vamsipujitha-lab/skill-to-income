@@ -23,6 +23,7 @@ project-management
 automation-csharp
 testing-tools
 sql-depth
+video-refresh
 study-guides
 visual-links
 openings
