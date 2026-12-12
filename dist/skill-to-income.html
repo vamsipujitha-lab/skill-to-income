@@ -14976,6 +14976,32 @@ if(cw)cw.topics=cw.topics.map(t=>t.startsWith("What Cowork is|")?"What Cowork is
 })();
 </script>
 <script>
+// "Practise it in your browser": free interactive exercises made by others, linked (never copied) from matching topics.
+// SQLBolt (sqlbolt.com): each lesson ends with a query you type and run in the browser. No sign-up.
+// Only lesson pages: SQLBolt topic pages (subqueries, set operations) are reading only, so they are not linked here.
+const TRYIT={};
+(()=>{const L=(n,s)=>["SQLBolt lesson "+n,"https://sqlbolt.com/lesson/"+s];
+const sel=L(1,"select_queries_introduction"),agg=L(10,"select_queries_with_aggregates"),grp=L(11,"select_queries_with_aggregates_pt_2"),
+ join=L(6,"select_queries_with_joins"),outer=L(7,"select_queries_with_outer_joins"),
+ create=L(16,"creating_tables");
+// Topic name -> exercises, in the order to do them.
+const M={
+ "SELECT and FROM":[sel],"WHERE":[L(2,"select_queries_with_constraints"),L(3,"select_queries_with_constraints_pt_2")],
+ "ORDER BY and LIMIT":[L(4,"filtering_sorting_query_results")],"DISTINCT and aliases":[L(4,"filtering_sorting_query_results")],
+ "Aggregate functions":[agg],"GROUP BY and HAVING":[grp],"INNER JOIN":[join],"LEFT and RIGHT JOIN":[outer],"FULL OUTER and CROSS JOIN":[outer],
+ "NULL handling: COALESCE and NULLIF":[L(8,"select_queries_with_nulls")],"String, date and number functions":[L(9,"select_queries_with_expressions")],
+ "The order a query runs in":[L(12,"select_queries_order_of_execution")],
+ "INSERT, UPDATE, DELETE":[L(13,"inserting_rows"),L(14,"updating_rows"),L(15,"deleting_rows")],
+ "CREATE and ALTER TABLE":[create,L(17,"altering_tables"),L(18,"dropping_tables")],"Data types":[create],"Keys and constraints":[create],
+ // Same exercises for the short SQL modules in Data Analyst and Data Science
+ "SELECT, WHERE, ORDER BY":[sel,L(4,"filtering_sorting_query_results")],"SELECT, WHERE and ORDER BY":[sel,L(4,"filtering_sorting_query_results")],
+ "Aggregates and GROUP BY":[agg,grp],"GROUP BY and aggregates":[agg,grp],"JOINs":[join,outer],"Joins":[join,outer]};
+// Only SQL modules: the SQL course, and modules elsewhere whose course is SQLBolt.
+Object.keys(SYL).forEach(k=>SYL[k].levels.forEach(Lv=>Lv.modules.forEach(m=>{
+ if(k!=="sql"&&!(m.course&&/^https:\/\/sqlbolt\.com/.test(m.course[1])))return;
+ m.topics.forEach(t=>{const a=t.split("|")[0];if(M[a])TRYIT[k+"::"+a]=M[a]})})))})();
+</script>
+<script>
 // "How to study this phase" for every job program except the two QA programs (those are in automation-csharp.js).
 // Built by a script from the course data (4 Dec 2026). Row: [what, link, way, levels]; see automation-csharp.js for the format.
 // way: first | then | side | last | alt (the other choice in "choose one") | opt (optional). Practice: question tabs of the
@@ -16131,10 +16157,13 @@ function visRow(id){const L=typeof VISUAL!=="undefined"&&VISUAL[id];if(!L||!L.le
   if(!/^https:/.test(u)){const slug=u.split("/")[1],ok=own[slug]&&own[slug].done;
    return `<a class="stown" href="${esc(base+u+"?from="+encodeURIComponent(topicRoute(id)))}">${ok?"✓ ":"▶ "}${esc(n)}${ok?" (done)":""}</a>`}
   seen[n]=(seen[n]||0)+1;return `<a href="${esc(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(n)}${seen[n]>1?" (part "+seen[n]+")":""}</a>`}).join(" · ")}</p>`}
+// "Practise it in your browser": free interactive exercises by others (SQLBolt), opened on their own site.
+function tryRow(id){const L=typeof TRYIT!=="undefined"&&TRYIT[id];if(!L||!L.length)return "";
+ return `<p class="stvis"><span aria-hidden="true">⌨️</span> Practise it in your browser: ${L.map(([n,u])=>`<a href="${esc(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</p>`}
 // Buttons under a topic (called from renderLevels).
 function studyActs(k,a){const id=tk(k,a),n=askedAll()[id]||0;
  return `<div class="stacts"><button type="button" class="stbtn" data-st="dl" aria-label="Download a video for ${esc(a)} in the YouTube app">📥 Download</button><button type="button" class="stbtn ai" data-st="ai" aria-label="Ask AI about ${esc(a)}">🤖 Ask AI</button><button type="button" class="stbtn" data-st="note" data-nid="${esc(id)}" aria-label="My notes for ${esc(a)}">${stNoteLabel(id)}</button><a class="stsug" href="${esc(suggestUrl(k,a))}" data-ext="1" target="_blank" rel="noopener noreferrer">✏️ Suggest a better video</a></div>
- ${visRow(id)}${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
+ ${visRow(id)}${tryRow(id)}${n>=3&&!done[id]?`<p class="stnudge">You asked AI ${n} times about this. <button type="button" class="linkbtn" data-st="quiz">Quiz me now</button> or take the module self-check.</p>`:""}`}
 function studyWire(box,k){const byName=new Map();SYL[k].levels.forEach(L=>L.modules.forEach(m=>m.topics.forEach(t=>byName.set(split(t)[0],m))));
  box.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{const li=b.closest("li.topic");if(!li)return;const a=li.dataset.tid.slice(k.length+2),m=byName.get(a);if(!m)return;
   const s=b.dataset.st;if(s==="dl")stDownload(k,a,m,b,lmode(k)==="full"&&hasFull(k,m));else if(s==="ai")stAsk(k,a,b);else if(s==="quiz")stAsk(k,a,b,"quiz");else stNotes(k,a,b)}));
