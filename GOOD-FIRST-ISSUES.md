@@ -10,10 +10,10 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 
 | Task | How many are open |
 |---|---|
-| Add an English video for a topic | 703 |
-| Add a Hindi video for a topic | 1132 |
-| Add practice questions to a topic (it has fewer than 3) | 1797 |
-| Find a free practice page for an interview program | 394 |
+| Add an English video for a topic | 733 |
+| Add a Hindi video for a topic | 1196 |
+| Add practice questions to a topic (it has fewer than 3) | 1861 |
+| Find a free practice page for an interview program | 396 |
 
 ## 1. Add an English video for a topic
 
@@ -98,9 +98,25 @@ These topics only show the module's video or a YouTube search. Add one good free
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (10)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (36)</summary>
 
 - [ ] Maven – level 2, Java for testers (page `#testing:1:3`)
+- [ ] Request parts: URL, path and query parameters – level 5, API basics (page `#testing:4:0`)
+- [ ] REST principles – level 5, API basics (page `#testing:4:0`)
+- [ ] Safe and idempotent methods; PUT vs PATCH – level 5, API basics (page `#testing:4:0`)
+- [ ] Pagination, rate limits and errors – level 5, API basics (page `#testing:4:0`)
+- [ ] REST vs SOAP vs GraphQL – level 5, API basics (page `#testing:4:0`)
+- [ ] Project setup: Maven, TestNG and REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Checking status, headers, body and time – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Reading values with JsonPath – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] POST, PUT, PATCH and DELETE – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] POJOs: Java classes for JSON – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Authentication in REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Request and response specifications – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] JSON schema checks – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Data-driven API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Chaining calls: create, read, update, delete – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Logging and reports for API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
 - [ ] App states, permissions, deep links – level 6, Appium automation (page `#testing:5:1`)
 - [ ] Mobile MCP servers – level 6, Appium + AI + MCP (page `#testing:5:2`)
 - [ ] AI visual checks – level 6, Appium + AI + MCP (page `#testing:5:2`)
@@ -110,23 +126,51 @@ These topics only show the module's video or a YouTube search. Add one good free
 - [ ] Compatibility and responsive testing – level 8, CI/CD and tools (page `#testing:7:0`)
 - [ ] Evals for AI apps – level 8, AI and MCP for testers (page `#testing:7:1`)
 - [ ] Testing AI for prompt injection – level 8, AI and MCP for testers (page `#testing:7:1`)
+- [ ] Install Jenkins with Docker – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Run on every change: GitHub webhooks and polling – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Parameters: browser, environment and test group – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Nightly schedule – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Reports: JUnit/TestNG results, Allure and HTML – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Emails and chat alerts – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Credentials and secrets – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Browsers in CI: headless runs and Selenium Grid – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Parallel stages and agents – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Jenkins vs GitHub Actions vs Azure Pipelines – level 8, Jenkins CI for test automation (page `#testing:7:2`)
 
 </details>
 
-<details><summary><b>AI with Projects</b> (110)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (9)</summary>
+
+- [ ] Feature files and step definitions – level 4, BDD with Reqnroll (page `#csqa:3:1`)
+- [ ] RestSharp requests and authentication – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Chaining calls: create, read, update, delete – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] When .NET teams use Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Jenkins with the .NET SDK – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Test results, Playwright traces and reports – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Parameters, nightly runs and alerts – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Azure Pipelines vs Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Selenium setup in C# – level 8, Selenium with C# (page `#csqa:7:0`)
+
+</details>
+
+<details><summary><b>AI with Projects</b> (115)</summary>
 
 - [ ] Real uses of AI – level 1, What AI is (page `#ai:0:0`)
+- [ ] AI engineer vs ML engineer: roles and career paths – level 1, What AI is (page `#ai:0:0`)
 - [ ] Libraries and virtual environments – level 1, Python (page `#ai:0:1`)
 - [ ] Attention and transformer maths – level 4, Transformers and LLMs (page `#ai:3:1`)
 - [ ] Hallucinations – level 5, Prompting and APIs (page `#ai:4:0`)
 - [ ] Streaming responses – level 5, Prompting and APIs (page `#ai:4:0`)
 - [ ] Speech to text and text to speech – level 5, Choosing and running models (page `#ai:4:1`)
 - [ ] Model routing and AI gateways – level 5, Choosing and running models (page `#ai:4:1`)
+- [ ] Embeddings beyond search: classification, clustering, recommendations – level 5, RAG: chat with your documents (page `#ai:4:2`)
+- [ ] RAG frameworks: LangChain, LlamaIndex, Haystack and DSPy – level 5, RAG: chat with your documents (page `#ai:4:2`)
 - [ ] When not to fine-tune – level 5, More GenAI (page `#ai:4:3`)
 - [ ] The agent loop and stopping rules – level 6, Agent fundamentals (page `#ai:5:0`)
 - [ ] Tool permissions and sandboxing – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
 - [ ] Evals as a regression suite – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
 - [ ] OWASP Top 10 for LLM apps – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
+- [ ] Agent SDKs compared: OpenAI Agents SDK, Claude Agent SDK, Google ADK, CrewAI – level 6, Frameworks and protocols (page `#ai:5:2`)
 - [ ] Vibe coding: when it helps and when it hurts – level 6, AI coding assistants (page `#ai:5:4`)
 - [ ] Semantic and parent-child chunking – level 7, Retrieval in depth (page `#ai:6:0`)
 - [ ] Parsing PDFs and tables – level 7, Retrieval in depth (page `#ai:6:0`)
@@ -193,6 +237,7 @@ These topics only show the module's video or a YouTube search. Add one good free
 - [ ] Shadow, canary and blue-green releases – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Serving many fine-tuned models – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Load testing and capacity planning for agents – level 7, Observability and MCP in production (page `#ai:6:5`)
+- [ ] Incident response for AI features – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Research assistant: measure it – level 8, Project 1: research assistant (RAG) (page `#ai:7:0`)
 - [ ] Research assistant: failure cases – level 8, Project 1: research assistant (RAG) (page `#ai:7:0`)
 - [ ] Project 2: test-case writer agent – level 8, Project 2: test-case or support agent (agents) (page `#ai:7:1`)
@@ -228,45 +273,19 @@ These topics only show the module's video or a YouTube search. Add one good free
 
 </details>
 
-<details><summary><b>Claude: Beginner to Power User</b> (40)</summary>
+<details><summary><b>Claude: Beginner to Power User</b> (14)</summary>
 
 - [ ] Your first chats – level 1, Claude 101 (page `#claude:0:0`)
 - [ ] Uploading files and images – level 1, Claude 101 (page `#claude:0:0`)
-- [ ] The 4D framework – level 2, AI Fluency: Framework and foundations (page `#claude:1:0`)
-- [ ] Delegation – level 2, AI Fluency: Framework and foundations (page `#claude:1:0`)
-- [ ] Discernment – level 2, AI Fluency: Framework and foundations (page `#claude:1:0`)
-- [ ] Diligence – level 2, AI Fluency: Framework and foundations (page `#claude:1:0`)
-- [ ] Be clear and specific – level 2, Prompt skills (page `#claude:1:1`)
 - [ ] Use examples – level 2, Prompt skills (page `#claude:1:1`)
-- [ ] Ask for step-by-step thinking – level 2, Prompt skills (page `#claude:1:1`)
-- [ ] Structure with tags and lists – level 2, Prompt skills (page `#claude:1:1`)
-- [ ] Improve by iterating – level 2, Prompt skills (page `#claude:1:1`)
-- [ ] What AI does well – level 3, AI capabilities and limitations (page `#claude:2:0`)
-- [ ] Where AI goes wrong – level 3, AI capabilities and limitations (page `#claude:2:0`)
-- [ ] Checking an answer – level 3, AI capabilities and limitations (page `#claude:2:0`)
-- [ ] When to trust and when to check – level 3, Claude for everyday work (page `#claude:2:1`)
 - [ ] Documents, sheets and slides – level 3, Claude for everyday work (page `#claude:2:1`)
-- [ ] Connecting your apps – level 3, Claude for everyday work (page `#claude:2:1`)
 - [ ] Pick one version – level 4, Your AI Fluency version (page `#claude:3:0`)
 - [ ] Use it on a real task – level 4, Your AI Fluency version (page `#claude:3:0`)
-- [ ] What to hand to an agent – level 4, Human-agent teams (page `#claude:3:1`)
-- [ ] Reviewing an agent's work – level 4, Human-agent teams (page `#claude:3:1`)
-- [ ] What Cowork is – level 5, Claude Cowork (page `#claude:4:0`)
-- [ ] Handing over a task – level 5, Claude Cowork (page `#claude:4:0`)
-- [ ] Checking what it made – level 5, Claude Cowork (page `#claude:4:0`)
 - [ ] Download certificates – level 5, Finish and share (page `#claude:4:1`)
 - [ ] Add to LinkedIn – level 5, Finish and share (page `#claude:4:1`)
 - [ ] Hooks – level 6, Claude Code (page `#claude:5:0`)
-- [ ] Designing subagents – level 7, Subagents and agent skills (page `#claude:6:0`)
-- [ ] Writing an agent skill – level 7, Subagents and agent skills (page `#claude:6:0`)
-- [ ] Choosing a model – level 7, Claude Platform 101 (page `#claude:6:1`)
 - [ ] Platform features – level 7, Claude Platform 101 (page `#claude:6:1`)
 - [ ] MCP hosts, clients and servers – level 8, MCP (page `#claude:7:0`)
-- [ ] Resources and prompts – level 8, MCP: Advanced topics (page `#claude:7:1`)
-- [ ] Local and remote servers – level 8, MCP: Advanced topics (page `#claude:7:1`)
-- [ ] Messages API – level 9, Claude API (page `#claude:8:0`)
-- [ ] Tool use – level 9, Claude API (page `#claude:8:0`)
-- [ ] Evaluating prompts – level 9, Claude API (page `#claude:8:0`)
 - [ ] Catch up – level 10, Your project (page `#claude:9:0`)
 - [ ] One small real project – level 10, Your project (page `#claude:9:0`)
 - [ ] Share your work – level 10, Your project (page `#claude:9:0`)
@@ -392,7 +411,7 @@ These topics only show the module's video or a YouTube search. Add one good free
 
 </details>
 
-<details><summary><b>SQL and Databases</b> (21)</summary>
+<details><summary><b>SQL and Databases</b> (37)</summary>
 
 - [ ] What a database is – level 1, Getting started (page `#sql:0:0`)
 - [ ] WHERE – level 1, Getting started (page `#sql:0:0`)
@@ -401,8 +420,24 @@ These topics only show the module's video or a YouTube search. Add one good free
 - [ ] NULL handling: COALESCE and NULLIF – level 2, More query tools (page `#sql:1:1`)
 - [ ] EXISTS and correlated subqueries – level 2, More query tools (page `#sql:1:1`)
 - [ ] UNION ALL vs UNION – level 2, More query tools (page `#sql:1:1`)
+- [ ] The order a query runs in – level 2, More query tools (page `#sql:1:1`)
+- [ ] COUNT(*) vs COUNT(column) – level 2, More query tools (page `#sql:1:1`)
+- [ ] Row explosion: joins that multiply rows – level 2, More query tools (page `#sql:1:1`)
+- [ ] The WHERE that undoes a LEFT JOIN – level 2, More query tools (page `#sql:1:1`)
+- [ ] INTERSECT and EXCEPT – level 2, More query tools (page `#sql:1:1`)
 - [ ] CREATE and ALTER TABLE – level 3, DDL and DML (page `#sql:2:0`)
 - [ ] Normalisation – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Foreign keys and cascades – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Upserts: insert or update – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] One-to-many and many-to-many tables – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Choosing keys: natural, surrogate, UUID – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] When to denormalise – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Composite indexes and column order – level 4, Advanced (page `#sql:3:0`)
+- [ ] Two users at once: locks and isolation levels – level 4, Advanced (page `#sql:3:0`)
+- [ ] How apps send queries: drivers and ORMs – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] N+1 queries – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] Pagination: OFFSET vs keyset – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] Changing a live schema safely – level 4, Databases in real apps (page `#sql:3:1`)
 - [ ] Find duplicate rows – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Top N per group – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Nth highest value – level 5, Interview patterns (page `#sql:4:0`)
@@ -1011,7 +1046,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (74)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (107)</summary>
 
 - [ ] Equivalence partitioning – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Test data management – level 1, Test design techniques (page `#testing:0:1`)
@@ -1047,11 +1082,31 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Self-healing locators – level 4, Selenium + AI + MCP (page `#testing:3:1`)
 - [ ] AI for flaky test triage – level 4, Selenium + AI + MCP (page `#testing:3:1`)
 - [ ] HTTP methods – level 5, API basics (page `#testing:4:0`)
+- [ ] Request parts: URL, path and query parameters – level 5, API basics (page `#testing:4:0`)
+- [ ] Headers and body – level 5, API basics (page `#testing:4:0`)
+- [ ] Authentication: API key, Basic, Bearer token, OAuth 2.0 – level 5, API basics (page `#testing:4:0`)
+- [ ] REST principles – level 5, API basics (page `#testing:4:0`)
+- [ ] Safe and idempotent methods; PUT vs PATCH – level 5, API basics (page `#testing:4:0`)
+- [ ] Pagination, rate limits and errors – level 5, API basics (page `#testing:4:0`)
+- [ ] REST vs SOAP vs GraphQL – level 5, API basics (page `#testing:4:0`)
+- [ ] Reading API docs: Swagger / OpenAPI – level 5, API basics (page `#testing:4:0`)
 - [ ] Collections and environments – level 5, Postman and code (page `#testing:4:1`)
 - [ ] Authentication and tokens – level 5, Postman and code (page `#testing:4:1`)
 - [ ] Newman – level 5, Postman and code (page `#testing:4:1`)
 - [ ] API tests in Playwright – level 5, Postman and code (page `#testing:4:1`)
 - [ ] REST Assured (Java) – level 5, Postman and code (page `#testing:4:1`)
+- [ ] Project setup: Maven, TestNG and REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] given / when / then – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Checking status, headers, body and time – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Reading values with JsonPath – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] POST, PUT, PATCH and DELETE – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] POJOs: Java classes for JSON – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Authentication in REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Request and response specifications – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] JSON schema checks – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Data-driven API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Chaining calls: create, read, update, delete – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
+- [ ] Logging and reports for API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
 - [ ] Android vs iOS testing – level 6, Mobile testing basics (page `#testing:5:0`)
 - [ ] Emulators, simulators, real devices – level 6, Mobile testing basics (page `#testing:5:0`)
 - [ ] Android Studio, adb and Xcode setup – level 6, Mobile testing basics (page `#testing:5:0`)
@@ -1084,13 +1139,26 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Evals for AI apps – level 8, AI and MCP for testers (page `#testing:7:1`)
 - [ ] Testing AI for prompt injection – level 8, AI and MCP for testers (page `#testing:7:1`)
 - [ ] Privacy when using AI – level 8, AI and MCP for testers (page `#testing:7:1`)
+- [ ] What Jenkins is and why test teams use it – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Install Jenkins with Docker – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Freestyle job: run Maven tests – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Pipeline jobs and the Jenkinsfile – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Run on every change: GitHub webhooks and polling – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Parameters: browser, environment and test group – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Nightly schedule – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Reports: JUnit/TestNG results, Allure and HTML – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Emails and chat alerts – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Credentials and secrets – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Browsers in CI: headless runs and Selenium Grid – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Parallel stages and agents – level 8, Jenkins CI for test automation (page `#testing:7:2`)
+- [ ] Jenkins vs GitHub Actions vs Azure Pipelines – level 8, Jenkins CI for test automation (page `#testing:7:2`)
 - [ ] Portfolio and README – level 9, Get hired or get clients (page `#testing:8:0`)
 - [ ] Paid testing sites – level 9, Get hired or get clients (page `#testing:8:0`)
 - [ ] Upwork and Fiverr profiles – level 9, Get hired or get clients (page `#testing:8:0`)
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (84)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (94)</summary>
 
 - [ ] Install .NET SDK, VS Code and Visual Studio – level 1, C# for testers (page `#csqa:0:0`)
 - [ ] Variables, types and strings – level 1, C# for testers (page `#csqa:0:0`)
@@ -1145,6 +1213,10 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Playwright API testing – level 5, API testing with C# (page `#csqa:4:0`)
 - [ ] Set up test data through the API – level 5, API testing with C# (page `#csqa:4:0`)
 - [ ] Mock services with WireMock.Net – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Authentication: API key, Bearer token and OAuth 2.0 – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Reading API docs: Swagger / OpenAPI – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Data-driven API tests with NUnit – level 5, API testing with C# (page `#csqa:4:0`)
+- [ ] Chaining calls: create, read, update, delete – level 5, API testing with C# (page `#csqa:4:0`)
 - [ ] Appium 2 setup and drivers – level 6, Appium with C# (page `#csqa:5:0`)
 - [ ] Android emulator and adb – level 6, Appium with C# (page `#csqa:5:0`)
 - [ ] Appium Inspector and mobile locators – level 6, Appium with C# (page `#csqa:5:0`)
@@ -1165,6 +1237,12 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Performance basics with k6 or JMeter – level 7, Quality extras (page `#csqa:6:1`)
 - [ ] Accessibility checks with axe – level 7, Quality extras (page `#csqa:6:1`)
 - [ ] Visual comparison testing – level 7, Quality extras (page `#csqa:6:1`)
+- [ ] When .NET teams use Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Jenkins with the .NET SDK – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] A Jenkinsfile that runs dotnet test – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Test results, Playwright traces and reports – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Parameters, nightly runs and alerts – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
+- [ ] Azure Pipelines vs Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
 - [ ] Selenium setup in C# – level 8, Selenium with C# (page `#csqa:7:0`)
 - [ ] Locators and explicit waits – level 8, Selenium with C# (page `#csqa:7:0`)
 - [ ] Page Object Model with Selenium – level 8, Selenium with C# (page `#csqa:7:0`)
@@ -1240,9 +1318,10 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>AI with Projects</b> (140)</summary>
+<details><summary><b>AI with Projects</b> (145)</summary>
 
 - [ ] Real uses of AI – level 1, What AI is (page `#ai:0:0`)
+- [ ] AI engineer vs ML engineer: roles and career paths – level 1, What AI is (page `#ai:0:0`)
 - [ ] Files and errors – level 1, Python (page `#ai:0:1`)
 - [ ] Commits and branches – level 1, Git and GitHub (page `#ai:0:2`)
 - [ ] Your first public repo – level 1, Git and GitHub (page `#ai:0:2`)
@@ -1265,6 +1344,8 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Model routing and AI gateways – level 5, Choosing and running models (page `#ai:4:1`)
 - [ ] Chunking documents – level 5, RAG: chat with your documents (page `#ai:4:2`)
 - [ ] Evaluating answers – level 5, RAG: chat with your documents (page `#ai:4:2`)
+- [ ] Embeddings beyond search: classification, clustering, recommendations – level 5, RAG: chat with your documents (page `#ai:4:2`)
+- [ ] RAG frameworks: LangChain, LlamaIndex, Haystack and DSPy – level 5, RAG: chat with your documents (page `#ai:4:2`)
 - [ ] Image generation basics – level 5, More GenAI (page `#ai:4:3`)
 - [ ] Fine-tuning basics (LoRA) – level 5, More GenAI (page `#ai:4:3`)
 - [ ] When not to fine-tune – level 5, More GenAI (page `#ai:4:3`)
@@ -1281,6 +1362,7 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] OWASP Top 10 for LLM apps – level 6, Safety, evaluation and monitoring (page `#ai:5:1`)
 - [ ] smolagents – level 6, Frameworks and protocols (page `#ai:5:2`)
 - [ ] Guardrails and evaluation – level 6, Frameworks and protocols (page `#ai:5:2`)
+- [ ] Agent SDKs compared: OpenAI Agents SDK, Claude Agent SDK, Google ADK, CrewAI – level 6, Frameworks and protocols (page `#ai:5:2`)
 - [ ] What a coding agent is – level 6, AI coding assistants (page `#ai:5:4`)
 - [ ] Using Claude Code or Cursor – level 6, AI coding assistants (page `#ai:5:4`)
 - [ ] Reviewing AI-written code – level 6, AI coding assistants (page `#ai:5:4`)
@@ -1350,6 +1432,7 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Shadow, canary and blue-green releases – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Serving many fine-tuned models – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Load testing and capacity planning for agents – level 7, Observability and MCP in production (page `#ai:6:5`)
+- [ ] Incident response for AI features – level 7, Observability and MCP in production (page `#ai:6:5`)
 - [ ] Project 1: chat with your PDFs – level 8, Project 1: research assistant (RAG) (page `#ai:7:0`)
 - [ ] Research assistant: measure it – level 8, Project 1: research assistant (RAG) (page `#ai:7:0`)
 - [ ] Research assistant: failure cases – level 8, Project 1: research assistant (RAG) (page `#ai:7:0`)
@@ -1582,7 +1665,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>SQL and Databases</b> (22)</summary>
+<details><summary><b>SQL and Databases</b> (38)</summary>
 
 - [ ] ORDER BY and LIMIT – level 1, Getting started (page `#sql:0:0`)
 - [ ] UNION – level 2, Queries (page `#sql:1:0`)
@@ -1591,9 +1674,25 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] NULL handling: COALESCE and NULLIF – level 2, More query tools (page `#sql:1:1`)
 - [ ] EXISTS and correlated subqueries – level 2, More query tools (page `#sql:1:1`)
 - [ ] UNION ALL vs UNION – level 2, More query tools (page `#sql:1:1`)
+- [ ] The order a query runs in – level 2, More query tools (page `#sql:1:1`)
+- [ ] COUNT(*) vs COUNT(column) – level 2, More query tools (page `#sql:1:1`)
+- [ ] Row explosion: joins that multiply rows – level 2, More query tools (page `#sql:1:1`)
+- [ ] The WHERE that undoes a LEFT JOIN – level 2, More query tools (page `#sql:1:1`)
+- [ ] INTERSECT and EXCEPT – level 2, More query tools (page `#sql:1:1`)
 - [ ] Normalisation – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Foreign keys and cascades – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Upserts: insert or update – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] One-to-many and many-to-many tables – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] Choosing keys: natural, surrogate, UUID – level 3, DDL and DML (page `#sql:2:0`)
+- [ ] When to denormalise – level 3, DDL and DML (page `#sql:2:0`)
 - [ ] CTEs – level 4, Advanced (page `#sql:3:0`)
 - [ ] Indexes and query plans – level 4, Advanced (page `#sql:3:0`)
+- [ ] Composite indexes and column order – level 4, Advanced (page `#sql:3:0`)
+- [ ] Two users at once: locks and isolation levels – level 4, Advanced (page `#sql:3:0`)
+- [ ] How apps send queries: drivers and ORMs – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] N+1 queries – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] Pagination: OFFSET vs keyset – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] Changing a live schema safely – level 4, Databases in real apps (page `#sql:3:1`)
 - [ ] Find duplicate rows – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Top N per group – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Nth highest value – level 5, Interview patterns (page `#sql:4:0`)
@@ -2478,7 +2577,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (129)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (162)</summary>
 
 - [ ] SDLC and STLC (2 questions)
 - [ ] Types of testing (2 questions)
@@ -2549,12 +2648,32 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] HTTP methods (2 questions)
 - [ ] Status codes (2 questions)
 - [ ] JSON (2 questions)
+- [ ] Request parts: URL, path and query parameters (2 questions)
+- [ ] Headers and body (2 questions)
+- [ ] Authentication: API key, Basic, Bearer token, OAuth 2.0 (2 questions)
+- [ ] REST principles (2 questions)
+- [ ] Safe and idempotent methods; PUT vs PATCH (2 questions)
+- [ ] Pagination, rate limits and errors (2 questions)
+- [ ] REST vs SOAP vs GraphQL (2 questions)
+- [ ] Reading API docs: Swagger / OpenAPI (2 questions)
 - [ ] Collections and environments (2 questions)
 - [ ] Writing tests in Postman (2 questions)
 - [ ] Authentication and tokens (2 questions)
 - [ ] Newman (2 questions)
 - [ ] API tests in Playwright (2 questions)
 - [ ] REST Assured (Java) (2 questions)
+- [ ] Project setup: Maven, TestNG and REST Assured (2 questions)
+- [ ] given / when / then (2 questions)
+- [ ] Checking status, headers, body and time (2 questions)
+- [ ] Reading values with JsonPath (2 questions)
+- [ ] POST, PUT, PATCH and DELETE (2 questions)
+- [ ] POJOs: Java classes for JSON (2 questions)
+- [ ] Authentication in REST Assured (2 questions)
+- [ ] Request and response specifications (2 questions)
+- [ ] JSON schema checks (2 questions)
+- [ ] Data-driven API tests (2 questions)
+- [ ] Chaining calls: create, read, update, delete (2 questions)
+- [ ] Logging and reports for API tests (2 questions)
 - [ ] Native, hybrid and mobile web apps (2 questions)
 - [ ] Android vs iOS testing (2 questions)
 - [ ] Emulators, simulators, real devices (2 questions)
@@ -2603,6 +2722,19 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Testing AI for prompt injection (2 questions)
 - [ ] Privacy when using AI (2 questions)
 - [ ] Limits of AI in testing (2 questions)
+- [ ] What Jenkins is and why test teams use it (2 questions)
+- [ ] Install Jenkins with Docker (2 questions)
+- [ ] Freestyle job: run Maven tests (2 questions)
+- [ ] Pipeline jobs and the Jenkinsfile (2 questions)
+- [ ] Run on every change: GitHub webhooks and polling (2 questions)
+- [ ] Parameters: browser, environment and test group (2 questions)
+- [ ] Nightly schedule (2 questions)
+- [ ] Reports: JUnit/TestNG results, Allure and HTML (2 questions)
+- [ ] Emails and chat alerts (2 questions)
+- [ ] Credentials and secrets (2 questions)
+- [ ] Browsers in CI: headless runs and Selenium Grid (2 questions)
+- [ ] Parallel stages and agents (2 questions)
+- [ ] Jenkins vs GitHub Actions vs Azure Pipelines (2 questions)
 - [ ] Portfolio and README (2 questions)
 - [ ] Resume and LinkedIn (2 questions)
 - [ ] Interview questions (2 questions)
@@ -2612,7 +2744,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (84)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (94)</summary>
 
 - [ ] Install .NET SDK, VS Code and Visual Studio (2 questions)
 - [ ] Variables, types and strings (2 questions)
@@ -2667,6 +2799,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Playwright API testing (2 questions)
 - [ ] Set up test data through the API (2 questions)
 - [ ] Mock services with WireMock.Net (2 questions)
+- [ ] Authentication: API key, Bearer token and OAuth 2.0 (2 questions)
+- [ ] Reading API docs: Swagger / OpenAPI (2 questions)
+- [ ] Data-driven API tests with NUnit (2 questions)
+- [ ] Chaining calls: create, read, update, delete (2 questions)
 - [ ] Appium 2 setup and drivers (2 questions)
 - [ ] Android emulator and adb (2 questions)
 - [ ] Appium Inspector and mobile locators (2 questions)
@@ -2687,6 +2823,12 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Performance basics with k6 or JMeter (2 questions)
 - [ ] Accessibility checks with axe (2 questions)
 - [ ] Visual comparison testing (2 questions)
+- [ ] When .NET teams use Jenkins (2 questions)
+- [ ] Jenkins with the .NET SDK (2 questions)
+- [ ] A Jenkinsfile that runs dotnet test (2 questions)
+- [ ] Test results, Playwright traces and reports (2 questions)
+- [ ] Parameters, nightly runs and alerts (2 questions)
+- [ ] Azure Pipelines vs Jenkins (2 questions)
 - [ ] Selenium setup in C# (2 questions)
 - [ ] Locators and explicit waits (2 questions)
 - [ ] Page Object Model with Selenium (2 questions)
@@ -2762,11 +2904,12 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>AI with Projects</b> (183)</summary>
+<details><summary><b>AI with Projects</b> (188)</summary>
 
 - [ ] AI, ML, deep learning, GenAI (2 questions)
 - [ ] What LLMs can and cannot do (2 questions)
 - [ ] Real uses of AI (2 questions)
+- [ ] AI engineer vs ML engineer: roles and career paths (2 questions)
 - [ ] Variables and types (2 questions)
 - [ ] Conditions and loops (2 questions)
 - [ ] Functions (2 questions)
@@ -2818,6 +2961,8 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Chunking documents (2 questions)
 - [ ] Retrieval-augmented generation (2 questions)
 - [ ] Evaluating answers (2 questions)
+- [ ] Embeddings beyond search: classification, clustering, recommendations (2 questions)
+- [ ] RAG frameworks: LangChain, LlamaIndex, Haystack and DSPy (2 questions)
 - [ ] Image generation basics (2 questions)
 - [ ] Fine-tuning basics (LoRA) (2 questions)
 - [ ] When not to fine-tune (2 questions)
@@ -2841,6 +2986,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] MCP (2 questions)
 - [ ] Multi-agent systems (2 questions)
 - [ ] Guardrails and evaluation (2 questions)
+- [ ] Agent SDKs compared: OpenAI Agents SDK, Claude Agent SDK, Google ADK, CrewAI (2 questions)
 - [ ] Streamlit or Gradio UI (2 questions)
 - [ ] FastAPI (2 questions)
 - [ ] Hugging Face Spaces (2 questions)
@@ -2913,6 +3059,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Shadow, canary and blue-green releases (2 questions)
 - [ ] Serving many fine-tuned models (2 questions)
 - [ ] Load testing and capacity planning for agents (2 questions)
+- [ ] Incident response for AI features (2 questions)
 - [ ] Project 1: chat with your PDFs (2 questions)
 - [ ] Research assistant: measure it (2 questions)
 - [ ] Research assistant: failure cases (2 questions)
@@ -3273,7 +3420,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>SQL and Databases</b> (42)</summary>
+<details><summary><b>SQL and Databases</b> (58)</summary>
 
 - [ ] What a database is (2 questions)
 - [ ] Install MySQL or PostgreSQL (2 questions)
@@ -3292,12 +3439,22 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] NULL handling: COALESCE and NULLIF (2 questions)
 - [ ] EXISTS and correlated subqueries (2 questions)
 - [ ] UNION ALL vs UNION (2 questions)
+- [ ] The order a query runs in (2 questions)
+- [ ] COUNT(*) vs COUNT(column) (2 questions)
+- [ ] Row explosion: joins that multiply rows (2 questions)
+- [ ] The WHERE that undoes a LEFT JOIN (2 questions)
+- [ ] INTERSECT and EXCEPT (2 questions)
 - [ ] INSERT, UPDATE, DELETE (2 questions)
 - [ ] CREATE and ALTER TABLE (2 questions)
 - [ ] Data types (2 questions)
 - [ ] Keys and constraints (2 questions)
 - [ ] Normalisation (2 questions)
 - [ ] ER diagrams (2 questions)
+- [ ] Foreign keys and cascades (2 questions)
+- [ ] Upserts: insert or update (2 questions)
+- [ ] One-to-many and many-to-many tables (2 questions)
+- [ ] Choosing keys: natural, surrogate, UUID (2 questions)
+- [ ] When to denormalise (2 questions)
 - [ ] Subqueries (2 questions)
 - [ ] CTEs (2 questions)
 - [ ] CASE expressions (2 questions)
@@ -3305,6 +3462,12 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Transactions and ACID (2 questions)
 - [ ] Indexes and query plans (2 questions)
 - [ ] SQL injection (2 questions)
+- [ ] Composite indexes and column order (2 questions)
+- [ ] Two users at once: locks and isolation levels (2 questions)
+- [ ] How apps send queries: drivers and ORMs (2 questions)
+- [ ] N+1 queries (2 questions)
+- [ ] Pagination: OFFSET vs keyset (2 questions)
+- [ ] Changing a live schema safely (2 questions)
 - [ ] Find duplicate rows (2 questions)
 - [ ] Top N per group (2 questions)
 - [ ] Nth highest value (2 questions)
@@ -4308,7 +4471,7 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (11)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (12)</summary>
 
 - [ ] Write a Page Object Model for a login page and a home page
 - [ ] Write a data-driven test that reads logins from Excel or CSV
@@ -4321,10 +4484,11 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Write a program to find the second largest number in an array
 - [ ] Write XPath and CSS locators for ten elements on a given page
 - [ ] Write a Jenkins or GitHub Actions job that runs the test suite every night
+- [ ] Write a Jenkinsfile that checks out your repo, runs mvn test and publishes TestNG results
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (8)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (9)</summary>
 
 - [ ] Reverse a string in C# without Reverse()
 - [ ] Count the occurrences of each character with a Dictionary
@@ -4334,6 +4498,7 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Sort a list of products by price and print the top 3 with LINQ
 - [ ] Write an NUnit TestCaseSource test that reads data from a JSON file
 - [ ] Write a Playwright C# test that checks a table column is sorted
+- [ ] Write a Jenkinsfile that runs dotnet test and publishes the NUnit results
 
 </details>
 

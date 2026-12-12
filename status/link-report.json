@@ -1,31 +1,980 @@
 {
- "checked": "2026-12-05T21:49:57.472Z",
- "checkedIST": "2026-12-06",
- "total": 3068,
- "brokenCount": 1,
- "unreachableCount": 22,
+ "checked": "2026-12-12T22:08:54.777Z",
+ "checkedIST": "2026-12-13",
+ "total": 3161,
+ "brokenCount": 56,
+ "unreachableCount": 21,
  "newlyBroken": [
+  "https://well-structured-queries.vercel.app/app-db/1",
+  "https://well-structured-queries.vercel.app/tables/1",
+  "https://well-structured-queries.vercel.app/select/1",
+  "https://well-structured-queries.vercel.app/where/1",
+  "https://well-structured-queries.vercel.app/order-limit/1",
+  "https://well-structured-queries.vercel.app/distinct/1",
+  "https://well-structured-queries.vercel.app/aggregates/1",
+  "https://well-structured-queries.vercel.app/group-by/1",
+  "https://well-structured-queries.vercel.app/where-having/1",
+  "https://well-structured-queries.vercel.app/inner-join/1",
+  "https://well-structured-queries.vercel.app/left-join/1",
+  "https://well-structured-queries.vercel.app/right-full-join/1",
+  "https://well-structured-queries.vercel.app/self-join/1",
+  "https://well-structured-queries.vercel.app/union/1",
+  "https://well-structured-queries.vercel.app/cross-join/1",
+  "https://well-structured-queries.vercel.app/dates/1",
+  "https://well-structured-queries.vercel.app/null/1",
+  "https://well-structured-queries.vercel.app/exists/1",
+  "https://well-structured-queries.vercel.app/correlated/1",
+  "https://well-structured-queries.vercel.app/query-order/1",
+  "https://well-structured-queries.vercel.app/count-null/1",
+  "https://well-structured-queries.vercel.app/row-explosion/1",
+  "https://well-structured-queries.vercel.app/left-join-where/1",
+  "https://well-structured-queries.vercel.app/intersect-except/1",
+  "https://well-structured-queries.vercel.app/changing-data/1",
+  "https://well-structured-queries.vercel.app/data-types/1",
+  "https://well-structured-queries.vercel.app/keys/1",
+  "https://well-structured-queries.vercel.app/constraints/1",
+  "https://well-structured-queries.vercel.app/normalization/1",
+  "https://well-structured-queries.vercel.app/foreign-keys/1",
+  "https://well-structured-queries.vercel.app/upsert/1",
+  "https://well-structured-queries.vercel.app/many-to-many/1",
+  "https://well-structured-queries.vercel.app/choosing-keys/1",
+  "https://well-structured-queries.vercel.app/denormalize/1",
+  "https://well-structured-queries.vercel.app/subquery/1",
+  "https://well-structured-queries.vercel.app/cte/1",
+  "https://well-structured-queries.vercel.app/window-vs-group/1",
+  "https://well-structured-queries.vercel.app/partition-by/1",
+  "https://well-structured-queries.vercel.app/case/1",
+  "https://well-structured-queries.vercel.app/views/1",
+  "https://well-structured-queries.vercel.app/transactions/1",
+  "https://well-structured-queries.vercel.app/index-basics/1",
+  "https://well-structured-queries.vercel.app/btrees/1",
+  "https://well-structured-queries.vercel.app/sql-injection/1",
+  "https://well-structured-queries.vercel.app/composite-index/1",
+  "https://well-structured-queries.vercel.app/two-users/1",
+  "https://well-structured-queries.vercel.app/n-plus-one/1",
+  "https://well-structured-queries.vercel.app/pagination/1",
+  "https://well-structured-queries.vercel.app/live-schema/1",
+  "https://well-structured-queries.vercel.app/top-n/1",
+  "https://well-structured-queries.vercel.app/ranking/1",
+  "https://well-structured-queries.vercel.app/lag-lead/1",
+  "https://well-structured-queries.vercel.app/running-totals/1",
+  "https://well-structured-queries.vercel.app/pivot/1",
+  "https://well-structured-queries.vercel.app/recursive/1",
+  "https://well-structured-queries.vercel.app/query-plan/1"
+ ],
+ "fixed": [
   "https://playwright.dev/dotnet/docs/best-practices"
  ],
- "fixed": [],
  "suspicious": false,
  "broken": {
-  "https://playwright.dev/dotnet/docs/best-practices": {
-   "since": "2026-12-06",
+  "https://well-structured-queries.vercel.app/app-db/1": {
+   "since": "2026-12-13",
    "detail": "page not found (404)",
-   "label": "Free course: Playwright for .NET: best practices",
+   "label": "Free course: Well-Structured Queries: Databases in real apps (free, interactive)",
    "where": [
-    "C# Automation Testing (.NET, Playwright, Azure DevOps) › Level 3 › Real-world web scenarios"
+    "SQL and Databases › Level 4 › Databases in real apps",
+    "SQL and Databases › What a database is › See it step by step",
+    "SQL and Databases › How apps send queries: drivers and ORMs › See it step by step",
+    "SQL and Databases › Practice sites",
+    "Python & Data Analyst › Practice sites"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/tables/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › What a database is › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/select/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › SELECT and FROM › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/where/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › WHERE › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/order-limit/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › ORDER BY and LIMIT › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/distinct/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › DISTINCT and aliases › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/aggregates/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Aggregate functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/group-by/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › GROUP BY and HAVING › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/where-having/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › GROUP BY and HAVING › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/inner-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INNER JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/left-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LEFT and RIGHT JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/right-full-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LEFT and RIGHT JOIN › See it step by step",
+    "SQL and Databases › FULL OUTER and CROSS JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/self-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Self join › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/union/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › UNION › See it step by step",
+    "SQL and Databases › UNION ALL vs UNION › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/cross-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › FULL OUTER and CROSS JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/dates/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › String, date and number functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/null/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › NULL handling: COALESCE and NULLIF › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/exists/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › EXISTS and correlated subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/correlated/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › EXISTS and correlated subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/query-order/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › The order a query runs in › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/count-null/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › COUNT(*) vs COUNT(column) › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/row-explosion/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Row explosion: joins that multiply rows › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/left-join-where/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › The WHERE that undoes a LEFT JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/intersect-except/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INTERSECT and EXCEPT › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/changing-data/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INSERT, UPDATE, DELETE › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/data-types/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Data types › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Keys and constraints › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/constraints/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Keys and constraints › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/normalization/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Normalisation › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/foreign-keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Foreign keys and cascades › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/upsert/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Upserts: insert or update › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/many-to-many/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › One-to-many and many-to-many tables › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/choosing-keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Choosing keys: natural, surrogate, UUID › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/denormalize/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › When to denormalise › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/subquery/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/cte/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › CTEs › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/window-vs-group/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Window functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/partition-by/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Window functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/case/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › CASE expressions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/views/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Views and stored procedures › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/transactions/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Transactions and ACID › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/index-basics/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Indexes and query plans › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/btrees/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Indexes and query plans › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/sql-injection/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › SQL injection › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/composite-index/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Composite indexes and column order › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/two-users/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Two users at once: locks and isolation levels › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/n-plus-one/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › N+1 queries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/pagination/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Pagination: OFFSET vs keyset › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/live-schema/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Changing a live schema safely › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/top-n/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Top N per group › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/ranking/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › ROW_NUMBER vs RANK vs DENSE_RANK › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/lag-lead/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LAG and LEAD › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/running-totals/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Running totals and moving averages › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/pivot/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Conditional aggregation › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/recursive/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Recursive CTEs › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/query-plan/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Reading a query plan › See it step by step"
    ]
   }
  },
  "seenBroken": {
-  "https://playwright.dev/dotnet/docs/best-practices": {
-   "since": "2026-12-06",
+  "https://well-structured-queries.vercel.app/app-db/1": {
+   "since": "2026-12-13",
    "detail": "page not found (404)",
-   "label": "Free course: Playwright for .NET: best practices",
+   "label": "Free course: Well-Structured Queries: Databases in real apps (free, interactive)",
    "where": [
-    "C# Automation Testing (.NET, Playwright, Azure DevOps) › Level 3 › Real-world web scenarios"
+    "SQL and Databases › Level 4 › Databases in real apps",
+    "SQL and Databases › What a database is › See it step by step",
+    "SQL and Databases › How apps send queries: drivers and ORMs › See it step by step",
+    "SQL and Databases › Practice sites",
+    "Python & Data Analyst › Practice sites"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/tables/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › What a database is › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/select/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › SELECT and FROM › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/where/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › WHERE › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/order-limit/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › ORDER BY and LIMIT › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/distinct/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › DISTINCT and aliases › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/aggregates/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Aggregate functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/group-by/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › GROUP BY and HAVING › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/where-having/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › GROUP BY and HAVING › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/inner-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INNER JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/left-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LEFT and RIGHT JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/right-full-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LEFT and RIGHT JOIN › See it step by step",
+    "SQL and Databases › FULL OUTER and CROSS JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/self-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Self join › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/union/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › UNION › See it step by step",
+    "SQL and Databases › UNION ALL vs UNION › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/cross-join/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › FULL OUTER and CROSS JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/dates/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › String, date and number functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/null/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › NULL handling: COALESCE and NULLIF › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/exists/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › EXISTS and correlated subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/correlated/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › EXISTS and correlated subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/query-order/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › The order a query runs in › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/count-null/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › COUNT(*) vs COUNT(column) › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/row-explosion/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Row explosion: joins that multiply rows › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/left-join-where/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › The WHERE that undoes a LEFT JOIN › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/intersect-except/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INTERSECT and EXCEPT › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/changing-data/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › INSERT, UPDATE, DELETE › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/data-types/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Data types › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Keys and constraints › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/constraints/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Keys and constraints › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/normalization/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Normalisation › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/foreign-keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Foreign keys and cascades › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/upsert/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Upserts: insert or update › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/many-to-many/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › One-to-many and many-to-many tables › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/choosing-keys/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Choosing keys: natural, surrogate, UUID › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/denormalize/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › When to denormalise › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/subquery/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Subqueries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/cte/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › CTEs › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/window-vs-group/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Window functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/partition-by/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Window functions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/case/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › CASE expressions › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/views/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Views and stored procedures › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/transactions/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Transactions and ACID › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/index-basics/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Indexes and query plans › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/btrees/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Indexes and query plans › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/sql-injection/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › SQL injection › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/composite-index/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Composite indexes and column order › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/two-users/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Two users at once: locks and isolation levels › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/n-plus-one/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › N+1 queries › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/pagination/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Pagination: OFFSET vs keyset › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/live-schema/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Changing a live schema safely › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/top-n/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Top N per group › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/ranking/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › ROW_NUMBER vs RANK vs DENSE_RANK › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/lag-lead/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › LAG and LEAD › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/running-totals/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Running totals and moving averages › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/pivot/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Conditional aggregation › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/recursive/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Recursive CTEs › See it step by step"
+   ]
+  },
+  "https://well-structured-queries.vercel.app/query-plan/1": {
+   "since": "2026-12-13",
+   "detail": "page not found (404)",
+   "label": "Well-Structured Queries",
+   "where": [
+    "SQL and Databases › Reading a query plan › See it step by step"
    ]
   }
  },
@@ -69,14 +1018,6 @@
    "where": [
     "Manual Tester to Automation + AI Tester › Level 5 › Postman and code",
     "Manual Tester to Automation + AI Tester › Certification"
-   ]
-  },
-  {
-   "url": "https://www.youtube.com/watch?v=P7W4GwXR16E",
-   "detail": "YouTube did not confirm the video status",
-   "label": "EN video: How to Manage Claude AI Privacy Settings [2026 Full Guide]",
-   "where": [
-    "Claude: Beginner to Power User › Level 1 › Claude 101 › Privacy settings"
    ]
   },
   {
