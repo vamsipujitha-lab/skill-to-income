@@ -564,3 +564,6 @@ embeddable, upload date, views). `js/data/video-refresh.js` (loads after `sql-de
 the wrong language (JavaScript on C# topics), an old tool version (SpecFlow instead of Reqnroll, RestSharp before
 v107, Playwright before GetByRole, 2018 Azure Boards) or no longer played on other sites, and fills 27 topics that had
 none, using Anthropic's own AI Fluency and Claude videos first. It also notes that Cowork and chat are now one Claude.
+
+## Practise it in your browser (SQLBolt)
+`js/data/try-links.js` links SQL topics to the matching free SQLBolt lesson (sqlbolt.com), where you type and run a query in the browser. Linked, never copied. Only lesson pages are linked (SQLBolt's topic pages have no exercise). Shown under a topic as "⌨️ Practise it in your browser", in the SQL course and the short SQL modules in Data Analyst and Data Science. `node tools/check.js` checks every link is a SQLBolt lesson page on a real topic.

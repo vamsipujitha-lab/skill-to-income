@@ -24,6 +24,7 @@ automation-csharp
 testing-tools
 sql-depth
 video-refresh
+try-links
 study-guides
 visual-links
 openings
