@@ -567,3 +567,8 @@ none, using Anthropic's own AI Fluency and Claude videos first. It also notes th
 
 ## Practise it in your browser (SQLBolt)
 `js/data/try-links.js` links SQL topics to the matching free SQLBolt lesson (sqlbolt.com), where you type and run a query in the browser. Linked, never copied. Only lesson pages are linked (SQLBolt's topic pages have no exercise). Shown under a topic as "⌨️ Practise it in your browser", in the SQL course and the short SQL modules in Data Analyst and Data Science. `node tools/check.js` checks every link is a SQLBolt lesson page on a real topic.
+
+## Visual links for statistics, ML and LLMs + our LLM lesson (14 Dec 2026)
+- "See it step by step" now links free visual sites (linked, never copied): **Seeing Theory** (Brown University) for 18 statistics and probability topics in Data Analyst, Data Science, AI and Placement; **ML Visualized** (Gavin H) for regression, logistic regression, k-means, PCA, neural networks and gradient descent; **LLM Visualization** by Brendan Bycroft (a 3D walk through a small GPT) for tokens, embeddings and attention.
+- New own lesson `learn/llm-next-token`: how an LLM writes one token at a time (tokens, token IDs, embeddings, attention, probabilities, temperature, context window, what testers check). Shown on AI › Tokens and Attention, AI for testers › How LLMs work, Claude › What Claude is, and Data Science › Transformers.
+- `tools/check.js` accepts only these exact page shapes for the new sites.
