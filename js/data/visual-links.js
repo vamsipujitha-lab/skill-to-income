@@ -74,6 +74,24 @@ add("sql",{"What a database is":[WSQ("app-db"),WSQ("tables")],"SELECT and FROM":
  "Indexes and query plans":[WSQ("index-basics"),WSQ("btrees")],"SQL injection":[WSQ("sql-injection")],"Composite indexes and column order":[WSQ("composite-index")],"Two users at once: locks and isolation levels":[WSQ("two-users")],
  "How apps send queries: drivers and ORMs":[WSQ("app-db")],"N+1 queries":[WSQ("n-plus-one")],"Pagination: OFFSET vs keyset":[WSQ("pagination")],"Changing a live schema safely":[WSQ("live-schema")],
  "Top N per group":[WSQ("top-n")],"ROW_NUMBER vs RANK vs DENSE_RANK":[WSQ("ranking")],"LAG and LEAD":[WSQ("lag-lead")],"Running totals and moving averages":[WSQ("running-totals")],"Conditional aggregation":[WSQ("pivot")],"Recursive CTEs":[WSQ("recursive")],"Reading a query plan":[WSQ("query-plan")]});
+// Free visual lessons for statistics, machine learning and LLMs, linked only:
+// Seeing Theory (Brown University, seeing-theory.brown.edu), Machine Learning Visualized by Gavin H (ml-visualized.com),
+// LLM Visualization by Brendan Bycroft (bbycroft.net/llm, a 3D walk through a small GPT model).
+const ST=s=>["Seeing Theory","https://seeing-theory.brown.edu/"+s],MLV=s=>["ML Visualized","https://ml-visualized.com/"+s+".html"],LLMV=["LLM Visualization (3D)","https://bbycroft.net/llm"];
+const P1="basic-probability/index.html",P2="compound-probability/index.html",P3="probability-distributions/index.html",P4="frequentist-inference/index.html",P5="bayesian-inference/index.html",P6="regression-analysis/index.html";
+add("ai",{"Probability basics":[ST(P1)],"The idea of a derivative":[MLV("chapter1/linear_regression")],"Regression":[MLV("chapter1/interactive_linear_regression"),ST(P6+"#section1")],
+ "Classification":[MLV("chapter3/interactive_logistic_regression")],"Neurons and layers":[MLV("chapter4/neural_network")],"Backpropagation":[MLV("chapter4/neural_network"),MLV("chapter1/linear_regression")],
+ "Embeddings":[LLMV],"Attention and transformers":[LLMV],"Tokens":[LLMV],"Attention and transformer maths":[LLMV]});
+add("data",{"Mean, median, mode":[ST(P1+"#section2")],"Distributions":[ST(P3)],"Correlation vs causation":[ST(P6+"#section2")],"Sampling and bias":[ST(P4+"#section1")],
+ "Hypothesis tests and A/B tests":[ST(P4+"#section2")],"ANOVA":[ST(P6+"#section3")],"Central limit theorem":[ST(P3+"#section3")],"Regression for analysts":[ST(P6+"#section1")]});
+add("ds",{"Chain rule and gradients":[MLV("chapter1/linear_regression")],"Probability rules":[ST(P2)],"Bayes' theorem":[ST(P5+"#section1")],"Mean, median, variance and spread":[ST(P1+"#section3")],
+ "Probability distributions":[ST(P3+"#section1")],"Sampling and the central limit theorem":[ST(P3+"#section3")],"Hypothesis tests and p-values":[ST(P4)],"Confidence intervals":[ST(P4+"#section2")],
+ "Correlation and causation":[ST(P6+"#section2")],"Linear regression":[MLV("chapter1/interactive_linear_regression"),ST(P6+"#section1")],"Logistic regression":[MLV("chapter3/interactive_logistic_regression"),MLV("chapter3/logistic_regression")],
+ "K-means clustering":[MLV("chapter2/k_means")],"PCA and dimensionality reduction":[MLV("chapter2/pca")],"Naive Bayes":[ST(P5)],"What a neural network is":[MLV("chapter4/neural_network"),MLV("chapter3/interactive_perceptron")],
+ "Gradient descent and backpropagation":[MLV("chapter1/linear_regression"),MLV("chapter1/optimizers")],"Transformers and LLMs for data science":[LLMV],"Text data and embeddings":[LLMV]});
+add("placement",{"Permutations, combinations, probability":[ST(P2+"#section2")]});
+add("aitest",{"How LLMs work, simply":[LLMV]});
+add("claude",{"What Claude is":[LLMV]});
 // Our own lessons: "Our lesson" goes first, any outside links stay after it.
 const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
 // BEGIN lessons (written by tools/lessons.js from each lesson's "topics"; do not edit by hand)
@@ -138,6 +156,7 @@ own("lcs",{"dsa":["DP on strings"]});
 own("linked-lists",{"dsa":["Singly and doubly linked lists"],"c":["Linked lists"]});
 own("lis",{"dsa":["Longest increasing subsequence"]});
 own("llm-judge",{"aitest":["Golden datasets and expected behaviour","LLM-as-a-judge and its biases","How AI apps fail"]});
+own("llm-next-token",{"ai":["Tokens","Attention and transformers"],"aitest":["How LLMs work, simply"],"claude":["What Claude is"],"ds":["Transformers and LLMs for data science"]});
 own("lru-cache",{"dsa":["LRU cache"]});
 own("matrix",{"dsa":["Matrix problems"]});
 own("mcp-agent",{"aitest":["What MCP is","Playwright MCP: AI drives the browser","Exploratory testing with an AI agent"]});
