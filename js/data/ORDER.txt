@@ -25,6 +25,7 @@ testing-tools
 sql-depth
 video-refresh
 try-links
+qa-curriculum-gaps
 study-guides
 visual-links
 openings
