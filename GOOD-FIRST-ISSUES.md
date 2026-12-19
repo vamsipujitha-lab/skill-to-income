@@ -11,8 +11,8 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 | Task | How many are open |
 |---|---|
 | Add an English video for a topic | 733 |
-| Add a Hindi video for a topic | 1196 |
-| Add practice questions to a topic (it has fewer than 3) | 1861 |
+| Add a Hindi video for a topic | 1221 |
+| Add practice questions to a topic (it has fewer than 3) | 1886 |
 | Find a free practice page for an interview program | 396 |
 
 ## 1. Add an English video for a topic
@@ -1046,10 +1046,11 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (107)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (117)</summary>
 
 - [ ] Equivalence partitioning – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Test data management – level 1, Test design techniques (page `#testing:0:1`)
+- [ ] Shift-left testing – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Test management tools – level 1, Test levels and tools (page `#testing:0:2`)
 - [ ] Repos, commits, branches – level 2, Git and GitHub (page `#testing:1:0`)
 - [ ] HTML and the DOM – level 2, Web basics for testers (page `#testing:1:1`)
@@ -1064,6 +1065,10 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Screenshots, video and trace – level 3, Playwright core (page `#testing:2:0`)
 - [ ] Parallel and cross-browser – level 3, Playwright core (page `#testing:2:0`)
 - [ ] Network mocking – level 3, Playwright core (page `#testing:2:0`)
+- [ ] Mouse, keyboard and drag-and-drop – level 3, Playwright core (page `#testing:2:0`)
+- [ ] Shadow DOM elements – level 3, Playwright core (page `#testing:2:0`)
+- [ ] Cookies, storage and saved login – level 3, Playwright core (page `#testing:2:0`)
+- [ ] Mobile view, device emulation and geolocation – level 3, Playwright core (page `#testing:2:0`)
 - [ ] What MCP means for testers – level 3, Playwright + AI + MCP (page `#testing:2:1`)
 - [ ] Playwright MCP server – level 3, Playwright + AI + MCP (page `#testing:2:1`)
 - [ ] Playwright test agents – level 3, Playwright + AI + MCP (page `#testing:2:1`)
@@ -1133,8 +1138,13 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] BDD layer – level 7, Architecture (page `#testing:6:0`)
 - [ ] Code reviews and standards – level 7, Architecture (page `#testing:6:0`)
 - [ ] Quality metrics – level 7, Architecture (page `#testing:6:0`)
+- [ ] Microservices and integration testing – level 7, Testing distributed systems (page `#testing:6:1`)
+- [ ] Contract testing with Pact – level 7, Testing distributed systems (page `#testing:6:1`)
+- [ ] Message queue testing (Kafka) – level 7, Testing distributed systems (page `#testing:6:1`)
+- [ ] NoSQL database testing (MongoDB) – level 7, Testing distributed systems (page `#testing:6:1`)
 - [ ] Accessibility testing – level 8, CI/CD and tools (page `#testing:7:0`)
 - [ ] Cypress overview – level 8, CI/CD and tools (page `#testing:7:0`)
+- [ ] Linux commands for testers – level 8, CI/CD and tools (page `#testing:7:0`)
 - [ ] Testing AI chatbots – level 8, AI and MCP for testers (page `#testing:7:1`)
 - [ ] Evals for AI apps – level 8, AI and MCP for testers (page `#testing:7:1`)
 - [ ] Testing AI for prompt injection – level 8, AI and MCP for testers (page `#testing:7:1`)
@@ -1158,7 +1168,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (94)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (98)</summary>
 
 - [ ] Install .NET SDK, VS Code and Visual Studio – level 1, C# for testers (page `#csqa:0:0`)
 - [ ] Variables, types and strings – level 1, C# for testers (page `#csqa:0:0`)
@@ -1191,6 +1201,10 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Tables, dropdowns and dynamic lists – level 3, Real-world web scenarios (page `#csqa:2:1`)
 - [ ] File downloads and uploads – level 3, Real-world web scenarios (page `#csqa:2:1`)
 - [ ] Flaky tests: causes and fixes – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Mouse, keyboard and drag-and-drop – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Shadow DOM elements – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Cookies, storage and saved login – level 3, Real-world web scenarios (page `#csqa:2:1`)
+- [ ] Mobile view, device emulation and geolocation – level 3, Real-world web scenarios (page `#csqa:2:1`)
 - [ ] Framework layers and folder structure – level 4, Build the framework (page `#csqa:3:0`)
 - [ ] Page Object Model in C# – level 4, Build the framework (page `#csqa:3:0`)
 - [ ] Base test class and fixtures – level 4, Build the framework (page `#csqa:3:0`)
@@ -1257,7 +1271,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (56)</summary>
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (66)</summary>
 
 - [ ] How LLMs work, simply – level 1, AI basics for testers (page `#aitest:0:0`)
 - [ ] Prompting for testing – level 1, AI basics for testers (page `#aitest:0:0`)
@@ -1266,6 +1280,9 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Bug reports and summaries with AI – level 1, AI basics for testers (page `#aitest:0:0`)
 - [ ] Company AI policy, privacy and secrets – level 1, AI basics for testers (page `#aitest:0:0`)
 - [ ] Checking what AI gives you – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Tokens and the context window – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Step-by-step (chain-of-thought) prompts – level 1, AI basics for testers (page `#aitest:0:0`)
+- [ ] Test plan and strategy with AI – level 1, AI basics for testers (page `#aitest:0:0`)
 - [ ] Claude Code and GitHub Copilot setup – level 2, AI coding assistants (page `#aitest:1:0`)
 - [ ] Manual test cases to automation code – level 2, AI coding assistants (page `#aitest:1:0`)
 - [ ] Page objects and tests with AI – level 2, AI coding assistants (page `#aitest:1:0`)
@@ -1273,6 +1290,10 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Refactor a framework with AI – level 2, AI coding assistants (page `#aitest:1:0`)
 - [ ] Reviewing AI-written test code – level 2, AI coding assistants (page `#aitest:1:0`)
 - [ ] Project instructions: CLAUDE.md and Copilot instructions – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Copilot modes: ask, edit, agent and plan – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Copilot coding agent and custom agents – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] Model classes from JSON with AI – level 2, AI coding assistants (page `#aitest:1:0`)
+- [ ] API tests and SQL queries with AI – level 2, AI coding assistants (page `#aitest:1:0`)
 - [ ] What MCP is – level 3, Agents and MCP (page `#aitest:2:0`)
 - [ ] Playwright MCP: AI drives the browser – level 3, Agents and MCP (page `#aitest:2:0`)
 - [ ] Playwright test agents: planner, generator, healer – level 3, Agents and MCP (page `#aitest:2:0`)
@@ -1282,6 +1303,9 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] AI failure triage – level 3, Agents and MCP (page `#aitest:2:0`)
 - [ ] Mobile MCP and Appium agents – level 3, Agents and MCP (page `#aitest:2:0`)
 - [ ] Limits and risks of AI agents – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Build a test agent with MCP tools – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] n8n workflows for QA – level 3, Agents and MCP (page `#aitest:2:0`)
+- [ ] Call Claude's API from a test – level 3, Agents and MCP (page `#aitest:2:0`)
 - [ ] Python setup and basics – level 4, Python quick start (page `#aitest:3:0`)
 - [ ] Functions, lists and dictionaries – level 4, Python quick start (page `#aitest:3:0`)
 - [ ] pytest basics – level 4, Python quick start (page `#aitest:3:0`)
@@ -1468,7 +1492,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Claude: Beginner to Power User</b> (48)</summary>
+<details><summary><b>Claude: Beginner to Power User</b> (49)</summary>
 
 - [ ] Free and paid plans – level 1, Claude 101 (page `#claude:0:0`)
 - [ ] Uploading files and images – level 1, Claude 101 (page `#claude:0:0`)
@@ -1497,6 +1521,7 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] What Cowork is – level 5, Claude Cowork (page `#claude:4:0`)
 - [ ] Handing over a task – level 5, Claude Cowork (page `#claude:4:0`)
 - [ ] Checking what it made – level 5, Claude Cowork (page `#claude:4:0`)
+- [ ] Claude in Chrome – level 5, Claude Cowork (page `#claude:4:0`)
 - [ ] Add to LinkedIn – level 5, Finish and share (page `#claude:4:1`)
 - [ ] Share one project – level 5, Finish and share (page `#claude:4:1`)
 - [ ] Install and first session – level 6, Claude Code (page `#claude:5:0`)
@@ -2577,7 +2602,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (162)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (172)</summary>
 
 - [ ] SDLC and STLC (2 questions)
 - [ ] Types of testing (2 questions)
@@ -2596,6 +2621,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Test plan and strategy (2 questions)
 - [ ] Test data management (2 questions)
 - [ ] Root cause analysis (2 questions)
+- [ ] Shift-left testing (2 questions)
 - [ ] Unit, integration, system, acceptance (2 questions)
 - [ ] Test management tools (2 questions)
 - [ ] TDD and BDD (2 questions)
@@ -2626,6 +2652,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Screenshots, video and trace (2 questions)
 - [ ] Parallel and cross-browser (2 questions)
 - [ ] Network mocking (2 questions)
+- [ ] Mouse, keyboard and drag-and-drop (2 questions)
+- [ ] Shadow DOM elements (2 questions)
+- [ ] Cookies, storage and saved login (2 questions)
+- [ ] Mobile view, device emulation and geolocation (2 questions)
 - [ ] What MCP means for testers (2 questions)
 - [ ] Playwright MCP server (2 questions)
 - [ ] Playwright test agents (2 questions)
@@ -2705,6 +2735,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Running in Docker and CI (2 questions)
 - [ ] Code reviews and standards (2 questions)
 - [ ] Quality metrics (2 questions)
+- [ ] Microservices and integration testing (2 questions)
+- [ ] Contract testing with Pact (2 questions)
+- [ ] Message queue testing (Kafka) (2 questions)
+- [ ] NoSQL database testing (MongoDB) (2 questions)
 - [ ] GitHub Actions (2 questions)
 - [ ] Docker basics (2 questions)
 - [ ] Performance testing intro (2 questions)
@@ -2714,6 +2748,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Web performance checks (2 questions)
 - [ ] Logs and monitoring (2 questions)
 - [ ] Cypress overview (2 questions)
+- [ ] Linux commands for testers (2 questions)
 - [ ] Using AI to write test ideas (2 questions)
 - [ ] Connecting AI assistants to tools with MCP (2 questions)
 - [ ] Device cloud MCP (2 questions)
@@ -2744,7 +2779,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (94)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (98)</summary>
 
 - [ ] Install .NET SDK, VS Code and Visual Studio (2 questions)
 - [ ] Variables, types and strings (2 questions)
@@ -2777,6 +2812,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Tables, dropdowns and dynamic lists (2 questions)
 - [ ] File downloads and uploads (2 questions)
 - [ ] Flaky tests: causes and fixes (2 questions)
+- [ ] Mouse, keyboard and drag-and-drop (2 questions)
+- [ ] Shadow DOM elements (2 questions)
+- [ ] Cookies, storage and saved login (2 questions)
+- [ ] Mobile view, device emulation and geolocation (2 questions)
 - [ ] Framework layers and folder structure (2 questions)
 - [ ] Page Object Model in C# (2 questions)
 - [ ] Base test class and fixtures (2 questions)
@@ -2843,7 +2882,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (56)</summary>
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (66)</summary>
 
 - [ ] How LLMs work, simply (2 questions)
 - [ ] Prompting for testing (2 questions)
@@ -2852,6 +2891,9 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Bug reports and summaries with AI (2 questions)
 - [ ] Company AI policy, privacy and secrets (2 questions)
 - [ ] Checking what AI gives you (2 questions)
+- [ ] Tokens and the context window (2 questions)
+- [ ] Step-by-step (chain-of-thought) prompts (2 questions)
+- [ ] Test plan and strategy with AI (2 questions)
 - [ ] Claude Code and GitHub Copilot setup (2 questions)
 - [ ] Manual test cases to automation code (2 questions)
 - [ ] Page objects and tests with AI (2 questions)
@@ -2859,6 +2901,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Refactor a framework with AI (2 questions)
 - [ ] Reviewing AI-written test code (2 questions)
 - [ ] Project instructions: CLAUDE.md and Copilot instructions (2 questions)
+- [ ] Copilot modes: ask, edit, agent and plan (2 questions)
+- [ ] Copilot coding agent and custom agents (2 questions)
+- [ ] Model classes from JSON with AI (2 questions)
+- [ ] API tests and SQL queries with AI (2 questions)
 - [ ] What MCP is (2 questions)
 - [ ] Playwright MCP: AI drives the browser (2 questions)
 - [ ] Playwright test agents: planner, generator, healer (2 questions)
@@ -2868,6 +2914,9 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] AI failure triage (2 questions)
 - [ ] Mobile MCP and Appium agents (2 questions)
 - [ ] Limits and risks of AI agents (2 questions)
+- [ ] Build a test agent with MCP tools (2 questions)
+- [ ] n8n workflows for QA (2 questions)
+- [ ] Call Claude's API from a test (2 questions)
 - [ ] Python setup and basics (2 questions)
 - [ ] Functions, lists and dictionaries (2 questions)
 - [ ] pytest basics (2 questions)
@@ -3097,7 +3146,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Claude: Beginner to Power User</b> (67)</summary>
+<details><summary><b>Claude: Beginner to Power User</b> (68)</summary>
 
 - [ ] What Claude is (2 questions)
 - [ ] Free and paid plans (2 questions)
@@ -3132,6 +3181,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] What Cowork is (2 questions)
 - [ ] Handing over a task (2 questions)
 - [ ] Checking what it made (2 questions)
+- [ ] Claude in Chrome (2 questions)
 - [ ] Download certificates (2 questions)
 - [ ] Add to LinkedIn (2 questions)
 - [ ] Share one project (2 questions)

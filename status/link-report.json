@@ -1,70 +1,11 @@
 {
- "checked": "2026-12-12T22:08:54.777Z",
- "checkedIST": "2026-12-13",
- "total": 3161,
+ "checked": "2026-12-19T21:34:25.473Z",
+ "checkedIST": "2026-12-20",
+ "total": 3210,
  "brokenCount": 56,
  "unreachableCount": 21,
- "newlyBroken": [
-  "https://well-structured-queries.vercel.app/app-db/1",
-  "https://well-structured-queries.vercel.app/tables/1",
-  "https://well-structured-queries.vercel.app/select/1",
-  "https://well-structured-queries.vercel.app/where/1",
-  "https://well-structured-queries.vercel.app/order-limit/1",
-  "https://well-structured-queries.vercel.app/distinct/1",
-  "https://well-structured-queries.vercel.app/aggregates/1",
-  "https://well-structured-queries.vercel.app/group-by/1",
-  "https://well-structured-queries.vercel.app/where-having/1",
-  "https://well-structured-queries.vercel.app/inner-join/1",
-  "https://well-structured-queries.vercel.app/left-join/1",
-  "https://well-structured-queries.vercel.app/right-full-join/1",
-  "https://well-structured-queries.vercel.app/self-join/1",
-  "https://well-structured-queries.vercel.app/union/1",
-  "https://well-structured-queries.vercel.app/cross-join/1",
-  "https://well-structured-queries.vercel.app/dates/1",
-  "https://well-structured-queries.vercel.app/null/1",
-  "https://well-structured-queries.vercel.app/exists/1",
-  "https://well-structured-queries.vercel.app/correlated/1",
-  "https://well-structured-queries.vercel.app/query-order/1",
-  "https://well-structured-queries.vercel.app/count-null/1",
-  "https://well-structured-queries.vercel.app/row-explosion/1",
-  "https://well-structured-queries.vercel.app/left-join-where/1",
-  "https://well-structured-queries.vercel.app/intersect-except/1",
-  "https://well-structured-queries.vercel.app/changing-data/1",
-  "https://well-structured-queries.vercel.app/data-types/1",
-  "https://well-structured-queries.vercel.app/keys/1",
-  "https://well-structured-queries.vercel.app/constraints/1",
-  "https://well-structured-queries.vercel.app/normalization/1",
-  "https://well-structured-queries.vercel.app/foreign-keys/1",
-  "https://well-structured-queries.vercel.app/upsert/1",
-  "https://well-structured-queries.vercel.app/many-to-many/1",
-  "https://well-structured-queries.vercel.app/choosing-keys/1",
-  "https://well-structured-queries.vercel.app/denormalize/1",
-  "https://well-structured-queries.vercel.app/subquery/1",
-  "https://well-structured-queries.vercel.app/cte/1",
-  "https://well-structured-queries.vercel.app/window-vs-group/1",
-  "https://well-structured-queries.vercel.app/partition-by/1",
-  "https://well-structured-queries.vercel.app/case/1",
-  "https://well-structured-queries.vercel.app/views/1",
-  "https://well-structured-queries.vercel.app/transactions/1",
-  "https://well-structured-queries.vercel.app/index-basics/1",
-  "https://well-structured-queries.vercel.app/btrees/1",
-  "https://well-structured-queries.vercel.app/sql-injection/1",
-  "https://well-structured-queries.vercel.app/composite-index/1",
-  "https://well-structured-queries.vercel.app/two-users/1",
-  "https://well-structured-queries.vercel.app/n-plus-one/1",
-  "https://well-structured-queries.vercel.app/pagination/1",
-  "https://well-structured-queries.vercel.app/live-schema/1",
-  "https://well-structured-queries.vercel.app/top-n/1",
-  "https://well-structured-queries.vercel.app/ranking/1",
-  "https://well-structured-queries.vercel.app/lag-lead/1",
-  "https://well-structured-queries.vercel.app/running-totals/1",
-  "https://well-structured-queries.vercel.app/pivot/1",
-  "https://well-structured-queries.vercel.app/recursive/1",
-  "https://well-structured-queries.vercel.app/query-plan/1"
- ],
- "fixed": [
-  "https://playwright.dev/dotnet/docs/best-practices"
- ],
+ "newlyBroken": [],
+ "fixed": [],
  "suspicious": false,
  "broken": {
   "https://well-structured-queries.vercel.app/app-db/1": {
@@ -1037,15 +978,6 @@
    ]
   },
   {
-   "url": "https://www.data.gov.in/",
-   "detail": "site error (503)",
-   "label": "Free course: India's open government data (free)",
-   "where": [
-    "Python & Data Analyst › Level 8 › 7-day revision sprint",
-    "Job program task › Messy-data pipeline for a customer case"
-   ]
-  },
-  {
    "url": "https://www.youtube.com/watch?v=xBWmBPVTums",
    "detail": "YouTube did not confirm the video status",
    "label": "EN video: Day-3 | Terraform Modules | Write your First Module | #terraform #abhishekveeramalla",
@@ -1110,11 +1042,11 @@
    ]
   },
   {
-   "url": "https://data.gov.in",
-   "detail": "TypeError: ECONNREFUSED",
-   "label": "Open Government Data India",
+   "url": "https://trymata.com",
+   "detail": "site error (522)",
+   "label": "Trymata",
    "where": [
-    "Job program task › 3 analysis projects with real data"
+    "Manual Tester course › Get paid to test"
    ]
   },
   {
@@ -1129,6 +1061,14 @@
    "url": "https://pminternship.mca.gov.in/",
    "detail": "answered 404 to the robot (opens in a browser)",
    "label": "PM Internship Scheme",
+   "where": [
+    "Where to apply › Government and official (free)"
+   ]
+  },
+  {
+   "url": "https://ssc.gov.in/",
+   "detail": "TypeError: UND_ERR_CONNECT_TIMEOUT",
+   "label": "Staff Selection Commission (SSC)",
    "where": [
     "Where to apply › Government and official (free)"
    ]
