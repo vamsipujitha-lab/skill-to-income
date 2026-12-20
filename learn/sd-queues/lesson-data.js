@@ -27,7 +27,7 @@ window.LESSON = (function () {
   ];
   scenes[1].line = [2, 3, 4, 5]; scenes[2].line = [8, 10]; scenes[5].line = [11]; scenes[6].line = [11]; scenes[7].line = [9];
   return {
-    id: "sd-queues", course: "ai:6:3", topics: { ai: ["Queues and background jobs"] }, scenes: scenes,
+    id: "sd-queues", course: "ai:6:3", topics: { sysdesign: ["Message queues and pub/sub"], ai: ["Queues and background jobs"] }, scenes: scenes,
     vintro: "Why apps hand slow work to a queue: fast replies, surviving spikes, retries and dead-letter queues.",
     code: ["# Order API: reply fast", "def place_order(order):", "    db.save(order)", "    queue.publish(\"order_placed\", {\"id\": order.id})", "    return 201                        # about 120 ms", "", "# Worker: slow work in the background", "def on_order_placed(msg):", "    if already_done(msg[\"id\"]): return  # safe to repeat", "    send_email(msg[\"id\"]); make_invoice(msg[\"id\"])", "# on error: retry 3 times, then the dead-letter queue"],
     en: { title: "Message queues and background jobs, step by step", crumb: "System design › Queues and background jobs", codeh: "API and worker (Python style)",

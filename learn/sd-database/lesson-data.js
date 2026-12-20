@@ -24,7 +24,7 @@ window.LESSON = (function () {
   ];
   scenes[0].line = [1, 2]; scenes[1].line = [4, 6, 7, 8]; scenes[5].line = [10, 11];
   return {
-    id: "sd-database", course: "sql:3:0", topics: { sql: ["Indexes and query plans"], placement: ["Indexing"] }, scenes: scenes,
+    id: "sd-database", course: "sql:3:0", topics: { sysdesign: ["SQL schema design and indexes"], sql: ["Indexes and query plans"], placement: ["Indexing"] }, scenes: scenes,
     vintro: "How a database keeps up as data grows: indexes, read replicas, replication lag and sharding.",
     code: ["-- slow: reads every row", "SELECT * FROM orders WHERE user_id = 981;", "", "CREATE INDEX idx_orders_user ON orders(user_id);", "", "EXPLAIN ANALYZE", "SELECT * FROM orders WHERE user_id = 981;", "-- Index Scan using idx_orders_user  (3 ms)", "", "-- sharding rule, in the app:", "-- shard = user_id % 2  → orders_0 or orders_1"],
     en: { title: "Growing a database: indexes, replicas and shards", crumb: "System design › Databases at scale", codeh: "SQL (PostgreSQL)",

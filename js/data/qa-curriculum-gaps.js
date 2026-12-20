@@ -77,6 +77,27 @@ addTopics("claude","Claude Cowork",[
  ["Claude in Chrome","A browser extension that lets Claude read pages and click, type and navigate in your own Chrome, with your permission for each site.",
   "Which kind of website task would you hand to Claude in Chrome?","Why should you check what Claude is about to submit before it sends a form?"]]);
 
+// ===================== 20 Dec 2026: more gaps from a second course outline =====================
+addTopics("testing","Testing basics",[
+ ["Jira for testers: sprints, backlog and boards","Find your stories in the backlog, follow the sprint board (To do, In progress, Done), link bugs to stories, and filter your own work. Scrum uses sprints; Kanban uses a flowing board.",
+  "Where in Jira would you check what is planned for this sprint?","How do you link a bug to the story it was found in, and why does it matter?"]]);
+addTopics("testing","Test levels and tools",[
+ ["Component testing (Angular and React)","Test one part of a page on its own, such as a form or a card, before the full app runs. Angular and React apps have their own test tools, and Playwright can test components too.",
+  "How is a component test different from an end-to-end test?","Which bugs are cheaper to find with component tests?"]]);
+addTopics("testing","JavaScript and TypeScript",[
+ ["Unit tests in JavaScript with Jest","Write small tests for one function: describe, test, expect. Run them with one command; Vitest works the same way.",
+  "Write a Jest test for a function that adds GST to a price.","What is the difference between a unit test and a Playwright test?"]]);
+addTopics("testing","Java for testers",[
+ ["JUnit 5 for unit tests","@Test, @BeforeEach, assertions and parameterised tests for checking one Java class at a time.",
+  "What does @BeforeEach do in JUnit 5?","When would you pick JUnit and when TestNG?"],
+ ["Mocking with Mockito","Replace a slow or outside part, like a payment service or database, with a fake that returns what you choose, so you test only your own code.",
+  "Why mock a payment service in a unit test?","What does verify() check in Mockito?"]]);
+addTopics("aitest","Python quick start",[
+ ["Playwright for Python","The same Playwright, written in Python with pytest-playwright: install, first test, locators and assertions.",
+  "How do you install Playwright for Python and its browsers?","What is the same and what is different from Playwright in JavaScript?"]]);
+setDays("testing",[15,18,23,12,16,19,15,14,8]);
+setDays("aitest",[7,10,12,7,12,13,4]);
+
 // ===================== Videos (each checked on YouTube on 15 Dec 2026: plays, embeddable, length) =====================
 tv("csqa","Mouse, keyboard and drag-and-drop",v("1QOI9WVeAxY","How to Drag and Drop in Playwright C# Dotnet","CommitQuality","6:14"));
 tv("csqa","Shadow DOM elements",v("nyNc7VUiJWU","Playwright: How to Handle Iframes and Shadow DOM (A Simple Guide)","QA and Dev Tips","7:01"));
@@ -106,6 +127,4 @@ tv("claude","Claude in Chrome",v("rBJnWMD0Pho","Let Claude handle work in your b
 
 // ===================== Days (each new topic adds study time) =====================
 setDays("csqa",[10,5,17,15,10,11,12,8,8]);
-setDays("testing",[14,15,23,12,16,19,15,14,8]);
-setDays("aitest",[7,10,12,6,12,13,4]);
 })();
