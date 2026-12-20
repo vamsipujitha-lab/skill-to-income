@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 4 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Find loops in a directed graph</li><li>Use the three states: new, on the path, finished</li><li>Handle undirected graphs too</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Is there a loop?</h3><p>Courses have prerequisites. If there is a loop, nobody can finish. How do we detect a cycle?</p><p>In a directed graph a <b>cycle</b> means you can follow arrows and come back to where you started, like courses that require each other.</p></li><li><h3>Three states</h3><p>Run depth first search and give every node a state. Mark A as on the current path.</p><p><b>New</b> (grey), <b>on the current path</b> (blue), <b>done</b> (green). Start DFS at A.</p></li><li><h3>Go deeper</h3><p>Go deeper, to B and then C. Both are on the current path.</p><p>The blue nodes are the chain of calls currently on the stack.</p></li><li><h3>Finished nodes</h3><p>E has no outgoing edges. It is finished, so it turns green.</p><p>When all of a node's edges are explored, mark it <b>done</b>. Reaching a done node later is fine: no cycle through it.</p></li><li><h3>Back to the path = cycle</h3><p>From D we reach B, and B is still on the current path. That arrow closes a loop. Cycle found.</p><p>An edge to a node that is <b>still on the path</b> (a back edge) means a cycle: B → C → D → B. O(V + E).</p></li><li><h3>Undirected graphs</h3><p>For undirected graphs it is simpler. If you meet a node you have already seen, and it is not the node you came from, there is a cycle. Union find also works.</p><p>DFS with a <code>parent</code>: a seen neighbour that is not your parent means a cycle. Or use union-find: an edge joining two nodes already in the same group is a cycle.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Reaching a node that is still on the path means a cycle</li><li>Finished nodes never cause a cycle</li><li>In undirected graphs ignore the edge back to the parent</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

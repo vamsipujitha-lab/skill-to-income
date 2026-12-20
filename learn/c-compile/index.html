@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">beginner · about 3 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Follow C code from source to a program</li><li>Know what the preprocessor, compiler and linker do</li><li>Compile and run with gcc</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Terminal</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Set up</h3><p>Install a compiler, like G C C or Clang, and an editor like V S Code. Check it with gcc dash dash version.</p><p>Windows: GCC through <b>MinGW-w64</b> or <b>WSL</b>. macOS: Clang via <code>xcode-select --install</code>. Linux: <code>sudo apt install gcc</code>. Editor: VS Code with the C/C++ extension.</p></li><li><h3>Source code</h3><p>You write source code, a text file ending in dot c.</p><p><code>hello.c</code> is plain text that people can read. The computer cannot run it directly.</p></li><li><h3>1. Preprocessor</h3><p>First the preprocessor runs. It pastes in the files you include, and replaces defined names.</p><p>Lines starting with <code>#</code> are handled first: <code>#include</code> copies a header in, <code>#define</code> replaces text.</p></li><li><h3>2. Compiler</h3><p>The compiler turns the C code into machine code, in an object file.</p><p>The compiler checks your code (syntax and type errors appear here) and produces machine code in <code>hello.o</code>.</p></li><li><h3>3. Linker</h3><p>The linker joins your code with library code, such as printf, and makes the final program.</p><p>"undefined reference" errors come from this step: a function was declared but its code was not found.</p></li><li><h3>Run it</h3><p>Run the program. Use gcc with dash Wall, to see warnings, and dash o to name the output.</p><p><code>gcc -Wall hello.c -o hello</code> then <code>./hello</code>. <code>-Wall</code> turns on useful warnings; <code>-g</code> adds debug info for gdb.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>gcc runs preprocess, compile and link for you</li><li>Compiler errors and linker errors happen at different steps</li><li>Run the program with ./a.out or the name you gave</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

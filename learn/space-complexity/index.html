@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">beginner · about 3 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Measure extra memory</li><li>Compare O(1), O(n) and O(n²) memory</li><li>Count the call stack too</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Extra memory</h3><p>Space complexity measures how much extra memory your code needs as the input grows. The input itself usually does not count.</p><p>Like time, we measure memory by how it <b>grows</b> with n. Usually only <b>extra</b> memory counts, not the input.</p></li><li><h3>O(1): a few variables</h3><p>Summing numbers needs just one variable, however many numbers there are. That is O of one space.</p><p>A fixed number of variables, whatever n is: <b>O(1)</b> extra space.</p></li><li><h3>O(n): a copy</h3><p>Copying the list into a new list needs n more boxes. That is O of n.</p><p>A new array, hash set or map that grows with the input: <b>O(n)</b>.</p></li><li><h3>O(n²): a table</h3><p>An n by n table, like in 2D dynamic programming, is O of n squared.</p><p>For n = 10,000, an n × n table has 100 million cells: often too big.</p></li><li><h3>Don't forget the stack</h3><p>Recursion uses memory too. Every call waiting on the call stack takes space. Depth n means O of n.</p><p>A recursion that goes n calls deep keeps n frames on the stack: <b>O(n)</b>, even with no arrays.</p></li><li><h3>Trading memory for time</h3><p>Often you trade memory for speed. A hash set costs O of n memory but gives O of one lookups. In interviews, state both time and space.</p><p>Hash set: more memory, faster lookups. DP: keep only the rows you need to save memory. Say both: "O(n) time, O(1) space".</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Count only the extra memory you create</li><li>Recursion uses stack memory</li><li>You can often trade memory for speed</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

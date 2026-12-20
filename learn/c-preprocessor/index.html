@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 3 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>See what runs before compiling</li><li>Define constants and macros</li><li>Use #ifdef for options</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">C</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Runs first</h3><p>Before compiling, the preprocessor handles every line that starts with a hash. Include pastes a whole header file in.</p><p>The preprocessor is a text editor that runs automatically. <code>#include</code> copies the file's text in place.</p></li><li><h3>#define constants</h3><p>Define is find and replace. Every MAX becomes one hundred.</p><p><code>#define MAX 100</code>: no type, no memory, just text replacement. A <code>const int</code> is often safer.</p></li><li><h3>The macro trap</h3><p>Macros paste text, not values. Square of two plus three becomes two plus three times two plus three, which is eleven.</p><p>Without brackets, operator precedence breaks the macro. Also, <code>SQ(i++)</code> increments twice.</p></li><li><h3>Bracket everything</h3><p>The fix: put brackets around every use of the parameter, and around the whole macro.</p><p><code>#define SQ(x) ((x) * (x))</code>. Better still, use an <code>inline</code> function.</p></li><li><h3>#ifdef</h3><p>Ifdef keeps or removes code before compiling. Turn debug printing on with dash D DEBUG.</p><p>Conditional compilation: debug logs, different code for Windows and Linux, and include guards.</p></li><li><h3>Good habits</h3><p>Prefer constants and inline functions to macros. Use gcc dash E to see what the preprocessor produced.</p><p>Macros have no types and confusing errors. Keep them for include guards, <code>#ifdef</code> and simple constants.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>The preprocessor only replaces text</li><li>Bracket every macro argument and the whole macro</li><li>Prefer const and inline functions when you can</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CI/CD with security checks (DevSecOps), step by step | Skill to Income Academy</title>
+<meta name="description" content="A free animated lesson on CI/CD and DevSecOps: build and test on every push, secret scans, dependency scans, SAST, staging with DAST, release and roll back.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Vamsi Pujitha">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="https://vamsipujitha-lab.github.io/skill-to-income/learn/devsecops-pipeline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skill to Income Academy">
+<meta property="og:title" content="CI/CD with security checks (DevSecOps), step by step: a free visual lesson">
+<meta property="og:description" content="A free animated lesson on CI/CD and DevSecOps: build and test on every push, secret scans, dependency scans, SAST, staging with DAST, release and roll back.">
+<meta property="og:url" content="https://vamsipujitha-lab.github.io/skill-to-income/learn/devsecops-pipeline/">
+<meta property="og:image" content="https://vamsipujitha-lab.github.io/skill-to-income/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" id="homel" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg><span id="homet">Skill to Income Academy</span></a>
+ <div class="crumb" id="crumb">DevOps › DevSecOps</div>
+ <h1 id="ttl">CI/CD with security checks (DevSecOps), step by step</h1>
+ <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
+</div></header>
+<main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">beginner · about 4 min · 8 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Follow a CI/CD pipeline from push to production</li><li>Add secret, dependency and code scans</li><li>Know staging, DAST and rollback</li></ul></section>
+ <section class="panel" id="fig" aria-label="Picture"></section>
+ <div class="side">
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel"><p class="codeh" id="codeh">A pipeline with security gates</p><pre id="code"></pre></section>
+ </div>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Every push starts the pipeline</h3><p>A pipeline is a list of automatic steps. Every push or pull request starts it, so problems are found within minutes.</p><p>CI means continuous integration: merge small changes often and check each one.</p></li><li><h3>Build and test</h3><p>First the code is built and the tests run. If anything fails, the pipeline stops and the change cannot be merged.</p><p>Fast tests run first; slow ones later or at night.</p></li><li><h3>Secret scan</h3><p>A secret scanner looks for passwords and keys in the code. Here someone committed a database password, so the pipeline stops.</p><p>Move secrets to a secret store and <b>change the leaked password</b>; deleting the line is not enough, because it stays in Git history.</p></li><li><h3>Dependency scan</h3><p>Most code comes from libraries. A dependency scan checks them against lists of known security holes and asks you to upgrade.</p><p>Dependabot can open the upgrade pull request for you.</p></li><li><h3>Code scan (SAST)</h3><p>Static testing reads your own code without running it and flags unsafe patterns, such as SQL built from user text.</p><p>SAST = static application security testing. It finds problems early, but it can also give false alarms that someone must check.</p></li><li><h3>Staging and DAST</h3><p>The app is deployed to staging, a copy of production. Smoke tests run, and a dynamic scan attacks the running site safely.</p><p>DAST = dynamic testing of the running app. Only scan systems you are allowed to test.</p></li><li><h3>Release</h3><p>Continuous delivery releases to production automatically or after one person approves.</p><p>Every step before this one is a gate: if a gate is red, nothing reaches production.</p></li><li><h3>Watch and roll back</h3><p>After release, monitoring watches the error rate. If errors rise, the pipeline rolls back to the last good version.</p><p>As a tester, check that the rollback really works before you need it.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Every gate must be green before anything reaches production</li><li>A leaked password must be changed, not just deleted</li><li>Test the rollback before you need it</li></ul><p class="see">Also free: <a href="https://aiatlas.codefirsttech.ai/" rel="noopener" target="_blank">AI Atlas: free animated DevOps and DevSecOps lessons</a></p></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
+</main>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
+<script src="../draw.js"></script>
+<script src="../anim.js"></script>
+<script src="lesson-data.js"></script>
+<script src="../lesson.js"></script>
+</body>
+</html>

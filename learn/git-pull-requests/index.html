@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pull requests and code review, step by step | Skill to Income Academy</title>
+<meta name="description" content="A free animated lesson on pull requests: branches, opening a PR, automatic checks, code review, fixing comments, merge conflicts and merging.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Vamsi Pujitha">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="canonical" href="https://vamsipujitha-lab.github.io/skill-to-income/learn/git-pull-requests/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skill to Income Academy">
+<meta property="og:title" content="Pull requests and code review, step by step: a free visual lesson">
+<meta property="og:description" content="A free animated lesson on pull requests: branches, opening a PR, automatic checks, code review, fixing comments, merge conflicts and merging.">
+<meta property="og:url" content="https://vamsipujitha-lab.github.io/skill-to-income/learn/git-pull-requests/">
+<meta property="og:image" content="https://vamsipujitha-lab.github.io/skill-to-income/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="home" id="homel" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#F2B21B" stroke-width="5"/><rect x="1" y="12.5" width="30" height="7" rx="1.5" fill="#fff"/></svg><span id="homet">Skill to Income Academy</span></a>
+ <div class="crumb" id="crumb">Git and GitHub › Pull requests</div>
+ <h1 id="ttl">Pull requests and code review, step by step</h1>
+ <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
+</div></header>
+<main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">beginner · about 4 min · 8 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Open a pull request from your own branch</li><li>See automatic checks and code review</li><li>Fix a merge conflict calmly and merge</li></ul></section>
+ <section class="panel" id="fig" aria-label="Picture"></section>
+ <div class="side">
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel"><p class="codeh" id="codeh">A pull request from start to merge</p><pre id="code"></pre></section>
+ </div>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Work on a branch</h3><p>Every change starts on its own branch, so main always stays working.</p><p>Give the branch a clear name, like <code>feature/login-fix</code>. Main is the code everyone trusts.</p></li><li><h3>Open a pull request</h3><p>When the change is ready, push the branch and open a pull request. It is a proposal: please look at my change and merge it.</p><p>Write what changed, why, and how you tested it. A pull request is a proposal, not a push to main.</p></li><li><h3>Automatic checks</h3><p>The pipeline builds the code, runs the tests and checks style. A red check blocks the merge until it is fixed.</p><p>Teams turn on <b>required checks</b>, so nobody can merge red code.</p></li><li><h3>Code review</h3><p>Reviewers read the change and leave comments. A CODEOWNERS file can make sure the right team, such as QA, always reviews certain files.</p><p>Review looks for bugs, missing tests and unclear code. Be kind and specific in comments.</p></li><li><h3>Fix and push again</h3><p>You fix the comments and push again. The pull request updates, the checks run again, and the reviewers approve.</p><p>Reply to each comment so reviewers know it is handled.</p></li><li><h3>A merge conflict</h3><p>Someone changed the same line on main. Git cannot choose, so it marks the conflict with arrows and equals signs.</p><p>The part between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>=======</code> is yours; the part after is theirs.</p></li><li><h3>Fix the conflict calmly</h3><p>Merge main into your branch, keep the right lines, delete the markers, run the tests and push.</p><p>Talk to the other person if you are not sure which line is right.</p></li><li><h3>Merge</h3><p>Green checks and approvals: merge into main and delete the branch. Small pull requests are reviewed faster and break less.</p><p>Some teams use a merge queue that tests each pull request on top of the latest main before merging.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>A pull request is a proposal, not a push to main</li><li>Keep pull requests small: one idea, clear description, tests included</li><li>Conflict markers show your lines and theirs; keep the right ones and test</li></ul><p class="see">Also free: <a href="https://aiatlas.codefirsttech.ai/learn/dv-pull-requests/" rel="noopener" target="_blank">AI Atlas: free animated lesson on pull requests and code review</a></p></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
+</main>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
+<script src="../draw.js"></script>
+<script src="../anim.js"></script>
+<script src="lesson-data.js"></script>
+<script src="../lesson.js"></script>
+</body>
+</html>

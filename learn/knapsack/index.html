@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 4 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Pick or skip items with a weight limit</li><li>Fill the DP table</li><li>Read the answer</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Pick or skip, with a limit</h3><p>A bag holds four kilograms. Each item can be taken once. Which items give the most value?</p><p>Items: pen (1 kg, ₹1), book (3 kg, ₹4), lamp (4 kg, ₹5). Capacity 4 kg. Greedy by value fails here; DP does not.</p></li><li><h3>The table</h3><p>The table has one row per item and one column per capacity. With no items, the value is zero. With the pen, any capacity of one or more is worth one.</p><p><code>dp[i][c]</code> = best value using the first i items with capacity c. Row 0 (no items) is all 0.</p></li><li><h3>Skip or take</h3><p>For the book at capacity three: skip it and keep one, or take it, worth four plus what fits in the remaining zero. Four wins.</p><p><b>Skip</b>: <code>dp[i−1][c]</code> (the cell above). <b>Take</b>: value + <code>dp[i−1][c − weight]</code> (above, shifted left). Pick the max.</p></li><li><h3>Take and still fit more</h3><p>At capacity four, taking the book leaves one kilogram for the pen. Four plus one is five.</p><p>Taking the book leaves 1 kg, where the pen fits: max(1, 4 + dp[1][1]) = max(1, 5) = <b>5</b>.</p></li><li><h3>The answer</h3><p>The lamp alone is worth five, the same as book plus pen. The answer is five.</p><p>max(5, 5 + dp[2][0]) = 5. Answer: <b>₹5</b>. Walk back up the table to see which items were taken.</p></li><li><h3>Cost</h3><p>Each cell is one choice between skip and take. The cost is items times capacity.</p><p><b>O(n × W)</b> time; one row is enough memory if you loop capacity from high to low. Note: this is fast only when W is small.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Each cell: best of skip or take</li><li>The table is items × capacity</li><li>It is O(n × W) time</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>
