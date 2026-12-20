@@ -55,13 +55,24 @@
     (function next() {
       if (id !== runId || !playing) return;
       if (i >= list.length) { timer = setTimeout(function () { if (id !== runId || !playing) return; if (step < Lx[lang].steps.length - 1) go(step + 1); else setPlay(false); }, 900); return; }
-      var u = new SpeechSynthesisUtterance(list[i++]); u.lang = lang === "hi" ? "hi-IN" : "en-IN"; if (v) u.voice = v; u.rate = RATES[rate];
-      u.onend = next; u.onerror = function (e) { if (e && (e.error === "interrupted" || e.error === "canceled")) return; next(); };
+      var u = new SpeechSynthesisUtterance(list[i++]), started = false, t0 = Date.now(); u.lang = lang === "hi" ? "hi-IN" : "en-IN"; if (v) u.voice = v; u.rate = RATES[rate];
+      u.onstart = function () { started = true; };
+      // Some browsers (and some in-app browsers) cannot speak: the sentence "ends" at once without starting.
+      // Then stop and say so, instead of racing through the steps.
+      u.onend = function () { if (id !== runId) return; if (!started && Date.now() - t0 < 400) { noVoice(); return; } next(); };
+      u.onerror = function (e) { if (e && (e.error === "interrupted" || e.error === "canceled")) return; if (id === runId) noVoice(); };
       SY.speak(u);
     })();
   }
+  function noVoice() {
+    setPlay(false);
+    var f = $("fsay"), m = lang === "hi" ? "यह ब्राउज़र पढ़कर नहीं सुना पा रहा है। Chrome या Edge में खोलें, आवाज़ चालू करें, या पाठ नीचे पढ़ें।" : "This browser cannot read aloud here. Open the lesson in Chrome or Edge, turn the sound on, or read the text below.";
+    var n = $("sayerr"); if (!n) { n = document.createElement("p"); n.id = "sayerr"; n.className = "note"; n.setAttribute("role", "status"); $("sb").parentNode.insertBefore(n, $("dots")); }
+    n.textContent = m;
+  }
   function setPlay(on) {
     playing = !!on; var b = $("say"); if (b) { b.textContent = playing ? UI[lang].pause : UI[lang].play; b.setAttribute("aria-pressed", playing); }
+    var n = $("sayerr"); if (playing && n) n.remove();
     if (playing) speakStep(); else { runId++; clearTimeout(timer); if (SY) SY.cancel(); }
   }
   function render() {
