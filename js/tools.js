@@ -10,7 +10,8 @@ const FREETOOLS={
  apply:{name:"Where to apply",short:"Where to apply",icon:"💼"},
  "get-hired":{name:"Get hired: jobs and internships",short:"Get hired",icon:"🎯"},
  "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"},
- contribute:{name:"Help improve this site",short:"Help improve",icon:"🙌"}
+ contribute:{name:"Help improve this site",short:"Help improve",icon:"🙌"},
+ review:{name:"Review what you learnt",short:"Review",icon:"🔁"}
 };
 const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
 const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
@@ -619,7 +620,25 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
  v.querySelectorAll(".prband [data-qk]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qk]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qk:b.dataset.qk});showQ(b.dataset.qk)});
  const cur=v.querySelector(".prband [data-qk][aria-pressed=true]");if(cur)showQ(cur.dataset.qk)}
 
-function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute()}
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute();else if(k==="review")renderReview()}
+// ---------- Review: spaced practice on the topics you ticked (questions come back after 1, 3, 7, 14, then 30 days) ----------
+const RVK="sti-review-v1",RV_GAP=[1,3,7,14,30];
+const rvDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function reviewCards(){const out=[];ORDER.forEach(k=>{const Q=(typeof QBANK!=="undefined"&&QBANK[k]&&QBANK[k].topics)||{};SYL[k].levels.forEach((L,li)=>L.modules.forEach((m,mi)=>m.topics.forEach(t=>{const n=split(t)[0];if(!done[tk(k,n)])return;(Q[n]||[]).forEach((q,qi)=>out.push({id:k+"::"+n+"::"+qi,k,n,q,h:"#"+k+":"+li+":"+mi}))})))});return out}
+function reviewDue(){const S=jget(RVK,{}),t=rvDay();return reviewCards().filter(c=>{const x=S[c.id];return !x||x.d<=t})}
+function renderReview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-ai)");
+ const all=reviewCards(),S=jget(RVK,{}),t=rvDay(),due=all.filter(c=>{const x=S[c.id];return !x||x.d<=t}),know=all.filter(c=>S[c.id]&&S[c.id].s>0).length;
+ const list=due.slice(0,10);
+ v.innerHTML=`<h2 class="pgtitle">Review what you learnt</h2>
+ <p class="hdesc">Questions from the topics you ticked. Answer out loud first, then mark it. <b>Again</b> brings it back tomorrow; <b>I knew it</b> waits longer (3, 7, 14, then 30 days). Saved only in this browser.</p>
+ <p class="rvst"><b>${due.length}</b> due today · <b>${know}</b> of ${all.length} known</p>
+ ${!all.length?`<p class="hdesc">Tick a few topics in any course first; their practice questions will appear here.</p><p><a class="btn-main" href="#courses">Open courses</a></p>`
+ :!list.length?`<p class="hdesc">Nothing due today. Well done. Come back tomorrow.</p>`
+ :`<ol class="rvlist">${list.map(c=>`<li class="rvc" data-id="${esc(c.id)}"><small>${esc(SYL[c.k].short)} · ${esc(c.n)}</small><p>${esc(c.q)}</p><div class="rvb"><button type="button" class="rvbtn" data-rv="0">Again</button><button type="button" class="rvbtn rvyes" data-rv="1">I knew it</button><a class="ilink" href="${esc(c.h)}">Learn it again →</a></div></li>`).join("")}</ol>${due.length>10?`<p class="hdesc">${due.length-10} more after these.</p>`:""}`}`;
+ v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const li=b.closest(".rvc"),id=li.dataset.id,S=jget(RVK,{}),x=S[id]||{s:0};
+  x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);
+  li.classList.add("rvdone");li.querySelector(".rvb").innerHTML=`<span class="rvok">${x.s?"Next time in "+RV_GAP[x.s]+" days":"Back tomorrow"}</span>`;
+  if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(renderReview,700)})}
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".

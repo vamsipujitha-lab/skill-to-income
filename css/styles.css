@@ -901,3 +901,11 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 @media (max-width:600px){.gtable,.gtable tbody{display:block}.gtable thead{display:none}.gtable tr{display:block;padding:8px 10px;border-bottom:1px solid var(--line)}.gtable td{display:block;border:0;padding:2px 0}
 .gtable td:nth-child(3)::before{content:"Hours: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Average a day: ";color:var(--muted)}}
 .gsum{margin:2px 0 10px;font-size:15px}
+/* Review (spaced practice) */
+.rvst{font-size:15px;margin:6px 0 14px}
+.rvlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rvc{background:var(--surface);border:1.5px solid var(--rule);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px}
+.rvc small{color:var(--muted);font-weight:700}.rvc p{margin:4px 0 10px;font-size:17px}
+.rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rvb button{min-height:44px}
+.rvc.rvdone{opacity:.6}.rvok{font-weight:700}
+.rvbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 15px/1 var(--f-display);cursor:pointer}.rvbtn.rvyes{background:var(--gold);border-color:var(--gold);color:#10213f}
