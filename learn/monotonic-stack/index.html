@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 4 min · 7 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Find the next greater element</li><li>Keep a stack in order</li><li>See why it is O(n)</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Waiting for a bigger number</h3><p>For each number, find the first bigger number to its right. Start by pushing two onto a stack.</p><p>The stack holds numbers that are still <b>waiting</b> for their next greater element. Push 2.</p></li><li><h3>Smaller numbers wait too</h3><p>One is smaller, so it also waits. The stack is always decreasing from bottom to top.</p><p>The stack stays <b>decreasing</b> (monotonic) from bottom to top.</p></li><li><h3>A bigger number arrives</h3><p>Three is bigger than the top. Pop one and two. Their answer is three.</p><p>While the top is smaller than the new number, pop it: the new number is its answer. Then push the new number.</p></li><li><h3>Pop again</h3><p>Five pops three. The answer for three is five.</p><p>5 is bigger than 3, so 3 gets its answer.</p></li><li><h3>Push and wait</h3><p>Four is smaller than five, so it waits on top.</p><p>4 is smaller than 5, so no pop. 4 waits on top of 5.</p></li><li><h3>Leftovers</h3><p>At the end, anything still waiting has no bigger number. Its answer is minus one.</p><p>5 and 4 never found a bigger number to their right: <code>-1</code>.</p></li><li><h3>Why it is O(n)</h3><p>Each number is pushed once and popped once. So the whole thing is O of n, instead of O of n squared.</p><p>Every index is pushed once and popped at most once: <b>O(n)</b>. The brute force checks every pair: O(n²).</p><p class="note">Store indexes, not values, so you can fill the answer array and measure distances (daily temperatures).</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Smaller numbers wait on the stack</li><li>A bigger number pops everything it beats</li><li>Each item is pushed and popped once: O(n)</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

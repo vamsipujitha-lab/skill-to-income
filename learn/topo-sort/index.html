@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 3 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Order tasks with prerequisites</li><li>Use in-degree and a queue (Kahn's algorithm)</li><li>Detect a cycle for free</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Order with prerequisites</h3><p>Some courses need others first. Find an order where every prerequisite comes before the course that needs it.</p><p>An arrow A → B means "A before B". A <b>topological order</b> lists every node after all its prerequisites. Only possible if there is no cycle.</p></li><li><h3>In-degree</h3><p>Count the incoming arrows of each node. Nodes with zero are ready to start. Put them in a queue.</p><p>The <b>in-degree</b> is the number of arrows coming in. In-degree 0 = no prerequisites left: ready.</p></li><li><h3>Take a ready node</h3><p>Take Maths and add it to the order. Its arrow to D S A is removed, so D S A needs one less.</p><p>Remove the node and its outgoing arrows: each neighbour's in-degree drops by 1.</p></li><li><h3>New nodes become ready</h3><p>Take Code. Now D S A and Web have no prerequisites left. They become ready.</p><p>When a neighbour's in-degree hits 0, add it to the queue.</p></li><li><h3>The order</h3><p>Keep going until the queue is empty. The order is Maths, Code, D S A, Web, Job.</p><p>Maths → Code → DSA → Web → Job. Each node and edge handled once: <b>O(V + E)</b>. There can be more than one valid order.</p></li><li><h3>Cycle check for free</h3><p>If the queue empties but some nodes still have arrows coming in, they are stuck in a cycle. So there is no valid order.</p><p>If <code>order</code> has fewer nodes than the graph, the rest are in a cycle: "course schedule" returns false.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Start with nodes that have no prerequisites</li><li>Removing a node can make others ready</li><li>If some nodes never become ready, there is a cycle</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

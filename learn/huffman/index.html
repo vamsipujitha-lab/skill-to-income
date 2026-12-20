@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 4 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Count how often each letter appears</li><li>Build the Huffman tree</li><li>Read the codes</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Count the letters</h3><p>Count how often each letter appears. A appears five times, b twice, c and d once.</p><p>Text "aaaaabbcd": a 5, b 2, c 1, d 1. With fixed 2-bit codes it needs 9 × 2 = 18 bits.</p></li><li><h3>Join the two smallest</h3><p>Take the two rarest, c and d, and join them under a new node with count two.</p><p>Use a min-heap. Pop the two smallest (1 and 1), make a parent with count 2, push it back.</p></li><li><h3>Repeat</h3><p>Again, join the two smallest: b and the new node. Count four.</p><p>The two smallest now are 2 (b) and 2 (the c+d node). Join them into a node with count 4.</p></li><li><h3>One tree left</h3><p>Finally join a and four. The root has count nine, the total.</p><p>5 + 4 = 9. When only one node is left, it is the root.</p></li><li><h3>Read the codes</h3><p>Each letter's code is its path from the root: left is zero, right is one. A gets zero, b gets one zero. Frequent letters get short codes.</p><p>a = 0, b = 10, c = 110, d = 111. No code is the start of another (a <b>prefix code</b>), so decoding is unambiguous.</p></li><li><h3>Fewer bits</h3><p>The text now takes fifteen bits instead of eighteen. Joining the two smallest is a greedy choice that is proven to be optimal.</p><p>5×1 + 2×2 + 1×3 + 1×3 = <b>15 bits</b> instead of 18. Greedy (always join the two smallest) gives the best possible prefix code.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Always join the two smallest counts</li><li>Common letters get short codes</li><li>No code is the start of another, so decoding is clear</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

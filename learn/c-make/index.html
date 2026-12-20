@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 3 min · 5 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Write a simple Makefile</li><li>Build the whole project with one command</li><li>Rebuild only what changed</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Makefile</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>A recipe for building</h3><p>A Makefile lists each file, what it is built from, and the command that builds it.</p><p>Each rule: <b>target</b>: <b>dependencies</b>, then the <b>command</b> on the next line, indented with a <b>tab</b>.</p></li><li><h3>make builds it all</h3><p>Type make, and everything is built in the right order.</p><p>make reads the graph from the bottom up: .c → .o → program.</p></li><li><h3>Only what changed</h3><p>Edit maths dot c, and make rebuilds only maths dot o and the program. main dot o is reused.</p><p>make compares <b>modification times</b>: if a dependency is newer than the target, the target is rebuilt.</p></li><li><h3>Headers matter</h3><p>Edit the header, and both object files rebuild, because both depend on it.</p><p>List headers as dependencies, or changes to them will be missed.</p></li><li><h3>The tab rule</h3><p>Each command line must start with a tab, not spaces. A clean target deletes built files.</p><p>"missing separator" means spaces instead of a tab. <code>make clean</code> removes built files for a fresh build. Big projects use CMake to generate Makefiles.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>make compares file times to decide what to rebuild</li><li>List headers as dependencies too</li><li>Recipe lines must start with a tab</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

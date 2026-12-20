@@ -60,13 +60,43 @@
       eg.innerHTML = out;
       curH = lerp(from.h || to.h, to.h, t); svg.setAttribute("width", W); svg.setAttribute("height", Math.ceil(curH)); fit();
     }
-    var shown = cur;
+    var shown = cur, fraf = 0, ftimer = 0;
+    // "Look here": after a step changes, boxes that are new or changed glow twice, and new arrows carry a moving dot
+    // from start to end, so the eye goes straight to what this step is about.
+    function changed(from, to) {
+      var fm = {}; from.nodes.forEach(function (n) { fm[n.k] = n; });
+      var fe = {}; from.edges.forEach(function (e) { fe[e.a + ">" + e.b] = e.c || ""; });
+      return { nodes: to.nodes.filter(function (n) { var a = fm[n.k]; return n.s !== "label" && (!a || a.t !== n.t || a.c !== n.c || a.sub !== n.sub); }).map(function (n) { return n.k; }),
+        edges: to.edges.filter(function (e) { return fe[e.a + ">" + e.b] !== (e.c || ""); }) };
+    }
+    function look(ch) {
+      clearTimeout(ftimer); cancelAnimationFrame(fraf);
+      Object.keys(els).forEach(function (k) { els[k].classList.remove("an-look"); });
+      if (!from0) return;
+      ch.nodes.forEach(function (k) { if (els[k]) { void els[k].offsetWidth; els[k].classList.add("an-look"); } });
+      ftimer = setTimeout(function () { Object.keys(els).forEach(function (k) { els[k].classList.remove("an-look"); }); }, 1700);
+      if (!ch.edges.length) return;
+      var lines = [].slice.call(eg.querySelectorAll("line.ae")), dots = [], t0 = performance.now(), RUN = 2100, ONE = 900;
+      ch.edges.forEach(function (e) {
+        var i = shown.edges.filter(function (x) { return pos0[x.a] && pos0[x.b]; }).indexOf(e), L = lines[i]; if (!L) return;
+        var c = document.createElementNS(SVGNS, "circle"); c.setAttribute("r", "6"); c.setAttribute("class", "aflow " + (e.c || "")); eg.appendChild(c);
+        dots.push({ c: c, x1: +L.getAttribute("x1"), y1: +L.getAttribute("y1"), x2: +L.getAttribute("x2"), y2: +L.getAttribute("y2") });
+      });
+      (function tick(now) {
+        var el = now - t0, q = (el % ONE) / ONE;
+        dots.forEach(function (d) { d.c.setAttribute("cx", (d.x1 + (d.x2 - d.x1) * q).toFixed(1)); d.c.setAttribute("cy", (d.y1 + (d.y2 - d.y1) * q).toFixed(1)); d.c.setAttribute("opacity", (q < 0.85 ? 1 : (1 - q) / 0.15).toFixed(2)); });
+        if (el < RUN) fraf = requestAnimationFrame(tick); else dots.forEach(function (d) { d.c.remove(); });
+      })(t0);
+    }
+    var from0 = false, pos0 = {};
     return {
       show: function (sc) {
-        cancelAnimationFrame(raf); var from = shown; shown = sc;
-        if (reduce || !from.nodes.length) { draw(from, sc, 1); return; }
+        cancelAnimationFrame(raf); clearTimeout(ftimer); cancelAnimationFrame(fraf); var from = shown; shown = sc;
+        var ch = changed(from, sc); from0 = from.nodes.length > 0 && !reduce;
+        pos0 = {}; sc.nodes.forEach(function (n) { pos0[n.k] = 1; });
+        if (reduce || !from.nodes.length) { draw(from, sc, 1); look(ch); return; }
         var t0 = performance.now();
-        (function tick(now) { var p = Math.min(1, (now - t0) / DUR); draw(from, sc, p); if (p < 1) raf = requestAnimationFrame(tick); })(t0);
+        (function tick(now) { var p = Math.min(1, (now - t0) / DUR); draw(from, sc, p); if (p < 1) raf = requestAnimationFrame(tick); else look(ch); })(t0);
       },
       set: function (from, to, p) { cancelAnimationFrame(raf); shown = to; draw(from || { nodes: [], edges: [], h: to.h }, to, p); }
     };

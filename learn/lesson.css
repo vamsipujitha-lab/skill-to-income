@@ -127,3 +127,27 @@ table.mini td.nul{color:var(--c4);font-style:italic}
 .an.console{background:#0f1f3d;color:#e8eef8;border-color:#0f1f3d;font-size:15px;white-space:pre;justify-content:flex-start;padding:0 12px;text-align:left}
 .an.console.tiny{font-size:12.5px;padding:0 8px}
 .an.code.tiny{font-size:12px;padding:0 6px}
+/* About this lesson, the whole lesson as text, takeaways and the Listen button */
+.intro,.readall{grid-column:1/-1}
+.intro .meta{margin:0 0 6px;font-size:14px;color:var(--soft);font-weight:700}
+.intro h2,.readall h2{font-size:18px;margin:6px 0}
+.intro ul,.readall ul{margin:0;padding-left:22px}
+.intro li,.readall li{margin:3px 0}
+.readall details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.readall ol{padding-left:22px}
+.readall ol h3{font-size:16px;margin:12px 0 4px}
+.readall .see{margin-top:12px}
+.takebox{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.takebox h3{margin:4px 0;font-size:16px}
+.takebox ul{margin:0;padding-left:20px}
+.bar .say-btn{white-space:nowrap}
+.bar .say-btn[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
+@media(max-width:420px){.bar button{padding:0 12px}}
+.lead{margin-top:0}
+/* "Look here": what changed in this step glows twice; new arrows carry a moving dot */
+@keyframes anlook{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 70%,transparent)}}
+.an.an-look{animation:anlook .8s ease-in-out 2}
+.aned circle.aflow{fill:var(--gold);stroke:var(--card);stroke-width:2}
+.aned circle.aflow.ok{fill:var(--c1)}
+@media (prefers-reduced-motion:reduce){.an.an-look{animation:none;box-shadow:0 0 0 4px var(--gold)}.aned circle.aflow{display:none}}
+.spd{float:right;font-family:inherit;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer}

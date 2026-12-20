@@ -15661,9 +15661,16 @@ add("ds",{"Chain rule and gradients":[MLV("chapter1/linear_regression")],"Probab
 add("placement",{"Permutations, combinations, probability":[ST(P2+"#section2")]});
 add("aitest",{"How LLMs work, simply":[LLMV]});
 add("claude",{"What Claude is":[LLMV]});
+// AI Atlas by Code First Technologies (aiatlas.codefirsttech.ai): free animated, narrated lessons. Linked, never copied.
+const AA=s=>["AI Atlas (animated)","https://aiatlas.codefirsttech.ai/learn/"+s+"/"];
+add("github",{"Pull requests and code review":[AA("dv-pull-requests")]});
+add("testing",{"Pull requests":[AA("dv-pull-requests")]});
+add("de",{"ETL vs ELT":[AA("de-roles-etl")]});
+add("devops",{"Alerts and on-call":[AA("aiops-overview")]});
 // Our own lessons: "Our lesson" goes first, any outside links stay after it.
 const own=(slug,map)=>Object.entries(map).forEach(([course,topics])=>topics.forEach(t=>{const k=course+"::"+t;VISUAL[k]=[OWN(slug)].concat((VISUAL[k]||[]).filter(l=>l[0]!=="Our lesson"))}));
 // BEGIN lessons (written by tools/lessons.js from each lesson's "topics"; do not edit by hand)
+own("aiops-incident",{"devops":["Alerts and on-call"],"sysdesign":["Observability"],"cloud":["Observability: logs, metrics and traces"]});
 own("arrays",{"dsa":["Arrays and dynamic arrays"],"c":["Arrays"]});
 own("auto-wait",{"csqa":["Web-first assertions and auto-waiting","Flaky tests: causes and fixes"],"testing":["Auto-waiting","Retries and flaky tests"]});
 own("backtracking",{"dsa":["Backtracking"]});
@@ -15703,12 +15710,15 @@ own("candlesticks",{"trading":["Line, bar and candlestick charts"]});
 own("ci-pipeline",{"csqa":["Azure Pipelines YAML basics","Run dotnet test in a pipeline","Publish test results and reports","Scheduled, PR and nightly runs"]});
 own("counting-sort",{"dsa":["Counting and radix sort"]});
 own("cycle-detection",{"dsa":["Cycle detection"]});
+own("devsecops-pipeline",{"devops":["DevSecOps basics"],"fullstack":["CI/CD with GitHub Actions"],"github":["Dependabot and security alerts"]});
 own("dijkstra",{"dsa":["Shortest paths"]});
 own("dp-intro",{"dsa":["Memoisation and tabulation","1D DP"],"cpp":["Dynamic programming"],"java":["Dynamic programming basics"]});
 own("dp-stocks",{"dsa":["DP on stocks and partitions"]});
 own("dsa-maths",{"dsa":["Basic maths for DSA"]});
+own("etl-elt",{"de":["ETL vs ELT"]});
 own("fast-slow",{"dsa":["Fast and slow pointers"]});
 own("git-branches",{"github":["Branches","Merging","Merge conflicts"],"testing":["Repos, commits, branches"],"ai":["Commits and branches"]});
+own("git-pull-requests",{"github":["Pull requests and code review","Merge conflicts"],"testing":["Pull requests"],"csqa":["Git branches and pull requests for test code"]});
 own("graph-representation",{"dsa":["Graph basics and representation"]});
 own("greedy",{"dsa":["Greedy algorithms"]});
 own("grid-dp",{"dsa":["2D and grid DP"]});

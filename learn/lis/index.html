@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 4 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Find the longest increasing subsequence</li><li>Build it with DP</li><li>Learn the O(n log n) trick</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">Pseudocode</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Increasing, in order</h3><p>Find the longest list of numbers, in their original order, where each one is bigger than the last.</p><p>Keep the original order, skip any numbers you like, and make the chosen ones strictly increasing.</p></li><li><h3>Base case</h3><p>Each number alone is a sequence of length one.</p><p><code>L[i]</code> = length of the longest increasing subsequence that <b>ends</b> at index i. Start every L[i] at 1.</p></li><li><h3>Look back at smaller numbers</h3><p>For five, look back at all smaller numbers before it. Two has length one, so five gets two.</p><p>For each earlier <code>a[j] &lt; a[i]</code>: L[i] = max(L[i], L[j] + 1). 5 can follow 2 → length 2.</p></li><li><h3>Extend the best</h3><p>Seven can follow five or three, which both have length two. So seven gets three.</p><p>5 and 3 are both smaller than 7 and have length 2, so 7 gets L = 3.</p></li><li><h3>The answer</h3><p>One hundred and one reaches four. The longest is four, for example two, five, seven, one hundred and one. This version is O of n squared.</p><p>The answer is the largest L: <b>4</b> (for example 2, 5, 7, 101). Two nested loops: <b>O(n²)</b>.</p></li><li><h3>The O(n log n) trick</h3><p>A faster method keeps the smallest possible tail for each length, and uses binary search to place each number. That is O of n log n.</p><p>Keep <code>tails</code>: the smallest ending number of an increasing subsequence of each length. For each number, binary-search the first tail ≥ it and replace it (or append). The length of <code>tails</code> is the answer.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>dp[i] = 1 + best dp[j] with a smaller value before i</li><li>The simple DP is O(n²)</li><li>Binary search over tails makes it O(n log n)</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>

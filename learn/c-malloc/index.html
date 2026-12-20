@@ -29,14 +29,16 @@
  <div class="lang" role="group" aria-label="Lesson language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lhi" aria-pressed="false" lang="hi">हिन्दी</button></div>
 </div></header>
 <main class="wrap">
+ <section class="panel intro" aria-label="About this lesson"><p class="meta">intermediate · about 3 min · 6 animated steps · ▶ Listen reads it aloud</p><h2>In this lesson you will</h2><ul><li>Tell the stack and the heap apart</li><li>Use malloc, realloc and free</li><li>Follow the rules of dynamic memory</li></ul></section>
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">C</p><pre id="code"></pre></section>
  </div>
- <noscript><p>Please turn on JavaScript to use this lesson.</p></noscript>
+ <section class="panel readall"><details><summary>Read the whole lesson as text</summary><ol><li><h3>Stack and heap</h3><p>Local variables live on the stack, and vanish when their function returns. Their size must be known in advance.</p><p>The <b>stack</b> is fast and automatic but small and short-lived. The <b>heap</b> is a big pool you manage yourself.</p></li><li><h3>malloc</h3><p>malloc asks the heap for memory, and returns a pointer to it. Here, room for five ints.</p><p><code>malloc(5 * sizeof *p)</code> returns the address of a new block, or <code>NULL</code> if there is no memory. The contents are garbage until you set them.</p></li><li><h3>Use it</h3><p>Use it like an array. It stays alive after the function returns, until you free it.</p><p><code>p[i]</code> works because of pointer arithmetic. Heap memory survives function returns, so functions can return it.</p></li><li><h3>realloc</h3><p>realloc grows the block. It may move it to a new place, so always use the pointer it returns.</p><p>Assign the result to a temporary first: if realloc fails it returns NULL and the old block is still yours.</p></li><li><h3>free</h3><p>free gives the memory back. Then set the pointer to NULL, so you do not use it by mistake.</p><p>Every <code>malloc</code> needs exactly <b>one</b> <code>free</code>. After freeing, the pointer is <b>dangling</b>: setting it to NULL makes mistakes easier to catch.</p></li><li><h3>The rules</h3><p>calloc gives zero filled memory. Always check for NULL. And every malloc needs exactly one free.</p><p>Missing free → memory leak. Freeing twice → crash. Using after free → corruption. Next lesson: these memory bugs.</p></li></ol></details><h2>Key takeaways</h2><ul id="takeaways"><li>Always check that malloc did not return NULL</li><li>Every malloc needs exactly one free</li><li>realloc may move the block, so use its return value</li></ul></section>
+ <noscript><p>Please turn on JavaScript to see the animation. The whole lesson is above as text.</p></noscript>
 </main>
-<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" class="next" id="next">Next</button></div></nav>
+<nav class="bar" aria-label="Lesson steps"><div class="barin"><button type="button" id="back">← Back</button><button type="button" id="say" class="say-btn" aria-pressed="false">▶ Listen</button><button type="button" class="next" id="next">Next</button></div></nav>
 <script src="../draw.js"></script>
 <script src="../anim.js"></script>
 <script src="lesson-data.js"></script>
