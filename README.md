@@ -454,7 +454,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 
 - **Daily openings:** `.github/workflows/jobs.yml` runs every day at 06:00 India time. It runs `tools/feeds.js`, which reads the job lists
   that companies publish on their official careers pages (Greenhouse, Lever, Ashby, SmartRecruiters and Workable job boards).
-  - It keeps openings in India or remote from India, and drops any that mention a fee or deposit, have no https link, or are older than 120 days.
+  - It keeps openings in India or remote from India, and drops any that mention a fee or deposit, have no https link, or are posted more than 60 days ago (the page also hides them after 60 days, even before the next daily run).
   - It sorts each into a **field** (`js/data/fields.js`: Software and IT, Data and AI, Core engineering, Sales, Customer support, Finance,
     HR and admin, Operations, Marketing, Design and content, Research and consulting, Healthcare, Legal, Teaching, Product, Other).
   - It reads the experience asked ("Internship", "Fresher", "2–4 years", "5+ years", or "Not stated"), the city, pay in rupees when given, and up to 5 skills.
