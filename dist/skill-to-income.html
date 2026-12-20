@@ -16388,7 +16388,7 @@ const ago=s=>{const n=dayDiff(s);return n<=0?"today":n===1?"yesterday":n+" days 
 const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].name.replace(/\s*\(.*\)$/,""):"";
 // Openings: checked ones shared by people (OPENINGS) and the daily list from companies' careers pages (FEED,
 // loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
-const FEED_MAX_AGE=10;
+const FEED_MAX_AGE=10, POST_MAX_AGE=60;   // keep in step with MAX_AGE_DAYS in tools/feeds.js
 const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(typeof unpackFeed==="function"?unpackFeed(FEED):FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
 function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
  const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
@@ -16397,7 +16397,9 @@ const fieldOfOp=o=>typeof FIELDS!=="undefined"&&FIELDS.some(f=>f[0]===o.field)?o
 function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],F=feedOk()?FEED.items:[],t=dkey(),seen=new Set();
  const ok=(o,feed)=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;
   if(!OPTYPES.some(x=>x[0]===o.type)||!okUrl(o.link)||typeof o.role!=="string"||!o.role.trim()||typeof o.company!=="string"||!o.company.trim()||!isDate(o.added))return false;
-  if(o.closes)return isDate(o.closes)&&dayDiff(t,o.closes)>=0;return feed||dayDiff(o.added,t)<=45};
+  if(o.closes)return isDate(o.closes)&&dayDiff(t,o.closes)>=0;
+  // Old posts are usually filled even when the careers page still lists them: hide them after POST_MAX_AGE days.
+  if(feed)return !(o.posted&&isDate(o.posted)&&dayDiff(o.posted,t)>POST_MAX_AGE);return dayDiff(o.added,t)<=45};
  const out=[];O.forEach(o=>{if(ok(o,false)){seen.add(o.id);out.push({...o,source:o.source==="careers"?"careers":"checked",fld:fieldOfOp(o)})}});
  F.forEach(o=>{if(ok(o,true)){seen.add(o.id);out.push({...o,source:"careers",fld:fieldOfOp(o)})}});
  // Volunteer-checked first, then closing soonest, then entry-level, then newest.

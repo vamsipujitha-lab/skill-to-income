@@ -12,7 +12,7 @@ vm.runInContext(fs.readFileSync(path.join(root, "js/data/fields.js"), "utf8").re
 const { FIELDS, fieldOf, JOB_SAFETY, placeLabel, unpackFeed } = ctx;
 const SOURCES = require("./feed-sources.js");
 // Limits: up to 60 openings per company and 3000 in all (about 400 KB packed, under 120 KB as sent to phones).
-const PER_COMPANY = 60, TOTAL = 3000, MAX_AGE_DAYS = 120, TIMEOUT = 25000;
+const PER_COMPANY = 60, TOTAL = 3000, MAX_AGE_DAYS = 60, TIMEOUT = 25000;
 const TECH = new Set(["it", "data", "core"]);
 
 // ---------- small helpers ----------
