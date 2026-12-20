@@ -26,6 +26,7 @@ sql-depth
 video-refresh
 try-links
 qa-curriculum-gaps
+bundle-gaps
 study-guides
 visual-links
 openings

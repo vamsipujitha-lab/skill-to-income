@@ -30,7 +30,7 @@ window.LESSON = (function () {
   ];
   scenes[2].line = [1, 6]; scenes[3].line = [2, 3]; scenes[5].line = [7, 8, 9, 10, 11]; scenes[6].line = [4];
   return {
-    id: "sd-url-shortener", course: "placement:4:0", topics: { placement: ["System design basics"], fullstack: ["System design basics"], aitest: ["System design basics for test engineers"] }, scenes: scenes,
+    id: "sd-url-shortener", course: "placement:4:0", topics: { sysdesign: ["Design a URL shortener"], placement: ["System design basics"], fullstack: ["System design basics"], aitest: ["System design basics for test engineers"] }, scenes: scenes,
     vintro: "The classic system design interview question, answered step by step in the order interviewers like.",
     code: ["POST /shorten   {\"url\": \"https://long.example/...\"}", "  id   = db.next_id()          # 125", "  code = base62(id)            # \"21\"", "  db.save(code, url)", "  return {\"short\": \"https://sho.rt/\" + code}", "", "GET /{code}", "  url = cache.get(code) or db.find(code)", "  if not url: return 404", "  cache.set(code, url)", "  return 302, Location: url"],
     en: { title: "Design a URL shortener, step by step", crumb: "System design › Case study: URL shortener", codeh: "API (pseudocode)",

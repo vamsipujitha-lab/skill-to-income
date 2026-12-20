@@ -24,7 +24,7 @@ window.LESSON = (function () {
   ];
   scenes[1].line = [1, 2]; scenes[2].line = [5]; scenes[3].line = [6, 7]; scenes[4].line = [3, 4]; scenes[5].line = [9, 10, 11];
   return {
-    id: "sd-caching", course: "fullstack:4:0", topics: { fullstack: ["Caching"], ai: ["Caching with Redis"] }, scenes: scenes,
+    id: "sd-caching", course: "fullstack:4:0", topics: { sysdesign: ["Caching patterns"], fullstack: ["Caching"], ai: ["Caching with Redis"] }, scenes: scenes,
     vintro: "Why a busy site keeps a copy of answers close by: cache hits, misses, expiry, updates and CDNs.",
     code: ["def get_product(id):", "    data = cache.get(f\"p:{id}\")", "    if data:                          # hit", "        return data", "    data = db.query(\"SELECT * FROM products WHERE id=%s\", id)  # miss", "    cache.set(f\"p:{id}\", data, ttl=300)  # keep 5 minutes", "    return data", "", "def update_price(id, price):", "    db.execute(\"UPDATE products SET price=%s WHERE id=%s\", price, id)", "    cache.delete(f\"p:{id}\")          # remove the old copy"],
     en: { title: "Caching: hits, misses and expiry, step by step", crumb: "System design › Caching", codeh: "cache-aside (Python style)",

@@ -26,7 +26,7 @@ window.LESSON = (function () {
   ];
   scenes[2].line = [1, 3, 4, 5]; scenes[3].line = [2]; scenes[4].line = [5, 11]; scenes[6].line = [9]; scenes[7].line = [11];
   return {
-    id: "sd-scaling", course: "devops:0:1", topics: { devops: ["Load balancers and proxies", "Scaling and health checks"], cloud: ["Load balancing and auto scaling"] }, scenes: scenes,
+    id: "sd-scaling", course: "devops:0:1", topics: { sysdesign: ["Vertical vs horizontal scaling", "Load balancers"], devops: ["Load balancers and proxies", "Scaling and health checks"], cloud: ["Load balancing and auto scaling"] }, scenes: scenes,
     vintro: "How a website stays fast when thousands of people arrive: scale up, scale out, load balancers and health checks.",
     code: ["upstream app {", "  least_conn;                  # default is round robin", "  server 10.0.0.11:8080;", "  server 10.0.0.12:8080;", "  server 10.0.0.13:8080 max_fails=3 fail_timeout=10s;", "}", "server {", "  listen 443 ssl;", "  location / { proxy_pass http://app; }   # sessions: Redis", "}", "# each server answers GET /health with 200 when it is fine"],
     en: { title: "Scaling a website: load balancers, step by step", crumb: "System design › Scaling and load balancing", codeh: "nginx.conf (a simple load balancer)",
