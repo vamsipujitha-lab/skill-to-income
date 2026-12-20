@@ -956,7 +956,7 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Version 29, 3 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 20 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Loads first. Two jobs for students on slow or broken internet:
 // 1. If a part of the site fails to download, show a clear message with a Reload button instead of a blank page.
@@ -999,6 +999,8 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 })();
 </script>
 <script>
+// Built by tools/bundle.js from js/SCRIPTS.txt. Do not edit: edit the files listed there.
+/* ---- js/data/syllabus.js ---- */
 // Original 5 sections: trading, testing, ai, claude, tools
 const VARSITY="https://zerodha.com/varsity/modules/";
 const SYL = {
@@ -1615,8 +1617,9 @@ tools:{name:"AI Tools Hub",short:"AI Tools",color:"var(--l-tools)",days:24,perDa
  hub:true,repos:[]
 }
 };
-</script>
-<script>
+
+;
+/* ---- js/data/videos.js ---- */
 // Trading videos (Zerodha Varsity, Pranjal Kamra)
 // Checked videos. Topic-level: VIDEOS["section::Topic"]; module-level fallback: MODV["section::Module"].
 // en/hi: {t:title, u:url, ch:channel}
@@ -1739,8 +1742,9 @@ const VIDEOS={
  "trading::Straddle and strangle":{en:vz("the-straddle","The straddle")},
  "trading::Why most option buyers lose":{en:vz("theta-2","Theta (time decay)")}
 };
-</script>
-<script>
+
+;
+/* ---- js/data/extra.js ---- */
 // Data, devops, cyber roadmaps + capstone projects (CAP) + project ideas
 // ---- New original roadmaps ----
 const GH=r=>"https://github.com/"+r;
@@ -1980,8 +1984,9 @@ const CAP={
  ]
 };
 const IDEAS=[["practical-tutorials/project-based-learning",GH("practical-tutorials/project-based-learning"),"Hundreds of step-by-step project tutorials in many languages."],["codecrafters-io/build-your-own-x",GH("codecrafters-io/build-your-own-x"),"Rebuild real tools (Git, Docker, a database) to learn how they work."],["florinpop17/app-ideas",GH("florinpop17/app-ideas"),"App ideas graded from beginner to advanced."]];
-</script>
-<script>
+
+;
+/* ---- js/data/courses.js ---- */
 // C, C++, Java, Python, SQL, Frontend, Full Stack, Android, iOS + testing videos
 // ---- Programming and development courses (original syllabus; videos checked via YouTube oEmbed) ----
 const yt=(id,t,ch,len)=>({t,u:"https://www.youtube.com/watch?v="+id,ch,len});
@@ -2332,8 +2337,9 @@ Object.assign(VIDEOS,{
  "testing::Android vs iOS testing":{en:T.appIos},
  "testing::Practice app":{en:T.appAnd}
 });
-</script>
-<script>
+
+;
+/* ---- js/data/certs.js ---- */
 // Certifications, study material, practice papers (CERTS)
 // ---- Certifications, study material, practice papers ----
 // type: Intl = international, India = national (India), Co = company / vendor, Free = free certificate of completion
@@ -2449,8 +2455,9 @@ const CERTS={
  ]
 };
 const CERT_TYPES={Intl:"International",India:"National (India)",Co:"Company / vendor",Free:"Free certificate"};
-</script>
-<script>
+
+;
+/* ---- js/data/dsa.js ---- */
 // Data Structures & Algorithms course
 // ---- Data Structures and Algorithms (videos checked via YouTube oEmbed) ----
 const D={
@@ -2596,8 +2603,9 @@ CERTS.dsa=[
  C_("Free","HackerRank Problem Solving skill certificate","HackerRank","Entry–Intermediate","Free","https://www.hackerrank.com/skills-verification",["Practice problems","https://www.hackerrank.com/domains/algorithms"],["The skill test itself","https://www.hackerrank.com/skills-verification"],""),
  C_("Intl","Contest ratings: Codeforces, CodeChef, LeetCode","Codeforces, CodeChef, LeetCode","Intermediate–Expert","Free","https://codeforces.com",["Problem archives (free)","https://codeforces.com/problemset"],["Live weekly contests","https://www.codechef.com/contests"],"A good rating is respected by product companies; ICPC is the top university contest.")
 ];
-</script>
-<script>
+
+;
+/* ---- js/data/programs.js ---- */
 // Placement Preparation course + job-oriented programs (PROGRAMS)
 // ---- Placement Preparation course ----
 const P={
@@ -2791,8 +2799,9 @@ const PROGRAMS={
   interview:["Networking and OS","OWASP Top 10 and web attacks","Incident response scenarios","Tools: Wireshark, Nmap, Burp, SIEM","HR round"]}
 };
 const PORDER=["sde","fullstack","sdet","data","aiml","mobile","devops","cyber"];
-</script>
-<script>
+
+;
+/* ---- js/data/more-courses.js ---- */
 // Three more courses (Nov 2026): AI Video & Animation, Git & GitHub, SAP career starter.
 // Each has roadmap (SYL), capstones (CAP), certifications (CERTS) and "what next".
 // Videos for these courses are in module-videos.js / topic-videos.js.
@@ -3007,8 +3016,9 @@ Object.assign(CERTS,{
  ]
 });
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/branch-courses.js ---- */
 // Cloud Computing + core-branch courses (ECE, EEE, Mechanical, Civil), added 22 Nov 2026.
 // Free sources first: NPTEL (Govt. of India), vendor learning sites with free student software, open-source tools.
 (()=>{
@@ -3614,8 +3624,9 @@ Object.assign(CERTS,{
   C_("Intl","PMI CAPM (Certified Associate in Project Management)","PMI","Entry","Paid exam","https://www.pmi.org/certifications/certified-associate-capm",["Exam content outline on the PMI page","https://www.pmi.org/certifications/certified-associate-capm"],["Sample questions on the PMI page","https://www.pmi.org/certifications/certified-associate-capm"],"Good first step towards PMP.")]
 });
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/practice.js ---- */
 // Practice and interview hub (page #practice), links for every job-program task, and practice sites per course.
 // Link targets: "#course", "#course:L" (level L, first module opens), "#course:L:M" (level L, module M),
 // "#course:projects|certs|next|hub" (a course tab), "#practice" or "#practice:section". Anything else must be https://.
@@ -3788,8 +3799,9 @@ const COURSE_PRACTICE={
  aivideo:[["Runway Academy","https://academy.runwayml.com","Free AI video courses and tutorials."]],
  sap:[["SAP developer tutorials","https://developers.sap.com/tutorial-navigator.html","Free hands-on tutorials with a BTP trial."],["SAP Learning","https://learning.sap.com","Free learning journeys."]]
 };
-</script>
-<script>
+
+;
+/* ---- js/data/dsa300.js ---- */
 // The 300-problem DSA plan (Practice hub). Every problem is free on LeetCode (no Premium problems).
 // Each: [slug, number, title, difficulty]. Checked 22 Nov 2026 against a current public LeetCode index.
 // A tick is stored as "dsa300::<slug>" with the rest of the learner's progress.
@@ -4109,8 +4121,9 @@ const DSA300={
 };
 // Which problem patterns each DSA course module practises (shown as "Practise" links in the module).
 const DSA_MODPAT={"Basics and complexity":["Bit manipulation and maths"],"Arrays and strings":["Arrays and hashing","Strings","Two pointers and sliding window"],"Sorting and searching":["Binary search"],"Recursion and backtracking":["Recursion and backtracking"],"Linked lists, stacks and queues":["Linked lists","Stacks and queues"],"Trees":["Trees and binary search trees"],"Heaps and greedy":["Heaps and greedy"],"Graph algorithms":["Graphs"],"DP":["Dynamic programming"]};
-</script>
-<script>
+
+;
+/* ---- js/data/branch-programs.js ---- */
 // Core-branch job programs (ECE, EEE, Mechanical, Civil) + which branches each program suits.
 // Branch keys: cse (CSE / IT), ece, eee, mech, civil. The Job Programs tab can filter by branch.
 (()=>{
@@ -4231,8 +4244,9 @@ Object.assign(COURSE_PRACTICE,{
  bim:[["Autodesk Learning","https://www.autodesk.com/learn","Free Revit and BIM courses."],["ProjectLibre","https://www.projectlibre.com","Free project scheduling software."]]
 });
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/module-videos.js ---- */
 // Module videos for courses that had none, chosen and checked on 9 Nov 2026:
 // every video plays, has 30k+ views, and its spoken language (EN / HI) was confirmed from YouTube's auto-captions.
 // A module's video is shown once at the top of the module. Topic-by-topic videos come later, course by course.
@@ -4320,8 +4334,9 @@ add("trading",{
 add("java",{
  "Spring Boot":[v("-Fe0zk-F4OA","Spring Framework and Spring Boot Tutorial with Project","Telusko","5:25:26"),v("Q04sTEwC7Kg","Spring Boot and Spring Framework Full Course","Coder Army","43:41")]});
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/topic-videos.js ---- */
 // Topic videos for every course (9 Nov 2026). Each topic gets its own English and/or Hindi video when a good
 // free one exists; otherwise the module's video (module-videos.js) is used.
 // How each video was chosen: YouTube search for the topic; the title must match the topic (and the course's
@@ -4994,8 +5009,9 @@ T("cyber",{
 "Indian cyber law basics":{hi:V("l-nlymnlbiQ","Indian Cyber Law: IT Act 2000 vs IT Act 2008","Cyberwings Security","12:44")},
 "Resume and interviews":{en:V("qhocVNbvNHs","My Resume That Got Selected at Google, Amazon, Microsoft & Meta","Ashish Pratap Singh","8:10")}});
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/more-videos.js ---- */
 // Videos for the three new courses (AI Video, Git and GitHub, SAP), chosen 22 Nov 2026.
 // Each was found by YouTube search, checked to be online, matched to the topic and reviewed by hand.
 // Hindi picks come only from channels that teach in Hindi; where no good Hindi video exists, the topic shows English only.
@@ -5196,8 +5212,9 @@ MOD("bim",{
  "Model coordination":[v("iAilvymrsNA","Clash Detection with Navisworks Manage","BIMLOD","6:50"),v("zDfn30BTt3o","Navisworks Clash Detection and Report Generation","PTS CAD EXPERT","12:44")],
  "Planning and control":[v("-TDh-5n90vk","Project Scheduling – PERT/CPM: Finding the Critical Path","Joshua Emmanuel","6:57"),v("qlqB78qcrbg","Complete Primavera P6 for Beginners","PTS CAD EXPERT","3:27:58")]});
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/extra-topic-videos.js ---- */
 // Topic videos for topics that had none (22 Nov 2026). Picked by YouTube search, then checked: topic words in the
 // title, 2-75 minutes, enough views, plays, and the spoken language confirmed from YouTube's auto-captions.
 // Added on top of VIDEOS. An existing video is kept, unless it is only a copy of the module's own video.
@@ -5447,8 +5464,9 @@ Object.entries({
  "cad::Extrude, revolve and cut":{"m":"Part design","en":{"u":"https://www.youtube.com/watch?v=t5LDmCXYF8E","t":"AutoCAD 3D Extrude Command Tutorial Complete | Surface, Solid, Along Path, Taper Angle","ch":"CAD CAM Tutorials","len":"4:26"}}
 }).forEach(([k,v])=>{const o=VIDEOS[k]||(VIDEOS[k]={}),mv=MODV[k.split("::")[0]+"::"+v.m]||{};
  ["en","hi"].forEach(l=>{const cur=[].concat(o[l]||[]).filter(x=>!(mv[l]&&mv[l].u===x.u));if(v[l]&&!cur.length)o[l]=v[l]})});
-</script>
-<script>
+
+;
+/* ---- js/data/community-videos.js ---- */
 // Videos added by contributors (students, teachers, anyone). The easiest file to change: see FIRST-PR.md.
 // One line per topic, inside the list below:
 //   "course::Topic name": {en:["VIDEO_ID","Video title","Channel","12:30"]},
@@ -5464,8 +5482,9 @@ add({
 
 });
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/questions.js ---- */
 // Practice and interview questions for every course. Questions only: no answers, on purpose.
 // Each course has: "full" = whole-course interview questions, "prog" = interview programs, "tasks" = practical tasks,
 // "topics" = questions for each roadmap topic (the topic name must match the course exactly).
@@ -12722,8 +12741,9 @@ const QBANK={
   }
 }
 };
-</script>
-<script>
+
+;
+/* ---- js/data/apply.js ---- */
 // "Where to apply": free places to find jobs, internships and apprenticeships, mostly for students and freshers in India.
 // Each entry: [name, https link, one-line note, who it suits]. "who" is a list of: it, core (ECE/EEE/Mech/Civil), all.
 // Rules: official or well-known free sites only; never sites that charge job seekers to apply.
@@ -12781,8 +12801,9 @@ const APPLY={
   "Apply on the company's own careers page whenever you can."
  ]
 };
-</script>
-<script>
+
+;
+/* ---- js/data/data-science.js ---- */
 // Data Science and Machine Learning: course, job program, questions and videos (added 28 Nov 2026).
 // Videos: many come from a community 'Master AI' list (CS50, 3Blue1Brown, StatQuest, Karpathy, Corey Schafer),
 // the rest were found by YouTube search. Every video was checked to be online, and the spoken language was checked
@@ -13380,8 +13401,9 @@ QBANK.ds={
  }
 };
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/roadmap-2027.js ---- */
 // Roadmap upgrade (Dec 2026): deeper Python, Data Analyst, SQL, Data Science, AI and Cloud courses,
 // two new courses (Data Engineering, Customer-facing engineering) and three new job programs
 // (Data Engineer, AI Engineer, Forward Deployed Engineer). Topic ideas came from public roadmaps and
@@ -13959,8 +13981,9 @@ addTopics("ai","Observability and MCP in production",[
  ["Incident response for AI features","What to do when the AI feature goes wrong in production: switch to a safe fallback, roll back the prompt or model, tell users, find the cause, and add the case to your evals.","Your chatbot starts giving wrong refund amounts. List your first five steps.","What should a post-incident review of an AI failure include?"]]);
 setDays("ai",[18,11,18,18,19,16,46,20,32]);
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/project-management.js ---- */
 // Project Management (Agile, Scrum and Jira, plus Gantt, critical path and cost for core projects): course, job program,
 // questions and videos (added 3 Dec 2026).
 // Videos were found by YouTube search (India) and picked by title, channel and views. Paid-training companies were
@@ -14223,8 +14246,9 @@ QBANK.pm={
  }
 };
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/automation-csharp.js ---- */
 // C# Automation Testing and AI in Testing: two courses, the C# QA program, and AI added to the Java QA program
 // (added 3 Dec 2026). Java and C# testers now follow different programs: "sdet" (Java) and "sdetcs" (C#).
 // Videos were found by YouTube search and picked by title, channel, views and date; every video was checked to exist
@@ -14722,8 +14746,9 @@ Object.entries({
 QBANK.csqa.topics={"Install .NET SDK, VS Code and Visual Studio":["Which command shows the installed .NET SDK version?","What is the difference between the .NET SDK and the .NET runtime?"],"Variables, types and strings":["What is the difference between var and a written type like string?","Write a C# string interpolation that prints a user's name and age."],"Conditions and loops":["When would you use foreach instead of for?","Write a switch statement that maps a browser name to a browser type."],"Methods and parameters":["What is the difference between a void method and a method that returns a value?","What are optional parameters in C#?"],"Classes, objects and properties":["What is a property in C#, and how is it different from a field?","Write a LoginPage class with two properties."],"Inheritance and interfaces":["Why do test frameworks use a base test class?","What is the difference between an abstract class and an interface?"],"Lists, dictionaries and LINQ basics":["How do you find all failed results in a List using LINQ?","When would you use a Dictionary in a test framework?"],"Exceptions and using":["What does a using statement do?","Why should a test not swallow exceptions with an empty catch?"],"async and await":["Why must you await Playwright calls in C#?","What happens if you forget to await an async method?"],"NuGet packages and the dotnet CLI":["Which command adds a NuGet package to a project?","What does dotnet test do?"],"Create a test project and the first test":["Which command creates a new NUnit test project?","What does the [Test] attribute do?"],"SetUp, TearDown and OneTimeSetUp":["What is the difference between SetUp and OneTimeSetUp?","Where would you close the browser: TearDown or OneTimeTearDown? Why?"],"Assertions with Assert.That":["Write an Assert.That that checks a list has 3 items.","Why is Assert.That preferred over the old classic asserts?"],"Data-driven tests: TestCase and TestCaseSource":["When would you use TestCaseSource instead of TestCase?","Write a TestCase test for a login with two sets of data."],"Categories, filters and dotnet test":["How do you run only tests in the Smoke category?","How do you run one test class from the command line?"],"Parallel tests in NUnit":["What does the Parallelizable attribute do?","What can go wrong when tests share static data and run in parallel?"],"xUnit and MSTest: what's different":["What is the xUnit name for an NUnit [Test]?","How does xUnit do setup without a SetUp attribute?"],"Install Playwright for .NET":["Which NuGet package gives Playwright tests for NUnit?","How do you install the browsers after building the project?"],"First test with PageTest":["What does the PageTest base class give you?","How is PageTest different from ContextTest?"],"Locators: GetByRole, GetByText, CSS and XPath":["Why does Playwright recommend GetByRole first?","When is a CSS locator still a good choice?"],"Actions: click, fill, select and upload":["How do you select an option in a dropdown with Playwright C#?","What is the difference between FillAsync and PressSequentiallyAsync?"],"Web-first assertions and auto-waiting":["Why do you not need Thread.Sleep in Playwright?","Write an Expect assertion that waits for a success message."],"Codegen and the Inspector":["Which command opens Playwright codegen for .NET?","Why should recorded code be cleaned up before you commit it?"],"Trace Viewer, screenshots and video":["How do you start tracing in a Playwright C# test?","What can you see in the Trace Viewer?"],"Browser contexts and login once":["What is a browser context?","How does storage state help you skip login in every test?"],"Network mocking and waiting for responses":["How do you mock an API response with RouteAsync?","How do you wait for a specific network response?"],"Parallel and cross-browser runs":["How do you choose the browser in a .runsettings file?","Why is each test given a new browser context?"],"Frames, popups and new tabs":["How do you work inside an iframe with Playwright?","How do you get the new page when a link opens a new tab?"],"Tables, dropdowns and dynamic lists":["How do you read all cell texts of one table column?","How would you check a list is sorted on the page?"],"File downloads and uploads":["How do you wait for a download and save the file?","How do you upload a file with SetInputFilesAsync?"],"Flaky tests: causes and fixes":["Name three common causes of flaky UI tests.","Why is a retry not a fix for a flaky test?"],"Framework layers and folder structure":["Name the main folders of a test automation framework.","Why should tests not contain locators directly?"],"Page Object Model in C#":["What belongs in a page object, and what does not?","Should a page object contain assertions? Explain."],"Base test class and fixtures":["What would you put in a base test class?","How do you share one browser across tests safely?"],"Configuration with appsettings.json":["How do you read a base URL from appsettings.json?","How do you switch between QA and staging settings?"],"Test data from JSON and Excel":["Why keep test data outside the test code?","How would you read a JSON file of users into C# objects?"],"Logging with Serilog":["What is structured logging?","Where should a framework write its logs?"],"Reports with Allure and ExtentReports":["What does an Allure report show that the console does not?","How do you attach a screenshot to a failed test in a report?"],"Retries and handling flaky tests":["How do you add a retry to an NUnit test?","How do you track flaky tests over time?"],"Code review checklist for test code":["Name four things you check when reviewing a test.","Why are hard-coded waits a review comment?"],"Gherkin: Given, When, Then":["Write a Given-When-Then scenario for login.","What is a Scenario Outline?"],"Feature files and step definitions":["How does Reqnroll match a step to a C# method?","What happens if a step has no step definition?"],"Hooks and context injection":["What is the difference between BeforeScenario and BeforeFeature hooks?","How does context injection share data between step classes?"],"Reqnroll with Playwright":["Where do you start and close the browser in a Reqnroll project?","How do page objects fit into step definitions?"],"Moving from SpecFlow to Reqnroll":["Why did teams move from SpecFlow to Reqnroll?","What changes when you migrate a SpecFlow project?"],"HTTP and REST refresher":["What is the difference between PUT and PATCH?","What do status codes 401 and 403 mean?"],"HttpClient basics":["Why should you not create a new HttpClient for every request?","How do you send a POST request with JSON using HttpClient?"],"RestSharp requests and authentication":["How do you add a bearer token to a RestSharp request?","How do you read the status code from a RestSharp response?"],"JSON with System.Text.Json":["How do you turn a JSON string into a C# object?","How do you handle a JSON property name that differs from the C# name?"],"Schema and contract checks":["What does a JSON schema check catch?","What is contract testing?"],"Playwright API testing":["What is APIRequestContext used for?","Why mix API calls and UI steps in one test?"],"Set up test data through the API":["Why create test data with an API before a UI test?","How do you clean up data a test created?"],"Mock services with WireMock.Net":["When would you mock a dependency instead of calling it?","How do you make WireMock.Net return a 500 error?"],"Appium 2 setup and drivers":["What is an Appium driver, such as UiAutomator2?","Which command installs the UiAutomator2 driver?"],"Android emulator and adb":["Which adb command lists connected devices?","How do you install an APK with adb?"],"Appium Inspector and mobile locators":["Which mobile locator is most stable: id, accessibility id or XPath?","What are desired capabilities?"],"First Android test in C#":["Which NuGet package gives the Appium client for C#?","Write the capabilities needed to start an Android app."],"Gestures, scrolling and waits":["How do you scroll to an element in Appium?","Why are waits more important in mobile tests?"],"Screen Object pattern":["How is a screen object different from a web page object?","How can one screen object support both Android and iOS?"],"iOS basics with XCUITest":["What do you need to run iOS tests that you do not need for Android?","What is a simulator, and how is it different from a real device?"],"Real devices and device clouds":["Why use a device cloud like BrowserStack?","What changes in your capabilities to run on a device cloud?"],"Git branches and pull requests for test code":["Why should test code go through pull requests?","How do you fix a merge conflict?"],"Azure Repos and Boards":["How do you link a bug in Azure Boards to a commit?","What is the difference between a user story and a task in Azure Boards?"],"Azure Test Plans: cases, suites and runs":["What is the difference between a test plan and a test suite?","How do you link an automated test to a test case?"],"Azure Pipelines YAML basics":["What are a trigger, a job and a step in Azure Pipelines?","Where does the azure-pipelines.yml file live?"],"Run dotnet test in a pipeline":["Which task runs dotnet test in Azure Pipelines?","How do you install Playwright browsers in a pipeline?"],"Publish test results and reports":["Which task publishes test results in Azure DevOps?","How do you keep the HTML report as a pipeline artifact?"],"Scheduled, PR and nightly runs":["Which tests should run on every pull request, and which nightly?","Write a cron schedule that runs at 2 AM every night."],"GitHub Actions for .NET tests":["Which action sets up .NET in a GitHub workflow?","How do you upload a test report as an artifact in GitHub Actions?"],"Check results in the database with SQL":["Write a SQL query to check an order was saved with the right status.","Why should a test not change shared database data?"],"Performance basics with k6 or JMeter":["What is the difference between load and stress testing?","What do p95 response times tell you?"],"Accessibility checks with axe":["Name two problems axe can find automatically.","Why is automated accessibility testing not enough on its own?"],"Visual comparison testing":["What is a visual baseline?","How do you avoid false failures from dynamic content in screenshots?"],"Selenium setup in C#":["What does Selenium Manager do?","How do you start Chrome with Selenium in C#?"],"Locators and explicit waits":["What is the difference between implicit and explicit waits?","Write a WebDriverWait that waits for an element to be clickable."],"Page Object Model with Selenium":["How is a Selenium page object different from a Playwright one?","Why should page methods return the next page object?"],"Alerts, frames and windows":["How do you accept a JavaScript alert in Selenium C#?","How do you switch to a new window in Selenium?"],"Selenium Grid and parallel runs":["What does Selenium Grid do?","What are the hub and the node in Selenium Grid?"],"Selenium vs Playwright":["Give two reasons a team might choose Playwright over Selenium.","When is Selenium still the better choice?"],"Framework on GitHub with a clear README":["What should a framework README contain?","Why add a CI badge and a sample report to your repository?"],"C# coding questions for testers":["Write a C# program to reverse a string without Reverse().","Write a C# program to count each character in a string using a Dictionary."],"Framework design interview questions":["Explain your framework in two minutes.","Which design patterns did you use in your framework, and why?"],"Resume for .NET automation roles":["Which keywords should a .NET automation resume include?","How do you show a project's impact on your resume?"],"ISTQB and other certificates":["Which ISTQB certificate should a fresher take first?","Do certificates matter more than a GitHub framework? Explain."]};
 QBANK.aitest.topics={"How LLMs work, simply":["What is a token?","Why can an LLM give a confident but wrong answer?"],"Prompting for testing":["What four parts make a good testing prompt?","Rewrite 'write test cases for login' as a better prompt."],"Test cases from user stories":["What must you add to a user story before asking AI for test cases?","How do you check AI-generated test cases cover edge cases?"],"Test data with AI":["Ask AI for boundary test data for an age field from 18 to 60: what should you get?","Why should AI-generated personal data be fake?"],"Bug reports and summaries with AI":["What parts of a bug report should you always check after AI writes it?","How can AI help summarise a long test run?"],"Company AI policy, privacy and secrets":["Name three things you must never paste into a public AI tool.","Why do companies have their own AI usage policy?"],"Checking what AI gives you":["How do you verify an AI-written test step is correct?","What is a hallucination in a test case?"],"Claude Code and GitHub Copilot setup":["What is the difference between an AI chat window and a coding agent in your repository?","Why should an AI assistant see your framework's code?"],"Manual test cases to automation code":["What should you give the AI along with the manual steps?","What do you check first in the generated test code?"],"Page objects and tests with AI":["How do you make AI follow your existing page object style?","What is a risk of letting AI create new locators?"],"Explain and fix failing tests":["What information helps AI find why a test failed?","How do you confirm the AI's fix is the real cause and not a hidden wait?"],"Refactor a framework with AI":["Why run the full suite before and after an AI refactor?","Give an example of a safe refactor to ask AI for."],"Reviewing AI-written test code":["Name four things you check in AI-written test code.","Why can AI-written tests pass but test nothing?"],"Project instructions: CLAUDE.md and Copilot instructions":["What would you put in a CLAUDE.md for a test framework?","How do project instructions improve AI output?"],"What MCP is":["What problem does the Model Context Protocol solve?","What is an MCP server?"],"Playwright MCP: AI drives the browser":["How does Playwright MCP let an AI see a page?","Give one good and one bad use of Playwright MCP in testing."],"Playwright test agents: planner, generator, healer":["What does each of the planner, generator and healer agents do?","Why must a human review the healer's changes?"],"Exploratory testing with an AI agent":["How would you guide an AI agent to explore a checkout page?","How do you confirm a bug the agent reports is real?"],"Self-healing locators":["How does a self-healing locator work?","What risk does self-healing add?"],"AI visual testing":["How is AI visual testing different from pixel comparison?","When would AI visual testing miss a real bug?"],"AI failure triage":["How can AI group 200 failures by cause?","What data would you give AI to triage a failed nightly run?"],"Mobile MCP and Appium agents":["How can an AI agent drive a mobile app?","What is harder for AI agents on mobile than on web?"],"Limits and risks of AI agents":["Name three risks of AI agents in testing.","Why are AI-generated tests not proof of good coverage?"],"Python setup and basics":["How do you check the installed Python version?","Write a Python loop that prints numbers 1 to 5."],"Functions, lists and dictionaries":["Write a Python function that returns the longest string in a list.","How do you read a value from a dictionary safely if the key may be missing?"],"pytest basics":["How does pytest find test files and test functions?","What is a pytest fixture?"],"Call an LLM API from Python":["Where should you keep an API key when calling an LLM from Python?","What does the temperature setting change?"],"Virtual environments and pip":["Why use a virtual environment for each project?","What does a requirements.txt file do?"],"How AI apps fail":["Name four ways an AI chatbot can fail.","Why can the same question give different answers?"],"Test strategy for an AI feature":["How is testing an AI feature different from testing a normal feature?","What does 'pass' mean for an AI answer?"],"Golden datasets and expected behaviour":["What is a golden dataset?","How many examples would you start with, and how do you grow them?"],"Promptfoo: evals in YAML":["What do providers, prompts and tests mean in a Promptfoo config?","How do you compare two prompts with Promptfoo?"],"LLM-as-a-judge and its biases":["What is LLM-as-a-judge?","Name two biases an AI judge can have."],"DeepEval: pytest-style AI tests":["What does the answer relevancy metric check?","How does DeepEval fit into a pytest run?"],"RAGAS: testing RAG answers":["What is faithfulness in RAG evaluation?","What is the difference between context precision and context recall?"],"Red teaming and prompt injection":["What is a prompt injection attack?","How would you test a chatbot for indirect prompt injection?"],"Bias, safety and toxicity checks":["How do you test a chatbot for biased answers?","What is a toxicity check?"],"Testing AI agents and tool calls":["Why check an agent's steps and not just its final answer?","How do you test that an agent called the right tool with the right inputs?"],"AI evals in CI":["When should AI evals run in a pipeline?","How do you set a pass threshold for an eval score?"],"Temperature, top-p and seeds":["What does temperature 0 change, and what does it not guarantee?","How would you make an AI test repeatable enough to run in CI?"],"Structured outputs and function calling":["How do you test that an LLM always returns valid JSON?","How do you check that the model called the right function with the right arguments?"],"Embeddings, chunking and vector databases":["What is an embedding, in one sentence?","How can a bad chunk size make a RAG answer wrong?"],"Retrieval metrics: Recall@K, Precision@K, MRR, NDCG":["What is the difference between Recall@K and Precision@K?","If the first relevant document is at position 3, what is the reciprocal rank?"],"Agent trajectory evaluation":["What is an agent trajectory?","Why can an agent reach the right answer and still fail a trajectory test?"],"Multi-turn conversation testing":["Why is testing one question not enough for a chatbot?","How would you simulate a user who changes their mind in a conversation?"],"OWASP Top 10 for LLM apps and excessive agency":["Name four risks from the OWASP Top 10 for LLM applications.","What is excessive agency, and how do you test for it?"],"Red-team tools: PyRIT and Garak":["What does an automated red-team scanner do?","Why must you only scan AI apps you have permission to test?"],"Multimodal AI testing":["Give two ways a model can fail when it reads an image and text together.","How would you build test data for an image-captioning feature?"],"Prompt and model versioning, regression and go/no-go":["Why should prompts be versioned like code?","What are three go/no-go rules you would set before releasing a new model?"],"Production monitoring: drift, latency, cost and traces":["What is drift for an AI app?","Which four numbers would you put on an AI app's monitoring dashboard?"],"Synthetic test data and privacy":["How can you use AI to generate test questions safely?","Why must synthetic data still be reviewed by a person?"],"Classic ML metrics: precision, recall, F1":["Explain precision and recall with a spam-filter example.","When is F1 a better measure than accuracy?"],"System design basics for test engineers":["How does a cache change what you need to test?","What would you test in a system that uses a message queue?"],"AI QA portfolio project":["What would you include in an AI testing portfolio project?","How do you show your eval results to a recruiter?"],"AI testing interview questions":["How do you test a chatbot? Answer step by step.","How do you use AI in your daily testing work?"],"ISTQB AI certificates: CT-AI and CT-GenAI":["What is the difference between CT-AI and CT-GenAI?","Do you need the Foundation Level before these certificates?"]};
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/testing-tools.js ---- */
 // Testing tools gap fill (Dec 2026): Jenkins, REST API in depth and REST Assured for the Java track
 // (Testing course + QA Automation / SDET program), and Jenkins + deeper API testing for the C# track
 // (C# Automation Testing course + C# SDET program). Every line is written in our own words.
@@ -14874,8 +14899,9 @@ tip(g,"In order: CI/CD and MCP,","In order: Jenkins and CI/CD (put your Selenium
 g=PC.phases[2].guide;row(g,"Azure DevOps (C# level 7)","Azure DevOps, and Jenkins for .NET (C# level 7)");
 tip(g,"put your web and API tests in an Azure pipeline","put your web and API tests in an Azure pipeline (and a Jenkinsfile if your target companies use Jenkins)");g.practice.splice(1,0,RB);
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/sql-depth.js ---- */
 // SQL depth (Dec 2026): topics that working developers and testers meet in real apps, found missing when we compared
 // our SQL course with the free "Well-Structured Queries" course by Dilum Sanjaya (well-structured-queries.vercel.app).
 // We only LINK to that course (see visual-links.js and COURSE_PRACTICE); every word below is our own.
@@ -14922,8 +14948,9 @@ QBANK.sql.full.push(
  "OFFSET pagination vs keyset pagination: which is faster for deep pages, and why?",
  "What is an upsert?");
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/video-refresh.js ---- */
 // Video refresh (10 Dec 2026): a check of every video in the C# Automation Testing, AI in Testing and Claude courses.
 // All 215 videos were checked on YouTube (still online, allowed on other sites, upload date, views). This file:
 // - swaps videos that were for the wrong language (JavaScript on a C# topic), for an old tool version (SpecFlow,
@@ -14982,8 +15009,9 @@ topic("claude","Local and remote servers",v("wlerSyHzoCI","Local vs Remote MCP S
 const cw=SYL.claude.levels.flatMap(L=>L.modules).find(m=>m.name==="Claude Cowork");
 if(cw)cw.topics=cw.topics.map(t=>t.startsWith("What Cowork is|")?"What Cowork is|Claude working on whole tasks with your files. Since 2026 Cowork and chat are one Claude app.":t);
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/try-links.js ---- */
 // "Practise it in your browser": free interactive exercises made by others, linked (never copied) from matching topics.
 // SQLBolt (sqlbolt.com): each lesson ends with a query you type and run in the browser. No sign-up.
 // Only lesson pages: SQLBolt topic pages (subqueries, set operations) are reading only, so they are not linked here.
@@ -15008,8 +15036,9 @@ const M={
 Object.keys(SYL).forEach(k=>SYL[k].levels.forEach(Lv=>Lv.modules.forEach(m=>{
  if(k!=="sql"&&!(m.course&&/^https:\/\/sqlbolt\.com/.test(m.course[1])))return;
  m.topics.forEach(t=>{const a=t.split("|")[0];if(M[a])TRYIT[k+"::"+a]=M[a]})})))})();
-</script>
-<script>
+
+;
+/* ---- js/data/qa-curriculum-gaps.js ---- */
 // QA curriculum gap fill (15 Dec 2026). We compared our testing roadmaps with three paid course outlines
 // (C# Playwright, AI testing, SDET) and added only the topics we did not teach yet. Every line is written
 // in our own words; nothing is copied, and the course sellers are not named or linked.
@@ -15140,8 +15169,9 @@ tv("claude","Claude in Chrome",v("rBJnWMD0Pho","Let Claude handle work in your b
 // ===================== Days (each new topic adds study time) =====================
 setDays("csqa",[10,5,17,15,10,11,12,8,8]);
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/bundle-gaps.js ---- */
 // More missing topics (20 Dec 2026). We compared our courses with the outlines of a set of paid course bundles
 // (system design, Java and Spring, JavaScript and React, Angular, SQL and MongoDB, AWS, Linux, data science) and added
 // only what we did not teach yet, in our own words. The bundle seller is not named or linked.
@@ -15549,8 +15579,9 @@ tv("csqa","Parameters, nightly runs and alerts","7KCS70sCoK0","Complete Jenkins 
 tv("csqa","Azure Pipelines vs Jenkins","4BibQ69MD8c","Azure DevOps Tutorial for Beginners | CI/CD with Azure Pipelines","TechWorld with Nana","36:29");
 tv("aitest","Playwright for Python","VZ5LU8vHT0s","Playwright Python 1 | Getting Started","Automation Step by Step","43:51");
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/study-guides.js ---- */
 // "How to study this phase" for every job program except the two QA programs (those are in automation-csharp.js).
 // Built by a script from the course data (4 Dec 2026). Row: [what, link, way, levels]; see automation-csharp.js for the format.
 // way: first | then | side | last | alt (the other choice in "choose one") | opt (optional). Practice: question tabs of the
@@ -15573,8 +15604,9 @@ G("mech",[{"rows":[["Mechanical CAD and GD&T","#cad","first","cad:1-5"]],"tip":"
 G("civil",[{"rows":[["Civil CAD, Drawing and Estimation","#civilcad","first","civilcad:1-4"]],"tip":"One course in order: building drawing, AutoCAD, then estimation. Most time: AutoCAD drawings.","practice":[["Civil CAD questions","#civilcad:questions"]]},{"rows":[["Structural Analysis and Design (STAAD / ETABS)","#structural","first","structural:1-4"]],"tip":"One course in order: analysis, RCC design, then STAAD.Pro and ETABS. Hand-design first. Most time: RCC design.","practice":[["Structural questions","#structural:questions"]]},{"rows":[["BIM (Revit) and Construction Project Planning","#bim","first","bim:1-4"]],"tip":"One course in order: BIM basics, Revit, coordination, then planning. Most time: Revit modelling.","practice":[["BIM & Planning questions","#bim:questions"]]},{"rows":[["Placements: Aptitude and reasoning → Interviews","#placement:0","first","placement:1,3-5"]],"tip":"Placements in order: aptitude, profile, company tests, interviews. Build your drawing and design portfolio alongside.","practice":[["Placements questions","#placement:questions"],["Weekly mock tests","#practice:mock"],["Mock interview","#interview"],["HR questions","#practice:hr"]]}]);
 G("pm",[{"rows":[["Project Management: Project basics and Planning a project","#pm:0","first","pm:1-2"],["Data Analyst: Spreadsheets","#data:0","side","data:1"]],"tip":"Main work: project basics and planning. Side by side: spreadsheets from the Data Analyst course. Most time: planning (WBS, schedule, budget). Least: spreadsheet basics.","practice":[["Project Management questions","#pm:questions"],["Data Analyst questions","#data:questions"]]},{"rows":[["Project Management: Agile and Scrum and Tools of the job","#pm:2","first","pm:3-4"]],"tip":"In order: Agile and Scrum, then Jira and the other tools. Most time: running sprints in Jira.","practice":[["Project Management questions","#pm:questions"],["Scrum.org open assessments","https://www.scrum.org/open-assessments"]]},{"rows":[["Project Management: Leading and delivering","#pm:4","first","pm:5"]],"tip":"Main work: leading people and stakeholders, plus a certificate. Most time: a real project to coordinate.","practice":[["Project Management questions","#pm:questions"]]},{"rows":[["Placements: Aptitude and reasoning → Interviews","#placement:0","first","placement:1,3-5"]],"tip":"Placements in order: aptitude, profile, company tests, interviews. Most time: interview practice with your project plans as proof.","practice":[["Placements questions","#placement:questions"],["Case studies and guesstimates","#practice:case"],["Weekly mock tests","#practice:mock"],["Mock interview","#interview"],["HR questions","#practice:hr"]]}]);
 }
-</script>
-<script>
+
+;
+/* ---- js/data/visual-links.js ---- */
 // "See it step by step": free visual lessons made by others, linked (never copied) from matching topics.
 // Algo Lab and Well-Structured Queries by Dilum Sanjaya, VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
 // Our own lessons (folder learn/<name>/, written by us) come first as "Our lesson"; then up to two outside links.
@@ -15785,8 +15817,9 @@ own("union-find",{"dsa":["Disjoint set union"]});
 own("what-is-dsa",{"dsa":["What DSA is and why companies test it"]});
 // END lessons
 })();
-</script>
-<script>
+
+;
+/* ---- js/data/fields.js ---- */
 // Fields of work for the Get hired page: one list for everyone, not only engineers.
 // Each field: [key, name shown, words used to search job sites, pattern that sorts a job title into it].
 // tools/feeds.js (daily company openings) and the page both use this list. The first matching field wins,
@@ -15845,8 +15878,9 @@ function unpackFeed(F){if(!F||typeof F!=="object")return [];if(Array.isArray(F.i
   items.push({id:str(c[2])+String(r[9]),type:["job","intern","free"][r[1]]||"",role:str(r[2]),company:str(c[0]),city:placeLabel(cities,r[4]===1),cities,exp:str(e[0]),min:Number.isInteger(e[1])?e[1]:null,
    field:str(r[6]),skills:(Array.isArray(r[7])?r[7]:[]).map(i=>SK[i]).filter(x=>typeof x==="string"),link:str(c[1])+str(r[8]),added:ago(r[10]),posted:ago(r[11]),pay:str(r[12]),closes:"",source:"careers"})});
  F.items=items;return items}
-</script>
-<script>
+
+;
+/* ---- js/data/openings.js ---- */
 // Checked openings for the Get hired page (#get-hired): jobs, internships and freelance gigs for students and freshers.
 // Add an opening ONLY after checking it yourself:
 //   1. The link opens the company's own careers page or application form (not a stranger's post, not a paid "agency").
@@ -15874,12 +15908,14 @@ const OPENINGS={
  updated:"2026-11-29",
  items:[
  ]};
-</script>
-<script>
+
+;
+/* ---- js/data/link-status.js ---- */
 // Written automatically by tools/links.js --report (scheduled link check). Do not edit by hand.
 const LINK_STATUS={"checked":"2026-12-20","broken":{"https://well-structured-queries.vercel.app/app-db/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/tables/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/select/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/where/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/order-limit/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/distinct/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/aggregates/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/group-by/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/where-having/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/inner-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/left-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/right-full-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/self-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/union/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/cross-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/dates/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/null/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/exists/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/correlated/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/query-order/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/count-null/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/row-explosion/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/left-join-where/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/intersect-except/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/changing-data/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/data-types/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/constraints/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/normalization/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/foreign-keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/upsert/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/many-to-many/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/choosing-keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/denormalize/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/subquery/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/cte/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/window-vs-group/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/partition-by/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/case/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/views/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/transactions/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/index-basics/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/btrees/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/sql-injection/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/composite-index/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/two-users/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/n-plus-one/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/pagination/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/live-schema/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/top-n/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/ranking/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/lag-lead/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/running-totals/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/pivot/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/recursive/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/query-plan/1":{"since":"2026-12-13"}},"replaced":{}};
-</script>
-<script>
+
+;
+/* ---- js/stats.js ---- */
 // Visitor count with GoatCounter (free, open source, no cookies, no personal data, no cookie banner needed).
 // It counts only on the real website (HOSTS), never when the file is opened on a laptop or in tests.
 // Dashboard: https://skilltoincome.goatcounter.com  (only the owner can sign in)
@@ -15955,8 +15991,9 @@ const LINK_STATUS={"checked":"2026-12-20","broken":{"https://well-structured-que
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footer); else footer();
 })();
-</script>
-<script>
+
+;
+/* ---- js/tools.js ---- */
 // Free tools: search everything, resume builder, mock interview, my progress (streaks, badges, quests), where to apply,
 // and the "What's new" note. Everything runs in the browser: nothing is uploaded, and saved data stays in this browser.
 // Loaded before app.js; the functions use app.js helpers (esc, U, SYL, ORDER, done, counts, split, saveFile …) when called.
@@ -16645,8 +16682,9 @@ function renderHelp(pick){const v=document.getElementById("view");v.style.setPro
  <li>Your notes, ticks and scores stay in your browser. Use <b>Save progress</b> to keep a copy.</li></ul></section>`;
  const vid=document.getElementById("hlpvid");toolCleanup=()=>{try{vid.pause()}catch(e){}};
  if(pick){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}}
-</script>
-<script>
+
+;
+/* ---- js/study.js ---- */
 // Study helpers on every topic: Download (in the YouTube app), Ask AI (the student's own free AI) and My notes.
 // Safe rules: no API keys, no login, nothing sent to us. We only link to videos; we never copy or store them.
 // Notes, AI choice and "asked" counts stay in this browser and go into the Save progress file.
@@ -16806,8 +16844,9 @@ function renderContribute(){const v=document.getElementById("view");v.style.setP
  </div>
  <section class="ctwhy"><h3>Why help?</h3><ul><li><b>Your first open-source contribution</b>: put the pull request link on your resume and LinkedIn.</li><li><b>Learn Git and GitHub for real</b>: our free <a href="#github">Git and GitHub course</a> teaches every step.</li><li><b>Help other students</b> find free, good videos in English and Hindi.</li></ul>
  <p class="stfine">Rules: only free videos and links, no promotion of any institute or paid course, and be kind. Questions only, never answers.</p></section>`}
-</script>
-<script>
+
+;
+/* ---- js/app.js ---- */
 // App logic: rendering, routing, progress. Data comes from js/data/*.js (loaded first).
 const EARN=[
  ["uTest","Bug finding, test cases","Paid per accepted bug; India supported; pays twice a month","https://www.utest.com"],
@@ -17396,6 +17435,7 @@ addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();rou
 // "What's new": once per update; the footer link opens it again.
 {const fb=document.querySelector("footer .fbmore");if(fb){fb.insertAdjacentHTML("beforeend",`<a href="#help" id="newsopen">▶ Help videos</a><a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);
+
 </script>
 </body>
 </html>

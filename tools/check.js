@@ -259,7 +259,13 @@ for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => {
 }));
 // Help videos: every guide needs its video and poster file, and the study script must load before app.js.
 (GUIDES || []).forEach(g => ["mp4", "jpg"].forEach(e => { if (!fs.existsSync(path.join(root, "media", `guide-${g.id}.${e}`))) issues.push(`help guide ${g.id}: media/guide-${g.id}.${e} is missing`); }));
-{ const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), a = ix.indexOf('src="js/study.js"'), b = ix.indexOf('src="js/app.js"'); if (a < 0 || a > b) issues.push("index.html must load js/study.js before js/app.js"); }
+{ const L = fs.readFileSync(path.join(root, "js/SCRIPTS.txt"), "utf8").trim().split(/\s+/), a = L.indexOf("js/study.js"), b = L.indexOf("js/app.js");
+  if (a < 0 || a > b) issues.push("js/SCRIPTS.txt must list js/study.js before js/app.js");
+  L.forEach(f => { if (!fs.existsSync(path.join(root, f))) issues.push("js/SCRIPTS.txt lists " + f + ", which does not exist"); });
+  [...new Set(order.filter(n => n !== "feed").map(n => "js/data/" + n + ".js"))].forEach(f => { if (!L.includes(f)) issues.push("js/SCRIPTS.txt is missing " + f + " (it is in ORDER.txt)"); });
+  const site = path.join(root, "js/site.js"), want = "// Built by tools/bundle.js from js/SCRIPTS.txt. Do not edit: edit the files listed there.\n" + L.filter(f => fs.existsSync(path.join(root, f))).map(f => "/* ---- " + f + " ---- */\n" + fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n") + "\n";
+  if (!fs.existsSync(site) || fs.readFileSync(site, "utf8") !== want) issues.push("js/site.js does not match the scripts: run node tools/bundle.js");
+  const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"); if (!/<script src="js\/site\.js\?v=[0-9a-f]{10}"><\/script>/.test(ix)) issues.push("index.html must load js/site.js?v=… (run node tools/bundle.js)"); }
 { const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), first = (ix.match(/<script src="([^"]+)"><\/script>/) || [])[1];
   if (first !== "js/boot.js") issues.push("index.html must load js/boot.js first (it shows a Reload message when a file fails on slow internet)");
   if (!ix.includes('id="boot"')) issues.push("index.html lost the loading message (#boot)"); }
