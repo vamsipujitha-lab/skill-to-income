@@ -95,6 +95,17 @@ function heroMap(){const L=[["#6fb2ef",40,-30],["#3cc2b6",95,-18],["#6cc070",150
 // Home: a short tour of the site. Each program is one compact tile; the Job programs page has the full lines.
 const POPULAR=["data","python","java","sql","dsa","fullstack","embedded","placement"];
 const pShort=p=>PROGRAMS[p].name.replace(/\s*\(.*\)$/,"");
+// Home: one clear next step for a returning learner (from this browser's ticks, the last course opened and lesson progress).
+const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one token at a time","--l-ai"],["sd-caching","Caching: hits, misses and expiry","--l-web"],["git-pull-requests","Pull requests and code review","--l-place"],["auto-wait","Auto-waiting: why sleeps make tests flaky","--l-data"],["binary-search","Binary search: halve it every time","--l-web"],["devsecops-pipeline","CI/CD with security checks","--l-ai"]];
+function continueCard(){
+ let last="";try{last=localStorage.getItem("sti-last-course")||""}catch(e){}
+ const started=ORDER.filter(k=>{const [d,n]=counts(k);return d>0&&d<n});
+ if(SYL[last]&&!started.includes(last)){const [d,n]=counts(last);if(d<n)started.unshift(last)}else if(SYL[last])started.sort((a,b)=>(b===last)-(a===last));
+ let les=null;try{const L=JSON.parse(localStorage.getItem("sti-lessons")||"{}")||{};les=Object.keys(L).find(id=>id!=="lang"&&id!=="rate"&&L[id]&&L[id].step>0&&!L[id].done)||null}catch(e){}
+ if(!started.length&&!les)return "";
+ const row=k=>{const [d,n]=counts(k),pc=Math.round(d*100/n);return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(SYL[k].color)}"><b>${esc(SYL[k].name)}</b><small>${pc}% done · ${d} of ${n} topics</small><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span></a>`};
+ return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>
+  <div class="cgrid">${started.slice(0,3).map(row).join("")}${(()=>{const n=typeof reviewDue==="function"?reviewDue().length:0;return n?`<a class="ctile" href="#review" style="--lc:var(--l-ai)"><b>Review: ${n} questions due</b><small>Quick practice on topics you ticked</small></a>`:""})()}${les?`<a class="ctile" href="learn/${esc(les)}/" style="--lc:var(--gold)"><b>Your animated lesson</b><small>Pick up at the step where you stopped</small></a>`:""}</div></section>`}
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const progs=(branch==="all"?PORDER:progOrder().filter(inBranch));
  const bn=branch==="all"?"":` for ${brName(branch)}`;
@@ -104,13 +115,17 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
    <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
    <p class="hvid"><a href="#help:overview">▶ How this site works (video with voice)</a></p>
-   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
+   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${LESSONS_N}</b> animated lessons</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
+${continueCard()}
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
   <p class="hdesc">Each program is a full roadmap for one job: the right courses in the right order. Pick one to see its plan.</p>
   <div class="ptiles">${progs.map(p=>`<a class="ptile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(pShort(p))}</b><small>${PROGRAMS[p].phases.length} stages · ${pCourses(p)} courses</small></a>`).join("")}</div></section>
  <section class="hsec"><div class="hhead"><h2>Popular courses</h2><a class="more" href="#courses">See all ${ORDER.length} courses</a></div>
   <p class="hdesc">One skill at a time, from basic to job-ready.</p><div class="cgrid">${POPULAR.filter(isCourse).map(ctile).join("")}</div></section>
+ <section class="hsec"><div class="hhead"><h2>Animated lessons with voice</h2><a class="more" href="learn/">See all ${LESSONS_N} lessons</a></div>
+  <p class="hdesc">Short step-by-step lessons where the picture moves. Press ▶ Listen and each step is read aloud.</p>
+  <div class="cgrid">${LESSON_PICKS.map(([id,t,c])=>`<a class="ctile" href="learn/${esc(id)}/" style="--lc:var(${c})"><b>${esc(t)}</b><small>Animated lesson · ▶ Listen</small></a>`).join("")}</div></section>
  <section class="hsec"><div class="hhead"><h2>Free tools to get hired</h2><a class="more" href="#free-tools">All free tools</a></div><p class="hdesc">No login. Nothing you type leaves your browser.</p>${toolTiles(HOME_TOOLS)}</section>
  <section class="hsec"><h2>How it works</h2><ol class="hsteps h4">
   <li><b>Choose a job</b><span>Pick a job program for your branch, or a single course if you want one skill.</span></li>
@@ -130,7 +145,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
  const sec=(t,ks)=>ks.length?`<section class="cgroup"><h3 class="lsub">${esc(t)}</h3><div class="cgrid">${ks.map(ctile).join("")}</div></section>`:"";
  const body=branch==="all"?GROUPS.map(g=>sec(g,ORDER.filter(k=>SYL[k].group===g))).join("")+sec("More",ORDER.filter(k=>!GROUPS.includes(SYL[k].group)))
   :sec(`${brName(branch)} courses`,courseOwn())+sec("Useful for every branch",courseAny())+(()=>{const r=ORDER.filter(k=>!cInBranch(k));return r.length?`<details class="lmore"><summary>Other courses (${r.length})</summary>${sec("",r)}</details>`:""})();
- v.innerHTML=`<h2 class="pgtitle">Courses</h2><p class="hdesc">${ORDER.length} A to Z courses. Each has a roadmap with free videos, projects and practice questions.</p>
+ v.innerHTML=`<h2 class="pgtitle">Courses</h2><p class="hdesc">${ORDER.length} A to Z courses. Each has a roadmap with free videos, projects and practice questions. Also: <a class="ilink" href="learn/">${LESSONS_N} animated lessons with voice →</a></p>
  ${branchChips()}<label class="cfind"><span class="vh">Find a course</span><input type="search" id="cfind" placeholder="Find a course, for example Python" autocomplete="off" maxlength="60"></label>
  <div id="clist">${body}</div><p class="hdesc" id="cnone" hidden>No course matches. Try a shorter word, or use Search for topics.</p>`;
  bindChips(renderCourses);
@@ -480,6 +495,7 @@ if(typeof document!=="undefined"&&document.addEventListener)document.addEventLis
 function renderPractice(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const list=(arr,ord)=>`<${ord?"ol":"ul"} class="qlist">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</${ord?"ol":"ul"}>`;
  let h=`<div class="eyebrow">Interview preparation · for every job program</div><h2>Practice</h2><p class="lead2">Mock interviews, interview questions for every course, and the full practice hub below. No sign-up; nothing is recorded.</p><p><a class="guidebtn" href="#help:practice">▶ How to use this page (video)</a></p>
+ <p class="prrv"><a class="btn-main" href="#review">🔁 Review what you learnt${(()=>{const n=typeof reviewDue==="function"?reviewDue().length:0;return n?` (${n} due)`:""})()}</a> <a class="ilink" href="learn/">Animated lessons with voice →</a></p>
  ${practiceBand()}<h3 class="pgtitle prhubt" id="pr-hub">Practice and interview hub</h3><p class="lead2">${esc(PR.intro||"")}</p>
  <nav class="prjump" aria-label="Sections">${PR.sections.map(s=>`<a class="ilink" href="#practice:${esc(s.id)}">${esc(s.title.split(":")[0])}</a>`).join("")}</nav>`;
  PR.sections.forEach(s=>{h+=`<section class="block prsec" id="pr-${esc(s.id)}"><h3 class="sec">${esc(s.title)}</h3><p class="sub">${esc(s.sub)}</p>`;
@@ -547,7 +563,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
- nav(key);render(key);
+ nav(key);render(key);try{localStorage.setItem("sti-last-course",key)}catch(e){}
  if(a&&/^\d+$/.test(a)&&SYL[key].levels[+a]){const L=+a,M=b&&SYL[key].levels[L].modules[+b]?+b:0;openModule(L,M);return true}
  if(ctab==="problems"&&b!==undefined){const d=document.querySelectorAll(".cpanel[data-cp=problems] details.d3pat")[+b];if(d){d.open=true;scrollToEl(d);return true}}
  if(ctab!=="roadmap"){scrollToEl(document.querySelector(".ctabs"));return true}

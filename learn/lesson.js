@@ -79,7 +79,7 @@
     var T = Lx[lang], U = UI[lang], S = T.steps[step], last = step === T.steps.length - 1;
     document.documentElement.lang = lang;
     document.title = T.title + " | Skill to Income Academy";
-    $("ttl").textContent = T.title; $("crumb").innerHTML = '<a href="' + esc(back) + '">' + esc(T.crumb) + "</a>";
+    $("ttl").textContent = T.title; $("crumb").innerHTML = '<a href="' + esc(back) + '">' + esc(T.crumb) + '</a> · <a href="../">' + (lang === "hi" ? "सभी पाठ" : "All lessons") + "</a>";
     $("codeh").textContent = T.codeh; $("homet").textContent = U.home;
     $("len").setAttribute("aria-pressed", lang === "en"); $("lhi").setAttribute("aria-pressed", lang === "hi");
     $("sno").textContent = U.step + " " + (step + 1) + " " + U.of + " " + T.steps.length;
