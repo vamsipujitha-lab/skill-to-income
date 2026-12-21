@@ -1,81 +1,81 @@
 # Daily openings report
 
-Updated 2026-12-20 01:22 UTC. 1397 openings from 72 companies (588 in IT, data and core engineering).
+Updated 2026-12-21 01:52 UTC. 1055 openings from 72 companies (422 in IT, data and core engineering).
 
 | Company | System | Openings listed | In India | Shown | For freshers | Skipped for safety |
 |---|---|---|---|---|---|---|
-| Acceldata | lever | 41 | 3 | 3 | 0 | 0 |
-| Agoda | greenhouse | 299 | 3 | 3 | 0 | 0 |
-| AlphaGrep | greenhouse | 14 | 2 | 2 | 0 | 0 |
-| AlphaSense India | greenhouse | 31 | 19 | 16 | 1 | 0 |
+| Acceldata | lever | 41 | 2 | 2 | 0 | 0 |
+| Agoda | greenhouse | 301 | 2 | 2 | 0 | 0 |
+| AlphaGrep | greenhouse | 14 | 1 | 1 | 0 | 0 |
+| AlphaSense India | greenhouse | 31 | 12 | 11 | 1 | 0 |
 | Atlan | ashby | 9 | 4 | 4 | 0 | 0 |
 | Bosch | smartrecruiters | 400 | 400 | 60 | 3 | 0 |
-| Capco | greenhouse | 660 | 99 | 60 | 0 | 0 |
-| Celonis | greenhouse | 251 | 10 | 10 | 1 | 0 |
-| ChargePoint | greenhouse | 35 | 9 | 9 | 0 | 0 |
-| Cloudflare | greenhouse | 561 | 18 | 18 | 0 | 0 |
-| Coinbase | greenhouse | 221 | 4 | 4 | 0 | 0 |
-| Commvault | greenhouse | 55 | 8 | 8 | 0 | 0 |
-| Continental | smartrecruiters | 14 | 7 | 7 | 0 | 0 |
+| Capco | greenhouse | 660 | 82 | 60 | 0 | 0 |
+| Celonis | greenhouse | 251 | 8 | 8 | 1 | 0 |
+| ChargePoint | greenhouse | 34 | 4 | 4 | 0 | 0 |
+| Cloudflare | greenhouse | 560 | 11 | 11 | 0 | 0 |
+| Coinbase | greenhouse | 221 | 1 | 1 | 0 | 0 |
+| Commvault | greenhouse | 55 | 6 | 6 | 0 | 0 |
+| Continental | smartrecruiters | 14 | 2 | 2 | 0 | 0 |
 | CRED | lever | 14 | 11 | 11 | 0 | 0 |
-| Databricks | greenhouse | 745 | 23 | 20 | 0 | 0 |
-| DoorDash India | greenhouse | 14 | 13 | 11 | 0 | 0 |
-| Druva | greenhouse | 18 | 5 | 5 | 0 | 0 |
-| Dun & Bradstreet | lever | 80 | 10 | 8 | 0 | 0 |
-| Elastic | greenhouse | 324 | 7 | 7 | 0 | 0 |
-| Ema | ashby | 40 | 2 | 2 | 0 | 0 |
-| Endpoint Clinical | lever | 22 | 7 | 7 | 0 | 0 |
-| Everpure (Pure Storage) | greenhouse | 468 | 68 | 54 | 0 | 0 |
+| Databricks | greenhouse | 744 | 10 | 8 | 0 | 0 |
+| DoorDash India | greenhouse | 14 | 10 | 8 | 0 | 0 |
+| Druva | greenhouse | 18 | 1 | 1 | 0 | 0 |
+| Dun & Bradstreet | lever | 80 | 4 | 4 | 0 | 0 |
+| Elastic | greenhouse | 323 | 5 | 5 | 0 | 0 |
+| Ema | ashby | 40 | 1 | 1 | 0 | 0 |
+| Endpoint Clinical | lever | 22 | 3 | 3 | 0 | 0 |
+| Everpure (Pure Storage) | greenhouse | 470 | 49 | 40 | 0 | 0 |
 | Experian | smartrecruiters | 39 | 39 | 35 | 0 | 0 |
-| Fam (FamPay) | lever | 9 | 7 | 7 | 2 | 0 |
-| Freshworks | smartrecruiters | 25 | 21 | 20 | 0 | 0 |
-| GitLab | greenhouse | 228 | 14 | 14 | 0 | 0 |
-| Glance | greenhouse | 25 | 7 | 7 | 0 | 0 |
-| Groww | greenhouse | 10 | 8 | 8 | 0 | 0 |
-| Guidepoint | greenhouse | 110 | 17 | 17 | 1 | 0 |
+| Fam (FamPay) | lever | 9 | 3 | 3 | 1 | 0 |
+| Freshworks | smartrecruiters | 25 | 15 | 15 | 0 | 0 |
+| GitLab | greenhouse | 228 | 11 | 11 | 0 | 0 |
+| Glance | greenhouse | 25 | 5 | 5 | 0 | 0 |
+| Groww | greenhouse | 10 | 6 | 6 | 0 | 0 |
+| Guidepoint | greenhouse | 110 | 11 | 11 | 1 | 0 |
 | Gushwork | lever | 10 | 3 | 3 | 0 | 0 |
-| Harness | greenhouse | 58 | 5 | 5 | 0 | 0 |
-| Hevo Data | lever | 39 | 17 | 16 | 0 | 0 |
-| HighLevel | lever | 79 | 43 | 43 | 0 | 0 |
-| InMobi | greenhouse | 56 | 25 | 25 | 0 | 0 |
-| JumpCloud | lever | 31 | 19 | 19 | 0 | 0 |
-| Karya | greenhouse | 35 | 24 | 24 | 1 | 0 |
-| Meesho | lever | 64 | 41 | 41 | 1 | 0 |
-| Mindtickle | lever | 18 | 7 | 7 | 0 | 0 |
-| MongoDB | greenhouse | 455 | 71 | 54 | 0 | 0 |
+| Harness | greenhouse | 58 | 4 | 4 | 0 | 0 |
+| Hevo Data | lever | 39 | 6 | 6 | 0 | 0 |
+| HighLevel | lever | 79 | 20 | 20 | 0 | 0 |
+| InMobi | greenhouse | 56 | 15 | 15 | 0 | 0 |
+| JumpCloud | lever | 31 | 14 | 14 | 0 | 0 |
+| Karya | greenhouse | 35 | 20 | 20 | 1 | 0 |
+| Meesho | lever | 64 | 27 | 27 | 1 | 0 |
+| Mindtickle | lever | 18 | 3 | 3 | 0 | 0 |
+| MongoDB | greenhouse | 455 | 42 | 29 | 0 | 0 |
 | Nasdaq | greenhouse | 136 | 18 | 18 | 0 | 0 |
-| Netomi | lever | 18 | 3 | 3 | 0 | 0 |
-| Netskope | greenhouse | 132 | 8 | 8 | 0 | 0 |
-| New Relic | greenhouse | 41 | 8 | 8 | 0 | 0 |
-| NielsenIQ | smartrecruiters | 75 | 72 | 60 | 2 | 0 |
-| Nium | lever | 40 | 13 | 12 | 0 | 0 |
-| Observe.AI | greenhouse | 7 | 3 | 3 | 0 | 0 |
-| Okta | greenhouse | 331 | 70 | 60 | 0 | 0 |
+| Netomi | lever | 18 | 1 | 1 | 0 | 0 |
+| Netskope | greenhouse | 132 | 3 | 3 | 0 | 0 |
+| New Relic | greenhouse | 40 | 5 | 5 | 0 | 0 |
+| NielsenIQ | smartrecruiters | 75 | 68 | 58 | 2 | 0 |
+| Nium | lever | 40 | 11 | 11 | 0 | 0 |
+| Observe.AI | greenhouse | 7 | 2 | 2 | 0 | 0 |
+| Okta | greenhouse | 330 | 45 | 38 | 0 | 0 |
 | Parspec | ashby | 15 | 3 | 3 | 0 | 0 |
-| Paytm | lever | 188 | 126 | 60 | 9 | 0 |
-| Paytm Payments Services | lever | 1184 | 608 | 60 | 8 | 0 |
-| Razorpay | greenhouse | 24 | 20 | 17 | 0 | 0 |
-| Rubrik | greenhouse | 240 | 36 | 30 | 2 | 0 |
-| Samsara | greenhouse | 312 | 2 | 2 | 0 | 0 |
-| Sarvam AI | ashby | 45 | 28 | 28 | 0 | 0 |
-| Saviynt | lever | 62 | 8 | 7 | 0 | 0 |
-| Sigmoid | greenhouse | 47 | 20 | 20 | 0 | 0 |
-| Sprinto | lever | 27 | 15 | 15 | 0 | 0 |
-| Stable Money | lever | 16 | 8 | 8 | 2 | 0 |
-| Stripe | greenhouse | 741 | 34 | 33 | 2 | 0 |
+| Paytm | lever | 188 | 52 | 52 | 5 | 0 |
+| Paytm Payments Services | lever | 1184 | 240 | 60 | 5 | 0 |
+| Razorpay | greenhouse | 24 | 18 | 15 | 0 | 0 |
+| Rubrik | greenhouse | 241 | 25 | 23 | 1 | 0 |
+| Samsara | greenhouse | 309 | 2 | 2 | 0 | 0 |
+| Sarvam AI | ashby | 45 | 24 | 24 | 0 | 0 |
+| Saviynt | lever | 62 | 4 | 4 | 0 | 0 |
+| Sigmoid | greenhouse | 47 | 16 | 16 | 0 | 0 |
+| Sprinto | lever | 27 | 12 | 12 | 0 | 0 |
+| Stable Money | lever | 16 | 6 | 6 | 2 | 0 |
+| Stripe | greenhouse | 740 | 19 | 19 | 2 | 0 |
 | Sumo Logic | greenhouse | 25 | 7 | 6 | 0 | 0 |
-| Sutherland | smartrecruiters | 65 | 54 | 49 | 1 | 0 |
-| Tide | greenhouse | 90 | 24 | 21 | 0 | 0 |
-| Toast | greenhouse | 306 | 8 | 8 | 0 | 0 |
-| Twilio | greenhouse | 103 | 9 | 6 | 0 | 0 |
-| Ubisoft | smartrecruiters | 8 | 8 | 8 | 0 | 0 |
-| ValGenesis | lever | 11 | 2 | 2 | 0 | 0 |
+| Sutherland | smartrecruiters | 65 | 34 | 30 | 0 | 0 |
+| Tide | greenhouse | 90 | 20 | 18 | 0 | 0 |
+| Toast | greenhouse | 307 | 7 | 7 | 0 | 0 |
+| Twilio | greenhouse | 103 | 6 | 3 | 0 | 0 |
+| Ubisoft | smartrecruiters | 8 | 7 | 7 | 0 | 0 |
+| ValGenesis | lever | 11 | 1 | 1 | 0 | 0 |
 | Western Digital | smartrecruiters | 7 | 7 | 7 | 0 | 0 |
-| WPP | greenhouse | 191 | 60 | 49 | 0 | 0 |
-| WPP Media | greenhouse | 856 | 45 | 34 | 0 | 0 |
+| WPP | greenhouse | 191 | 46 | 35 | 0 | 0 |
+| WPP Media | greenhouse | 855 | 34 | 25 | 0 | 0 |
 | Yugabyte | greenhouse | 21 | 3 | 3 | 0 | 0 |
-| Zeta | lever | 32 | 18 | 15 | 1 | 0 |
-| Zscaler | greenhouse | 345 | 70 | 60 | 0 | 0 |
+| Zeta | lever | 32 | 12 | 11 | 1 | 0 |
+| Zscaler | greenhouse | 342 | 57 | 50 | 0 | 0 |
 
 All companies in the main list worked.
 
