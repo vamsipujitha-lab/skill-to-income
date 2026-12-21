@@ -956,6 +956,17 @@ details>summary{min-height:32px}
 .linkbtn{min-height:32px!important;padding-block:4px!important}
 .d3vid{display:inline-flex!important;align-items:center;min-height:28px}
 footer a{display:inline-flex;align-items:center;min-height:28px}
+/* Reading tools: text size (Me page), level jump bar, new since last visit */
+#view{zoom:var(--zoom,1)}
+.tsize{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.tsize button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 15px var(--f-display);cursor:pointer}
+.tsize button[aria-pressed=true]{background:var(--night);color:var(--on-night);border-color:var(--night)}
+.tsize small{flex-basis:100%;color:var(--muted)}
+.jumpbar{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 8px;background:var(--bg)}
+.jumpbar button{flex:none;display:grid;justify-items:center;min-width:52px;min-height:44px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 14px var(--f-display);cursor:pointer}
+.jumpbar button small{font-weight:400;color:var(--muted)}
+.hnew{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-weight:700}
+.hnew a{color:inherit}
 </style>
 </head>
 <body>
@@ -971,8 +982,10 @@ footer a{display:inline-flex;align-items:center;min-height:28px}
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 21 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 22 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
+// Text size chosen on the Me page (sti-zoom), applied before the page draws.
+(function(){try{var z=+localStorage.getItem("sti-zoom");if(z===1.15||z===1.3)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}})();
 // Loads first. Two jobs for students on slow or broken internet:
 // 1. If a part of the site fails to download, show a clear message with a Reload button instead of a blank page.
 // 2. On the real website, register sw.js so pages already opened also work offline and on very weak signal.
@@ -16324,6 +16337,8 @@ function badges(){const a=actData(),iv=jget(IVK,{}),rs=rsLoad(),apps=appsLoad();
   ["🎤","First interview","Finish a mock interview",ses>=1],["🗣️","Interview regular","Finish 10 mock interviews",ses>=10],["💬","50 answers","Answer 50 interview questions",ans>=50],["📄","Resume ready","Resume with name, email and a linked project",resOk],
   ["📨","First application","Track your first job or internship application",apps.length>=1],["🎯","Ten in a week","Apply to 10 openings in one week",bestWeek>=10],["🤝","Follow-up pro","Follow up on 5 applications",apps.filter(x=>x.fu).length>=5],["🎉","First offer","Mark an application as Offer",apps.some(x=>x.status==="offer")]]}
 let meFilter="all";
+function setZoom(z){z=[1,1.15,1.3].includes(+z)?+z:1;try{z===1?localStorage.removeItem("sti-zoom"):localStorage.setItem("sti-zoom",String(z))}catch(e){}document.documentElement.style.setProperty("--zoom",String(z))}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-zoom]");if(!b)return;setZoom(b.dataset.zoom);document.querySelectorAll("[data-zoom]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 function renderMe(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const a=actData(),s=streakOf(a.d),b=badges(),got=b.filter(x=>x[3]).length,ticks=Object.keys(done).length,L=appsLoad(),wk=appsWeek(L);
  const started=ORDER.filter(k=>counts(k)[0]>0),rest=ORDER.filter(k=>counts(k)[0]===0);
@@ -16342,6 +16357,7 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
   <div class="apact"><label class="apsel"><span>Status</span><select data-act="status" aria-label="Status of ${esc(x.role)}">${ST_APP.map(([k,l])=>`<option value="${k}"${k===x.status?" selected":""}>${l}</option>`).join("")}</select></label>${x.link?`<a class="see" href="${U(x.link)}" data-ext="1" target="_blank" rel="noopener noreferrer">Open the opening ↗</a>`:""}<button type="button" class="linkbtn" data-act="del">Remove</button></div><p class="tst" aria-live="polite"></p></li>`};
  v.innerHTML=`<p class="eyebrow">Your progress</p><h2 class="ttl">🏆 My progress</h2>
  <p class="lead2">Your learning, practice and job applications, worked out in this browser. Nothing is sent to us. Use <b>Save progress</b> at the bottom of the page to move it to another device.</p>
+ <div class="tsize" role="group" aria-label="Text size"><b>Text size</b>${[["1","Normal"],["1.15","Large"],["1.3","Larger"]].map(([z,l])=>`<button type="button" data-zoom="${z}" aria-pressed="${String(+(localStorage.getItem("sti-zoom")||1))===String(+z)}">${l}</button>`).join("")}<small>Saved on this device. Lessons have their own A button.</small></div>
  <div class="mestats"><div><b>${s}</b><span>day streak 🔥</span></div><div><b>${Math.max(a.best,s)}</b><span>best streak</span></div><div><b>${ticks}</b><span>things ticked</span></div>${(()=>{const c=Object.values(ckAll()),ok=c.filter(ckPass).length;return c.length?`<div><b>${ok}/${c.length}</b><span>self-checks passed</span></div>`:""})()}<div><b>${wk}/${APPLY_GOAL}</b><span>applied this week</span></div><div><b>${got}/${b.length}</b><span>badges</span></div>${Object.keys(notesAll()).length?studyMeStat():""}</div>
  ${studyMe()}
  <section class="block"><h3 class="sec">Continue learning</h3>${cont.length||progs.length?`<div class="cgrid">${progs.map(ptile).join("")}${cont.slice(0,8).map(ctile).join("")}</div>`:`<p class="hint">Tick your first topic in any <a class="see" href="#courses">course</a> or <a class="see" href="#programs">job program</a> and it will show here.</p>`}</section>
@@ -16990,6 +17006,12 @@ const POPULAR=["data","python","java","sql","dsa","fullstack","embedded","placem
 const pShort=p=>PROGRAMS[p].name.replace(/\s*\(.*\)$/,"");
 // Home: one clear next step for a returning learner (from this browser's ticks, the last course opened and lesson progress).
 const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one token at a time","--l-ai"],["sd-caching","Caching: hits, misses and expiry","--l-web"],["git-pull-requests","Pull requests and code review","--l-place"],["auto-wait","Auto-waiting: why sleeps make tests flaky","--l-data"],["binary-search","Binary search: halve it every time","--l-web"],["devsecops-pipeline","CI/CD with security checks","--l-ai"]];
+// New since your last visit: remember the topic count of each started course; on the next visit show what grew.
+function newSince(){let seen={};try{seen=JSON.parse(localStorage.getItem("sti-seen-topics")||"{}")||{}}catch(e){}
+ const now={},grew=[];ORDER.forEach(k=>{const n=counts(k)[1];now[k]=n;if(counts(k)[0]>0&&seen[k]&&n>seen[k])grew.push([k,n-seen[k]])});
+ const at=seen.__at||"";if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
+ else if(!grew.length)return "";
+ return grew.length?`<p class="hnew">✨ New since your last visit: ${grew.map(([k,d])=>`<a href="#${esc(k)}">${d} new topic${d>1?"s":""} in ${esc(SYL[k].short)}</a>`).join(" · ")}</p>`:""}
 function continueCard(){
  let last="";try{last=localStorage.getItem("sti-last-course")||""}catch(e){}
  const started=ORDER.filter(k=>{const [d,n]=counts(k);return d>0&&d<n});
@@ -16997,7 +17019,7 @@ function continueCard(){
  let les=null;try{const L=JSON.parse(localStorage.getItem("sti-lessons")||"{}")||{};les=Object.keys(L).find(id=>id!=="lang"&&id!=="rate"&&L[id]&&L[id].step>0&&!L[id].done)||null}catch(e){}
  if(!started.length&&!les)return "";
  const row=k=>{const [d,n]=counts(k),pc=Math.round(d*100/n);return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(SYL[k].color)}"><b>${esc(SYL[k].name)}</b><small>${pc}% done · ${d} of ${n} topics</small><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span></a>`};
- return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>
+ return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>${newSince()}
   <div class="cgrid">${started.slice(0,3).map(row).join("")}${(()=>{const n=typeof reviewDue==="function"?reviewDue().length:0;return n?`<a class="ctile" href="#review" style="--lc:var(--l-ai)"><b>Review: ${n} questions due</b><small>Quick practice on topics you ticked</small></a>`:""})()}${les?`<a class="ctile" href="learn/${esc(les)}/" style="--lc:var(--gold)"><b>Your animated lesson</b><small>Pick up at the step where you stopped</small></a>`:""}</div></section>`}
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const progs=(branch==="all"?PORDER:progOrder().filter(inBranch));
@@ -17302,6 +17324,12 @@ function renderLevels(k){
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
+ // Jump bar: one chip per level with its % done; it stays at the top while you scroll the levels.
+ if(any&&!qq&&S.levels.length>2){const pc=L=>{let d=0,n=0;L.modules.forEach(m=>m.topics.forEach(t=>{n++;if(done[tk(k,split(t)[0])])d++}));return n?Math.round(d*100/n):0};
+  box.insertAdjacentHTML("afterbegin",`<nav class="jumpbar" aria-label="Jump to a level">${S.levels.map((L,i)=>`<button type="button" data-jl="${i}" title="${esc(L.name)}">L${i+1}<small>${pc(L)}%</small></button>`).join("")}</nav>`);
+  const jbar=box.querySelector(".jumpbar"),stick=()=>[".topbar","nav.lines"].reduce((h,q)=>{const e=document.querySelector(q);return e&&getComputedStyle(e).position==="sticky"&&e.offsetParent!==null?h+e.offsetHeight:h},0),zf=()=>+getComputedStyle(document.documentElement).getPropertyValue("--zoom")||1;
+  jbar.style.top=(stick()/zf())+"px";
+  box.querySelectorAll("[data-jl]").forEach(b=>b.onclick=()=>{const el=document.getElementById("lv-"+b.dataset.jl);if(!el)return;scrollTo({top:el.getBoundingClientRect().top+scrollY-stick()-jbar.offsetHeight*zf()-8,behavior:"smooth"})})}
  markDead(box);
  // One module open at a time (search results stay open so all matches show).
  box.querySelectorAll("details.mod").forEach(d=>d.addEventListener("toggle",()=>{if(!d.open||query.trim())return;

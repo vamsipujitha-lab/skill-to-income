@@ -1,3 +1,5 @@
+// Text size chosen on the Me page (sti-zoom), applied before the page draws.
+(function(){try{var z=+localStorage.getItem("sti-zoom");if(z===1.15||z===1.3)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}})();
 // Loads first. Two jobs for students on slow or broken internet:
 // 1. If a part of the site fails to download, show a clear message with a Reload button instead of a blank page.
 // 2. On the real website, register sw.js so pages already opened also work offline and on very weak signal.

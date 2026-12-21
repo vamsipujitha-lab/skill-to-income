@@ -924,3 +924,14 @@ details>summary{min-height:32px}
 .linkbtn{min-height:32px!important;padding-block:4px!important}
 .d3vid{display:inline-flex!important;align-items:center;min-height:28px}
 footer a{display:inline-flex;align-items:center;min-height:28px}
+/* Reading tools: text size (Me page), level jump bar, new since last visit */
+#view{zoom:var(--zoom,1)}
+.tsize{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.tsize button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 15px var(--f-display);cursor:pointer}
+.tsize button[aria-pressed=true]{background:var(--night);color:var(--on-night);border-color:var(--night)}
+.tsize small{flex-basis:100%;color:var(--muted)}
+.jumpbar{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 8px;background:var(--bg)}
+.jumpbar button{flex:none;display:grid;justify-items:center;min-width:52px;min-height:44px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 14px var(--f-display);cursor:pointer}
+.jumpbar button small{font-weight:400;color:var(--muted)}
+.hnew{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-weight:700}
+.hnew a{color:inherit}
