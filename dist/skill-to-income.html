@@ -941,6 +941,21 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rvb button{min-height:44px}
 .rvc.rvdone{opacity:.6}.rvok{font-weight:700}
 .rvbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 15px/1 var(--f-display);cursor:pointer}.rvbtn.rvyes{background:var(--gold);border-color:var(--gold);color:#10213f}
+/* Get hired: match for you */
+.opfit{font-weight:700;border-radius:999px;padding:0 8px;font-size:13px;border:1.5px solid currentColor}
+.opfit.hi{color:var(--ok,#1f7a4d)}.opfit.mid{color:var(--warn-ink)}.opfit.lo{color:var(--muted)}
+.opfitd{margin:6px 0;font-size:14.5px}.opfitd a{font-weight:700}
+.hskills{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.hskills .opsk span{display:inline-flex;align-items:center;gap:4px}
+.oprows .opfacts>span.opfit::after{content:none}.oprows .opfacts>span.opfit{margin-right:8px}
+/* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
+   !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
+.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}
+input[type=checkbox],input[type=radio]{width:24px!important;height:24px!important;flex:none}
+details>summary{min-height:32px}
+.linkbtn{min-height:32px!important;padding-block:4px!important}
+.d3vid{display:inline-flex!important;align-items:center;min-height:28px}
+footer a{display:inline-flex;align-items:center;min-height:28px}
 </style>
 </head>
 <body>
@@ -956,7 +971,7 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 20 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 21 Dec 2026. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Loads first. Two jobs for students on slow or broken internet:
 // 1. If a part of the site fails to download, show a clear message with a Reload button instead of a blank page.
@@ -16423,7 +16438,7 @@ function copyText(t,st){const done=m=>{if(st)st.textContent=m};
 function hirePrefs(){const p=jget(HIREK,{}),last=lastPick.job&&lastPick.job.startsWith("job-")?lastPick.job.slice(4):"";
  const prog=hasOwn(p,"prog")?(hasOwn(ROLEQ,p.prog)?p.prog:""):hasOwn(p,"role")?(hasOwn(ROLEQ,p.role)?p.role:""):(hasOwn(ROLEQ,last)?last:"");
  const fl=typeof FIELDS!=="undefined"&&FIELDS.some(x=>x[0]===p.field)?p.field:(prog&&typeof PROG_FIELD!=="undefined"?PROG_FIELD[prog]||"":"");
- return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:typeof p.city==="string"&&/^[A-Za-z .()-]{2,30}$/.test(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",ns:p.ns!==false,co:typeof p.co==="string"&&p.co.length<=80&&!/[<>]/.test(p.co)?p.co:"",sort:p.sort==="new"?"new":"best",q:""}}
+ return {t:OPTYPES.some(x=>x[0]===p.t)?p.t:"job",field:fl,prog,city:typeof p.city==="string"&&/^[A-Za-z .()-]{2,30}$/.test(p.city)?p.city:"",exp:EXPS.some(x=>x[0]===p.exp)?p.exp:"any",ns:p.ns!==false,co:typeof p.co==="string"&&p.co.length<=80&&!/[<>]/.test(p.co)?p.co:"",sort:p.sort==="new"?"new":p.sort==="skills"?"skills":"best",q:""}}
 // "Ready to apply?" from a job program: choose that program's field and use its words for searches.
 const setHireRole=r=>{const p=jget(HIREK,{});p.prog=hasOwn(ROLEQ,r)?r:"";if(p.prog&&typeof PROG_FIELD!=="undefined")p.field=PROG_FIELD[p.prog];delete p.role;jset(HIREK,p)};
 // Search links carry the chosen role, city and experience. Only links whose address format is stable are deep links.
@@ -16453,16 +16468,37 @@ function opMatch(o,f){if(o.type!==f.t)return false;if(f.field&&o.fld!==f.field)r
 function opCounts(all,f,key){const m=new Map();all.filter(o=>opMatch(o,{...f,[key]:""})).forEach(o=>(key==="city"?[...(opRemote(o)?["Remote"]:[]),...opCities(o)]:[o.company]).forEach(k=>m.set(k,(m.get(k)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
 const GROUP_AT=3,GROUP_SHOW=2;
 // One opening = one short row (title, company · city · experience · posted, Apply). Tap the title for details.
+// ---------- "Match for you": compare the job's skills with yours (Resume builder skills + courses you started). All in this browser. ----------
+const SOFT=new Set(["communication","english","hindi","tamil","kannada","telugu","marathi","bengali","malayalam","gujarati"]);
+const SKN=s=>String(s||"").toLowerCase().replace(/c\s*sharp/g,"c#").replace(/^js$/,"javascript").replace(/^ts$/,"typescript").replace(/^(node|nodejs)$/,"node.js").replace(/^golang$/,"go").replace(/^ml$/,"machine learning").replace(/^k8s$/,"kubernetes").replace(/^ms excel$/,"excel").replace(/^powerbi$/,"power bi").replace(/\s+/g," ").trim();
+// skills a started course gives you, in the words job posts use
+const COURSE_SKILLS={csqa:["C#",".NET","Selenium","Playwright","Git","Postman","SQL","Jenkins"],testing:["Selenium","Java","Postman","SQL","Git","Jenkins"],aitest:["Python","Machine Learning"],sql:["SQL"],java:["Java","Git"],python:["Python"],frontend:["JavaScript","TypeScript","React","Angular","Git"],fullstack:["JavaScript","React","Node.js","SQL","Git"],cloud:["AWS","Azure","GCP","Linux"],devops:["Linux","Docker","Kubernetes","Jenkins","Git","AWS"],ds:["Python","SQL","Machine Learning","Excel"],data:["SQL","Excel","Power BI","Tableau","Python"],github:["Git"],dsa:["Java","C++","Python"],c:["C++","Embedded C"],ai:["Python","Machine Learning"]};
+// where to learn a missing skill on this site
+const SKILL_COURSE={"c#":"csqa",".net":"csqa",selenium:"testing",playwright:"csqa",postman:"testing",cypress:"testing",sql:"sql",java:"java",python:"python",javascript:"frontend",typescript:"frontend",react:"frontend",angular:"frontend","node.js":"fullstack",aws:"cloud",azure:"cloud",gcp:"cloud",linux:"devops",docker:"devops",kubernetes:"devops",jenkins:"devops",git:"github","machine learning":"ds",excel:"data","power bi":"data",tableau:"data","c++":"dsa"};
+function mySkills(){const r=jget(RSK,{}),out=new Map(),add=x=>{const k=SKN(x);if(k&&!SOFT.has(k)&&k.length<=30)out.set(k,String(x).trim())};
+ String(r.skills||"").split(/[,\n;]/).forEach(add);
+ if(r.useCourses!==false&&typeof startedCourses==="function")startedCourses().forEach(k=>(COURSE_SKILLS[k]||[]).forEach(add));return out}
+function opFit(o,M){const js=(Array.isArray(o.skills)?o.skills:[]).filter(x=>!SOFT.has(SKN(x)));if(!M.size||!js.length)return null;
+ const have=js.filter(x=>M.has(SKN(x))),miss=js.filter(x=>!M.has(SKN(x)));return {pc:Math.round(have.length*100/js.length),have,miss}}
+const fitHtml=(f,short)=>{if(!f)return "";const c=f.pc>=67?"hi":f.pc>=34?"mid":"lo";
+ const n=f.have.length+f.miss.length;
+ return short?`<span class="opfit ${c}">You have ${f.have.length} of ${n} skills</span>`
+ :`<p class="opfitd"><b>Match for you: ${f.have.length} of ${n} skills</b>${f.have.length?` · You have: ${f.have.map(x=>esc(x)).join(", ")}`:""}${f.miss.length?` · To learn: ${f.miss.map(x=>{const k=SKILL_COURSE[SKN(x)];return k&&SYL[k]?`<a href="#${esc(k)}">${esc(x)}</a>`:esc(x)}).join(", ")}`:""}</p>`};
+let MYSK=new Map();
+function drawSkills(){const n=document.getElementById("hskn"),l=document.getElementById("hskl");if(!n||!l)return;const r=jget(RSK,{}),own=new Set(String(r.skills||"").split(/[,\n]/).map(SKN).filter(Boolean));
+ n.textContent=MYSK.size?`${MYSK.size} skills from your resume and the courses you started.`:"Add your skills to see how well each opening fits you.";
+ l.innerHTML=[...MYSK].map(([k,x])=>own.has(k)?`<span>${esc(x)} <button type="button" class="linkbtn" data-skx="${esc(k)}" aria-label="Remove ${esc(x)}">✕</button></span>`:`<span title="From a course you started">${esc(x)}</span>`).join("")}
 function opCard(o,L,open){const ap=L.some(a=>a.oid===o.id),left=o.closes?dayDiff(dkey(),o.closes):null,did="opd-"+o.id;
  const due=left===null?"":left===0?"Closes today":left<=14?`Closes in ${left} day${left>1?"s":""}`:"Closes "+fmtDay(o.closes);
  const rep=`${REPO}/issues/new?title=${encodeURIComponent("Problem with opening: "+clip(o.role,80)+" at "+clip(o.company,60))}&body=${encodeURIComponent(`Opening id: ${o.id}\nLink: ${o.link}\n\nWhat is wrong? (closed, asks for money, fake, wrong details ...)\n\n`)}`;
- const sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6),when=o.source==="careers"?(isDate(o.posted)?`Posted ${ago(o.posted)}`:`Listed ${ago(o.added)}`):`Shared ${ago(o.added)}`;
+ const fit=opFit(o,MYSK),sk=(Array.isArray(o.skills)?o.skills:[]).slice(0,6),when=o.source==="careers"?(isDate(o.posted)?`Posted ${ago(o.posted)}`:`Listed ${ago(o.added)}`):`Shared ${ago(o.added)}`;
  return `<article class="opc${open?" open":""}" data-oid="${esc(o.id)}"><div class="oprow"><div class="opmain">
  <h3><button type="button" class="optitle" aria-expanded="${!!open}" aria-controls="${esc(did)}">${esc(clip(o.role,120))}<span class="opchev" aria-hidden="true"></span></button></h3>
- <p class="opfacts">${`<span class="opco">${esc(clip(o.company,120))}</span><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${o.exp==="Not stated"?"Experience not stated":esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}<span class="opwhen">${esc(when)}</span>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}${o.source!=="careers"?`<span class="opchk">✓ Checked</span>`:""}${ap?`<span class="opmark">✓ Applied</span>`:""}`.replace(/<\/span><span/g,"</span> <span")}</p></div>
+ <p class="opfacts">${`<span class="opco">${esc(clip(o.company,120))}</span><span>${esc(clip(o.city||"",60))}</span>${o.exp?`<span>${o.exp==="Not stated"?"Experience not stated":esc(clip(o.exp,40))}</span>`:""}${o.pay?`<span>${esc(clip(o.pay,60))}</span>`:""}${fitHtml(fit,true)}<span class="opwhen">${esc(when)}</span>${due?`<span class="opdue${left!==null&&left<=3?" soon":""}">${esc(due)}</span>`:""}${o.source!=="careers"?`<span class="opchk">✓ Checked</span>`:""}${ap?`<span class="opmark">✓ Applied</span>`:""}`.replace(/<\/span><span/g,"</span> <span")}</p></div>
  <a class="opapply" href="${U(o.link)}" data-ext="1" target="_blank" rel="noopener noreferrer" aria-label="Apply for ${esc(clip(o.role,80))} at ${esc(clip(o.company,60))} on the company site">Apply <span aria-hidden="true">↗</span></a></div>
  <div class="opd" id="${esc(did)}"${open?"":" hidden"}>
  ${sk.length?`<p class="opsk">${sk.map(s=>`<span>${esc(clip(s,30))}</span>`).join("")}</p>`:""}
+ ${fitHtml(fit,false)}
  <p class="optrust ${o.source==="careers"?"src":""}">${o.source==="careers"?`From ${esc(clip(o.company,60))}'s official careers page`:`✓ Checked by a volunteer${o.by&&/^[A-Za-z0-9-]{1,39}$/.test(o.by)?` (shared by ${esc(o.by)})`:""} · the link goes to the company`}</p>
  <div class="opbtns"><button type="button" class="${ap?"optrack on":"optrack ghost"}" data-oid="${esc(o.id)}" aria-pressed="${ap}">${ap?"✓ Tracking":"I applied"}</button>
  <a class="opfoot" href="${U(rep)}" data-ext="1" target="_blank" rel="noopener noreferrer">Report a problem</a></div>
@@ -16496,7 +16532,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   co.innerHTML=`<option value="">All companies (${kc.length})</option>`+kc.map(([k,n])=>`<option value="${esc(k)}"${k===f.co?" selected":""}>${esc(k)} (${n})</option>`).join("");co.dataset.total=kt;
   const ns=document.getElementById("hnsw"),nn=all.filter(o=>opMatch(o,{...f,exp:"any"})&&!Number.isInteger(o.min)).length;ns.hidden=f.exp==="any";
   document.getElementById("hns").checked=!!f.ns;document.getElementById("hnsn").textContent=`(${nn})`};
- const draw=keep=>{if(!document.getElementById("oplist"))return;if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=getAll(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
+ const draw=keep=>{if(!document.getElementById("oplist"))return;MYSK=mySkills();drawSkills();if(!keep)shown=HIRE_PAGE;const L=appsLoad(),all=getAll(),m=all.filter(o=>opMatch(o,f)),list=f.sort==="new"?m.slice().sort(opNewest):f.sort==="skills"?m.map(o=>[o,opFit(o,MYSK)]).sort((a,b)=>((b[1]?b[1].have.length:-1)-(a[1]?a[1].have.length:-1))||((b[1]?b[1].pc:-1)-(a[1]?a[1].pc:-1))||opNewest(a[0],b[0])).map(x=>x[0]):opSpread(m),tn=OPTYPES.find(x=>x[0]===f.t);
   document.querySelectorAll("#hiretabs [data-t]").forEach(b=>{const k=b.dataset.t,n=all.filter(o=>opMatch(o,{...f,t:k})).length;b.setAttribute("aria-pressed",String(k===f.t));b.querySelector("small").textContent=ready?String(n):""});
   const filt=f.field||f.city||f.exp!=="any"||f.q||f.co;document.getElementById("hclear").hidden=!filt;
   const nco=new Set(list.map(o=>o.company)).size;document.getElementById("hcount").textContent=!ready?"":list.length?`${list.length} ${list.length===1?tn[2]:tn[1].toLowerCase()}${nco>1?` from ${nco} companies`:""}${filt?" match your filters":""}`:"";
@@ -16528,8 +16564,11 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
   <label class="rchk hns" id="hnsw" hidden><input type="checkbox" id="hns"><span>Also show jobs that don't say the experience <span id="hnsn"></span></span></label>
   <button type="button" class="ghost hclear" id="hclear" hidden>Clear filters</button>
   <p class="hprog" id="hprog" hidden>Searches use: <b></b> <button type="button" class="linkbtn" id="hprogx" aria-label="Stop using this job program for searches">✕</button></p>
-  <p class="hint">Saved in this browser for next time.</p></aside>
- <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span><label class="hsort">Sort <select id="hsort"><option value="best"${f.sort==="best"?" selected":""}>Best match</option><option value="new"${f.sort==="new"?" selected":""}>Newest first</option></select></label></div>
+  <p class="hint">Saved in this browser for next time.</p>
+  <div class="hskills" id="hskills"><h3 class="hfh">Your skills</h3><p class="hint" id="hskn"></p><p class="opsk" id="hskl"></p>
+   <label class="rf"><span>Add skills <small class="opt">(comma between)</small></span><input id="hskadd" maxlength="120" autocomplete="off" placeholder="For example C#, Selenium, SQL"></label>
+   <p class="hint">Each opening then shows how many of its skills you have. Also used in your <a href="#resume">Resume builder</a>.</p></div></aside>
+ <div class="hmain"><div class="hmhead"><div class="segb" id="hiretabs" role="group" aria-label="Type of opening">${OPTYPES.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===f.t}">${l} <small class="tcount"></small></button>`).join("")}</div><span class="hint" id="hcount" aria-live="polite"></span><label class="hsort">Sort <select id="hsort"><option value="best"${f.sort==="best"?" selected":""}>Best match</option><option value="new"${f.sort==="new"?" selected":""}>Newest first</option><option value="skills"${f.sort==="skills"?" selected":""}>Best for my skills</option></select></label></div>
   <div class="oplist" id="oplist"></div>
   <section class="block hlinks"><h3 class="sec" id="hl-title">Search more sites</h3><p class="sub">Every link opens the official site in a new tab after a short safety note. Apply only on the company's own page.</p><div class="grid" id="oplinks"></div></section></div>
  <aside class="hrail"><section class="hcard"><h3>Get ready first</h3><a class="hrow" href="#resume"><span><b>Resume builder</b><small>${resOk?"Saved in this browser":"An ATS-friendly PDF or Word file"}</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#interview"><span><b>Mock interview</b><small>Relaxed timer for students</small></span><span aria-hidden="true">→</span></a><a class="hrow" href="#apply"><span><b>Where to apply</b><small>Official job and internship sites</small></span><span aria-hidden="true">→</span></a></section>
@@ -16540,8 +16579,11 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
  document.getElementById("hfield").onchange=e=>{f.field=e.target.value;if(f.prog&&typeof PROG_FIELD!=="undefined"&&PROG_FIELD[f.prog]!==f.field)f.prog="";save();draw()};
  [["hcity","city"],["hexp","exp"],["hco","co"]].forEach(([id,k])=>document.getElementById(id).onchange=e=>{f[k]=e.target.value;save();draw()});
  document.getElementById("hns").onchange=e=>{f.ns=e.target.checked;save();draw()};
+ document.getElementById("hskadd").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const t=e.target.value.split(/[,;]/).map(x=>x.trim().replace(/[<>]/g,"").slice(0,30)).filter(Boolean);if(!t.length)return;
+  const r=jget(RSK,{}),cur=String(r.skills||"").split(/[,\n]/).map(x=>x.trim()).filter(Boolean),have=new Set(cur.map(SKN));t.forEach(x=>{if(!have.has(SKN(x))){cur.push(x);have.add(SKN(x))}});r.skills=cur.join(", ").slice(0,600);jset(RSK,r);e.target.value="";draw(true)});
+ document.getElementById("hskl").addEventListener("click",e=>{const b=e.target.closest("[data-skx]");if(!b)return;const r=jget(RSK,{}),k=b.dataset.skx;r.skills=String(r.skills||"").split(/[,\n]/).map(x=>x.trim()).filter(x=>x&&SKN(x)!==k).join(", ");jset(RSK,r);draw(true)});
  document.getElementById("hq").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{f.q=e.target.value.trim().slice(0,60);draw()},200)});
- document.getElementById("hsort").onchange=e=>{f.sort=e.target.value==="new"?"new":"best";save();draw()};
+ document.getElementById("hsort").onchange=e=>{f.sort=["new","skills"].includes(e.target.value)?e.target.value:"best";save();draw()};
  document.getElementById("hprogx").onclick=()=>{f.prog="";save();draw();document.getElementById("hfield").focus()};
  const clearAll=()=>{f.field="";f.city="";f.exp="any";f.q="";f.prog="";f.co="";f.ns=true;["hfield","hcity"].forEach(id=>document.getElementById(id).value="");document.getElementById("hexp").value="any";document.getElementById("hq").value="";save();draw();document.getElementById("hq").focus()};
  document.getElementById("hclear").onclick=clearAll;

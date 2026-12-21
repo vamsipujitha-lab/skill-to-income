@@ -909,3 +909,18 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rvb button{min-height:44px}
 .rvc.rvdone{opacity:.6}.rvok{font-weight:700}
 .rvbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 15px/1 var(--f-display);cursor:pointer}.rvbtn.rvyes{background:var(--gold);border-color:var(--gold);color:#10213f}
+/* Get hired: match for you */
+.opfit{font-weight:700;border-radius:999px;padding:0 8px;font-size:13px;border:1.5px solid currentColor}
+.opfit.hi{color:var(--ok,#1f7a4d)}.opfit.mid{color:var(--warn-ink)}.opfit.lo{color:var(--muted)}
+.opfitd{margin:6px 0;font-size:14.5px}.opfitd a{font-weight:700}
+.hskills{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.hskills .opsk span{display:inline-flex;align-items:center;gap:4px}
+.oprows .opfacts>span.opfit::after{content:none}.oprows .opfacts>span.opfit{margin-right:8px}
+/* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
+   !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
+.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}
+input[type=checkbox],input[type=radio]{width:24px!important;height:24px!important;flex:none}
+details>summary{min-height:32px}
+.linkbtn{min-height:32px!important;padding-block:4px!important}
+.d3vid{display:inline-flex!important;align-items:center;min-height:28px}
+footer a{display:inline-flex;align-items:center;min-height:28px}
