@@ -97,6 +97,12 @@ const POPULAR=["data","python","java","sql","dsa","fullstack","embedded","placem
 const pShort=p=>PROGRAMS[p].name.replace(/\s*\(.*\)$/,"");
 // Home: one clear next step for a returning learner (from this browser's ticks, the last course opened and lesson progress).
 const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one token at a time","--l-ai"],["sd-caching","Caching: hits, misses and expiry","--l-web"],["git-pull-requests","Pull requests and code review","--l-place"],["auto-wait","Auto-waiting: why sleeps make tests flaky","--l-data"],["binary-search","Binary search: halve it every time","--l-web"],["devsecops-pipeline","CI/CD with security checks","--l-ai"]];
+// New since your last visit: remember the topic count of each started course; on the next visit show what grew.
+function newSince(){let seen={};try{seen=JSON.parse(localStorage.getItem("sti-seen-topics")||"{}")||{}}catch(e){}
+ const now={},grew=[];ORDER.forEach(k=>{const n=counts(k)[1];now[k]=n;if(counts(k)[0]>0&&seen[k]&&n>seen[k])grew.push([k,n-seen[k]])});
+ const at=seen.__at||"";if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
+ else if(!grew.length)return "";
+ return grew.length?`<p class="hnew">✨ New since your last visit: ${grew.map(([k,d])=>`<a href="#${esc(k)}">${d} new topic${d>1?"s":""} in ${esc(SYL[k].short)}</a>`).join(" · ")}</p>`:""}
 function continueCard(){
  let last="";try{last=localStorage.getItem("sti-last-course")||""}catch(e){}
  const started=ORDER.filter(k=>{const [d,n]=counts(k);return d>0&&d<n});
@@ -104,7 +110,7 @@ function continueCard(){
  let les=null;try{const L=JSON.parse(localStorage.getItem("sti-lessons")||"{}")||{};les=Object.keys(L).find(id=>id!=="lang"&&id!=="rate"&&L[id]&&L[id].step>0&&!L[id].done)||null}catch(e){}
  if(!started.length&&!les)return "";
  const row=k=>{const [d,n]=counts(k),pc=Math.round(d*100/n);return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(SYL[k].color)}"><b>${esc(SYL[k].name)}</b><small>${pc}% done · ${d} of ${n} topics</small><span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span></a>`};
- return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>
+ return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>${newSince()}
   <div class="cgrid">${started.slice(0,3).map(row).join("")}${(()=>{const n=typeof reviewDue==="function"?reviewDue().length:0;return n?`<a class="ctile" href="#review" style="--lc:var(--l-ai)"><b>Review: ${n} questions due</b><small>Quick practice on topics you ticked</small></a>`:""})()}${les?`<a class="ctile" href="learn/${esc(les)}/" style="--lc:var(--gold)"><b>Your animated lesson</b><small>Pick up at the step where you stopped</small></a>`:""}</div></section>`}
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
  const progs=(branch==="all"?PORDER:progOrder().filter(inBranch));
@@ -409,6 +415,12 @@ function renderLevels(k){
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
  if(!any)box.innerHTML=`<div class="empty">No topic matches “${esc(query)}”. Try a shorter word.</div>`;
+ // Jump bar: one chip per level with its % done; it stays at the top while you scroll the levels.
+ if(any&&!qq&&S.levels.length>2){const pc=L=>{let d=0,n=0;L.modules.forEach(m=>m.topics.forEach(t=>{n++;if(done[tk(k,split(t)[0])])d++}));return n?Math.round(d*100/n):0};
+  box.insertAdjacentHTML("afterbegin",`<nav class="jumpbar" aria-label="Jump to a level">${S.levels.map((L,i)=>`<button type="button" data-jl="${i}" title="${esc(L.name)}">L${i+1}<small>${pc(L)}%</small></button>`).join("")}</nav>`);
+  const jbar=box.querySelector(".jumpbar"),stick=()=>[".topbar","nav.lines"].reduce((h,q)=>{const e=document.querySelector(q);return e&&getComputedStyle(e).position==="sticky"&&e.offsetParent!==null?h+e.offsetHeight:h},0),zf=()=>+getComputedStyle(document.documentElement).getPropertyValue("--zoom")||1;
+  jbar.style.top=(stick()/zf())+"px";
+  box.querySelectorAll("[data-jl]").forEach(b=>b.onclick=()=>{const el=document.getElementById("lv-"+b.dataset.jl);if(!el)return;scrollTo({top:el.getBoundingClientRect().top+scrollY-stick()-jbar.offsetHeight*zf()-8,behavior:"smooth"})})}
  markDead(box);
  // One module open at a time (search results stay open so all matches show).
  box.querySelectorAll("details.mod").forEach(d=>d.addEventListener("toggle",()=>{if(!d.open||query.trim())return;

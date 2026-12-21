@@ -59,7 +59,7 @@ fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).forEac
  ${intro}
  <section class="panel" id="fig" aria-label="Picture"></section>
  <div class="side">
-  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
+  <section class="panel card" aria-live="polite"><span class="stepno" id="sno"></span> <span class="tag" id="tag"></span><button type="button" id="spd" class="spd" hidden>Voice speed 1×</button><button type="button" id="tsz" class="spd" hidden aria-label="Text size">A</button><h2 id="sh"></h2><div id="sb"></div><div class="dots" id="dots" role="group" aria-label="Steps"></div></section>
   <section class="panel"><p class="codeh" id="codeh">${esc(T.codeh)}</p><pre id="code" tabindex="0" aria-labelledby="codeh"></pre></section>
  </div>
  ${read}

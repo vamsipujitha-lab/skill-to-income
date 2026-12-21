@@ -47,15 +47,31 @@
     for (var i = 0; i < want.length; i++) for (var j = 0; j < vs.length; j++) if ((vs[j].lang || "").replace("_", "-").indexOf(want[i]) === 0) return vs[j];
     return null;
   }
+  function sents(t) { return (String(t).match(/[^.!?।]+[.!?।]*/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function clean(t) { return String(t).replace(/→/g, " to ").replace(/≤/g, " at most ").replace(/≥/g, " at least ").replace(/×/g, " times ").replace(/\.\.+/g, "."); }
+  // What to read, in order, each with the element to highlight while it is read (heading, each sentence, each paragraph, the note).
+  function readList(S) {
+    var out = [], add = function (t, el) { sents(t).forEach(function (x) { if (/[A-Za-z\u0900-\u097f]{2}/.test(x)) out.push({ t: clean(x), el: el }); }); };
+    add(S.h, $("sh"));
+    var lead = $("sb").querySelector(".lead");
+    if (S.v) { if (lead) [].forEach.call(lead.querySelectorAll(".snt"), function (sp) { if (/[A-Za-z\u0900-\u097f]{2}/.test(sp.textContent)) out.push({ t: clean(sp.textContent), el: sp }); }); else add(S.v, $("sb")); }
+    if (!same(S) || !S.v) { var bb = $("sb").querySelector(".sbb"), blocks = bb ? bb.querySelectorAll("p,li,pre") : [];
+      if (blocks.length) [].forEach.call(blocks, function (el) { add(el.textContent, el); }); else if (bb) add(bb.textContent, bb); }
+    var nt = $("sb").querySelector(".note"); if (nt) add(nt.textContent, nt);
+    return out;
+  }
+  function lightOff() { [].forEach.call(document.querySelectorAll(".speaking"), function (e) { e.classList.remove("speaking"); }); }
+  function light(el) { lightOff(); if (!el) return; el.classList.add("speaking"); var r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center", behavior: "smooth" }); }
   function chunks(t) { var out = [], parts = t.match(/[^.!?।]+[.!?।]*/g) || [t], cur = ""; parts.forEach(function (p) { if ((cur + p).length > 220 && cur) { out.push(cur); cur = p; } else cur += p; }); if (cur.trim()) out.push(cur); return out; }
   function speakStep() {
     if (!SY) return;
     var id = ++runId; SY.cancel(); clearTimeout(timer);
-    var list = chunks(sayText(Lx[lang].steps[step])), v = pickVoice(lang), i = 0;
+    var list = readList(Lx[lang].steps[step]), v = pickVoice(lang), i = 0;
     (function next() {
       if (id !== runId || !playing) return;
-      if (i >= list.length) { timer = setTimeout(function () { if (id !== runId || !playing) return; if (step < Lx[lang].steps.length - 1) go(step + 1); else setPlay(false); }, 900); return; }
-      var u = new SpeechSynthesisUtterance(list[i++]), started = false, t0 = Date.now(); u.lang = lang === "hi" ? "hi-IN" : "en-IN"; if (v) u.voice = v; u.rate = RATES[rate];
+      if (i >= list.length) { lightOff(); timer = setTimeout(function () { if (id !== runId || !playing) return; if (step < Lx[lang].steps.length - 1) go(step + 1); else setPlay(false); }, 900); return; }
+      var it = list[i++]; light(it.el);
+      var u = new SpeechSynthesisUtterance(it.t), started = false, t0 = Date.now(); u.lang = lang === "hi" ? "hi-IN" : "en-IN"; if (v) u.voice = v; u.rate = RATES[rate];
       u.onstart = function () { started = true; };
       // Some browsers (and some in-app browsers) cannot speak: the sentence "ends" at once without starting.
       // Then stop and say so, instead of racing through the steps.
@@ -73,7 +89,7 @@
   function setPlay(on) {
     playing = !!on; var b = $("say"); if (b) { b.textContent = playing ? UI[lang].pause : UI[lang].play; b.setAttribute("aria-pressed", playing); }
     var n = $("sayerr"); if (playing && n) n.remove();
-    if (playing) speakStep(); else { runId++; clearTimeout(timer); if (SY) SY.cancel(); }
+    if (playing) speakStep(); else { lightOff(); runId++; clearTimeout(timer); if (SY) SY.cancel(); }
   }
   function render() {
     var T = Lx[lang], U = UI[lang], S = T.steps[step], last = step === T.steps.length - 1;
@@ -85,7 +101,7 @@
     $("sno").textContent = U.step + " " + (step + 1) + " " + U.of + " " + T.steps.length;
     $("tag").textContent = U.tag[S.t] || ""; $("sh").textContent = S.h;
     // Lesson text is written by us in the lesson file (never by visitors), so it may hold simple <b>, <p> and <code> tags.
-    $("sb").innerHTML = (same(S) ? "" : '<p class="lead">' + esc(S.v) + "</p>") + S.b + (S.note ? '<p class="note">' + S.note + "</p>" : "") +
+    $("sb").innerHTML = (same(S) ? "" : '<p class="lead">' + sents(S.v).map(function (x) { return '<span class="snt">' + esc(x) + "</span>"; }).join(" ") + "</p>") + '<div class="sbb">' + S.b + "</div>" + (S.note ? '<p class="note">' + S.note + "</p>" : "") +
       (last ? "<p>" + T.end + '</p><div class="done"><a href="' + esc(back) + '" id="prac">' + U.prac + '</a></div>' +
         (mine.done ? '<p class="fine">' + U.done + "</p>" : "") + takeHtml(U) : "");
     $("dots").innerHTML = T.steps.map(function (_, i) { return '<button type="button" aria-label="' + U.step + " " + (i + 1) + '"' + (i === step ? ' aria-current="step"' : "") + ' data-i="' + i + '">' + (i + 1) + "</button>"; }).join("");
@@ -105,6 +121,9 @@
     if (!mine.done) { mine.done = true; render(); var p = $("prac"); if (p) p.focus(); return; }
     go(0);
   });
+  var ZOOM = [1, 1.15, 1.3], zi = Math.max(0, ZOOM.indexOf(+all.zoom));
+  function setZoom() { var m = document.querySelector("main.wrap"); if (m) m.style.zoom = ZOOM[zi] === 1 ? "" : String(ZOOM[zi]); var b = $("tsz"); if (b) { b.textContent = "A" + ["", "+", "++"][zi]; b.setAttribute("aria-label", (lang === "hi" ? "अक्षर का आकार " : "Text size ") + Math.round(ZOOM[zi] * 100) + "%"); } }
+  if ($("tsz")) { $("tsz").hidden = false; $("tsz").addEventListener("click", function () { zi = (zi + 1) % ZOOM.length; all.zoom = ZOOM[zi]; save(all); setZoom(); }); setZoom(); }
   $("back").addEventListener("click", function () { go(step - 1); });
   if ($("say")) {
     if (!SY || typeof SpeechSynthesisUtterance !== "function") $("say").hidden = true;
