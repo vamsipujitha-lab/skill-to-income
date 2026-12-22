@@ -97,7 +97,7 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
  const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
  const cols=QALANGS.map(x=>{const o=QAMAP.langs[x],on=x===qaLang;
   return `<div class="fm-tcol${on?" on":""}" data-lang="${x}" style="--lc:${o.color}"${on?"":` aria-hidden="true"`}><h3 class="fm-stage"><span class="fm-sn">3</span>${on?"Your ":""}${esc(o.name)} track</h3>${o.note?`<p class="fm-note">${esc(o.note)}</p>`:""}<ol class="fm-col${anim&&on?" fm-anim":""}">${(on?mine:paths[x].filter(b=>b.g==="track")).map((b,i)=>box(b,i,!on)).join("")}</ol></div>`}).join("");
- const prog=L.prog?`#job-${L.prog}`:"#testing",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
+ const prog=L.prog?`#job-${L.prog}:list`:"#testing:list",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
  v.innerHTML=`<section class="fm-hero" style="--lc:${L.color}">
   <div class="fm-ring" style="--p:${pct}%" role="img" aria-label="${pct}% of the ${esc(L.name)} path done"><b>${pct}%</b><small>done</small></div>
   <div class="fm-htxt"><div class="fm-eyebrow">Path map · preview</div><h2>QA Automation: the map</h2>
@@ -146,16 +146,16 @@ function fmProgModel(pk){const P=PROGRAMS[pk],pl=planOf(P);
    const S=SYL[use];if(!S)return;const ix=partIdx(ph,use),pt=isPart(ph,use),nl=ix.length;
    const o=fmBox({c:use,l:ix,t:pt?S.levels[ix[0]].name+(nl>1?` (+${nl-1} more level${nl>2?"s":""})`:""):S.name,s:pt?S.name:""});if(o){o.alt=g?altKey(pk,i,g):"";boxes.push(o)}});
   const tasks=ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return {t,id,d:!!done[id]}});
-  if(tasks.length)boxes.push({tasks,a:tasks.filter(t=>t.d).length,n:tasks.length,t:`Phase ${i+1} tasks`,s:"Projects, practice and certificates that prove the skills",chip:"Tasks",ms:ph.milestone,href:`#job-${pk}`,color:P.color,hrs:0,days:0,lab:""});
+  if(tasks.length)boxes.push({tasks,a:tasks.filter(t=>t.d).length,n:tasks.length,t:`Phase ${i+1} tasks`,s:"Projects, practice and certificates that prove the skills",chip:"Tasks",ms:ph.milestone,href:`#job-${pk}:list`,color:P.color,hrs:0,days:0,lab:""});
   return {title:`Phase ${i+1}: ${ph.name}`,sub:ph[pl]||"",color:P.color,boxes,alts,pick:ph.pick||""}});
- return {kind:"pmap",key:pk,eyebrow:"Job program map",title:P.name,color:P.color,sections,list:`#job-${pk}`,listLabel:"See it as a list, with the plan",
-  goal:{href:`#job-${pk}`,title:"Goal: interview-ready",text:`Typical rounds: ${P.interview.slice(0,3).join(", ")} and more`}}}
+ return {kind:"pmap",key:pk,eyebrow:"Job program map",title:P.name,color:P.color,sections,list:`#job-${pk}:list`,listLabel:"See it as a list, with the plan",
+  goal:{href:`#job-${pk}:list`,title:"Goal: interview-ready",text:`Typical rounds: ${P.interview.slice(0,3).join(", ")} and more`}}}
 // A course map: its levels as stations, grouped into Start, Build and Job-ready.
 function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
  const st=n<=4?[[0,n]]:[[0,Math.ceil(n/3)],[Math.ceil(n/3),Math.ceil(2*n/3)],[Math.ceil(2*n/3),n]],names=n<=4?["The path"]:["Start here","Build your skills","Job-ready"];
  const sections=st.map(([a,b],si)=>({title:names[si],sub:`Level${b-a>1?"s":""} ${a+1}${b-a>1?"–"+b:""}`,color:S.color,alts:[],pick:"",
   boxes:S.levels.slice(a,b).map((L,j)=>fmBox({c:k,l:[a+j],s:L.goal||""})).filter(Boolean)}));
- return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}`,listLabel:"See it as a list",
+ return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}:list`,listLabel:"See it as a list",
   goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
 // Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
 function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];

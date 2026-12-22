@@ -16015,7 +16015,7 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
  const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
  const cols=QALANGS.map(x=>{const o=QAMAP.langs[x],on=x===qaLang;
   return `<div class="fm-tcol${on?" on":""}" data-lang="${x}" style="--lc:${o.color}"${on?"":` aria-hidden="true"`}><h3 class="fm-stage"><span class="fm-sn">3</span>${on?"Your ":""}${esc(o.name)} track</h3>${o.note?`<p class="fm-note">${esc(o.note)}</p>`:""}<ol class="fm-col${anim&&on?" fm-anim":""}">${(on?mine:paths[x].filter(b=>b.g==="track")).map((b,i)=>box(b,i,!on)).join("")}</ol></div>`}).join("");
- const prog=L.prog?`#job-${L.prog}`:"#testing",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
+ const prog=L.prog?`#job-${L.prog}:list`:"#testing:list",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
  v.innerHTML=`<section class="fm-hero" style="--lc:${L.color}">
   <div class="fm-ring" style="--p:${pct}%" role="img" aria-label="${pct}% of the ${esc(L.name)} path done"><b>${pct}%</b><small>done</small></div>
   <div class="fm-htxt"><div class="fm-eyebrow">Path map · preview</div><h2>QA Automation: the map</h2>
@@ -16064,16 +16064,16 @@ function fmProgModel(pk){const P=PROGRAMS[pk],pl=planOf(P);
    const S=SYL[use];if(!S)return;const ix=partIdx(ph,use),pt=isPart(ph,use),nl=ix.length;
    const o=fmBox({c:use,l:ix,t:pt?S.levels[ix[0]].name+(nl>1?` (+${nl-1} more level${nl>2?"s":""})`:""):S.name,s:pt?S.name:""});if(o){o.alt=g?altKey(pk,i,g):"";boxes.push(o)}});
   const tasks=ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return {t,id,d:!!done[id]}});
-  if(tasks.length)boxes.push({tasks,a:tasks.filter(t=>t.d).length,n:tasks.length,t:`Phase ${i+1} tasks`,s:"Projects, practice and certificates that prove the skills",chip:"Tasks",ms:ph.milestone,href:`#job-${pk}`,color:P.color,hrs:0,days:0,lab:""});
+  if(tasks.length)boxes.push({tasks,a:tasks.filter(t=>t.d).length,n:tasks.length,t:`Phase ${i+1} tasks`,s:"Projects, practice and certificates that prove the skills",chip:"Tasks",ms:ph.milestone,href:`#job-${pk}:list`,color:P.color,hrs:0,days:0,lab:""});
   return {title:`Phase ${i+1}: ${ph.name}`,sub:ph[pl]||"",color:P.color,boxes,alts,pick:ph.pick||""}});
- return {kind:"pmap",key:pk,eyebrow:"Job program map",title:P.name,color:P.color,sections,list:`#job-${pk}`,listLabel:"See it as a list, with the plan",
-  goal:{href:`#job-${pk}`,title:"Goal: interview-ready",text:`Typical rounds: ${P.interview.slice(0,3).join(", ")} and more`}}}
+ return {kind:"pmap",key:pk,eyebrow:"Job program map",title:P.name,color:P.color,sections,list:`#job-${pk}:list`,listLabel:"See it as a list, with the plan",
+  goal:{href:`#job-${pk}:list`,title:"Goal: interview-ready",text:`Typical rounds: ${P.interview.slice(0,3).join(", ")} and more`}}}
 // A course map: its levels as stations, grouped into Start, Build and Job-ready.
 function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
  const st=n<=4?[[0,n]]:[[0,Math.ceil(n/3)],[Math.ceil(n/3),Math.ceil(2*n/3)],[Math.ceil(2*n/3),n]],names=n<=4?["The path"]:["Start here","Build your skills","Job-ready"];
  const sections=st.map(([a,b],si)=>({title:names[si],sub:`Level${b-a>1?"s":""} ${a+1}${b-a>1?"–"+b:""}`,color:S.color,alts:[],pick:"",
   boxes:S.levels.slice(a,b).map((L,j)=>fmBox({c:k,l:[a+j],s:L.goal||""})).filter(Boolean)}));
- return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}`,listLabel:"See it as a list",
+ return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}:list`,listLabel:"See it as a list",
   goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
 // Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
 function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];
@@ -16267,7 +16267,7 @@ ${continueCard()}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
  const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
  v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
- <a class="fm-promo" href="#map-qa"><b>New: every program as a map</b><span>Start with QA Automation: pick Java, C# or Python and tap any station to open its videos. Every program page now has a "See this path as a map" link.</span></a>
+ <a class="fm-promo" href="#map-qa"><b>New: every program as a map</b><span>Every program now opens as a map: stations, your progress and finish date. Use the Map | List switch at the top to change. Start with QA Automation: pick Java, C# or Python.</span></a>
  ${branchChips()}
  ${branch==="all"?`<div class="mlines">${own.map(lineRow).join("")}</div>`:`<h3 class="lsub">Made for ${esc(brName(branch))}</h3><div class="mlines">${own.map(lineRow).join("")}</div>
   ${also.length?`<h3 class="lsub">Also open to ${esc(brName(branch))} students</h3><div class="mlines">${also.map(lineRow).join("")}</div>`:""}
@@ -16278,7 +16278,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
  const body=branch==="all"?GROUPS.map(g=>sec(g,ORDER.filter(k=>SYL[k].group===g))).join("")+sec("More",ORDER.filter(k=>!GROUPS.includes(SYL[k].group)))
   :sec(`${brName(branch)} courses`,courseOwn())+sec("Useful for every branch",courseAny())+(()=>{const r=ORDER.filter(k=>!cInBranch(k));return r.length?`<details class="lmore"><summary>Other courses (${r.length})</summary>${sec("",r)}</details>`:""})();
  v.innerHTML=`<h2 class="pgtitle">Courses</h2><p class="hdesc">${ORDER.length} A to Z courses. Each has a roadmap with free videos, projects and practice questions. Also: <a class="ilink" href="learn/">${LESSONS_N} animated lessons with voice →</a></p>
- <a class="fm-promo" href="#cmap:testing"><b>New: every course as a map</b><span>See a course as stations from start to job-ready, with your progress and finish date. Open any course and tap "See this course as a map".</span></a>
+ <a class="fm-promo" href="#cmap:testing"><b>New: every course as a map</b><span>Every course now opens as a map, from start to job-ready, with your progress and finish date. Use the Map | List switch at the top to change.</span></a>
  ${branchChips()}<label class="cfind"><span class="vh">Find a course</span><input type="search" id="cfind" placeholder="Find a course, for example Python" autocomplete="off" maxlength="60"></label>
  <div id="clist">${body}</div><p class="hdesc" id="cnone" hidden>No course matches. Try a shorter word, or use Search for topics.</p>`;
  bindChips(renderCourses);
@@ -16349,11 +16349,12 @@ function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.ex
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
  if(k==="help")return !a||GUIDES.some(g=>g.id===a);
  if(isTool(k)||isPage(k))return !a;
- if(k.startsWith("job-"))return isProg(k.slice(4))&&!a;
+ if(k.startsWith("job-"))return isProg(k.slice(4))&&(!a||a==="list")&&b===undefined;
+ if(k==="pmap")return !!a&&isProg(a)&&b===undefined;if(k==="cmap")return !!a&&isCourse(a)&&b===undefined;if(k==="map-qa")return (!a||["java","cs","py"].includes(a))&&b===undefined;
  if(!isCourse(k))return false;const S=SYL[k];if(!a)return true;
  if(/^\d+$/.test(a)){const L=S.levels[+a];return !!L&&(b===undefined||!!L.modules[+b])}
  if(a==="problems")return k==="dsa"&&(b===undefined||+b<planRows().length);
- return CTABS.includes(a)&&b===undefined}
+ return (CTABS.includes(a)||a==="list")&&b===undefined}
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 // One link chip. Outside sites get data-ext so the leave-site warning opens first.
 function linkChip([label,t]){if(/^(lab|learn)\/[a-z0-9\/-]*$/.test(t||""))return `<a class="ilink" href="${esc(t)}">${esc(label)} <span aria-hidden="true">→</span></a>`;if(/^https:\/\//i.test(t||""))return `<a class="xlink" href="${U(t)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span><span class="sr">(outside site: ${esc(host(t))})</span></a>`;
@@ -16428,7 +16429,7 @@ function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")|
 function render(k){
  const S=SYL[k],v=document.getElementById("view");v.style.setProperty("--c",S.color);
  const [d,n]=counts(k),mods=S.levels.reduce((a,L)=>a+L.modules.length,0);
- let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2><p class="cmapl"><a class="ilink" href="#cmap:${esc(k)}">🗺 See this course as a map →</a></p>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${ps.map(p=>`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
+ let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${ps.map(p=>`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
  <div class="over"><div class="panel"><h3>You will be able to</h3><ul>${S.outcome.map(o=>`<li>${esc(o)}</li>`).join("")}</ul><p class="forwho"><b>Who it's for:</b> ${esc(S.forWho)}</p></div>
  <div class="panel"><div class="facts"><div class="fact"><b>${S.days}</b><span>days</span></div><div class="fact"><b>${esc(S.perDay)}</b><span>per day</span></div><div class="fact"><b>${S.levels.length}</b><span>levels · ${mods} modules</span></div><div class="fact"><b>${n}</b><span>topics</span></div></div><p class="forwho"><b>Certificate:</b> ${esc(S.cert)}</p>${coverageLine(k)}</div></div>`;
  h+=dlButton("course",k);
@@ -16616,7 +16617,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec linehead" style="margin-top:22px">Your progress line</h3>
  <div class="mapwrap" aria-label="Phases and your progress"><div class="map">${P.phases.map((ph,i)=>{const [a,b]=pp[i],cls=a===b?"full":i===here?"here":a?"part":"";return `<button type="button" class="stop ${cls}" data-ph="${i}" aria-label="Phase ${i+1}: ${esc(ph.name)}, ${b?Math.round(a/b*100):0}% done${i===here?", you are here":""}"><span class="pin"></span>${i===here?`<span class="youare">You are here</span>`:""}<span class="ln">Phase ${i+1} · ${b?Math.round(a/b*100):0}%</span><span class="nm">${esc(ph.name)}</span><span class="dy">${esc(ph[pl])}</span></button>`}).join("")}<button type="button" class="stop goal ${here<0?"full":""}" data-ph="end"><span class="pin"></span><span class="ln">Goal</span><span class="nm">Interview-ready</span><span class="dy">Placements</span></button></div></div>
  <div class="overall"><div class="bar"><i style="width:${tn+tasks.length?(td+tdn)/(tn+tasks.length)*100:0}%"></i></div><span>${td} of ${tn} course topics · ${tdn} of ${tasks.length} program tasks done</span></div>
- <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a><a class="ilink" href="${pk==="sdet"?"#map-qa:java":pk==="sdetcs"?"#map-qa:cs":"#pmap:"+esc(pk)}">🗺 See this path as a map →</a></div>
+ <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a></div>
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
@@ -16693,6 +16694,14 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
    let ap=0;if(Array.isArray(data.apps)){const L=appsLoad(),have=new Set(L.map(x=>x.id));data.apps.slice(0,300).forEach(x=>{const c=appClean(x);if(c&&!have.has(c.id)){L.push(c);have.add(c.id);ap++}});if(ap)appsSave(L)}
    save();route();st.textContent=`Loaded: ${added} new ${added===1?"tick":"ticks"} added${ap?`, ${ap} application${ap===1?"":"s"} added`:""}${nn?`, ${nn} note${nn===1?"":"s"} added`:""}${skipped?`, ${skipped} skipped (topics changed since you saved)`:""}.`})
   .catch(()=>{st.textContent="This is not a progress file from this site."})}}
+// Map or list (Dec 2026): program and course pages open on the map; the switch at the top changes it and is remembered.
+const VIEWK="sti-view-v1";
+const viewAll=()=>{try{const o=JSON.parse(localStorage.getItem(VIEWK)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return {}}};
+const viewPref=w=>viewAll()[w]==="list"?"list":"map";
+function viewSwitch(w,key,cur){const v=document.getElementById("view");if(!v||!v.insertAdjacentHTML)return;
+ v.insertAdjacentHTML("afterbegin",`<nav class="vsw" aria-label="How to show this ${w==="job"?"program":"course"}"><a href="#${esc(key)}" data-view="map"${cur==="map"?' aria-current="page"':""}>🗺 Map</a><a href="#${esc(key)}:list" data-view="list"${cur==="list"?' aria-current="page"':""}>☰ List</a></nav>`);
+ v.querySelectorAll(".vsw a").forEach(x=>x.addEventListener("click",e=>{const o=viewAll();o[w]=x.dataset.view;try{localStorage.setItem(VIEWK,JSON.stringify(o))}catch(er){}
+  if(location.hash===x.getAttribute("href")){e.preventDefault();route();scrollTo(0,0);const f=document.querySelector(".vsw a[aria-current]");if(f)f.focus()}}))}
 // Address: #course | #course:L | #course:L:M | #course:tab | #job-x | #practice | #practice:section.
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
 function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
@@ -16707,10 +16716,14 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(key==="map-qa"&&typeof renderQAMap==="function"){nav(key);renderQAMap(a);return false}
  if(key==="pmap"&&a&&isProg(a)&&typeof renderMap==="function"){nav(key);renderMap("pmap",a);return false}
  if(key==="cmap"&&a&&isCourse(a)&&typeof renderMap==="function"){nav(key);renderMap("cmap",a);return false}
- if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
+ if(key.startsWith("job-")&&isProg(key.slice(4))){const pk=key.slice(4);nav(key);
+  if(a!=="list"&&viewPref("job")==="map"&&typeof renderMap==="function"){if(pk==="sdet"||pk==="sdetcs")renderQAMap(pk==="sdet"?"java":"cs");else renderMap("pmap",pk)}else renderProgram(pk);
+  viewSwitch("job",key,a==="list"||viewPref("job")!=="map"?"list":"map");return false}
  if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
+ if(!a&&viewPref("course")==="map"&&typeof renderMap==="function"){nav(key);renderMap("cmap",key);viewSwitch("course",key,"map");try{localStorage.setItem("sti-last-course",key)}catch(e){}return false}
  nav(key);render(key);try{localStorage.setItem("sti-last-course",key)}catch(e){}
+ if(!a||a==="list")viewSwitch("course",key,"list");
  if(a&&/^\d+$/.test(a)&&SYL[key].levels[+a]){const L=+a,M=b&&SYL[key].levels[L].modules[+b]?+b:0;openModule(L,M);return true}
  if(ctab==="problems"&&b!==undefined){const d=document.querySelectorAll(".cpanel[data-cp=problems] details.d3pat")[+b];if(d){d.open=true;scrollToEl(d);return true}}
  if(ctab!=="roadmap"){scrollToEl(document.querySelector(".ctabs"));return true}

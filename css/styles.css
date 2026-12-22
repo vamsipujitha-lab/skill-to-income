@@ -1077,6 +1077,11 @@ a.mono{display:inline-flex;align-items:center;min-height:24px}
 #upd button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
 #upd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (min-width:900px){#upd{bottom:20px}}
+/* Map | List switch on program and course pages */
+.vsw{display:inline-flex;gap:4px;padding:4px;margin:6px 0 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--rule)}
+.vsw a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--ink)}
+.vsw a[aria-current]{background:var(--ink);color:var(--surface)}
+.vsw a:focus-visible{outline:3px solid var(--l-web);outline-offset:2px}
 /* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
    !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
 .ctype,.cfee,.concept,.fwhen,.gway,.lvl,.palt,.qhost,.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}
