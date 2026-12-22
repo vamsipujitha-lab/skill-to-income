@@ -1134,6 +1134,70 @@ footer a{display:inline-flex;align-items:center;min-height:28px}
 .jumpbar button small{font-weight:400;color:var(--muted)}
 .hnew{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-weight:700}
 .hnew a{color:inherit}
+/* ---- Mock interview: Subject | Company tabs and company practice (js/co/) ---- */
+.ivtabs{display:flex;gap:4px;margin:14px 0 18px;border-bottom:2px solid var(--rule)}
+.ivtabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:-2px;border-bottom:3px solid transparent;color:var(--muted);font:700 16px/1 var(--f-display);text-decoration:none}
+.ivtabs a:hover{color:var(--ink)}
+.ivtabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--c)}
+.ivtabs a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.cosearch input{width:100%;max-width:520px;min-height:46px;font-size:16px}
+.cogrid{list-style:none;padding:0;margin:10px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cocard{display:flex;flex-direction:column;gap:3px;height:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid var(--rule);border-left:5px solid var(--c);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.cocard b{font:700 19px/1.2 var(--f-display)}.cocard span{color:var(--muted);font-size:14px}.cocard small{font-size:13.5px;font-weight:700;color:var(--ink);margin-top:4px}
+.cocard:hover{border-color:var(--c)}.cocard:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.conone{padding:14px;border:1px dashed var(--rule);border-radius:10px;color:var(--muted)}
+.coname{font:700 26px/1.2 var(--f-display);margin:0 0 4px}.coname small{font-size:15px;color:var(--muted);font-weight:600}
+.cometa{color:var(--muted);font-size:14px;margin:0 0 10px}
+.cocols{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.cocols h4{margin:12px 0 4px;font:700 16px/1.3 var(--f-display)}.cocols ul{margin:0;padding-left:20px}
+@media (max-width:640px){.cocols{grid-template-columns:1fr}}
+.corounds{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:14px;counter-reset:none}
+.coround{border:1.5px solid var(--rule);border-radius:14px;padding:16px;background:var(--surface)}
+.corh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.corh h4{margin:0;font:700 18px/1.3 var(--f-display)}
+.corn{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--surface);font:700 13px/1.4 var(--f-display)}
+.cotbl{width:100%;min-width:0;border-collapse:collapse;font-size:14.5px}.cotbl th,.cotbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule)}.cotbl th{font-weight:700;background:var(--sunk)}
+.cotot{font-size:14.5px;margin:10px 0}.coround button{min-height:44px}
+body.co-testing .cot{--c:var(--l-place)}
+.cobar{position:sticky;top:var(--cotop,0px);z-index:6;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;margin:0 0 6px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:0 2px 0 var(--rule)}
+.cobt{flex:1 1 200px;display:flex;flex-direction:column;gap:2px}.cobt b{font:700 16px/1.25 var(--f-display)}.cobt small{color:var(--muted);font-size:14px}
+.cotime{font:700 26px/1 var(--f-mono);font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:8px;background:var(--sunk);min-width:4.5ch;text-align:center}
+.cotime.low{background:var(--warn-bg);color:var(--warn-ink)}
+.cobar button{min-height:44px}
+.cowarn{min-height:1.2em;margin:4px 2px;font-weight:700;color:var(--warn-ink)}
+.coconfirm{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 14px;margin:0 0 10px}.coconfirm p{margin:0 0 6px}
+.cosecs{margin:0 0 10px}
+.copal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.copal button{min-width:38px;min-height:38px;padding:0 6px;border-radius:8px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:700 14px/1 var(--f-mono)}
+.copal button.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.copal button.cur{outline:3px solid var(--c);outline-offset:1px}
+.coq{border:2px solid var(--c);border-radius:14px;padding:16px 18px}
+.cono{margin:0;color:var(--muted);font-size:14px;font-weight:700}
+.cotopic{display:inline-block;margin:6px 0 8px;padding:2px 10px;border-radius:999px;background:var(--sunk);font-size:13.5px;font-weight:700}
+.coqt{font-size:17px;line-height:1.5;font-weight:700;margin:4px 0 10px;padding:0}
+.cobig{font:600 20px/1.5 var(--f-display);margin:6px 0 10px}
+.coopts{border:0;margin:0;padding:0;display:grid;gap:8px}.coopts legend{float:left;width:100%}
+.coopt{display:flex;align-items:flex-start;gap:10px;min-height:44px;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);cursor:pointer;clear:both}
+.coopt input{margin:3px 0 0;width:18px;height:18px;flex:0 0 auto;accent-color:var(--c)}
+.coopt:has(input:checked){border-color:var(--ink);background:var(--sunk);box-shadow:inset 4px 0 0 var(--ink)}
+.coopt:has(input:focus-visible){outline:3px solid var(--c);outline-offset:2px}
+.cocode{font:500 14px/1.55 var(--f-mono);background:var(--sunk);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
+.copass{background:var(--sunk);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:15.5px;line-height:1.6}
+.cotag{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--muted)}
+.cosample{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:560px){.cosample{grid-template-columns:1fr}}
+.coin{margin:10px 0}.coin button{min-height:40px}
+.coq textarea,.coq input[type="text"]{width:100%;box-sizing:border-box;font:500 15px/1.5 var(--f-mono)}
+.coq textarea#coans[rows="12"]{font-family:var(--f-body);font-size:16px}
+.conav{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.conav button{min-height:46px;min-width:120px}
+.conav button:disabled{opacity:.45;cursor:default}
+.coscore{margin:10px 0 14px}.cobigs{display:flex;align-items:baseline;gap:12px}.cobigs b{font:700 40px/1 var(--f-display)}.cobigs span{font-weight:700;color:var(--muted)}
+.cobarp{height:12px;border-radius:999px;background:var(--sunk);overflow:hidden;margin:10px 0;border:1px solid var(--rule)}.cobarp i{display:block;height:100%;background:var(--c)}
+.corev{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--surface)}.corev summary{cursor:pointer;min-height:32px}
+.corev ol{padding-left:20px}.corev li{margin:12px 0;padding-left:4px}.corq{margin:0 0 4px}
+.cok{color:var(--ok);font-weight:700}.cbad{color:#b3261e;font-weight:700}
+:root[data-theme="dark"] .cbad{color:#ff8a80}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cbad{color:#ff8a80}}
+.cochk{list-style:none;padding:0}.cochk label{display:flex;gap:8px;align-items:center;min-height:36px}
+.co-run>.eyebrow:not(#cobox *),.co-run>h2.ttl,.co-run>.lead2,.co-run>.ivtabs{display:none}
+.cowk{color:var(--muted);font-size:14px}
+@media (max-width:560px){.cobar{gap:8px 10px;padding:8px 10px}.cobt{flex-basis:100%}.cobt b{font-size:15px}.cobt small{font-size:13.5px}.cotime{font-size:22px}.cobar button{margin-left:auto;min-height:42px;padding:6px 14px}}
 </style>
 </head>
 <body>
@@ -1149,7 +1213,7 @@ footer a{display:inline-flex;align-items:center;min-height:28px}
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 22 Dec 2026 · version ec186ae823. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 22 Dec 2026 · version a1d7db96e1. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Text size chosen on the Me page (sti-zoom), applied before the page draws.
 (function(){try{var z=+localStorage.getItem("sti-zoom");if(z===1.15||z===1.3)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}})();
@@ -16453,7 +16517,24 @@ function ivPick(pool,n,level){if(level!=="student")return pick(pool,n);const cod
  if(!rest.length)return pick(code,n);const c=pick(code,Math.min(code.length,Math.max(0,Math.floor(n/5))));return pick(pick(rest,n-c.length).concat(c),n)}
 function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
-function renderInterview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+// Company practice (js/company.js) is loaded only when the Company tab is opened, so the rest of the site stays light.
+const CO_IDS=["tcs","infosys","wipro","accenture","cognizant","capgemini","hcltech","techm","ibm","deloitte","ltimindtree","zoho","amazon","microsoft"],IVTAB="sti-iv-tab";
+const ivSubOk=a=>a==="subject"||a==="company"||CO_IDS.includes(a);
+let coWait=null;
+function loadCompany(cb){if(typeof CompanyPrep!=="undefined")return cb(true);if(coWait){coWait.push(cb);return}coWait=[cb];
+ const m=/[?&]v=([0-9a-f]+)/.exec(((document.querySelector('script[src*="site.js"]')||{}).src)||""),sc=document.createElement("script");
+ const done=ok=>{const w=coWait||[];coWait=null;w.forEach(f=>f(ok&&typeof CompanyPrep!=="undefined"))};
+ sc.src="js/company.js"+(m?"?v="+m[1]:"");sc.onload=()=>done(true);sc.onerror=()=>{sc.remove();done(false)};setTimeout(()=>{if(coWait)done(false)},15000);document.head.appendChild(sc)}
+const ivTabs=cur=>`<nav class="ivtabs" aria-label="Practise by"><a href="#interview:subject"${cur==="subject"?' aria-current="page"':""}>By subject</a><a href="#interview:company"${cur==="company"?' aria-current="page"':""}>By company</a></nav>`;
+function renderInterview(sub){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ if(!sub)sub=ivAuto?"subject":(jget(IVTAB,{}).t==="company"?"company":"subject");
+ if(sub!=="subject"){const p=jget(IVTAB,{});p.t="company";jset(IVTAB,p);
+  v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
+  <p class="lead2">Pick a company to see how it hires, then practise each round with a timer, like the real test. New questions every time. Nothing is sent anywhere.</p>${ivTabs("company")}<div id="cobox"><p class="hint" aria-live="polite">Loading company practice…</p></div>`;
+  const box=document.getElementById("cobox");let alive=true;toolCleanup=()=>{alive=false};
+  loadCompany(ok=>{if(!alive||!box.isConnected)return;if(!ok){box.innerHTML=`<p class="note">Company practice could not load. It needs the internet: check your connection and open this page again, or open it on <a href="https://vamsipujitha-lab.github.io/skill-to-income/#interview:company" target="_blank" rel="noopener">our website</a>.</p>`;return}
+   const st=CompanyPrep.view(box,sub);toolCleanup=()=>{alive=false;st()}});return}
+ {const p=jget(IVTAB,{});p.t="subject";jset(IVTAB,p)}
  const canSpeak=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
  const canRec=typeof navigator!=="undefined"&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=="undefined";
  const pref=jget(IVK,{}),last=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
@@ -16466,7 +16547,7 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
  toolCleanup=()=>{clearInterval(timer);hush();stopRec();clearAudio()};
  const setup=()=>{clearInterval(timer);hush();stopRec();clearAudio();
   v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
-  <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>
+  <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>${ivTabs("subject")}
   <form class="ivset block" id="ivset">
    <label class="rf"><span>Course</span><select id="ivk">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(k=>SYL[k].group===g).map(k=>`<option value="${esc(k)}"${k===last?" selected":""}>${esc(SYL[k].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
    <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Coding questions (explain your approach)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
@@ -17544,6 +17625,7 @@ const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.p
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
  if(k==="help")return !a||GUIDES.some(g=>g.id===a);
+ if(k==="interview")return (!a||ivSubOk(a))&&b===undefined;
  if(isTool(k)||isPage(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&(!a||a==="list")&&b===undefined;
  if(k==="pmap")return !!a&&isProg(a)&&b===undefined;if(k==="cmap")return !!a&&isCourse(a)&&b===undefined;if(k==="map-qa")return (!a||["java","cs","py"].includes(a))&&b===undefined;
@@ -17912,6 +17994,7 @@ function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.has
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
  stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
+ if(key==="interview"&&a&&ivSubOk(a)&&b===undefined){nav(key);renderInterview(a);return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
  if(key==="courses"&&!a){nav(key);renderCourses();return false}
