@@ -1,0 +1,51 @@
+# Mock interview > By company: adds up to 10 new companies and new practice questions every week, and adds a company
+# within minutes when a student opens a "Company request: <name>" issue. Free: GitHub Actions + GitHub Models, using this
+# workflow's own token (no API key is stored anywhere). Facts come from Wikipedia and Wikidata; AI answers are checked
+# twice. If tools/check.js fails, nothing is saved, so a bad run can never reach the site. Report: status/company-report.md.
+name: Company practice update
+on:
+  schedule:
+    - cron: "37 22 * * 2"        # Tuesday 22:37 UTC = Wednesday 04:07 India time
+  workflow_dispatch:             # "Run workflow" button in the Actions tab
+    inputs:
+      max:
+        description: "How many new companies (1-10)"
+        default: "10"
+      questions:
+        description: "Also add new practice questions (1 = yes, 0 = no)"
+        default: "1"
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  models: read
+concurrency:
+  group: companies
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Company request:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add companies and questions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX: ${{ github.event_name == 'issues' && '1' || inputs.max || '10' }}
+          QUESTIONS: ${{ github.event_name == 'issues' && '0' || inputs.questions || '1' }}
+          ONLY: ${{ github.event_name == 'issues' && github.event.issue.title || '' }}
+        run: node tools/co-update.js
+      - name: Check the new data (keeps the old data if anything is wrong)
+        run: |
+          if node tools/check.js | tail -1 | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping the old data."; node tools/check.js | tail -20; git checkout -- data/companies-auto.json data/questions-auto.json; fi
+      - name: Save the results
+        run: |
+          git config user.name "companies-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/companies-auto.json data/questions-auto.json status/company-report.md status/company-skip.json
+          if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Company practice update $(date -u +%F)" && git pull --rebase && git push; fi

@@ -15258,8 +15258,9 @@ function ivPick(pool,n,level){if(level!=="student")return pick(pool,n);const cod
 function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
 // Company practice (js/company.js) is loaded only when the Company tab is opened, so the rest of the site stays light.
-const CO_IDS=["tcs","infosys","wipro","accenture","cognizant","capgemini","hcltech","techm","ibm","deloitte","ltimindtree","zoho","amazon","microsoft"],IVTAB="sti-iv-tab";
-const ivSubOk=a=>a==="subject"||a==="company"||CO_IDS.includes(a);
+// Company ids are checked by the Company tab itself (new companies are added every week), so any short id is allowed here.
+const IVTAB="sti-iv-tab";
+const ivSubOk=a=>a==="subject"||a==="company"||/^[a-z0-9]{2,40}$/.test(a||"");
 let coWait=null;
 function loadCompany(cb){if(typeof CompanyPrep!=="undefined")return cb(true);if(coWait){coWait.push(cb);return}coWait=[cb];
  const m=/[?&]v=([0-9a-f]+)/.exec(((document.querySelector('script[src*="site.js"]')||{}).src)||""),sc=document.createElement("script");
