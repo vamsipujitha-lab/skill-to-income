@@ -11,7 +11,7 @@ a{color:var(--link);text-underline-offset:2px}
 .bar{background:var(--night);color:#eef3fb}
 .bar .in{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
-.logo span{display:flex;flex-direction:column;line-height:1.15}.logo b{font:700 17px/1.15 "Familjen Grotesk","Segoe UI",sans-serif}.logo small{font-size:12px;color:#c5d0e2}
+.logo span{display:flex;flex-direction:column;line-height:1.15}.logo b{font:700 17px/1.15 "Familjen Grotesk","Segoe UI",sans-serif}.logo small{font-size:13px;color:#c5d0e2}
 .bar nav{display:flex;gap:4px;flex-wrap:wrap}
 .bar nav a{color:#dbe3f0;text-decoration:none;font:600 14.5px/1 "Familjen Grotesk","Segoe UI",sans-serif;padding:9px 10px;border-radius:9px}
 .bar nav a:hover{color:#fff;background:rgba(255,255,255,.08)}

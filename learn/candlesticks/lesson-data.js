@@ -32,7 +32,7 @@ window.LESSON = (function () {
         var Y = L.map(function (l) { return y(l[0], lo, hi, top, bot); });
         for (var j = 1; j < Y.length; j++) if (Y[j] - Y[j - 1] < 17) Y[j] = Y[j - 1] + 17;
         L.forEach(function (l, j) { var yy = Y[j]; s += '<line x1="148" y1="' + yy + '" x2="176" y2="' + yy + '" stroke="var(--soft)" stroke-dasharray="3 3"/><text x="182" y="' + (yy + 5) + '" font-size="13" fill="var(--ink)">' + l[1] + "</text>"; });
-        s += '<text x="10" y="' + (y((d[0] + d[3]) / 2, lo, hi, top, bot) + 5) + '" font-size="12" fill="var(--soft)">' + w.body + '</text><text x="10" y="' + (y(d[1], lo, hi, top, bot) + 12) + '" font-size="12" fill="var(--soft)">' + w.wick + "</text>";
+        s += '<text x="10" y="' + (y((d[0] + d[3]) / 2, lo, hi, top, bot) + 5) + '" font-size="13" fill="var(--soft)">' + w.body + '</text><text x="10" y="' + (y(d[1], lo, hi, top, bot) + 12) + '" font-size="13" fill="var(--soft)">' + w.wick + "</text>";
       } else s += '<text x="182" y="40" font-size="14" font-weight="700" fill="var(--ink)">' + P.one + '</text><text x="182" y="62" font-size="13" fill="var(--soft)">O ' + d[0] + " · H " + d[1] + '</text><text x="182" y="82" font-size="13" fill="var(--soft)">L ' + d[2] + " · C " + d[3] + "</text>";
     } else {
       var lo2 = 98, hi2 = 113, t2 = 10, b2 = 205, step = 30, pts = [];

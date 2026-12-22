@@ -23,7 +23,7 @@ function listLinks(root = path.resolve(__dirname, "..")) {
   let src = order.map((n) => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
   src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-  const D = eval("(function(){" + src + ";return {SYL,ORDER,CAP,CERTS,MODV,VIDEOS," +
+  const D = eval("(function(){" + src + ";return {SYL,ORDER,CAP,CERTS,MODV,VIDEOS,OFFV:typeof OFFV!=='undefined'?OFFV:{}," +
     "EARN:typeof EARN!=='undefined'?EARN:[],TOOLS:typeof TOOLS!=='undefined'?TOOLS:[],IDEAS:typeof IDEAS!=='undefined'?IDEAS:[]," +
     "PRACTICE:typeof PRACTICE!=='undefined'?PRACTICE:{sections:[]},TASKLINKS:typeof TASKLINKS!=='undefined'?TASKLINKS:{},COURSE_PRACTICE:typeof COURSE_PRACTICE!=='undefined'?COURSE_PRACTICE:{},VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TOPICLINKS:typeof TOPICLINKS!=='undefined'?TOPICLINKS:{},QBANK:typeof QBANK!=='undefined'?QBANK:{},APPLY:typeof APPLY!=='undefined'?APPLY:{sections:[]}};})()");
 
@@ -42,6 +42,7 @@ src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
     S.levels.forEach((L, i) => L.modules.forEach((m) => {
       const where = `${C} › Level ${i + 1} › ${m.name}`;
       if (m.course) add(m.course[1], where, "Free course: " + m.course[0]);
+      (D.OFFV[k + "::" + m.name] || []).forEach((o) => add(o[1], where, "Official video: " + o[0]));
       const mv = D.MODV[k + "::" + m.name] || {};
       const vid = (x, l, topic) => ({ lang: l, topic, q: `${topic} ${S.short || C} ${l === "hi" ? "in Hindi" : "tutorial"}`, ch: x.ch || "", t: x.t || "" });
       ["en", "hi"].forEach((l) => mv[l] && add(mv[l].u, where, `${l.toUpperCase()} video: ${mv[l].t}`, vid(mv[l], l, m.name)));

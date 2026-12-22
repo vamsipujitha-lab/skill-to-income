@@ -32,7 +32,7 @@ window.LESSON = (function () {
     var lab = F.map(function (f, i) { return { i: i, y: Math.max(m.t + 10, y(f(MAX))) + 4 }; }).sort(function (a, b) { return b.y - a.y; });
     for (var j = 1; j < lab.length; j++) if (lab[j - 1].y - lab[j].y < 15) lab[j].y = lab[j - 1].y - 15;
     lab.forEach(function (l) { s += '<text x="' + (Wd - m.r + 6) + '" y="' + l.y + '" fill="var(' + COL[l.i] + ')" font-size="13" opacity="' + (on === undefined || on === l.i ? 1 : 0.3) + '" font-family="JetBrains Mono,monospace">' + TAG[l.i] + "</text>"; });
-    s += '<line x1="' + x(n) + '" y1="' + m.t + '" x2="' + x(n) + '" y2="' + (H - m.b) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4"/><text x="' + x(n) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--soft)">n=' + n + "</text>";
+    s += '<line x1="' + x(n) + '" y1="' + m.t + '" x2="' + x(n) + '" y2="' + (H - m.b) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4"/><text x="' + x(n) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="13" fill="var(--soft)">n=' + n + "</text>";
     el.innerHTML = '<svg viewBox="0 0 ' + Wd + " " + H + '" aria-hidden="true">' + s + "</svg>";
   }
   return {

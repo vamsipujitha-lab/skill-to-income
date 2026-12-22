@@ -210,8 +210,9 @@ function renderResume(){const v=document.getElementById("view");v.style.setPrope
 const fname=(r,ext)=>((r.name.trim()||"My").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"My")+"-Resume."+ext;
 
 // Forms on this site never send anything to a server: stop the browser's own submit (Enter key) everywhere.
+// Not <form method="dialog">: that is how the OK and Close buttons of pop-ups close them (blocking it broke OK, Dec 2026).
 // (An inline is blocked by the security policy, so it is done here.)
-if(typeof document!=="undefined")document.addEventListener("submit",e=>{if(!e.target.getAttribute("action"))e.preventDefault()});
+if(typeof document!=="undefined")document.addEventListener("submit",e=>{const f=e.target;if(f.getAttribute("action")||(f.getAttribute("method")||"").toLowerCase()==="dialog")return;e.preventDefault()});
 // ---------- 3. Mock interview ----------
 function ivPool(k,src){const c=hasOwn(QB,k)?QB[k]:null;if(!c)return [];if(!SIDX)buildIdx();
  const q=(x,h,lab)=>Array.isArray(x)?{t:x[0],u:x[1],h,lab}:{t:x,h,lab};const o=[];
@@ -696,9 +697,14 @@ function newsDialog(force){if(typeof document==="undefined"||!document.body)retu
  <ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>
  <h3 class="nwgh">All guides (also under Help ? at the top)</h3>
  <ul class="nwg" role="list">${GUIDES.map(g=>`<li><a class="nwgb" href="#help:${g.id}" data-nw="1"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></a></li>`).join("")}</ul>
- <form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
+ <button type="button" class="nwx" id="nwx" aria-label="Close">✕</button>
+ <form method="dialog" class="nwfoot"><button type="submit" id="nwok" autofocus>OK</button></form>`;
  document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
- d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ // Close by itself as well, so OK works even where a browser has no <dialog> support (old phones, in-app browsers).
+ const shut=()=>{mark();try{if(d.open&&typeof d.close==="function"){d.close();return}}catch(e){}d.remove()};
+ d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",shut));
+ [d.querySelector("#nwok"),d.querySelector("#nwx")].forEach(b=>b.addEventListener("click",e=>{e.preventDefault();shut()}));
+ d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}});
  if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");d.scrollTop=0}
 
 // ---------- Help page: the five video guides, played large ----------

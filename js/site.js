@@ -2785,16 +2785,16 @@ const COURSE_PRACTICE={
  cpp:[["HackerRank C++","https://www.hackerrank.com/domains/cpp","Free C++ problems by difficulty."]],
  java:[["HackerRank Java","https://www.hackerrank.com/domains/java","Free Java problems by difficulty."]],
  python:[["HackerRank Python","https://www.hackerrank.com/domains/python","Free Python problems by difficulty."],["Exercism Python","https://exercism.org/tracks/python","Free exercises with mentor feedback."]],
- sql:[["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."],["SQLBolt","https://sqlbolt.com","Interactive lessons in the browser."],["HackerRank SQL","https://www.hackerrank.com/domains/sql","Free SQL problems."],["DataLemur","https://datalemur.com/sql-interview-questions","Real SQL interview questions."]],
+ sql:[["SQLBolt","https://sqlbolt.com","Interactive lessons in the browser."],["HackerRank SQL","https://www.hackerrank.com/domains/sql","Free SQL problems."],["DataLemur","https://datalemur.com/sql-interview-questions","Real SQL interview questions."]],
  dsa:[["Striver's A2Z DSA Sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z","About 450 problems in learning order."],["NeetCode 150","https://neetcode.io/practice","150 problems by pattern."],["LeetCode","https://leetcode.com/problemset/","The main interview practice site."]],
  frontend:[["Frontend Mentor","https://www.frontendmentor.io/challenges","Real designs to build, free tier."]],
  fullstack:[["RealWorld app specs","https://github.com/gothinkster/realworld","Build the same app as thousands of developers."]],
  android:[["Android codelabs","https://developer.android.com/get-started/codelabs","Official step-by-step labs."]],
  ios:[["100 Days of SwiftUI","https://www.hackingwithswift.com/100/swiftui","Free daily lessons and projects."]],
- data:[["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."],["Kaggle datasets","https://www.kaggle.com/datasets","Real data for projects."],["DataLemur","https://datalemur.com/sql-interview-questions","SQL interview questions."]],
- devops:[["Killercoda","https://killercoda.com","Free Linux, Docker and Kubernetes labs in the browser."],["SadServers","https://sadservers.com","Fix broken Linux servers: troubleshooting practice."]],
+ data:[["Kaggle datasets","https://www.kaggle.com/datasets","Real data for projects."],["DataLemur","https://datalemur.com/sql-interview-questions","SQL interview questions."]],
+ devops:[["Killercoda","https://killercoda.com","Free Linux, Docker and Kubernetes labs in the browser."],["SadServers","https://sadservers.com","Fix broken Linux servers: troubleshooting practice."],["MIT Missing Semester","https://missing.csail.mit.edu/","Free MIT lectures with videos and exercises: the shell, scripting, editors, Git, debugging."]],
  cyber:[["PortSwigger Web Security Academy","https://portswigger.net/web-security","Free web security labs."],["picoCTF","https://picoctf.org","Beginner capture-the-flag challenges."],["OverTheWire Bandit","https://overthewire.org/wargames/bandit/","Learn Linux by playing a game."]],
- github:[["Learn Git Branching","https://learngitbranching.js.org","Visual Git practice in the browser."],["GitHub Skills","https://skills.github.com","Hands-on GitHub courses."],["Good First Issue","https://goodfirstissue.dev","Beginner issues in real open-source projects."]],
+ github:[["Learn Git Branching","https://learngitbranching.js.org","Visual Git practice in the browser."],["MIT Missing Semester: Git lecture","https://missing.csail.mit.edu/2026/version-control/","Free MIT lecture (2026 edition) with video: how Git really works inside, with exercises."],["GitHub Skills","https://skills.github.com","Hands-on GitHub courses."],["Good First Issue","https://goodfirstissue.dev","Beginner issues in real open-source projects."]],
  aivideo:[["Runway Academy","https://academy.runwayml.com","Free AI video courses and tutorials."]],
  sap:[["SAP developer tutorials","https://developers.sap.com/tutorial-navigator.html","Free hands-on tutorials with a BTP trial."],["SAP Learning","https://learning.sap.com","Free learning journeys."]]
 };
@@ -13902,8 +13902,7 @@ tip(g,"put your web and API tests in an Azure pipeline","put your web and API te
 ;
 /* ---- js/data/sql-depth.js ---- */
 // SQL depth (Dec 2026): topics that working developers and testers meet in real apps, found missing when we compared
-// our SQL course with the free "Well-Structured Queries" course by Dilum Sanjaya (well-structured-queries.vercel.app).
-// We only LINK to that course (see visual-links.js and COURSE_PRACTICE); every word below is our own.
+// our SQL course with another free SQL course. Every word below is our own.
 // Old topics are never renamed, so everyone's ticks stay. A topic = ["Name","what it is","question 1","question 2"].
 (()=>{
 const D="–";
@@ -13930,14 +13929,12 @@ addTopics("sql","Advanced",[
  ["Composite indexes and column order","An index on (city, name) helps WHERE city = ... and city + name, but not name alone.","Will an index on (last_name, first_name) help WHERE first_name = 'Ravi'? Why?","Which column should come first in a composite index?"],
  ["Two users at once: locks and isolation levels","When two transactions change the same rows, locks and isolation levels decide who waits and what each one sees.","Two people buy the last ticket at the same moment. How do you stop both from getting it?","What is a dirty read, and which isolation level prevents it?"]]);
 // Level 4 · Advanced SQL: a new module on databases inside real apps
-addMod("sql",3,{name:"Databases in real apps",course:["Well-Structured Queries: Databases in real apps (free, interactive)","https://well-structured-queries.vercel.app/app-db/1"],topics:[
+addMod("sql",3,{name:"Databases in real apps",course:["Use The Index, Luke: SQL performance for developers (free web book)","https://use-the-index-luke.com/"],topics:[
  ["How apps send queries: drivers and ORMs","The app opens a connection, sends SQL with parameters and turns rows into objects; an ORM writes the SQL for you.","What does an ORM do, and when would you still write raw SQL?","Why should queries always use parameters instead of joining strings?"],
  ["N+1 queries","Loading a list, then running one more query per row: 1 + N calls. Fix it with a join or one IN (...) query.","A page shows 50 orders and runs 51 queries. What is wrong and how do you fix it?","How can a tester spot N+1 queries?"],
  ["Pagination: OFFSET vs keyset","OFFSET 100000 makes the database skip rows every time; keyset pagination continues from the last id seen.","Why does page 5,000 load slowly with LIMIT/OFFSET?","Write a keyset query for the next 20 orders after id 981."],
  ["Changing a live schema safely","Add columns that allow NULL, fill them in steps, then switch the code: no long locks, no downtime.","How do you rename a column without breaking the running app?","What can go wrong when adding a NOT NULL column to a big table?"]]});
 setDays("sql",[7,14,10,13,14]);
-// The data courses also get the free interactive SQL course in their practice list.
-["ds","de"].forEach(k=>{if(COURSE_PRACTICE[k])COURSE_PRACTICE[k].unshift(["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."])});
 
 QBANK.sql.full.push(
  "In which order does the database run the parts of a SELECT query?",
@@ -14007,6 +14004,52 @@ topic("claude","Local and remote servers",v("wlerSyHzoCI","Local vs Remote MCP S
 // Claude Cowork is now part of the main Claude app: say so in the topic (names stay, so ticks stay).
 const cw=SYL.claude.levels.flatMap(L=>L.modules).find(m=>m.name==="Claude Cowork");
 if(cw)cw.topics=cw.topics.map(t=>t.startsWith("What Cowork is|")?"What Cowork is|Claude working on whole tasks with your files. Since 2026 Cowork and chat are one Claude app.":t);
+})();
+
+;
+/* ---- js/data/official-videos.js ---- */
+// Official free courses (added 22 Dec 2026): free videos and courses hosted by the people who make the tool or teach the subject,
+// not on YouTube: Google, Microsoft, Anthropic, Oracle (owner of Java, created by Sun), Cisco, MIT, NPTEL (Govt of India),
+// the Linux Foundation and the Playwright team.
+// Linked, never copied or downloaded. Every one is free to watch; some need a free sign-up; NPTEL's certificate exam is optional and paid.
+// Row: [title, link, who made it, one line on what you get]. Key: "course::module name". Shown in the module as "Official free course".
+const OFFV={};
+(()=>{
+const CC=["Claude Code in Action (Anthropic Academy)","https://anthropic.skilljar.com/claude-code-in-action","Anthropic","About 1 hour of video lessons and a quiz. Free: sign up with your email."];
+const MCP=["MCP: Build Rich-Context AI Apps with Anthropic","https://learn.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic","DeepLearning.AI with Anthropic","11 video lessons with code. Free to watch with a free account."];
+const GAI=["Introduction to Generative AI","https://www.skills.google/course_templates/536","Google","45-minute video course with a quiz and badge. Free with a Google account."];
+const PWV=["Playwright learn videos (official)","https://playwright.dev/community/learn-videos","Playwright team (Microsoft)","Short official videos: install, run tests, VS Code, test agents. Free, no sign-in."];
+const add=(k,...rows)=>{OFFV[k]=(OFFV[k]||[]).concat(rows)};
+add("testing::Testing basics",["Software Testing (NPTEL, IIIT Bangalore)","https://nptel.ac.in/courses/106101163","NPTEL (IITs and IISc, Govt of India)","Full university course in about 58 videos. Free to watch; the certificate exam is optional and paid."]);
+add("testing::Test design techniques",["Software Testing (NPTEL, IIT Kharagpur, Prof. Rajib Mall)","https://nptel.ac.in/courses/106105150","NPTEL (IITs and IISc, Govt of India)","Black-box and white-box test design in depth. Free to watch; the certificate exam is optional and paid."]);
+add("testing::Playwright core",PWV);
+add("csqa::Playwright for .NET",PWV);
+add("csqa::C# for testers",["C# for Beginners","https://learn.microsoft.com/en-us/shows/csharp-for-beginners/what-is-csharp-csharp-for-beginners","Microsoft (.NET team)","19 short videos with Scott Hanselman and David Fowler, from Hello World to LINQ. Opens part 1; the next parts are listed on the page. Free, no sign-in."]);
+add("aitest::AI basics for testers",GAI);
+add("aitest::AI coding assistants",CC);
+add("aitest::Agents and MCP",["Playwright live streams: testing with Playwright MCP","https://playwright.dev/dotnet/community/live-streams","Playwright team (Microsoft)","Official live demos of AI testing with Playwright MCP. Free, no sign-in."],MCP);
+add("ai::What AI is",GAI);
+add("ai::Transformers and LLMs",["Introduction to Large Language Models","https://www.skills.google/course_templates/539","Google","Short video course on what LLMs are and how prompting works. Free with a Google account."]);
+add("ai::AI coding assistants",CC);
+add("claude::Claude Code",CC);
+add("claude::MCP",MCP);
+add("python::Python basics",["Python for Beginners","https://learn.microsoft.com/shows/intro-to-python-development/python-for-beginners-1-of-44-programming-with-python","Microsoft","44 short videos, most under 5 minutes. Opens part 1; the next parts are listed on the page. Free, no sign-in."]);
+add("sql::DDL and DML",["Database Management System (NPTEL, IIT Kharagpur)","https://nptel.ac.in/courses/106105175","NPTEL (IITs and IISc, Govt of India)","ER model, table design, normalisation and transactions. Free to watch; the certificate exam is optional and paid."]);
+add("dsa::Basics and complexity",["Introduction to Algorithms 6.006 (MIT OpenCourseWare)","https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/","MIT","Full lecture videos with notes and problem sets. Free, no sign-in."]);
+add("devops::Kubernetes",["Introduction to Kubernetes (LFS158)","https://training.linuxfoundation.org/training/introduction-to-kubernetes/","The Linux Foundation","Free course with video demos and a free badge after the final exam."]);
+add("cyber::Core concepts",["Introduction to Cybersecurity (Cisco Networking Academy)","https://www.netacad.com/courses/introduction-to-cybersecurity","Cisco","About 6 hours, self-paced, with a badge. Free with a Cisco Networking Academy account."]);
+// Oracle (Java was created by Sun Microsystems; Oracle has owned it since 2010) and Cisco Networking Academy.
+const NA=(slug,t,note)=>[t+" (Cisco Networking Academy)","https://www.netacad.com/courses/"+slug,"Cisco",note+" Free with a Cisco Networking Academy account."];
+add("java::Java fundamentals",["Oracle Java Foundations (Java Explorer learning path)","https://mylearn.oracle.com/ou/learning-path/oracle-java-foundations/79726","Oracle (owner of Java)","About 7 hours of video lessons: text and numbers, arrays, loops, classes, exceptions, interfaces. Free, with a Java Explorer badge after the test. Needs a free Oracle account."]);
+add("sql::Getting started",["Databases for Developers: Foundations (Oracle Dev Gym)","https://devgym.oracle.com/devgym/database-for-developers.html","Oracle","Free 12-part class: short videos, SQL you run in the browser, and quizzes. Needs a free Oracle account."]);
+add("sql::Advanced",["Databases for Developers: Next Level (Oracle Dev Gym)","https://devgym.oracle.com/pls/apex/dg/class/databases-for-developers-next-level.html","Oracle","Free 10-part class after Foundations: videos, SQL in the browser and quizzes. Needs a free Oracle account."]);
+add("python::Python basics",NA("python-essentials-1","Python Essentials 1","Self-paced course of about 30 hours with labs, quizzes and a badge."));
+add("testing::Web basics for testers",NA("javascript-essentials-1","JavaScript Essentials 1","Self-paced JavaScript from zero, with labs and a badge."));
+add("devops::Linux",NA("linux-unhatched","Linux Unhatched","Short start-from-scratch Linux course: the command line, files and users."));
+add("devops::Networking",NA("networking-basics","Networking Basics","Self-paced course of about 22 hours: how networks, IP addresses and routers work."));
+add("cyber::Systems and networks",NA("networking-basics","Networking Basics","Self-paced course of about 22 hours: how networks, IP addresses and routers work."));
+add("ai::What AI is",NA("introduction-to-modern-ai","Introduction to Modern AI","About 6 hours: using AI day to day, prompting, computer vision and translation."));
+add("data::Analysis methods",NA("introduction-data-science","Introduction to Data Science","About 6 hours: what data science is and how analysts work with data."));
 })();
 
 ;
@@ -14607,7 +14650,7 @@ G("pm",[{"rows":[["Project Management: Project basics and Planning a project","#
 ;
 /* ---- js/data/visual-links.js ---- */
 // "See it step by step": free visual lessons made by others, linked (never copied) from matching topics.
-// Algo Lab and Well-Structured Queries by Dilum Sanjaya, VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
+// Algo Lab by Dilum Sanjaya, VisuAlgo by Steven Halim, National University of Singapore (visualgo.net).
 // Our own lessons (folder learn/<name>/, written by us) come first as "Our lesson"; then up to two outside links.
 const VISUAL={};
 (()=>{const AL=s=>["Algo Lab","https://byte-sized-algorithms.vercel.app/#/"+s],VA=s=>["VisuAlgo","https://visualgo.net/en/"+s],OWN=s=>["Our lesson","learn/"+s+"/"];
@@ -14670,18 +14713,7 @@ add("c",{"Big-O notation":[AL("big-o")],"Linked lists":[AL("linked-lists")],"Sta
 add("cpp",{"Complexity analysis":[AL("big-o")]});
 add("java",{"Big-O":[AL("big-o")]});
 add("python",{"Recursion":[AL("recursion")]});
-// Well-Structured Queries by Dilum Sanjaya (well-structured-queries.vercel.app): free interactive SQL lessons, linked only.
-const WSQ=s=>["Well-Structured Queries","https://well-structured-queries.vercel.app/"+s+"/1"];
-add("sql",{"What a database is":[WSQ("app-db"),WSQ("tables")],"SELECT and FROM":[WSQ("select")],"WHERE":[WSQ("where")],"ORDER BY and LIMIT":[WSQ("order-limit")],"DISTINCT and aliases":[WSQ("distinct")],
- "Aggregate functions":[WSQ("aggregates")],"GROUP BY and HAVING":[WSQ("group-by"),WSQ("where-having")],"INNER JOIN":[WSQ("inner-join")],"LEFT and RIGHT JOIN":[WSQ("left-join"),WSQ("right-full-join")],"Self join":[WSQ("self-join")],"UNION":[WSQ("union")],
- "FULL OUTER and CROSS JOIN":[WSQ("right-full-join"),WSQ("cross-join")],"String, date and number functions":[WSQ("dates")],"NULL handling: COALESCE and NULLIF":[WSQ("null")],"EXISTS and correlated subqueries":[WSQ("exists"),WSQ("correlated")],"UNION ALL vs UNION":[WSQ("union")],
- "The order a query runs in":[WSQ("query-order")],"COUNT(*) vs COUNT(column)":[WSQ("count-null")],"Row explosion: joins that multiply rows":[WSQ("row-explosion")],"The WHERE that undoes a LEFT JOIN":[WSQ("left-join-where")],"INTERSECT and EXCEPT":[WSQ("intersect-except")],
- "INSERT, UPDATE, DELETE":[WSQ("changing-data")],"Data types":[WSQ("data-types")],"Keys and constraints":[WSQ("keys"),WSQ("constraints")],"Normalisation":[WSQ("normalization")],
- "Foreign keys and cascades":[WSQ("foreign-keys")],"Upserts: insert or update":[WSQ("upsert")],"One-to-many and many-to-many tables":[WSQ("many-to-many")],"Choosing keys: natural, surrogate, UUID":[WSQ("choosing-keys")],"When to denormalise":[WSQ("denormalize")],
- "Subqueries":[WSQ("subquery")],"CTEs":[WSQ("cte")],"Window functions":[WSQ("window-vs-group"),WSQ("partition-by")],"CASE expressions":[WSQ("case")],"Views and stored procedures":[WSQ("views")],"Transactions and ACID":[WSQ("transactions")],
- "Indexes and query plans":[WSQ("index-basics"),WSQ("btrees")],"SQL injection":[WSQ("sql-injection")],"Composite indexes and column order":[WSQ("composite-index")],"Two users at once: locks and isolation levels":[WSQ("two-users")],
- "How apps send queries: drivers and ORMs":[WSQ("app-db")],"N+1 queries":[WSQ("n-plus-one")],"Pagination: OFFSET vs keyset":[WSQ("pagination")],"Changing a live schema safely":[WSQ("live-schema")],
- "Top N per group":[WSQ("top-n")],"ROW_NUMBER vs RANK vs DENSE_RANK":[WSQ("ranking")],"LAG and LEAD":[WSQ("lag-lead")],"Running totals and moving averages":[WSQ("running-totals")],"Conditional aggregation":[WSQ("pivot")],"Recursive CTEs":[WSQ("recursive")],"Reading a query plan":[WSQ("query-plan")]});
+// Well-Structured Queries links removed 22 Dec 2026: the site moved and most lessons became paid; SQL topics keep SQLBolt and our lessons.
 // Free visual lessons for statistics, machine learning and LLMs, linked only:
 // Seeing Theory (Brown University, seeing-theory.brown.edu), Machine Learning Visualized by Gavin H (ml-visualized.com),
 // LLM Visualization by Brendan Bycroft (bbycroft.net/llm, a 3D walk through a small GPT model).
@@ -14911,7 +14943,7 @@ const OPENINGS={
 ;
 /* ---- js/data/link-status.js ---- */
 // Written automatically by tools/links.js --report (scheduled link check). Do not edit by hand.
-const LINK_STATUS={"checked":"2026-12-20","broken":{"https://well-structured-queries.vercel.app/app-db/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/tables/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/select/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/where/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/order-limit/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/distinct/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/aggregates/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/group-by/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/where-having/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/inner-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/left-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/right-full-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/self-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/union/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/cross-join/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/dates/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/null/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/exists/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/correlated/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/query-order/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/count-null/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/row-explosion/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/left-join-where/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/intersect-except/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/changing-data/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/data-types/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/constraints/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/normalization/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/foreign-keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/upsert/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/many-to-many/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/choosing-keys/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/denormalize/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/subquery/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/cte/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/window-vs-group/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/partition-by/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/case/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/views/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/transactions/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/index-basics/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/btrees/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/sql-injection/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/composite-index/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/two-users/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/n-plus-one/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/pagination/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/live-schema/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/top-n/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/ranking/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/lag-lead/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/running-totals/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/pivot/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/recursive/1":{"since":"2026-12-13"},"https://well-structured-queries.vercel.app/query-plan/1":{"since":"2026-12-13"}},"replaced":{}};
+const LINK_STATUS={"checked":"2026-12-20","broken":{},"replaced":{}};
 
 ;
 /* ---- js/stats.js ---- */
@@ -15205,8 +15237,9 @@ function renderResume(){const v=document.getElementById("view");v.style.setPrope
 const fname=(r,ext)=>((r.name.trim()||"My").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"My")+"-Resume."+ext;
 
 // Forms on this site never send anything to a server: stop the browser's own submit (Enter key) everywhere.
+// Not <form method="dialog">: that is how the OK and Close buttons of pop-ups close them (blocking it broke OK, Dec 2026).
 // (An inline is blocked by the security policy, so it is done here.)
-if(typeof document!=="undefined")document.addEventListener("submit",e=>{if(!e.target.getAttribute("action"))e.preventDefault()});
+if(typeof document!=="undefined")document.addEventListener("submit",e=>{const f=e.target;if(f.getAttribute("action")||(f.getAttribute("method")||"").toLowerCase()==="dialog")return;e.preventDefault()});
 // ---------- 3. Mock interview ----------
 function ivPool(k,src){const c=hasOwn(QB,k)?QB[k]:null;if(!c)return [];if(!SIDX)buildIdx();
  const q=(x,h,lab)=>Array.isArray(x)?{t:x[0],u:x[1],h,lab}:{t:x,h,lab};const o=[];
@@ -15691,9 +15724,14 @@ function newsDialog(force){if(typeof document==="undefined"||!document.body)retu
  <ul class="nwl nwlinks">${NEWS.items.map(([i,t,h])=>`<li><span aria-hidden="true">${i}</span><a href="${esc(h)}" data-nw="1">${esc(t)}</a></li>`).join("")}</ul>
  <h3 class="nwgh">All guides (also under Help ? at the top)</h3>
  <ul class="nwg" role="list">${GUIDES.map(g=>`<li><a class="nwgb" href="#help:${g.id}" data-nw="1"><img src="${esc(B+guideSrc(g))}.jpg" alt="" width="54" height="96" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.len} · ${esc(g.s)}</small></span></a></li>`).join("")}</ul>
- <form method="dialog"><button type="submit" id="nwok" autofocus>OK</button></form>`;
+ <button type="button" class="nwx" id="nwx" aria-label="Close">✕</button>
+ <form method="dialog" class="nwfoot"><button type="submit" id="nwok" autofocus>OK</button></form>`;
  document.body.appendChild(d);const mark=()=>{try{localStorage.setItem(NEWSK,NEWS.v)}catch(e){}};
- d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",()=>{mark();d.close()}));
+ // Close by itself as well, so OK works even where a browser has no <dialog> support (old phones, in-app browsers).
+ const shut=()=>{mark();try{if(d.open&&typeof d.close==="function"){d.close();return}}catch(e){}d.remove()};
+ d.addEventListener("close",()=>{mark();d.remove()});d.querySelectorAll("[data-nw]").forEach(a=>a.addEventListener("click",shut));
+ [d.querySelector("#nwok"),d.querySelector("#nwx")].forEach(b=>b.addEventListener("click",e=>{e.preventDefault();shut()}));
+ d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}});
  if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");d.scrollTop=0}
 
 // ---------- Help page: the five video guides, played large ----------
@@ -15877,6 +15915,137 @@ function renderContribute(){const v=document.getElementById("view");v.style.setP
  <p class="stfine">Rules: only free videos and links, no promotion of any institute or paid course, and be kind. Questions only, never answers.</p></section>`}
 
 ;
+/* ---- js/map.js ---- */
+// Path map (prototype, 22 Dec 2026): the QA Automation path as a flow chart.
+// Same steps for everyone, then the student picks a language (Java, C# or Python), then the shared steps again.
+// Every box opens that course level (its modules and videos). Box colour = how much of it is ticked.
+// Built only from our own course data; the two outside boxes link to free official guides.
+const QAMAP={
+ trunk:[
+  {c:"testing",l:[0],s:"Test cases, bug reports, test types"},
+  {c:"sql",l:[0,1],t:"SQL for testers",s:"Check the data behind the screen"},
+  {c:"github",l:[0,1,2],t:"Git and GitHub",s:"Save and share your test code"},
+  {c:"aitest",l:[0],s:"Use AI safely from day one"}],
+ langs:{
+  java:{name:"Java",why:"Most service companies",prog:"sdet",color:"var(--l-java)",steps:[
+   {c:"java",l:[0,1,2],t:"Java: basics, OOP and core APIs"},
+   {c:"testing",l:[1],t:"Coding base: Git, web basics, locators"},
+   {c:"testing",l:[2]},{c:"testing",l:[3]},
+   {c:"testing",l:[4],t:"API testing: Postman and REST Assured"},
+   {c:"testing",l:[5],t:"Mobile testing with Appium"},
+   {c:"testing",l:[6]},
+   {c:"testing",l:[7],t:"Jenkins, CI/CD and advanced skills"}]},
+  cs:{name:"C#",why:".NET companies, banks",prog:"sdetcs",color:"var(--l-csqa)",steps:[
+   {c:"csqa",l:[0]},{c:"csqa",l:[1]},{c:"csqa",l:[2]},
+   {c:"csqa",l:[3],t:"Framework design and Reqnroll"},
+   {c:"csqa",l:[4]},{c:"csqa",l:[5]},
+   {c:"csqa",l:[6],t:"CI/CD: Azure DevOps and Jenkins"},
+   {c:"csqa",l:[7]}]},
+  py:{name:"Python",why:"Startups and AI testing",color:"var(--l-python)",note:"Preview track: our Python course plus free official guides. A full Python testing course is planned.",steps:[
+   {c:"python",l:[0,1,2],t:"Python: basics to intermediate"},
+   {c:"python",l:[3],t:"Python automation and APIs"},
+   {u:"https://docs.pytest.org/en/stable/getting-started.html",t:"pytest: write and run tests",s:"Free official guide"},
+   {u:"https://playwright.dev/python/docs/intro",t:"Playwright for Python",s:"Free official guide"},
+   {c:"testing",l:[4],t:"API testing ideas",s:"Same ideas; in Python use the requests library"},
+   {c:"github",l:[4],t:"CI with GitHub Actions"}]}},
+ join:[
+  {c:"aitest",l:[1,2],t:"AI coding assistants and MCP agents"},
+  {c:"aitest",l:[3,4,5],t:"Testing AI apps and AI reliability"},
+  {by:{java:{c:"testing",l:[8]},cs:{c:"csqa",l:[8]},py:{c:"aitest",l:[6]}},t:"Career: resume, projects, get hired"},
+  {c:"placement",l:[4],t:"Interview practice"}]};
+const QALANGS=["java","cs","py"];
+let qaLang="java";try{const x=localStorage.getItem("sti-qa-lang");if(QALANGS.includes(x))qaLang=x}catch(e){}
+let qaHrs=2,qaHide=false,fmFirst=true;try{const h=+localStorage.getItem("sti-qa-hrs");if([1,2,3,4].includes(h))qaHrs=h}catch(e){}
+const MV=(typeof MODV!=="undefined"&&MODV)||{},VV=(typeof VIDEOS!=="undefined"&&VIDEOS)||{};
+const hasVid=(c,m)=>!!((MV[c+"::"+m.name]||{}).en||(MV[c+"::"+m.name]||{}).hi||m.topics.some(t=>VV[c+"::"+split(t)[0]]));
+// One station: its course, levels, title, link, ticks, hours and modules.
+function fmBox(b,lang){const x=b.by?b.by[lang]:b;
+ if(x.u)return {t:b.t,s:b.s,href:x.u,ext:true,a:0,n:0,hrs:0,color:"var(--muted)"};
+ const S=SYL[x.c];if(!S)return null;const lv=x.l.filter(i=>S.levels[i]);if(!lv.length)return null;
+ const ph=parseFloat(S.perDay)*(/min/.test(S.perDay)?1/60:1);
+ let a=0,n=0,days=0;const mods=[];lv.forEach(i=>{const L=S.levels[i],[d,m]=counts(x.c,L);a+=d;n+=m;days+=lvDays(L);
+  L.modules.forEach((m,j)=>mods.push({name:m.name,href:`#${x.c}:${i}:${j}`,d:m.topics.filter(t=>done[tk(x.c,split(t)[0])]).length,n:m.topics.length,vid:hasVid(x.c,m)}))});
+ const lab=lv.length>1?`Levels ${lv[0]+1}–${lv[lv.length-1]+1}`:`Level ${lv[0]+1}`;
+ return {t:b.t||x.t||S.levels[lv[0]].name,s:b.s||x.s||"",chip:S.short,lab,days,href:`#${x.c}:${lv[0]}`,a,n,hrs:days*ph,mods,color:S.color}}
+function fmPath(lang){const L=QAMAP.langs[lang];const mk=(arr,g)=>arr.map(b=>{const o=fmBox(b,lang);if(o)o.g=g;return o}).filter(Boolean);
+ return [...mk(QAMAP.trunk,"trunk"),...mk(L.steps,"track"),...mk(QAMAP.join,"join")]}
+const fmLeft=b=>b.n?b.hrs*(1-b.a/b.n):0;
+const fmDays=h=>Math.max(1,Math.ceil(h/qaHrs));
+const fmDate=d=>{const t=new Date(Date.now()+d*864e5);return t.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})};
+// Overview: the same path drawn as a small metro map. Tap a station to open it below.
+function fmOverview(paths){const X=c=>34+c*46,YR={java:34,cs:78,py:122},Y0=78,W=X(16.6)+30,H=160;
+ const pts={};let svg="",dots="";
+ QALANGS.forEach(lg=>{const P=paths[lg],tr=P.filter(b=>b.g==="track"),n=tr.length,on=lg===qaLang,o=QAMAP.langs[lg],y=YR[lg];
+  const xs=tr.map((b,i)=>X(4+(n>1?i*7/(n-1):0)));
+  const d=`M ${X(3)} ${Y0} C ${X(3.6)} ${Y0}, ${X(3.4)} ${y}, ${xs[0]} ${y} L ${xs[n-1]} ${y} C ${xs[n-1]+28} ${y}, ${X(11.4)} ${Y0}, ${X(12)} ${Y0}`;
+  svg+=`<path d="${d}" class="ov-line${on?" on":""}" style="--lc:${o.color}" ${on?`pathLength="1"`:""}/>`;
+  dots+=`<text x="${xs[0]-6}" y="${y-15}" class="ov-lab${on?" on":""}" style="--lc:${o.color}" data-lang="${lg}">${esc(o.name)}</text>`;
+  tr.forEach((b,i)=>{pts[lg+":"+i]={x:xs[i],y,b,on,lg}})});
+ const P=paths[qaLang],tr=P.filter(b=>b.g==="trunk"),jn=P.filter(b=>b.g==="join");
+ svg=`<path d="M ${X(0)} ${Y0} L ${X(3)} ${Y0}" class="ov-line on" style="--lc:var(--l-testing)" pathLength="1"/><path d="M ${X(12)} ${Y0} L ${X(16.6)} ${Y0}" class="ov-line on" style="--lc:var(--l-aitest)" pathLength="1"/>`+svg;
+ tr.forEach((b,i)=>pts["t:"+i]={x:X(i),y:Y0,b,on:true});jn.forEach((b,i)=>pts["j:"+i]={x:X(12+i),y:Y0,b,on:true});
+ Object.values(pts).forEach(q=>{const b=q.b,st=b.ext?"ext":b.n&&b.a===b.n?"full":b.a?"part":"none",no=q.on?P.indexOf(b)+1:"";
+  dots+=`<g class="ov-st ov-${st}${q.on?" on":""}${b.here?" ov-here":""}" data-no="${no}" ${q.lg&&!q.on?`data-lang="${q.lg}"`:""} transform="translate(${q.x} ${q.y})">${b.here?`<circle r="16" class="ov-pulse"/>`:""}<circle r="${q.on?11:7}"/>${q.on?`<text y="1" class="ov-n">${st==="full"?"✓":no}</text>`:""}</g>`});
+ dots+=`<g class="ov-goal" transform="translate(${X(16.6)} ${Y0})"><circle r="14"/><text y="1" class="ov-n">★</text></g>`;
+ const a=fmFirst||fmOverview.anim;fmFirst=false;return `<div class="fm-ov${a?" ov-anim":""}"><div class="fm-ovs" id="fmovs" tabindex="0" role="region" aria-label="Overview map of the path. Scroll sideways to see all stations; use the station list below to open them."><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${svg}${dots}</svg></div><p class="fm-cap" id="fmcap" aria-live="polite">Tap a station on the map to jump to it.</p></div>`}
+function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{localStorage.setItem("sti-qa-lang",pick)}catch(e){}}
+ const v=document.getElementById("view"),L=QAMAP.langs[qaLang];v.style.setProperty("--c",L.color);
+ const paths={};QALANGS.forEach(x=>paths[x]=fmPath(x));const path=paths[qaLang];
+ const inner=path.filter(b=>!b.ext),hb=path.find(b=>!b.ext&&b.a<b.n)||null;if(hb)hb.here=true;
+ const fullN=inner.filter(b=>b.n&&b.a===b.n).length,ta=inner.reduce((s,b)=>s+b.a,0),tn=inner.reduce((s,b)=>s+b.n,0);
+ const leftH=inner.reduce((s,b)=>s+fmLeft(b),0),leftD=fmDays(leftH);
+ const box=(b,i,ghost)=>{const st=b.ext?"ext":b.n&&b.a===b.n?"full":b.a?"part":"none",p=b.n?Math.round(b.a/b.n*100):0,isH=!!b.here&&!ghost,no=ghost?(i+5):path.indexOf(b)+1;
+  const word=b.ext?"Free outside guide":st==="full"?"Done":st==="part"?`${p}% done`:"Not started";
+  const dot=st==="full"?"✓":b.ext?"↗":no,id=`fm-s-${no}`,hide=qaHide&&st==="full"&&!ghost;
+  const head=`${isH?`<span class="fm-you">▶ You are here</span>`:""}<span class="fm-t">${esc(b.t)}${b.ext?` <span aria-hidden="true">↗</span>`:""}</span>${b.s?`<span class="fm-s">${esc(b.s)}</span>`:""}
+   <span class="fm-row">${b.chip?`<span class="fm-chip">${esc(b.chip)}</span><span class="fm-m">${esc(b.lab)} · ${st==="full"?`${b.days} days`:`about ${fmDays(fmLeft(b))} days at ${qaHrs} hr a day`}</span>`:`<span class="fm-chip fm-chipx">Outside guide</span>`}<span class="fm-st">${esc(word)}</span></span>
+   ${b.ext?"":`<span class="fm-bar"><i style="width:${p}%"></i></span>`}`;
+  const body=b.ext||ghost?`<a class="fm-box" href="${b.ext?U(b.href):esc(b.href)}"${b.ext?` data-ext="1" target="_blank" rel="noopener noreferrer"`:""}${ghost?` tabindex="-1"`:""} style="--bc:${b.color}">${head}</a>`
+   :`<div class="fm-box" style="--bc:${b.color}"><button type="button" class="fm-open" aria-expanded="false" aria-controls="${id}-m"><span class="sr">Step ${no}: </span>${head}<span class="fm-chev" aria-hidden="true">▾</span></button>
+    <div class="fm-more" id="${id}-m" hidden><p class="fm-mh">${b.mods.length} module${b.mods.length>1?"s":""}. Tap one to open it with its video.</p><ul class="fm-mods">${b.mods.map(m=>`<li><a href="${esc(m.href)}"><span class="fm-mi" aria-hidden="true">${m.d===m.n?"✓":m.vid?"▶":"•"}</span><span class="fm-mn">${esc(m.name)}</span><span class="fm-mc">${m.d}/${m.n} topics</span></a></li>`).join("")}</ul>
+    <a class="fm-go" href="${esc(b.href)}">${st==="full"?"Review this level":st==="part"?"Continue this level":"Start this level"} →</a></div></div>`;
+  return `<li class="fm-step fm-${st}${isH?" fm-here":""}" id="${ghost?"":id}"${hide?" hidden":""}${i!==undefined?` style="--d:${i}"`:""}><span class="fm-dot" style="--p:${p}%" aria-hidden="true"><b>${dot}</b></span>${body}</li>`};
+ const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
+ const cols=QALANGS.map(x=>{const o=QAMAP.langs[x],on=x===qaLang;
+  return `<div class="fm-tcol${on?" on":""}" data-lang="${x}" style="--lc:${o.color}"${on?"":` aria-hidden="true"`}><h3 class="fm-stage"><span class="fm-sn">3</span>${on?"Your ":""}${esc(o.name)} track</h3>${o.note?`<p class="fm-note">${esc(o.note)}</p>`:""}<ol class="fm-col${anim&&on?" fm-anim":""}">${(on?mine:paths[x].filter(b=>b.g==="track")).map((b,i)=>box(b,i,!on)).join("")}</ol></div>`}).join("");
+ const prog=L.prog?`#job-${L.prog}`:"#testing",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
+ v.innerHTML=`<section class="fm-hero" style="--lc:${L.color}">
+  <div class="fm-ring" style="--p:${pct}%" role="img" aria-label="${pct}% of the ${esc(L.name)} path done"><b>${pct}%</b><small>done</small></div>
+  <div class="fm-htxt"><div class="fm-eyebrow">Path map · preview</div><h2>QA Automation: the map</h2>
+   <p class="fm-hstat"><b>${fullN}</b> of ${inner.length} stations done · <b>${ta}</b> of ${tn} topics · <span class="fm-hlang">${esc(L.name)} track</span></p>
+   <p class="fm-eta">${leftH?`At <b>${qaHrs} hr a day</b> you reach the goal in about <b>${leftD} days</b>: around <b>${fmDate(leftD)}</b>.`:"Every station is done."}</p>
+   <div class="fm-pace" role="group" aria-label="Hours a day you can study"><span>Your pace:</span>${[1,2,3,4].map(h=>`<button type="button" data-hrs="${h}" aria-pressed="${h===qaHrs}">${h} hr</button>`).join("")}</div>
+   <div class="fm-hbtn">${hb?`<a class="btn-main" href="${esc(hb.href)}">Continue: ${esc(hb.t)} →</a>`:`<a class="btn-main" href="#interview">All done: try a mock interview →</a>`}<a class="fm-ghost" href="${prog}">See it as a list, with tasks</a></div></div></section>
+ ${(fmOverview.anim=!!anim,fmOverview(paths))}
+ <div class="fm-tools"><div class="fm-legend" aria-hidden="true"><span><i class="fm-k fm-k-full">✓</i>Done</span><span><i class="fm-k fm-k-part"></i>In progress</span><span><i class="fm-k">4</i>Not started</span><span><i class="fm-k fm-k-here">▶</i>You are here</span></div>
+  <label class="fm-hide"><input type="checkbox" id="fmhide"${qaHide?" checked":""}> Hide finished stations</label></div>
+ <div class="fm${anim?" fm-drawn":""}" id="fmap">
+  <div class="fm-mid" style="--lc:var(--l-testing)"><h3 class="fm-stage"><span class="fm-sn">1</span>Same for everyone</h3><ol class="fm-col">${tr.map(b=>box(b)).join("")}</ol></div>
+  <fieldset class="fm-fork"><legend class="fm-stage"><span class="fm-sn">2</span>Pick your automation language</legend><p class="fm-note">Not sure? Look at 10 job posts in your city and pick the language most of them ask for. You can change this any time; your ticks stay.</p>
+   <div class="fm-langs">${QALANGS.map(x=>{const o=QAMAP.langs[x],t=paths[x].filter(b=>b.g==="track"),hr=t.reduce((s,b)=>s+b.hrs,0);return `<label class="fm-lang${x===qaLang?" on":""}" style="--lc:${o.color}"><input type="radio" name="fmlang" value="${x}"${x===qaLang?" checked":""}><span class="fm-mono" aria-hidden="true">${mono[x]}</span><span class="fm-ln">${esc(o.name)}</span><span class="fm-lw">${esc(o.why)}</span><span class="fm-lh">${t.length} stations${hr?` · ${Math.round(hr)} hrs`:""}</span></label>`}).join("")}</div></fieldset>
+  <div class="fm-tracks">${cols}</div>
+  <div class="fm-mid" style="--lc:var(--l-aitest)"><h3 class="fm-stage"><span class="fm-sn">4</span>Same again for everyone</h3><ol class="fm-col">${jn.map(b=>box(b)).join("")}</ol>
+  <a class="fm-goal" href="${prog}"><span class="fm-gstar" aria-hidden="true">★</span><b>Goal: interview-ready</b><span>Open the full ${esc(L.prog?PROGRAMS[L.prog].name:"Testing course")} for its plan, tasks and milestones</span></a></div>
+ </div>`;
+ markDead(v);fmWire(v,path);}
+function fmOpen(li,on){const bt=li&&li.querySelector(".fm-open");if(!bt)return;const m=document.getElementById(bt.getAttribute("aria-controls"));const o=on===undefined?bt.getAttribute("aria-expanded")!=="true":on;bt.setAttribute("aria-expanded",o);m.hidden=!o;li.classList.toggle("open",o)}
+function fmWire(v,path){
+ const sw=lg=>{const r=v.querySelector(`input[value=${lg}]`);if(r){r.checked=true;r.dispatchEvent(new Event("change"))}};
+ v.querySelectorAll("input[name=fmlang]").forEach(r=>r.addEventListener("change",()=>{const y=scrollY;renderQAMap(r.value,true);try{history.replaceState(null,"","#map-qa:"+r.value)}catch(e){}scrollTo(0,y);const f=v.querySelector(`input[value=${r.value}]`);if(f)f.focus()}));
+ v.querySelectorAll(".fm-tcol:not(.on)").forEach(c=>c.addEventListener("click",()=>sw(c.dataset.lang)));
+ v.querySelectorAll(".fm-open").forEach(b=>b.addEventListener("click",()=>fmOpen(b.closest(".fm-step"))));
+ v.querySelectorAll("[data-hrs]").forEach(b=>b.addEventListener("click",()=>{qaHrs=+b.dataset.hrs;try{localStorage.setItem("sti-qa-hrs",qaHrs)}catch(e){}const y=scrollY;renderQAMap();scrollTo(0,y);const f=v.querySelector(`[data-hrs="${qaHrs}"]`);if(f)f.focus()}));
+ const hd=v.querySelector("#fmhide");if(hd)hd.addEventListener("change",()=>{qaHide=hd.checked;const y=scrollY;renderQAMap();scrollTo(0,y);const f=v.querySelector("#fmhide");if(f)f.focus()});
+ // Overview map: hover shows the name; tap jumps to the station and opens it; tap another line to switch language.
+ const cap=v.querySelector("#fmcap"),ov=v.querySelector("#fmovs");if(!ov)return;
+ const info=g=>{const no=+g.dataset.no,b=path[no-1];return b?`Station ${no}: ${b.t}. ${b.ext?"Free outside guide":b.n&&b.a===b.n?"Done":b.a?Math.round(b.a/b.n*100)+"% done":"Not started"}${b.here?". You are here":""}.`:""};
+ ov.addEventListener("mouseover",e=>{const g=e.target.closest(".ov-st.on");if(g)cap.textContent=info(g)});
+ ov.addEventListener("click",e=>{const l=e.target.closest("[data-lang]");if(l){sw(l.dataset.lang);return}const g=e.target.closest(".ov-st.on");if(!g)return;
+  const li=document.getElementById("fm-s-"+g.dataset.no);cap.textContent=info(g);if(!li)return;if(li.hidden){li.hidden=false}
+  if(li.querySelector(".fm-open"))fmOpen(li,true);scrollToEl(li);li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash")});
+ const h=ov.querySelector(".ov-here");if(h&&ov.scrollWidth>ov.clientWidth){const x=+h.getAttribute("transform").match(/[\d.]+/)[0];ov.scrollLeft=Math.max(0,x-ov.clientWidth/2)}}
+
+;
 /* ---- js/app.js ---- */
 // App logic: rendering, routing, progress. Data comes from js/data/*.js (loaded first).
 const EARN=[
@@ -15932,7 +16101,7 @@ const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.s
 const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==="get-hired";
 // Which menu item a page belongs to: mock interview is part of Practice; resume, where to apply and sharing are part of Get hired.
 const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
-function secOf(cur){if(cur.startsWith("job-")||cur==="programs")return "programs";if(SYL[cur]||cur==="courses")return "courses";
+function secOf(cur){if(cur.startsWith("job-")||cur==="programs"||cur==="map-qa")return "programs";if(SYL[cur]||cur==="courses")return "courses";
  if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
  if(cur==="free-tools")return "tools";if(cur==="help")return "help";if(cur==="contribute")return "contribute";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
@@ -16022,6 +16191,7 @@ ${continueCard()}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
  const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
  v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
+ <a class="fm-promo" href="#map-qa"><b>New: QA Automation as a map</b><span>See the whole path as a flow chart. Pick Java, C# or Python, and tap any box to open its videos.</span></a>
  ${branchChips()}
  ${branch==="all"?`<div class="mlines">${own.map(lineRow).join("")}</div>`:`<h3 class="lsub">Made for ${esc(brName(branch))}</h3><div class="mlines">${own.map(lineRow).join("")}</div>
   ${also.length?`<h3 class="lsub">Also open to ${esc(brName(branch))} students</h3><div class="mlines">${also.map(lineRow).join("")}</div>`:""}
@@ -16048,6 +16218,9 @@ const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
 // Replacement videos picked by the scheduled check for removed videos. Only plain YouTube watch links are used.
 const REPL=u=>{const r=u&&LS.replaced&&Object.prototype.hasOwnProperty.call(LS.replaced,u)&&LS.replaced[u];return r&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.u)&&!DEAD(r.u)?r:null};
 function markDead(root){if(!root)return;root.querySelectorAll("a[href]").forEach(a=>{if(a.classList.contains("vid")||a.dataset.dead||!DEAD(a.getAttribute("href")))return;a.dataset.dead="1";a.classList.add("dead");a.title="This link stopped working. A replacement is coming.";a.insertAdjacentHTML("beforeend",' <span class="deadtag">link not working</span>')})}
+// Official video courses (Google, Microsoft, Anthropic, MIT, NPTEL...): outside sites, so they open after the leave-site warning.
+const OV=(typeof OFFV!=="undefined"&&OFFV)||{};
+const offVids=(k,m)=>{const L=OV[k+"::"+m.name]||[];return L.length?`<div class="course offv"><span class="rl">Official free course</span><span class="ovl">${L.map(([t,u,by,note])=>`<span class="ovi"><a class="xlink" href="${U(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">▶ ${esc(t)} <span aria-hidden="true">↗</span><span class="sr">(outside site: ${esc(host(u))})</span></a><small>${esc(by)}. ${esc(note)}</small></span>`).join("")}</span></div>`:""};
 // Videos. A module's videos are shown once at the top of the module; a topic shows only its own extra video.
 // No chosen video yet -> a YouTube search link (never an empty "being checked" box).
 const LANGS=[["en","EN","English"],["hi","हिन्दी","Hindi"]];
@@ -16172,7 +16345,9 @@ function githubTip(k){if(k==="github")return "";return `<div class="ghtip"><b>Pu
 function githubSteps(k){if(k==="github")return "";return `<section class="block ghsteps"><h3 class="sec">Put your work on GitHub</h3><p class="sub">Recruiters open your GitHub before they call you. Keep everything from this course in one public repository, in small steps.</p>
  <ol class="hsteps"><li>Create a repository named like <code>${esc(SYL[k].short.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-learning</code>, with a README and a .gitignore.</li><li>Make one folder per level (level-1, level-2 …) and add your ${esc(ghKind(k))} there as you finish each topic.</li><li>Commit after every topic with a clear message, for example "Level 2: binary search on answer".</li><li>Give each capstone project its own repository with a README: what it does, screenshots, how to run it, what you learnt.</li><li>Pin your best 3 repositories on your GitHub profile and put the links on your resume and LinkedIn.</li></ol>
  <div class="tlinks"><a class="ilink" href="#github:0">Git basics →</a><a class="ilink" href="#github:2">Using GitHub →</a><a class="ilink" href="#github:2:0">Profile README and GitHub Pages →</a></div></section>`}
-function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")||{}).offsetHeight||0;const y=el.getBoundingClientRect().top+scrollY-nav-10;scrollTo({top:Math.max(0,y),behavior:"auto"})}
+// Scroll so the target sits below everything stuck to the top (menu bar, and the level jump bar on course pages).
+function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")||{}).offsetHeight||0;const jb=el.closest&&el.closest("#levels")&&document.querySelector(".jumpbar");
+ const y=el.getBoundingClientRect().top+scrollY-nav-(jb?jb.offsetHeight+6:0)-10;scrollTo({top:Math.max(0,y),behavior:"auto"})}
 function render(k){
  const S=SYL[k],v=document.getElementById("view");v.style.setProperty("--c",S.color);
  const [d,n]=counts(k),mods=S.levels.reduce((a,L)=>a+L.modules.length,0);
@@ -16290,7 +16465,7 @@ function renderLevels(k){
    ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length;
     return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
     (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span>${studyModActs(k,m)}<p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
-   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
+   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${offVids(k,m)}${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
    <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}${studyActs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul>${qq?"":ckRow(k,i,j,m)}</div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
@@ -16364,7 +16539,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec linehead" style="margin-top:22px">Your progress line</h3>
  <div class="mapwrap" aria-label="Phases and your progress"><div class="map">${P.phases.map((ph,i)=>{const [a,b]=pp[i],cls=a===b?"full":i===here?"here":a?"part":"";return `<button type="button" class="stop ${cls}" data-ph="${i}" aria-label="Phase ${i+1}: ${esc(ph.name)}, ${b?Math.round(a/b*100):0}% done${i===here?", you are here":""}"><span class="pin"></span>${i===here?`<span class="youare">You are here</span>`:""}<span class="ln">Phase ${i+1} · ${b?Math.round(a/b*100):0}%</span><span class="nm">${esc(ph.name)}</span><span class="dy">${esc(ph[pl])}</span></button>`}).join("")}<button type="button" class="stop goal ${here<0?"full":""}" data-ph="end"><span class="pin"></span><span class="ln">Goal</span><span class="nm">Interview-ready</span><span class="dy">Placements</span></button></div></div>
  <div class="overall"><div class="bar"><i style="width:${tn+tasks.length?(td+tdn)/(tn+tasks.length)*100:0}%"></i></div><span>${td} of ${tn} course topics · ${tdn} of ${tasks.length} program tasks done</span></div>
- <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a></div>
+ <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a>${pk==="sdet"||pk==="sdetcs"?`<a class="ilink" href="#map-qa:${pk==="sdet"?"java":"cs"}">See this path as a map (new) →</a>`:""}</div>
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
@@ -16452,6 +16627,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(key==="courses"&&!a){nav(key);renderCourses();return false}
  if(key==="free-tools"&&!a){nav(key);renderToolsPage();return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
+ if(key==="map-qa"&&typeof renderQAMap==="function"){nav(key);renderQAMap(a);return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
