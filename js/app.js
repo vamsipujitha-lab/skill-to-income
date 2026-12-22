@@ -605,6 +605,22 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 // Outside links marked data-ext open only after the leave-site warning (one listener for the whole page).
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
+// New version check (Dec 2026): when a newer version of the site is live, show a bar with a Reload button.
+// It reads the version in the live index.html (site.js?v=...) without the browser cache. Checks: soon after
+// opening, every 15 minutes while open, and when the student comes back to the tab. Nothing is sent anywhere.
+(()=>{if(typeof document==="undefined"||typeof fetch!=="function"||!document.body)return;
+ const me=[...document.scripts].map(s=>(s.src||"").match(/site\.js\?v=([0-9a-f]+)/)).find(Boolean);if(!me||location.protocol==="file:")return;
+ const cur=me[1];let last=0,shown=false;
+ const bar=v=>{if(shown||document.getElementById("upd"))return;shown=true;const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");
+  d.innerHTML=`<span><b>A new version of the site is ready.</b> Reload to get the latest courses and fixes. Your ticks stay.</span><button type="button" id="updgo">Reload now</button><button type="button" id="updx" class="ghost" aria-label="Later">Later</button>`;
+  document.body.appendChild(d);document.getElementById("updgo").onclick=()=>{location.reload()};
+  document.getElementById("updx").onclick=()=>{d.remove()}};
+ const check=()=>{const now=Date.now();if(shown||now-last<60000||navigator.onLine===false)return;last=now;
+  fetch("index.html?check="+now,{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/site\.js\?v=([0-9a-f]+)/);if(m&&m[1]!==cur)bar(m[1])}).catch(()=>{})};
+ setTimeout(check,8000);setInterval(check,15*60000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+ addEventListener("online",check);
+ window.__stiUpdateCheck=()=>{last=0;check()}})();
 // "What's new": once per update; the footer link opens it again.
 {const fb=document.querySelector("footer .fbmore");if(fb){fb.insertAdjacentHTML("beforeend",`<a href="#help" id="newsopen">▶ Help videos</a><a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);

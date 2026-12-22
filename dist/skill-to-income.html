@@ -1102,6 +1102,13 @@ a.mono{display:inline-flex;align-items:center;min-height:24px}
 .fm-tasks input:checked+span{text-decoration:line-through;color:var(--muted)}
 .fm-ms{font-size:14.5px;margin:0 2px 10px}
 .fm-taskst .fm-dot{border-radius:9px}
+/* New version bar */
+#upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;max-width:640px;margin:0 auto;padding:12px 14px;border-radius:14px;background:var(--night);color:var(--on-night);border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
+#upd span{flex:1 1 240px}#upd b{color:var(--gold)}
+#upd button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;border:0;background:var(--gold);color:#10213f}
+#upd button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+#upd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:900px){#upd{bottom:20px}}
 /* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
    !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
 .ctype,.cfee,.concept,.fwhen,.gway,.lvl,.palt,.qhost,.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}
@@ -17913,6 +17920,22 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
 // Outside links marked data-ext open only after the leave-site warning (one listener for the whole page).
 if(typeof document.addEventListener==="function"){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ext]");if(!a||e.defaultPrevented||e.button>0)return;e.preventDefault();leaveSite(a.getAttribute("href"))});leaveDialog()}
 addEventListener("hashchange",()=>{if(!route())scrollTo(0,0)});progressBox();route();
+// New version check (Dec 2026): when a newer version of the site is live, show a bar with a Reload button.
+// It reads the version in the live index.html (site.js?v=...) without the browser cache. Checks: soon after
+// opening, every 15 minutes while open, and when the student comes back to the tab. Nothing is sent anywhere.
+(()=>{if(typeof document==="undefined"||typeof fetch!=="function"||!document.body)return;
+ const me=[...document.scripts].map(s=>(s.src||"").match(/site\.js\?v=([0-9a-f]+)/)).find(Boolean);if(!me||location.protocol==="file:")return;
+ const cur=me[1];let last=0,shown=false;
+ const bar=v=>{if(shown||document.getElementById("upd"))return;shown=true;const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");
+  d.innerHTML=`<span><b>A new version of the site is ready.</b> Reload to get the latest courses and fixes. Your ticks stay.</span><button type="button" id="updgo">Reload now</button><button type="button" id="updx" class="ghost" aria-label="Later">Later</button>`;
+  document.body.appendChild(d);document.getElementById("updgo").onclick=()=>{location.reload()};
+  document.getElementById("updx").onclick=()=>{d.remove()}};
+ const check=()=>{const now=Date.now();if(shown||now-last<60000||navigator.onLine===false)return;last=now;
+  fetch("index.html?check="+now,{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/site\.js\?v=([0-9a-f]+)/);if(m&&m[1]!==cur)bar(m[1])}).catch(()=>{})};
+ setTimeout(check,8000);setInterval(check,15*60000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+ addEventListener("online",check);
+ window.__stiUpdateCheck=()=>{last=0;check()}})();
 // "What's new": once per update; the footer link opens it again.
 {const fb=document.querySelector("footer .fbmore");if(fb){fb.insertAdjacentHTML("beforeend",`<a href="#help" id="newsopen">▶ Help videos</a><a href="#contribute">🙌 Help improve this site</a>`)}}
 newsDialog(false);
