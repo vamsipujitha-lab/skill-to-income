@@ -1053,6 +1053,8 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .course.offv .ovi small{color:var(--muted);font-size:13.5px;line-height:1.4}
 /* Dec 2026 full-site audit: the project "mono" repo link needs a 24px tap height */
 a.mono{display:inline-flex;align-items:center;min-height:24px}
+.fm-mn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.fm-full-tag{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--bc) 72%,var(--ink));background:color-mix(in srgb,var(--bc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--bc) 40%,var(--rule));border-radius:999px;padding:0 8px;white-space:nowrap}
 /* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
    !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
 .ctype,.cfee,.concept,.fwhen,.gway,.lvl,.palt,.qhost,.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}

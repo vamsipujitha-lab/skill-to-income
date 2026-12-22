@@ -46,7 +46,7 @@ function fmBox(b,lang){const x=b.by?b.by[lang]:b;
  const S=SYL[x.c];if(!S)return null;const lv=x.l.filter(i=>S.levels[i]);if(!lv.length)return null;
  const ph=parseFloat(S.perDay)*(/min/.test(S.perDay)?1/60:1);
  let a=0,n=0,days=0;const mods=[];lv.forEach(i=>{const L=S.levels[i],[d,m]=counts(x.c,L);a+=d;n+=m;days+=lvDays(L);
-  L.modules.forEach((m,j)=>mods.push({name:m.name,href:`#${x.c}:${i}:${j}`,d:m.topics.filter(t=>done[tk(x.c,split(t)[0])]).length,n:m.topics.length,vid:hasVid(x.c,m)}))});
+  L.modules.forEach((m,j)=>mods.push({name:m.name,href:`#${x.c}:${i}:${j}`,d:m.topics.filter(t=>done[tk(x.c,split(t)[0])]).length,n:m.topics.length,vid:hasVid(x.c,m),full:typeof hasFull==="function"&&hasFull(x.c,m)}))});
  const lab=lv.length>1?`Levels ${lv[0]+1}–${lv[lv.length-1]+1}`:`Level ${lv[0]+1}`;
  return {t:b.t||x.t||S.levels[lv[0]].name,s:b.s||x.s||"",chip:S.short,lab,days,href:`#${x.c}:${lv[0]}`,a,n,hrs:days*ph,mods,color:S.color}}
 function fmPath(lang){const L=QAMAP.langs[lang];const mk=(arr,g)=>arr.map(b=>{const o=fmBox(b,lang);if(o)o.g=g;return o}).filter(Boolean);
@@ -84,7 +84,7 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
    ${b.ext?"":`<span class="fm-bar"><i style="width:${p}%"></i></span>`}`;
   const body=b.ext||ghost?`<a class="fm-box" href="${b.ext?U(b.href):esc(b.href)}"${b.ext?` data-ext="1" target="_blank" rel="noopener noreferrer"`:""}${ghost?` tabindex="-1"`:""} style="--bc:${b.color}">${head}</a>`
    :`<div class="fm-box" style="--bc:${b.color}"><button type="button" class="fm-open" aria-expanded="false" aria-controls="${id}-m"><span class="sr">Step ${no}: </span>${head}<span class="fm-chev" aria-hidden="true">▾</span></button>
-    <div class="fm-more" id="${id}-m" hidden><p class="fm-mh">${b.mods.length} module${b.mods.length>1?"s":""}. Tap one to open it with its video.</p><ul class="fm-mods">${b.mods.map(m=>`<li><a href="${esc(m.href)}"><span class="fm-mi" aria-hidden="true">${m.d===m.n?"✓":m.vid?"▶":"•"}</span><span class="fm-mn">${esc(m.name)}</span><span class="fm-mc">${m.d}/${m.n} topics</span></a></li>`).join("")}</ul>
+    <div class="fm-more" id="${id}-m" hidden><p class="fm-mh">${b.mods.length} module${b.mods.length>1?"s":""}. Tap one to open it with its videos.${b.mods.some(m=>m.full)?` "Full course video" means you can also watch the whole module as one video.`:""}</p><ul class="fm-mods">${b.mods.map(m=>`<li><a href="${esc(m.href)}"><span class="fm-mi" aria-hidden="true">${m.d===m.n?"✓":m.vid?"▶":"•"}</span><span class="fm-mn">${esc(m.name)}${m.full?`<span class="fm-full-tag">▶ Full course video</span>`:""}</span><span class="fm-mc">${m.d}/${m.n} topics</span></a></li>`).join("")}</ul>
     <a class="fm-go" href="${esc(b.href)}">${st==="full"?"Review this level":st==="part"?"Continue this level":"Start this level"} →</a></div></div>`;
   return `<li class="fm-step fm-${st}${isH?" fm-here":""}" id="${ghost?"":id}"${hide?" hidden":""}${i!==undefined?` style="--d:${i}"`:""}><span class="fm-dot" style="--p:${p}%" aria-hidden="true"><b>${dot}</b></span>${body}</li>`};
  const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
