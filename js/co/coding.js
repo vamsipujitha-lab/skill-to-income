@@ -71,7 +71,7 @@ const P = [
  {id:"depth", tier:"easy", title:"Deepest brackets", text:"The line has only ( and ) and is balanced. Print the deepest nesting level.", fmt:"One line of brackets.",
   sample:"(()(()))", gen:()=>{let s="",o=0;const n=ri(8,14);for(let i=0;i<n;i++){if(o&&ri(0,1)){s+=")";o--}else{s+="(";o++}}return s+")".repeat(o)},
   solve:s=>{let d=0,m=0;for(const c of s.trim()){d+=c==="("?1:-1;m=Math.max(m,d)}return String(m)}},
- {id:"armstrong", tier:"easy", title:"Armstrong numbers", text:"An Armstrong number equals the sum of its digits each raised to the number of digits (153 = 1³ + 5³ + 3³). Count Armstrong numbers from A to B.", fmt:"One line: A B.",
+ {id:"armstrong", tier:"easy", title:"Armstrong numbers", text:"An Armstrong number equals the sum of its digits, each raised to the power of the number of digits (153 = 1³ + 5³ + 3³). Every single-digit number counts. Print how many Armstrong numbers there are from A to B, both included.", fmt:"One line: A B.",
   sample:"100 999", gen:()=>{const a=ri(1,500);return a+" "+ri(a+500,99999)},
   solve:s=>{const [a,b]=nums(s);let c=0;for(let i=a;i<=b;i++){const d=String(i),k=d.length;if([...d].reduce((t,x)=>t+(+x)**k,0)===i)c++}return String(c)}},
  {id:"first-unique", tier:"easy", title:"First letter that does not repeat", text:"Print the first letter that appears only once. If there is none, print -1.", fmt:"One line of small letters.",

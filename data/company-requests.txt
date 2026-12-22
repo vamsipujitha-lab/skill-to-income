@@ -1,0 +1,3 @@
+# Companies to add to Mock interview > By company, one name per line.
+# The weekly update (tools/co-update.js) adds the names in this file first, then student requests on GitHub,
+# then companies that often appear in our daily job openings. Lines starting with # are ignored.

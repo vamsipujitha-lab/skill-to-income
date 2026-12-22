@@ -172,8 +172,8 @@ const REASON = [
   else if (t === 2) { const m = ri(6, 9); good = shuf([2, 3, 4, 5, 6, 7, 8, 9, 11, 12].map(x => x * m)).slice(0, 3); do { bad = ri(15, 99) } while (bad % m === 0); rule = `multiples of ${m}` }
   else { good = shuf([8, 27, 64, 125, 216, 343]).slice(0, 3); bad = ch([36, 81, 100, 144, 196]); rule = "cubes" }
   return { q: `Which number is the odd one out?\n${shuf(good.concat([bad])).join(", ")}`, ans: bad, wrong: good, why: `The others are ${rule}; ${bad} is not.` } }],
- [1, "Analogy", () => { const f = ch([[x => x * x, "squared"], [x => x * x * x, "cubed"], [x => x * x + 1, "squared plus 1"], [x => 2 * x + 1, "doubled plus 1"], [x => x * (x + 1), "times the next number"]]), a = ri(2, 7); let b; do { b = ri(2, 9) } while (b === a); const v = f[0](b);
-  return { q: `${a} : ${f[0](a)} :: ${b} : ?`, ans: v, wrong: near(v, [v + 1, b * b === v ? b * b * b : b * b, v - 2]), why: `The second number is the first ${f[1]}.` } }],
+ [1, "Analogy", () => { const f = ch([[x => x * x, "squared"], [x => x * x * x, "cubed"], [x => x * x + 1, "squared plus 1"], [x => 2 * x + 1, "doubled plus 1"], [x => x * (x + 1), "times the next number"], [x => 3 * x, "times 3"]]), xs = shuf([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3), [a, c, b] = xs, v = f[0](b);
+  return { q: `${a} : ${f[0](a)} and ${c} : ${f[0](c)}. In the same way, ${b} : ?`, ans: v, wrong: near(v, [v + 1, b * b === v ? b * b * b : b * b, v - 2]), why: `In both pairs the second number is the first ${f[1]}. So ${b} gives ${v}.` } }],
  [1, "Ranking", () => { const a = ri(5, 25), b = ri(5, 25), n = ch(MALE.concat(FEMALE));
   return { q: `In a class, ${n} is ${th(a)} from the top and ${th(b)} from the bottom. How many students are in the class?`, ans: a + b - 1, wrong: near(a + b - 1, [a + b, a + b + 1, a + b - 2]), why: `Total = ${a} + ${b} − 1 = ${a + b - 1} (${n} is counted twice).` } }],
  [1, "Syllogism", () => { const [p, c1, c2, a] = ch(SYLL), [A, B, Cc] = shuf(ch(NOUNS)).slice(0, 3), f = s => s.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{C\}/g, Cc);
@@ -282,14 +282,16 @@ function build(list, opts) {
   const pool = list.filter(g => !opts.hard || g[0] === 2 || ri(0, 2) === 0);
   for (let t = 0; t < 30; t++) {
     const g = ch(pool.length ? pool : list), r = typeof g === "function" ? g(opts.style || "c") : g[2](); if (!r) continue;
-    const topic = typeof g === "function" ? (opts.style === "pseudo" ? "Pseudocode" : opts.style === "py" ? "Python output" : "C output") : g[1];
-    const q = r.q || (opts.style === "pseudo" ? "What does this pseudocode print?" : opts.style === "py" ? "What does this Python code print?" : "What is the output of this C code?");
+    const topic = typeof g === "function" ? (r.code && /printf|switch \(|void f\(|char c = /.test(r.code) ? "C output" : opts.style === "pseudo" ? "Pseudocode" : opts.style === "py" ? "Python output" : "C output") : g[1];
+    const isC = r.code && /printf|switch \(|void f\(|char c = /.test(r.code), isPy = r.code && /print\(/.test(r.code) && !isC;
+    const q = r.q || (isC ? "What is the output of this C code?" : isPy ? "What does this Python code print?" : opts.style === "pseudo" ? "What does this pseudocode print?" : "What is the output of this C code?");
     const wrong = [...new Set((r.wrong || []).map(String))].filter(w => w !== String(r.ans)).slice(0, 3);
     if (wrong.length < 3 && !opts.fill) continue;
     if (opts.fill && /[A-Za-z]{3,}/.test(String(r.ans).replace(/\b(days?|hours?|seconds?|years?|km\/h|km|m\/s|minutes?|ms)\b/g, ""))) continue;
-    if (opts.fill) return { k: "fill", topic, q, code: r.code, ans: String(r.ans), why: r.why };
+    const tid = topic + "#" + list.indexOf(g);   // which template made it, so a paper can spread across templates
+    if (opts.fill) return { k: "fill", topic, tid, q, code: r.code, ans: String(r.ans), why: r.why };
     const all = shuf([String(r.ans)].concat(wrong));
-    return { k: "mcq", topic, q, code: r.code, opts: all, a: all.indexOf(String(r.ans)), why: r.why };
+    return { k: "mcq", topic, tid, q, code: r.code, opts: all, a: all.indexOf(String(r.ans)), why: r.why };
   }
   return null;
 }
@@ -372,7 +374,7 @@ const P = [
  {id:"depth", tier:"easy", title:"Deepest brackets", text:"The line has only ( and ) and is balanced. Print the deepest nesting level.", fmt:"One line of brackets.",
   sample:"(()(()))", gen:()=>{let s="",o=0;const n=ri(8,14);for(let i=0;i<n;i++){if(o&&ri(0,1)){s+=")";o--}else{s+="(";o++}}return s+")".repeat(o)},
   solve:s=>{let d=0,m=0;for(const c of s.trim()){d+=c==="("?1:-1;m=Math.max(m,d)}return String(m)}},
- {id:"armstrong", tier:"easy", title:"Armstrong numbers", text:"An Armstrong number equals the sum of its digits each raised to the number of digits (153 = 1³ + 5³ + 3³). Count Armstrong numbers from A to B.", fmt:"One line: A B.",
+ {id:"armstrong", tier:"easy", title:"Armstrong numbers", text:"An Armstrong number equals the sum of its digits, each raised to the power of the number of digits (153 = 1³ + 5³ + 3³). Every single-digit number counts. Print how many Armstrong numbers there are from A to B, both included.", fmt:"One line: A B.",
   sample:"100 999", gen:()=>{const a=ri(1,500);return a+" "+ri(a+500,99999)},
   solve:s=>{const [a,b]=nums(s);let c=0;for(let i=a;i<=b;i++){const d=String(i),k=d.length;if([...d].reduce((t,x)=>t+(+x)**k,0)===i)c++}return String(c)}},
  {id:"first-unique", tier:"easy", title:"First letter that does not repeat", text:"Print the first letter that appears only once. If there is none, print -1.", fmt:"One line of small letters.",
@@ -531,16 +533,16 @@ const V = {
   ["She has been working here ___ 2022.", "since", "for", "from", "by", "Use 'since' with a point in time."],
   ["He has lived in Bengaluru ___ five years.", "for", "since", "from", "at", "Use 'for' with a length of time."],
   ["The meeting is ___ Monday.", "on", "in", "at", "by", "Use 'on' with days."],
-  ["The train arrives ___ 6 pm.", "at", "on", "in", "by", "Use 'at' with clock times."],
+  ["The train arrives ___ 6 pm.", "at", "on", "in", "for", "Use 'at' with clock times."],
   ["I was born ___ March.", "in", "on", "at", "by", "Use 'in' with months and years."],
   ["She is ___ honest person.", "an", "a", "the", "no article", "'Honest' starts with a vowel sound (the h is silent), so 'an'."],
   ["He is ___ university student.", "a", "an", "the", "no article", "'University' starts with a 'you' sound, so 'a'."],
   ["Neither the manager nor the team members ___ ready.", "were", "was", "is", "has been", "With neither/nor, the verb agrees with the nearer subject (members, plural)."],
   ["Each of the students ___ a laptop.", "has", "have", "are having", "were having", "'Each' is singular, so 'has'."],
   ["If I ___ you, I would accept the offer.", "were", "was", "am", "had", "In 'if' sentences about unreal situations we use 'were'."],
-  ["By the time we reached, the film ___.", "had started", "has started", "starts", "was start", "The earlier of two past actions uses the past perfect."],
+  ["By the time we reached the hall, the film ___.", "had started", "has started", "starts", "was start", "The earlier of two past actions uses the past perfect."],
   ["She ___ to the office every day.", "goes", "go", "going", "gone", "Third person singular, simple present: goes."],
-  ["They ___ cricket when it started to rain.", "were playing", "played", "are playing", "have played", "An action in progress in the past: past continuous."],
+  ["They ___ cricket when it suddenly started to rain, so the match was stopped.", "were playing", "played", "are playing", "have played", "An action in progress in the past: past continuous."],
   ["I look forward to ___ from you.", "hearing", "hear", "heard", "be hearing", "'Look forward to' is followed by the -ing form."],
   ["He is good ___ solving puzzles.", "at", "in", "on", "for", "We say 'good at' something."],
   ["The results will be announced ___ next week.", "no word needed", "in", "on", "at", "'Next week' needs no preposition."],
@@ -555,7 +557,7 @@ const V = {
   ["Please wait ___ I come back.", "until", "by", "since", "for", "'Until' means up to the time that."],
   ["He prefers tea ___ coffee.", "to", "than", "over than", "from", "We say 'prefer A to B'."],
   ["I have ___ finished my project.", "already", "yet", "still", "ever", "'Already' is used in positive present perfect sentences."],
-  ["Have you finished your work ___?", "yet", "already", "still", "since", "'Yet' is used at the end of questions."],
+  ["Have you finished your work ___?", "yet", "ago", "ever", "since", "'Yet' is used at the end of questions."],
   ["The new policy will ___ effect from April.", "take", "make", "give", "bring", "The phrase is 'take effect'."],
  ],
  "Error spotting": [
@@ -565,7 +567,7 @@ const V = {
   ["Which part has an error? (A) Each of the boys / (B) have been given / (C) a new / (D) notebook.", "(B) have been given", "(A) Each of the boys", "(C) a new", "(D) notebook", "'Each' is singular: has been given."],
   ["Which part has an error? (A) I am working / (B) in this company / (C) since 2023 / (D) as a tester.", "(A) I am working", "(B) in this company", "(C) since 2023", "(D) as a tester", "With 'since', use the present perfect: I have been working."],
   ["Which part has an error? (A) He gave me / (B) a good advice / (C) about my / (D) career.", "(B) a good advice", "(A) He gave me", "(C) about my", "(D) career.", "'Advice' cannot be counted: some good advice."],
-  ["Which part has an error? (A) The informations / (B) you sent / (C) were very / (D) useful.", "(A) The informations", "(B) you sent", "(C) were very", "(D) useful.", "'Information' has no plural, and takes 'was'."],
+  ["Which part has an error? (A) The informations / (B) you sent / (C) was very / (D) useful.", "(A) The informations", "(B) you sent", "(C) was very", "(D) useful.", "'Information' has no plural: The information you sent was very useful."],
   ["Which part has an error? (A) Unless you do not / (B) practise daily, / (C) you will not / (D) improve.", "(A) Unless you do not", "(B) practise daily,", "(C) you will not", "(D) improve.", "'Unless' already means 'if not': Unless you practise."],
   ["Which part has an error? (A) Neither of the two / (B) answers / (C) are correct / (D) here.", "(C) are correct", "(A) Neither of the two", "(B) answers", "(D) here.", "'Neither' is singular: is correct."],
   ["Which part has an error? (A) She returned back / (B) from Delhi / (C) late at / (D) night.", "(A) She returned back", "(B) from Delhi", "(C) late at", "(D) night.", "'Returned' already means came back; 'back' is extra."],
@@ -580,7 +582,7 @@ const V = {
  "Sentence correction": [
   ["Choose the correct sentence.", "She doesn't like coffee.", "She don't like coffee.", "She doesn't likes coffee.", "She not like coffee.", "Third person: does not + base verb."],
   ["Choose the correct sentence.", "I have been waiting for an hour.", "I am waiting since an hour.", "I have been waiting since an hour.", "I waiting for an hour.", "Present perfect continuous with 'for' and a length of time."],
-  ["Choose the correct sentence.", "He is one of the best players in the team.", "He is one of the best player in the team.", "He is one of best players in the team.", "He is one of the better players in the team.", "'One of the best' + plural noun."],
+  ["Choose the correct sentence.", "He is one of the best players in the team.", "He is one of the best player in the team.", "He is one of best players in the team.", "He is one of the most best players in the team.", "'One of the best' + plural noun."],
   ["Choose the correct sentence.", "We discussed the problem in detail.", "We discussed about the problem in detail.", "We discussed on the problem in detail.", "We have discuss the problem in detail.", "'Discuss' takes no preposition."],
   ["Choose the correct sentence.", "Hardly had I reached when it began to rain.", "Hardly I had reached when it began to rain.", "Hardly had I reached than it began to rain.", "Hardly I reached then it began to rain.", "'Hardly had ... when' is the correct pattern."],
   ["Choose the correct sentence.", "The children are playing in the garden.", "The childrens are playing in the garden.", "The children is playing in the garden.", "The child are playing in the garden.", "'Children' is already plural and takes 'are'."],
@@ -608,12 +610,12 @@ const V = {
  "Para jumbles": [
   ["Arrange in the right order. P: Then she checked the test results. Q: Riya opened her laptop. R: Finally, she wrote the bug report. S: She ran the test suite.", "QSPR", "QPSR", "SQPR", "QSRP", "Open laptop (Q), run tests (S), check results (P), write the report (R)."],
   ["Arrange in the right order. P: He applied to five companies. Q: Arjun finished his degree in May. R: Two of them called him for interviews. S: He got an offer in July.", "QPRS", "QRPS", "PQRS", "QPSR", "Degree (Q), apply (P), interviews (R), offer (S)."],
-  ["Arrange in the right order. P: Water is poured into the kettle. Q: The tea leaves are added. R: The kettle is switched on. S: The tea is served in cups.", "PRQS", "PQRS", "RPQS", "PRSQ", "Pour water (P), switch on (R), add leaves (Q), serve (S)."],
+  ["Arrange in the right order. P: Water is poured into the kettle. Q: When the water boils, the tea leaves are added. R: The kettle is switched on. S: The tea is served in cups.", "PRQS", "PQRS", "RPQS", "PRSQ", "Pour water (P), switch on (R), when it boils add leaves (Q), serve (S)."],
   ["Arrange in the right order. P: The customer reported a slow page. Q: The team found a missing database index. R: They added the index. S: The page became fast again.", "PQRS", "QPRS", "PRQS", "PQSR", "Report (P), find the cause (Q), fix (R), result (S)."],
   ["Arrange in the right order. P: Seeds are planted in the soil. Q: The field is ploughed. R: The crop is harvested. S: The plants are watered every week.", "QPSR", "PQSR", "QSPR", "QPRS", "Plough (Q), plant (P), water (S), harvest (R)."],
   ["Arrange in the right order. P: She booked a ticket online. Q: Meera planned a trip to Mysuru. R: On Saturday she took the train. S: She visited the palace and the zoo.", "QPRS", "PQRS", "QRPS", "QPSR", "Plan (Q), book (P), travel (R), visit (S)."],
   ["Arrange in the right order. P: The code was reviewed by a senior. Q: A developer wrote the new feature. R: It was merged and released. S: Review comments were fixed.", "QPSR", "QSPR", "PQSR", "QPRS", "Write (Q), review (P), fix comments (S), release (R)."],
-  ["Arrange in the right order. P: People started using phones for payments. Q: Mobile internet became cheap. R: Small shops began to show QR codes. S: Cash use in cities went down.", "QPRS", "PQRS", "QRPS", "QPSR", "Cheap data (Q), people pay by phone (P), shops add QR codes (R), less cash (S)."],
+  ["Arrange in the right order. P: People started using phones for payments. Q: Mobile internet became cheap. R: Seeing this, small shops began to show QR codes. S: As a result, cash use in cities went down.", "QPRS", "PQRS", "QRPS", "QPSR", "Cheap data (Q), people pay by phone (P), shops add QR codes (R), less cash (S)."],
  ],
 };
 // Reading comprehension: short passages we wrote, each with questions.
@@ -638,7 +640,7 @@ const RC = [
 // Technical MCQs: computer basics asked in service-company tests.
 const T = {
  "Operating systems": [
-  ["Which of these is NOT an operating system?", "Oracle", "Linux", "Windows", "Android", "Oracle is a company and a database; the others are operating systems."],
+  ["Which of these is NOT an operating system?", "MySQL", "Linux", "Windows", "Android", "MySQL is a database; the others are operating systems."],
   ["What is a process?", "A program that is running", "A file saved on disk", "A part of the CPU", "A type of memory", "A process is a program in execution."],
   ["What is a deadlock?", "Processes waiting for each other forever", "A process that ends early", "A crash of the hard disk", "A very fast process", "In a deadlock each process holds a resource and waits for another's."],
   ["Which scheduling gives each process a fixed time slice in turn?", "Round Robin", "First Come First Served", "Shortest Job First", "Priority with no time limit", "Round Robin gives each process a time quantum in turn."],
@@ -683,7 +685,7 @@ const T = {
   ["Method overriding means:", "A child class gives its own version of a parent method", "Two methods with different names", "A method with many parameters", "Deleting a method", "Overriding is decided at run time."],
   ["What is a constructor?", "A special method that runs when an object is created", "A method that deletes objects", "A variable in a class", "A type of loop", "It sets up a new object."],
   ["What is an abstract class?", "A class that cannot be created directly and may have unfinished methods", "A class with no methods", "A class that is very small", "A class used only once", "Abstract classes are meant to be extended."],
-  ["Which keyword is used for inheritance in Java?", "extends", "inherits", "implements only", "super", "class B extends A."],
+  ["Which keyword makes one class inherit from another class in Java?", "extends", "implements", "inherits", "super", "class B extends A. A class uses implements for an interface."],
   ["What is polymorphism?", "One name, many forms", "Many classes in one file", "Hiding data", "Copying objects", "The same call can behave differently for different objects."],
   ["What is an interface in Java?", "A set of method signatures a class promises to implement", "A screen design", "A kind of variable", "A loop statement", "A class implements an interface."],
   ["What is an object?", "An instance of a class", "A blueprint", "A function", "A file", "A class is a blueprint; an object is made from it."],
@@ -1021,22 +1023,51 @@ function techItems(n, co, mix) {
   Object.entries(per).forEach(([c, m]) => takeFixed("T:" + c, CB.T[c], Math.min(m, CB.T[c].length)).forEach(i => out.push(mcq(CB.T[c][i], c, ["T:" + c, i]))));
   return shuf(out.filter(Boolean));
 }
+const PROBQ = {};
+// course questions that only make sense next to their lesson: reworded so they stand alone, or left out
+const REWORD = {
+  "How would you find which service made a request slow?": "In a microservices app, how would you find which service made a request slow?",
+  "What happens when a registered service goes down?": "In microservices with a service registry (for example Eureka), what happens when a registered service goes down?",
+  "What is a fallback response?": "With a circuit breaker in microservices, what is a fallback response?",
+  "What should a consumer do with a message it cannot process?": "In a message queue such as Kafka or RabbitMQ, what should a consumer do with a message it cannot process?",
+  "How does a service pick the right settings for production?": "In Spring Boot, how does an app pick the right settings for production (profiles)?",
+  "When is eager loading a bad idea?": "In JPA, when is eager loading a bad idea?",
+  "What are migrations?": "What are database migrations, and why use them instead of changing tables by hand?",
+  "How do you update one field without replacing the whole document?": "In MongoDB, how do you update one field without replacing the whole document?",
+  "When would you put an address inside the user document?": "In MongoDB, when would you put an address inside the user document instead of a separate collection?",
+  "What is the SQL version of $match and $group?": "In a MongoDB aggregation, $match and $group are used. What are the SQL versions of these?",
+  "What should your query return if there is no second highest salary?": "You write a query for the second highest salary. What should it return if there is no second highest salary?",
+  "Why does this LEFT JOIN return only matching rows: ... LEFT JOIN orders o ON ... WHERE o.status = 'paid'?": "A query does customers LEFT JOIN orders, then WHERE orders.status = 'paid'. Why does it return only customers who have orders?",
+  "Rewrite a nested subquery as a CTE. Why is it easier to read?": "What is a CTE (WITH clause)? Why is it easier to read than a nested subquery?",
+  "What do *args and **kwargs collect inside a function?": "In Python, what do *args and **kwargs collect inside a function?"
+};
+const SKIPQ = new Set(["How does the gateway route /orders to the order service?", "What would you put in the gateway instead of each service?", "How do you send an event when an order is placed?",
+  "Which framework is most used in research today?", "Which library would you use for a t-test with a full statistics summary?", "How do you deploy a Flask/FastAPI app for free?",
+  "Which would you choose for a bank ledger, and why?", "Which would you choose for a product catalogue with many different fields?", "How do you fix totals after a join that multiplies rows?"]);
 function talkPool(src) {
   const q = typeof QB !== "undefined" ? QB : {}, out = [];
-  const fromQB = k => { const c = q[k]; if (!c) return; (c.full || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x)); Object.values(c.topics || {}).forEach(a => (a || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x))) };
+  // from the site's course lists keep only real questions a student can answer as written (skip short names such as "Leap year")
+  const full = x => typeof x === "string" && !/300-problem|plan a week|revise the night before|interview|online assessment|contest|prepar|memoris|company-tagged|leetcode|hackerrank|resume|this course|our site/i.test(x) && (/\?$/.test(x.trim()) && x.trim().length >= 20 || x.trim().length >= 40 && /^(Explain|Describe|Compare|Tell|Give|Design|Walk|Show)\b/.test(x.trim()));
+  const fromQB = k => { const c = q[k]; if (!c) return; const add = x => { x = Array.isArray(x) ? x[0] : x; if (typeof x !== "string" || SKIPQ.has(x)) return; x = REWORD[x] || x; if (full(x)) out.push(x) }; (c.full || []).forEach(add); if (k !== "dsa") Object.values(c.topics || {}).forEach(a => (a || []).forEach(add)) };
   if (CB.TALK[src]) CB.TALK[src].forEach(x => out.push(x));
   if (src === "tech") { ["c", "java", "python", "dsa", "sql"].forEach(fromQB); CB.TALK.dbms.forEach(x => out.push(x)) }
   else if (["c", "java", "python", "dsa", "sql"].includes(src)) fromQB(src);
-  if (src === "dsa" && q.dsa) (q.dsa.prog || []).forEach(x => out.push("Explain how you would solve this, then its time and space: " + (Array.isArray(x) ? x[0] : x)));
+  // coding problems are asked with their full statement (from our own problems), never by name alone
+  if (src === "dsa") CP.P.filter(p => p.tier !== "easy").forEach(p => { const t = `Explain out loud how you would solve this problem, step by step, and say how fast it is (time and memory). ${p.title}: ${p.text}`; PROBQ[t] = p; out.push(t) });
   return [...new Set(out.filter(x => typeof x === "string" && x.length > 8))];
 }
+// two questions are "the same" when most of their key words match (for example the two "How does HashMap work..." questions)
+const STOP = new Set("a an the is are what how why when which do does did you your in of to and or for with on it its between difference explain tell me about time where used one sentence that not go was were had has have can would should".split(" "));
+const kw = x => new Set(x.toLowerCase().replace(/[^a-z0-9+#]+/g, " ").split(" ").filter(w => w && !STOP.has(w)));
+const same = (a, b) => { if (a === b) return true; const A = kw(a), B = kw(b); let c = 0; A.forEach(w => { if (B.has(w)) c++ }); return c / Math.max(1, Math.min(A.size, B.size)) >= .66 && Math.min(A.size, B.size) >= 2 };
 function talkItems(srcs, n, sec) {
   const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [], shown = [];
-  for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => o.q === pool[j])); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
+  for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => same(o.q, pool[j]))); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
   return out;
 }
 function buildSection(sec, co) {
-  const n = sec.n, items = [], key = x => [x.q || x.title, x.code || "", (x.opts || []).slice().sort().join("|"), x.passage || ""].join("#"), add = x => { if (x && !items.some(y => key(y) === key(x))) items.push(x) }, rep = (f, m) => { for (let t = 0; items.length < m && t < m * 20; t++) add(f()) };
+  const n = sec.n, items = [], key = x => [x.q || x.title, x.code || "", (x.opts || []).slice().sort().join("|"), x.passage || ""].join("#"), cap = Math.max(2, Math.ceil(n / 10)), tcount = {}, ttop = {},
+   add = x => { if (!x || items.some(y => key(y) === key(x))) return; if (x.tid && (tcount[x.tid] || 0) >= cap) return; if (x.tid && (sec.t === "quant" || sec.t === "reason") && (ttop[x.topic] || 0) >= cap + 1) return; if (x.tid) { tcount[x.tid] = (tcount[x.tid] || 0) + 1; ttop[x.topic] = (ttop[x.topic] || 0) + 1 } items.push(x) }, rep = (f, m) => { for (let t = 0; items.length < m && t < m * 20; t++) add(f()) };
   switch (sec.t) {
     case "quant": { const r = sec.mix === "reason" ? Math.floor(n / 3) : 0; rep(() => CG.quant({ hard: sec.hard, fill: sec.fill }), n - r); rep(() => CG.reason({ hard: 1 }), n); break }
     case "reason": rep(() => CG.reason({ hard: sec.hard }), n); break;
@@ -1057,16 +1088,71 @@ function buildSection(sec, co) {
   return items.slice(0, n).map((x, i) => Object.assign(x, { no: i + 1 }));
 }
 
+// ---------- companies and questions added by the weekly update (data/*.json, see tools/co-update.js) ----------
+// Read only when this tab opens. Anything that does not match the expected shape is skipped, so a bad file can never
+// break the page.
+const SECT = ["quant", "reason", "verbal", "tech", "pseudo", "sql", "coding", "essay", "speak", "sjt", "talk"], TALKSRC = ["hr", "mr", "lp", "proj", "design", "growth", "dbms", "c", "java", "python", "sql", "dsa", "tech"];
+const str = (x, n) => typeof x === "string" && x.trim().length > 0 && x.length <= n;
+function okCompany(c) {
+  if (!c || !/^[a-z0-9]{2,40}$/.test(c.id) || COMPANIES.some(o => o.id === c.id) || !str(c.name, 60) || !str(c.kind, 60) || !str(c.about, 700)) return false;
+  if (c.careers && !/^https:\/\/[^\s"<>]+$/.test(c.careers)) return false;
+  if (!Array.isArray(c.rounds) || !c.rounds.length || c.rounds.length > 8) return false;
+  return c.rounds.every(r => str(r.name, 80) && str(r.what, 300) && ["section", "round"].includes(r.timer) && (r.timer === "section" || (r.min > 0 && r.min <= 300)) && Array.isArray(r.sections) && r.sections.length && r.sections.length <= 6 &&
+    r.sections.every(x => SECT.includes(x.t) && str(x.name, 80) && Number.isInteger(x.n) && x.n > 0 && x.n <= 40 && (r.timer === "round" || (x.min > 0 && x.min <= 200)) && (x.t !== "talk" || (Array.isArray(x.src) && x.src.length && x.src.every(y => TALKSRC.includes(y))))));
+}
+const okRow = r => Array.isArray(r) && r.length === 6 && r.every(x => str(x, 400)) && new Set(r.slice(1, 5)).size === 4;
+function mergeAuto(co, qs) {
+  if (Array.isArray(co)) co.forEach(c => { if (okCompany(c)) COMPANIES.push(Object.assign({}, c, { auto: 1 })) });
+  if (qs && typeof qs === "object") {
+    [["V", CB.V], ["T", CB.T]].forEach(([k, bank]) => Object.entries(qs[k] || {}).forEach(([cat, rows]) => { if (!bank[cat] || !Array.isArray(rows)) return; rows.forEach(r => { if (okRow(r) && !bank[cat].some(o => o[0] === r[0])) bank[cat].push(r) }) }));
+    Object.entries(qs.TALK || {}).forEach(([src, list]) => { if (!TALKSRC.includes(src) || !Array.isArray(list)) return; const b = CB.TALK[src] = CB.TALK[src] || []; list.forEach(q => { if (str(q, 300) && !b.includes(q)) b.push(q) }) });
+  }
+}
+let autoP = null;
+function loadAuto(cb) {
+  if (!autoP) { const v = (/[?&]v=([0-9a-f]+)/.exec(((document.querySelector('script[src*="site.js"]') || {}).src) || "") || [])[1] || Date.now();
+    const get = u => fetch(u + "?v=" + v, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    autoP = Promise.all([get("data/companies-auto.json"), get("data/questions-auto.json")]).then(([c, q]) => { try { mergeAuto(c, q) } catch (e) {} }) }
+  autoP.then(cb, cb);
+}
 // ---------- screens ----------
 let root = null, T = null, tick = 0, ivDone = null;
 const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunload = null; document.body.classList.remove("co-testing") };
+const hay = c => [c.name, c.full, c.kind, c.hq, ...(c.aliases || [])].join(" ").toLowerCase();
+const REPO = "https://github.com/vamsipujitha-lab/skill-to-income";
+const cleanName = q => String(q || "").replace(/[^A-Za-z0-9 &.()\-]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
 function list(q) {
-  const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase();
-  const L = COMPANIES.filter(c => !w || (c.name + " " + c.full + " " + c.kind + " " + c.hq).toLowerCase().includes(w));
-  box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)} · ${esc(c.hq)}</span><small>${c.rounds.length} rounds to practise</small></a></li>`).join("")
-    : `<li class="conone">No company found for "${esc(q)}". Try a shorter name, or practise by subject in the Subject tab.</li>`;
-  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : `${L.length} of ${COMPANIES.length} companies`;
+  const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase(), nm = cleanName(q);
+  const L = COMPANIES.filter(c => !w || hay(c).includes(w));
+  box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)}${c.hq ? " · " + esc(c.hq) : ""}</span><small>${c.rounds.length} rounds to practise${c.auto ? " · added recently" : ""}</small></a></li>`).join("")
+    : nm.length >= 2 ? `<li class="conew"><p><b>We don't have ${esc(nm)} yet.</b> You can practise now with the usual pattern for this kind of company. We also add new companies every week.</p>
+      <p class="cotag" id="cogenl">What kind of company is ${esc(nm)}?</p>
+      <div class="segb" role="group" aria-labelledby="cogenl">${Object.entries(GEN).map(([k, g]) => `<button type="button" data-gen="${k}">${esc(g.label)}</button>`).join("")}</div>
+      <p class="hint">Not sure? IT services companies (like TCS or Infosys) hire many freshers through aptitude tests. Product companies (like Amazon or Zoho) focus on coding. Startups are small, new companies.</p>
+      <p><a class="xlink" href="${REPO}/issues/new?title=${encodeURIComponent("Company request: " + nm)}&body=${encodeURIComponent("Please add " + nm + " to company practice.\n\n(Sent from the Mock interview page. The weekly update reads requests that start with \"Company request:\".)")}" target="_blank" rel="noopener noreferrer">Request ${esc(nm)} on GitHub <span aria-hidden="true">↗</span></a> <span class="hint">(needs a free GitHub account)</span></p></li>`
+    : `<li class="conone">Type a company name to search.</li>`;
+  box.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { company(root, genCompany(nm, b.dataset.gen)); scrollTo(0, 0) });
+  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : L.length ? `${L.length} of ${COMPANIES.length} companies` : "No match";
 }
+// The usual hiring pattern for each kind of company, used when we do not have the company yet.
+const GEN = {
+  services: { label: "IT services", kind: "IT services company", rounds: [
+    { name: "Online aptitude test", timer: "section", what: "Maths, reasoning, English and computer basics: the usual first round in IT services hiring.", sections: [{ t: "quant", name: "Quantitative aptitude", n: 15, min: 20 }, { t: "reason", name: "Logical reasoning", n: 15, min: 20 }, { t: "verbal", name: "English", n: 15, min: 15 }, { t: "tech", name: "Computer basics", n: 10, min: 15, mix: "pseudo" }] },
+    { name: "Coding round", timer: "round", min: 45, what: "Two easy coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy" }] },
+    { name: "Technical interview", timer: "round", min: 30, what: "Your project, one language, DBMS and basics.", sections: [{ t: "talk", name: "Technical questions", n: 8, src: ["proj", "c", "java", "python", "dbms"] }] },
+    { name: "HR interview", timer: "round", min: 15, what: "About you, relocation and joining.", sections: [{ t: "talk", name: "HR questions", n: 6, src: ["hr"] }] }] },
+  product: { label: "Product / tech company", kind: "Product company", rounds: [
+    { name: "Online coding test", timer: "round", min: 75, what: "Two coding problems on arrays, strings, trees or graphs.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "medium" }] },
+    { name: "Technical interview 1: problem solving", timer: "round", min: 60, what: "Data structure problems, explained out loud.", sections: [{ t: "talk", name: "Problem solving", n: 4, src: ["dsa"] }] },
+    { name: "Technical interview 2: design and project", timer: "round", min: 60, what: "A small design question, your project and computer basics.", sections: [{ t: "talk", name: "Design and project", n: 5, src: ["design", "proj", "dbms"] }] },
+    { name: "Hiring manager / HR", timer: "round", min: 30, what: "Team work, learning and why this company.", sections: [{ t: "talk", name: "Behaviour questions", n: 6, src: ["growth", "hr"] }] }] },
+  startup: { label: "Startup", kind: "Startup", rounds: [
+    { name: "Coding assignment", timer: "round", min: 60, what: "Two practical coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy-medium" }] },
+    { name: "Technical interview", timer: "round", min: 45, what: "Your project in depth, how you build things, and a small design question.", sections: [{ t: "talk", name: "Project and design", n: 6, src: ["proj", "design", "tech"] }] },
+    { name: "Founder or culture round", timer: "round", min: 30, what: "Why a startup, owning work, learning fast.", sections: [{ t: "talk", name: "Culture questions", n: 6, src: ["growth", "lp", "hr"] }] }] }
+};
+const genCompany = (name, k) => { const g = GEN[k] || GEN.services; return { id: "", generic: 1, name, full: "", kind: g.kind, rounds: g.rounds,
+  about: `We don't have details for ${name} yet. This page uses the usual hiring pattern for a ${g.kind.toLowerCase()}, so you can practise now. Check the careers page of ${name} for its real rounds.` } };
 function home(el) {
   el.innerHTML = `<div class="cohome">
    <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
@@ -1076,13 +1162,16 @@ function home(el) {
   const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); list("");
 }
 function company(el, co) {
+  const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
   el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
-  <article class="coabout block"><h3 class="coname">${esc(co.name)} <small>${esc(co.full)}</small></h3>
-   <p class="cometa">${esc(co.kind)} · Head office: ${esc(co.hq)} · Since ${co.since}</p>
+  <article class="coabout block"><h3 class="coname">${esc(co.name)}${co.full ? ` <small>${esc(co.full)}</small>` : ""}</h3>
+   <p class="cometa">${esc(meta)}</p>
    <p>${esc(co.about)}</p>
-   <div class="cocols"><section><h4>What they work on</h4><ul>${co.work.map(w => `<li>${esc(w)}</li>`).join("")}</ul></section>
-   <section><h4>Fresher roles</h4><ul>${co.roles.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="hint">${esc(co.how)}</p>
-   <p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} careers (official site) <span aria-hidden="true">↗</span></a></p></section></div></article>
+   ${co.work || co.roles ? `<div class="cocols">${co.work ? `<section><h4>What they work on</h4>${ul(co.work)}</section>` : ""}
+   <section>${co.roles ? `<h4>Fresher roles</h4>${ul(co.roles)}` : ""}${co.how ? `<p class="hint">${esc(co.how)}</p>` : ""}
+   ${co.careers ? `<p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} official site <span aria-hidden="true">↗</span></a></p>` : ""}</section></div>` : ""}
+   ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. The rounds are the usual pattern reported for this company and may change: the company's email is final.</p>` : ""}
+   ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}.</p>` : ""}</article>
   <h3 class="sec">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
   <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
@@ -1137,7 +1226,12 @@ function itemHtml(it, a) {
   } else if (it.k === "essay") {
     h += `<p class="coqt">${esc(it.q)}</p><label class="rf"><span>Your answer</span><textarea id="coans" rows="12">${esc(a || "")}</textarea></label><p class="hint" id="cowc" aria-live="polite"></p>`;
   } else {
-    h += `<p class="coqt" id="cotext">${it.k === "speak" && it.read ? "Read this sentence aloud, clearly and at a normal speed:" : ""}</p><p class="cobig">${esc(it.q)}</p>
+    const pb = it.k === "talk" && PROBQ[it.q];
+    h += pb ? `<p class="coqt">Explain out loud how you would solve this problem, step by step. Then say how fast it is (time and memory). You do not need to write code.</p>
+     <h4 class="coqt">${esc(pb.title)}</h4><p>${esc(pb.text)}</p><p class="hint"><b>Input:</b> ${esc(pb.fmt)}</p>
+     <div class="cosample"><div><p class="cotag">Example input</p><pre class="cocode" tabindex="0"><code>${esc(pb.sample)}</code></pre></div><div><p class="cotag">Example output</p><pre class="cocode" tabindex="0"><code>${esc(pb.sampleOut)}</code></pre></div></div>`
+     : `<p class="coqt" id="cotext">${it.k === "speak" && it.read ? "Read this sentence aloud, clearly and at a normal speed:" : ""}</p><p class="cobig">${esc(it.q).replace(/\n/g, "<br>")}</p>`;
+    h += `
     ${canSpeak ? `<p><button type="button" class="ghost" id="cosay">🔊 ${it.k === "speak" && it.read ? "Hear how it sounds" : "Read the question aloud"}</button></p>` : ""}
     <p class="hint">${it.k === "talk" ? "Answer out loud as if the interviewer is listening (about 1–2 minutes). Then rate yourself honestly:" : "Speak out loud now. Then rate yourself honestly:"}</p>
     <div class="ivrate" role="group" aria-label="Rate your answer">${[["good", "✅ Answered well"], ["part", "🤔 Partly"], ["bad", "❌ Need to revise"]].map(([v, t]) => `<button type="button" class="${a === v ? "" : "ghost"}" data-rate="${v}" aria-pressed="${a === v}">${t}</button>`).join("")}</div>`;
@@ -1218,9 +1312,9 @@ function finish(auto) {
   ${essays.map(([it, a]) => { const w = a.trim() ? a.trim().split(/\s+/).length : 0; return `<section class="block"><h3 class="sec">Check your writing</h3><p>${esc(it.q)}</p><p class="hint">You wrote ${w} words.</p><ul class="cochk">${CB.ESSAY_CHECK.map((c, i) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join("")}</ul></section>` }).join("")}
   ${weak.length ? `<section class="block"><h3 class="sec">Practise these topics</h3><ul class="qlist">${weak.map(([t, n]) => `<li>${esc(t)} <span class="cowk">· ${n} wrong or skipped</span></li>`).join("")}</ul><p><a class="ilink" href="#placement">Placement Preparation course →</a></p></section>` : ""}
   ${review ? `<section class="block"><h3 class="sec">Check every answer</h3>${review}</section>` : ""}
-  <p class="rs-btns"><button type="button" id="coagain">Take Round ${R.ri + 1} again (new questions)</button>${R.ri < R.co.rounds.length - 1 ? `<button type="button" class="ghost" id="conext2">Go to Round ${R.ri + 2}</button>` : ""}<a class="ilink" href="#interview:${esc(R.co.id)}">Back to ${esc(R.co.name)} →</a></p>
+  <p class="rs-btns"><button type="button" id="coagain">Take Round ${R.ri + 1} again (new questions)</button>${R.ri < R.co.rounds.length - 1 ? `<button type="button" class="ghost" id="conext2">Go to Round ${R.ri + 2}</button>` : ""}${R.co.generic ? `<button type="button" class="ghost" id="coback">Back to ${esc(R.co.name)}</button>` : `<a class="ilink" href="#interview:${esc(R.co.id)}">Back to ${esc(R.co.name)} →</a>`}</p>
   <p class="hint">Your score is shown only here and is not saved.</p>`;
-  $("coagain").onclick = () => start(R.co, R.ri); const n2 = $("conext2"); if (n2) n2.onclick = () => start(R.co, R.ri + 1);
+  $("coagain").onclick = () => start(R.co, R.ri); const bk = $("coback"); if (bk) bk.onclick = () => { root.parentNode && root.parentNode.classList.remove("co-run"); company(root, R.co); scrollTo(0, 0) }; const n2 = $("conext2"); if (n2) n2.onclick = () => start(R.co, R.ri + 1);
   scrollTo(0, 0); const h = root.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus() }
 }
 // Shown inside the Mock interview page. sub: "company" (list) or a company id.
@@ -1229,11 +1323,12 @@ function view(el, sub) {
   // a link to the page we are already on (for example "Back to TCS" after a test) changes no address, so redraw here
   if (!el._coClick) { el._coClick = 1; el.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#interview:"]'); if (!a || a.getAttribute("href") !== location.hash) return;
     e.preventDefault(); view(el, a.getAttribute("href").split(":")[1]); scrollTo(0, 0) }) }
-  const co = COMPANIES.find(c => c.id === sub);
-  if (co) company(el, co); else home(el);
-  return stop;
+  let alive = true; el.innerHTML = `<p class="hint" aria-live="polite">Loading companies…</p>`;
+  loadAuto(() => { if (!alive || !el.isConnected || root !== el) return; const co = COMPANIES.find(c => c.id === sub);
+    if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
+  return () => { alive = false; stop() };
 }
-return { view, ids: COMPANIES.map(c => c.id), _build: buildSection, _correct: correct };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _merge: mergeAuto, _gen: GEN };
 })();
 
 window.CompanyPrep=CompanyPrep;CompanyPrep.CP=CP;

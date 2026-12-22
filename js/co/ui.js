@@ -40,22 +40,51 @@ function techItems(n, co, mix) {
   Object.entries(per).forEach(([c, m]) => takeFixed("T:" + c, CB.T[c], Math.min(m, CB.T[c].length)).forEach(i => out.push(mcq(CB.T[c][i], c, ["T:" + c, i]))));
   return shuf(out.filter(Boolean));
 }
+const PROBQ = {};
+// course questions that only make sense next to their lesson: reworded so they stand alone, or left out
+const REWORD = {
+  "How would you find which service made a request slow?": "In a microservices app, how would you find which service made a request slow?",
+  "What happens when a registered service goes down?": "In microservices with a service registry (for example Eureka), what happens when a registered service goes down?",
+  "What is a fallback response?": "With a circuit breaker in microservices, what is a fallback response?",
+  "What should a consumer do with a message it cannot process?": "In a message queue such as Kafka or RabbitMQ, what should a consumer do with a message it cannot process?",
+  "How does a service pick the right settings for production?": "In Spring Boot, how does an app pick the right settings for production (profiles)?",
+  "When is eager loading a bad idea?": "In JPA, when is eager loading a bad idea?",
+  "What are migrations?": "What are database migrations, and why use them instead of changing tables by hand?",
+  "How do you update one field without replacing the whole document?": "In MongoDB, how do you update one field without replacing the whole document?",
+  "When would you put an address inside the user document?": "In MongoDB, when would you put an address inside the user document instead of a separate collection?",
+  "What is the SQL version of $match and $group?": "In a MongoDB aggregation, $match and $group are used. What are the SQL versions of these?",
+  "What should your query return if there is no second highest salary?": "You write a query for the second highest salary. What should it return if there is no second highest salary?",
+  "Why does this LEFT JOIN return only matching rows: ... LEFT JOIN orders o ON ... WHERE o.status = 'paid'?": "A query does customers LEFT JOIN orders, then WHERE orders.status = 'paid'. Why does it return only customers who have orders?",
+  "Rewrite a nested subquery as a CTE. Why is it easier to read?": "What is a CTE (WITH clause)? Why is it easier to read than a nested subquery?",
+  "What do *args and **kwargs collect inside a function?": "In Python, what do *args and **kwargs collect inside a function?"
+};
+const SKIPQ = new Set(["How does the gateway route /orders to the order service?", "What would you put in the gateway instead of each service?", "How do you send an event when an order is placed?",
+  "Which framework is most used in research today?", "Which library would you use for a t-test with a full statistics summary?", "How do you deploy a Flask/FastAPI app for free?",
+  "Which would you choose for a bank ledger, and why?", "Which would you choose for a product catalogue with many different fields?", "How do you fix totals after a join that multiplies rows?"]);
 function talkPool(src) {
   const q = typeof QB !== "undefined" ? QB : {}, out = [];
-  const fromQB = k => { const c = q[k]; if (!c) return; (c.full || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x)); Object.values(c.topics || {}).forEach(a => (a || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x))) };
+  // from the site's course lists keep only real questions a student can answer as written (skip short names such as "Leap year")
+  const full = x => typeof x === "string" && !/300-problem|plan a week|revise the night before|interview|online assessment|contest|prepar|memoris|company-tagged|leetcode|hackerrank|resume|this course|our site/i.test(x) && (/\?$/.test(x.trim()) && x.trim().length >= 20 || x.trim().length >= 40 && /^(Explain|Describe|Compare|Tell|Give|Design|Walk|Show)\b/.test(x.trim()));
+  const fromQB = k => { const c = q[k]; if (!c) return; const add = x => { x = Array.isArray(x) ? x[0] : x; if (typeof x !== "string" || SKIPQ.has(x)) return; x = REWORD[x] || x; if (full(x)) out.push(x) }; (c.full || []).forEach(add); if (k !== "dsa") Object.values(c.topics || {}).forEach(a => (a || []).forEach(add)) };
   if (CB.TALK[src]) CB.TALK[src].forEach(x => out.push(x));
   if (src === "tech") { ["c", "java", "python", "dsa", "sql"].forEach(fromQB); CB.TALK.dbms.forEach(x => out.push(x)) }
   else if (["c", "java", "python", "dsa", "sql"].includes(src)) fromQB(src);
-  if (src === "dsa" && q.dsa) (q.dsa.prog || []).forEach(x => out.push("Explain how you would solve this, then its time and space: " + (Array.isArray(x) ? x[0] : x)));
+  // coding problems are asked with their full statement (from our own problems), never by name alone
+  if (src === "dsa") CP.P.filter(p => p.tier !== "easy").forEach(p => { const t = `Explain out loud how you would solve this problem, step by step, and say how fast it is (time and memory). ${p.title}: ${p.text}`; PROBQ[t] = p; out.push(t) });
   return [...new Set(out.filter(x => typeof x === "string" && x.length > 8))];
 }
+// two questions are "the same" when most of their key words match (for example the two "How does HashMap work..." questions)
+const STOP = new Set("a an the is are what how why when which do does did you your in of to and or for with on it its between difference explain tell me about time where used one sentence that not go was were had has have can would should".split(" "));
+const kw = x => new Set(x.toLowerCase().replace(/[^a-z0-9+#]+/g, " ").split(" ").filter(w => w && !STOP.has(w)));
+const same = (a, b) => { if (a === b) return true; const A = kw(a), B = kw(b); let c = 0; A.forEach(w => { if (B.has(w)) c++ }); return c / Math.max(1, Math.min(A.size, B.size)) >= .66 && Math.min(A.size, B.size) >= 2 };
 function talkItems(srcs, n, sec) {
   const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [], shown = [];
-  for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => o.q === pool[j])); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
+  for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => same(o.q, pool[j]))); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
   return out;
 }
 function buildSection(sec, co) {
-  const n = sec.n, items = [], key = x => [x.q || x.title, x.code || "", (x.opts || []).slice().sort().join("|"), x.passage || ""].join("#"), add = x => { if (x && !items.some(y => key(y) === key(x))) items.push(x) }, rep = (f, m) => { for (let t = 0; items.length < m && t < m * 20; t++) add(f()) };
+  const n = sec.n, items = [], key = x => [x.q || x.title, x.code || "", (x.opts || []).slice().sort().join("|"), x.passage || ""].join("#"), cap = Math.max(2, Math.ceil(n / 10)), tcount = {}, ttop = {},
+   add = x => { if (!x || items.some(y => key(y) === key(x))) return; if (x.tid && (tcount[x.tid] || 0) >= cap) return; if (x.tid && (sec.t === "quant" || sec.t === "reason") && (ttop[x.topic] || 0) >= cap + 1) return; if (x.tid) { tcount[x.tid] = (tcount[x.tid] || 0) + 1; ttop[x.topic] = (ttop[x.topic] || 0) + 1 } items.push(x) }, rep = (f, m) => { for (let t = 0; items.length < m && t < m * 20; t++) add(f()) };
   switch (sec.t) {
     case "quant": { const r = sec.mix === "reason" ? Math.floor(n / 3) : 0; rep(() => CG.quant({ hard: sec.hard, fill: sec.fill }), n - r); rep(() => CG.reason({ hard: 1 }), n); break }
     case "reason": rep(() => CG.reason({ hard: sec.hard }), n); break;
@@ -76,16 +105,71 @@ function buildSection(sec, co) {
   return items.slice(0, n).map((x, i) => Object.assign(x, { no: i + 1 }));
 }
 
+// ---------- companies and questions added by the weekly update (data/*.json, see tools/co-update.js) ----------
+// Read only when this tab opens. Anything that does not match the expected shape is skipped, so a bad file can never
+// break the page.
+const SECT = ["quant", "reason", "verbal", "tech", "pseudo", "sql", "coding", "essay", "speak", "sjt", "talk"], TALKSRC = ["hr", "mr", "lp", "proj", "design", "growth", "dbms", "c", "java", "python", "sql", "dsa", "tech"];
+const str = (x, n) => typeof x === "string" && x.trim().length > 0 && x.length <= n;
+function okCompany(c) {
+  if (!c || !/^[a-z0-9]{2,40}$/.test(c.id) || COMPANIES.some(o => o.id === c.id) || !str(c.name, 60) || !str(c.kind, 60) || !str(c.about, 700)) return false;
+  if (c.careers && !/^https:\/\/[^\s"<>]+$/.test(c.careers)) return false;
+  if (!Array.isArray(c.rounds) || !c.rounds.length || c.rounds.length > 8) return false;
+  return c.rounds.every(r => str(r.name, 80) && str(r.what, 300) && ["section", "round"].includes(r.timer) && (r.timer === "section" || (r.min > 0 && r.min <= 300)) && Array.isArray(r.sections) && r.sections.length && r.sections.length <= 6 &&
+    r.sections.every(x => SECT.includes(x.t) && str(x.name, 80) && Number.isInteger(x.n) && x.n > 0 && x.n <= 40 && (r.timer === "round" || (x.min > 0 && x.min <= 200)) && (x.t !== "talk" || (Array.isArray(x.src) && x.src.length && x.src.every(y => TALKSRC.includes(y))))));
+}
+const okRow = r => Array.isArray(r) && r.length === 6 && r.every(x => str(x, 400)) && new Set(r.slice(1, 5)).size === 4;
+function mergeAuto(co, qs) {
+  if (Array.isArray(co)) co.forEach(c => { if (okCompany(c)) COMPANIES.push(Object.assign({}, c, { auto: 1 })) });
+  if (qs && typeof qs === "object") {
+    [["V", CB.V], ["T", CB.T]].forEach(([k, bank]) => Object.entries(qs[k] || {}).forEach(([cat, rows]) => { if (!bank[cat] || !Array.isArray(rows)) return; rows.forEach(r => { if (okRow(r) && !bank[cat].some(o => o[0] === r[0])) bank[cat].push(r) }) }));
+    Object.entries(qs.TALK || {}).forEach(([src, list]) => { if (!TALKSRC.includes(src) || !Array.isArray(list)) return; const b = CB.TALK[src] = CB.TALK[src] || []; list.forEach(q => { if (str(q, 300) && !b.includes(q)) b.push(q) }) });
+  }
+}
+let autoP = null;
+function loadAuto(cb) {
+  if (!autoP) { const v = (/[?&]v=([0-9a-f]+)/.exec(((document.querySelector('script[src*="site.js"]') || {}).src) || "") || [])[1] || Date.now();
+    const get = u => fetch(u + "?v=" + v, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    autoP = Promise.all([get("data/companies-auto.json"), get("data/questions-auto.json")]).then(([c, q]) => { try { mergeAuto(c, q) } catch (e) {} }) }
+  autoP.then(cb, cb);
+}
 // ---------- screens ----------
 let root = null, T = null, tick = 0, ivDone = null;
 const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunload = null; document.body.classList.remove("co-testing") };
+const hay = c => [c.name, c.full, c.kind, c.hq, ...(c.aliases || [])].join(" ").toLowerCase();
+const REPO = "https://github.com/vamsipujitha-lab/skill-to-income";
+const cleanName = q => String(q || "").replace(/[^A-Za-z0-9 &.()\-]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
 function list(q) {
-  const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase();
-  const L = COMPANIES.filter(c => !w || (c.name + " " + c.full + " " + c.kind + " " + c.hq).toLowerCase().includes(w));
-  box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)} · ${esc(c.hq)}</span><small>${c.rounds.length} rounds to practise</small></a></li>`).join("")
-    : `<li class="conone">No company found for "${esc(q)}". Try a shorter name, or practise by subject in the Subject tab.</li>`;
-  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : `${L.length} of ${COMPANIES.length} companies`;
+  const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase(), nm = cleanName(q);
+  const L = COMPANIES.filter(c => !w || hay(c).includes(w));
+  box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)}${c.hq ? " · " + esc(c.hq) : ""}</span><small>${c.rounds.length} rounds to practise${c.auto ? " · added recently" : ""}</small></a></li>`).join("")
+    : nm.length >= 2 ? `<li class="conew"><p><b>We don't have ${esc(nm)} yet.</b> You can practise now with the usual pattern for this kind of company. We also add new companies every week.</p>
+      <p class="cotag" id="cogenl">What kind of company is ${esc(nm)}?</p>
+      <div class="segb" role="group" aria-labelledby="cogenl">${Object.entries(GEN).map(([k, g]) => `<button type="button" data-gen="${k}">${esc(g.label)}</button>`).join("")}</div>
+      <p class="hint">Not sure? IT services companies (like TCS or Infosys) hire many freshers through aptitude tests. Product companies (like Amazon or Zoho) focus on coding. Startups are small, new companies.</p>
+      <p><a class="xlink" href="${REPO}/issues/new?title=${encodeURIComponent("Company request: " + nm)}&body=${encodeURIComponent("Please add " + nm + " to company practice.\n\n(Sent from the Mock interview page. The weekly update reads requests that start with \"Company request:\".)")}" target="_blank" rel="noopener noreferrer">Request ${esc(nm)} on GitHub <span aria-hidden="true">↗</span></a> <span class="hint">(needs a free GitHub account)</span></p></li>`
+    : `<li class="conone">Type a company name to search.</li>`;
+  box.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { company(root, genCompany(nm, b.dataset.gen)); scrollTo(0, 0) });
+  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : L.length ? `${L.length} of ${COMPANIES.length} companies` : "No match";
 }
+// The usual hiring pattern for each kind of company, used when we do not have the company yet.
+const GEN = {
+  services: { label: "IT services", kind: "IT services company", rounds: [
+    { name: "Online aptitude test", timer: "section", what: "Maths, reasoning, English and computer basics: the usual first round in IT services hiring.", sections: [{ t: "quant", name: "Quantitative aptitude", n: 15, min: 20 }, { t: "reason", name: "Logical reasoning", n: 15, min: 20 }, { t: "verbal", name: "English", n: 15, min: 15 }, { t: "tech", name: "Computer basics", n: 10, min: 15, mix: "pseudo" }] },
+    { name: "Coding round", timer: "round", min: 45, what: "Two easy coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy" }] },
+    { name: "Technical interview", timer: "round", min: 30, what: "Your project, one language, DBMS and basics.", sections: [{ t: "talk", name: "Technical questions", n: 8, src: ["proj", "c", "java", "python", "dbms"] }] },
+    { name: "HR interview", timer: "round", min: 15, what: "About you, relocation and joining.", sections: [{ t: "talk", name: "HR questions", n: 6, src: ["hr"] }] }] },
+  product: { label: "Product / tech company", kind: "Product company", rounds: [
+    { name: "Online coding test", timer: "round", min: 75, what: "Two coding problems on arrays, strings, trees or graphs.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "medium" }] },
+    { name: "Technical interview 1: problem solving", timer: "round", min: 60, what: "Data structure problems, explained out loud.", sections: [{ t: "talk", name: "Problem solving", n: 4, src: ["dsa"] }] },
+    { name: "Technical interview 2: design and project", timer: "round", min: 60, what: "A small design question, your project and computer basics.", sections: [{ t: "talk", name: "Design and project", n: 5, src: ["design", "proj", "dbms"] }] },
+    { name: "Hiring manager / HR", timer: "round", min: 30, what: "Team work, learning and why this company.", sections: [{ t: "talk", name: "Behaviour questions", n: 6, src: ["growth", "hr"] }] }] },
+  startup: { label: "Startup", kind: "Startup", rounds: [
+    { name: "Coding assignment", timer: "round", min: 60, what: "Two practical coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy-medium" }] },
+    { name: "Technical interview", timer: "round", min: 45, what: "Your project in depth, how you build things, and a small design question.", sections: [{ t: "talk", name: "Project and design", n: 6, src: ["proj", "design", "tech"] }] },
+    { name: "Founder or culture round", timer: "round", min: 30, what: "Why a startup, owning work, learning fast.", sections: [{ t: "talk", name: "Culture questions", n: 6, src: ["growth", "lp", "hr"] }] }] }
+};
+const genCompany = (name, k) => { const g = GEN[k] || GEN.services; return { id: "", generic: 1, name, full: "", kind: g.kind, rounds: g.rounds,
+  about: `We don't have details for ${name} yet. This page uses the usual hiring pattern for a ${g.kind.toLowerCase()}, so you can practise now. Check the careers page of ${name} for its real rounds.` } };
 function home(el) {
   el.innerHTML = `<div class="cohome">
    <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
@@ -95,13 +179,16 @@ function home(el) {
   const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); list("");
 }
 function company(el, co) {
+  const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
   el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
-  <article class="coabout block"><h3 class="coname">${esc(co.name)} <small>${esc(co.full)}</small></h3>
-   <p class="cometa">${esc(co.kind)} · Head office: ${esc(co.hq)} · Since ${co.since}</p>
+  <article class="coabout block"><h3 class="coname">${esc(co.name)}${co.full ? ` <small>${esc(co.full)}</small>` : ""}</h3>
+   <p class="cometa">${esc(meta)}</p>
    <p>${esc(co.about)}</p>
-   <div class="cocols"><section><h4>What they work on</h4><ul>${co.work.map(w => `<li>${esc(w)}</li>`).join("")}</ul></section>
-   <section><h4>Fresher roles</h4><ul>${co.roles.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="hint">${esc(co.how)}</p>
-   <p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} careers (official site) <span aria-hidden="true">↗</span></a></p></section></div></article>
+   ${co.work || co.roles ? `<div class="cocols">${co.work ? `<section><h4>What they work on</h4>${ul(co.work)}</section>` : ""}
+   <section>${co.roles ? `<h4>Fresher roles</h4>${ul(co.roles)}` : ""}${co.how ? `<p class="hint">${esc(co.how)}</p>` : ""}
+   ${co.careers ? `<p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} official site <span aria-hidden="true">↗</span></a></p>` : ""}</section></div>` : ""}
+   ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. The rounds are the usual pattern reported for this company and may change: the company's email is final.</p>` : ""}
+   ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}.</p>` : ""}</article>
   <h3 class="sec">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
   <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
@@ -156,7 +243,12 @@ function itemHtml(it, a) {
   } else if (it.k === "essay") {
     h += `<p class="coqt">${esc(it.q)}</p><label class="rf"><span>Your answer</span><textarea id="coans" rows="12">${esc(a || "")}</textarea></label><p class="hint" id="cowc" aria-live="polite"></p>`;
   } else {
-    h += `<p class="coqt" id="cotext">${it.k === "speak" && it.read ? "Read this sentence aloud, clearly and at a normal speed:" : ""}</p><p class="cobig">${esc(it.q)}</p>
+    const pb = it.k === "talk" && PROBQ[it.q];
+    h += pb ? `<p class="coqt">Explain out loud how you would solve this problem, step by step. Then say how fast it is (time and memory). You do not need to write code.</p>
+     <h4 class="coqt">${esc(pb.title)}</h4><p>${esc(pb.text)}</p><p class="hint"><b>Input:</b> ${esc(pb.fmt)}</p>
+     <div class="cosample"><div><p class="cotag">Example input</p><pre class="cocode" tabindex="0"><code>${esc(pb.sample)}</code></pre></div><div><p class="cotag">Example output</p><pre class="cocode" tabindex="0"><code>${esc(pb.sampleOut)}</code></pre></div></div>`
+     : `<p class="coqt" id="cotext">${it.k === "speak" && it.read ? "Read this sentence aloud, clearly and at a normal speed:" : ""}</p><p class="cobig">${esc(it.q).replace(/\n/g, "<br>")}</p>`;
+    h += `
     ${canSpeak ? `<p><button type="button" class="ghost" id="cosay">🔊 ${it.k === "speak" && it.read ? "Hear how it sounds" : "Read the question aloud"}</button></p>` : ""}
     <p class="hint">${it.k === "talk" ? "Answer out loud as if the interviewer is listening (about 1–2 minutes). Then rate yourself honestly:" : "Speak out loud now. Then rate yourself honestly:"}</p>
     <div class="ivrate" role="group" aria-label="Rate your answer">${[["good", "✅ Answered well"], ["part", "🤔 Partly"], ["bad", "❌ Need to revise"]].map(([v, t]) => `<button type="button" class="${a === v ? "" : "ghost"}" data-rate="${v}" aria-pressed="${a === v}">${t}</button>`).join("")}</div>`;
@@ -237,9 +329,9 @@ function finish(auto) {
   ${essays.map(([it, a]) => { const w = a.trim() ? a.trim().split(/\s+/).length : 0; return `<section class="block"><h3 class="sec">Check your writing</h3><p>${esc(it.q)}</p><p class="hint">You wrote ${w} words.</p><ul class="cochk">${CB.ESSAY_CHECK.map((c, i) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join("")}</ul></section>` }).join("")}
   ${weak.length ? `<section class="block"><h3 class="sec">Practise these topics</h3><ul class="qlist">${weak.map(([t, n]) => `<li>${esc(t)} <span class="cowk">· ${n} wrong or skipped</span></li>`).join("")}</ul><p><a class="ilink" href="#placement">Placement Preparation course →</a></p></section>` : ""}
   ${review ? `<section class="block"><h3 class="sec">Check every answer</h3>${review}</section>` : ""}
-  <p class="rs-btns"><button type="button" id="coagain">Take Round ${R.ri + 1} again (new questions)</button>${R.ri < R.co.rounds.length - 1 ? `<button type="button" class="ghost" id="conext2">Go to Round ${R.ri + 2}</button>` : ""}<a class="ilink" href="#interview:${esc(R.co.id)}">Back to ${esc(R.co.name)} →</a></p>
+  <p class="rs-btns"><button type="button" id="coagain">Take Round ${R.ri + 1} again (new questions)</button>${R.ri < R.co.rounds.length - 1 ? `<button type="button" class="ghost" id="conext2">Go to Round ${R.ri + 2}</button>` : ""}${R.co.generic ? `<button type="button" class="ghost" id="coback">Back to ${esc(R.co.name)}</button>` : `<a class="ilink" href="#interview:${esc(R.co.id)}">Back to ${esc(R.co.name)} →</a>`}</p>
   <p class="hint">Your score is shown only here and is not saved.</p>`;
-  $("coagain").onclick = () => start(R.co, R.ri); const n2 = $("conext2"); if (n2) n2.onclick = () => start(R.co, R.ri + 1);
+  $("coagain").onclick = () => start(R.co, R.ri); const bk = $("coback"); if (bk) bk.onclick = () => { root.parentNode && root.parentNode.classList.remove("co-run"); company(root, R.co); scrollTo(0, 0) }; const n2 = $("conext2"); if (n2) n2.onclick = () => start(R.co, R.ri + 1);
   scrollTo(0, 0); const h = root.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus() }
 }
 // Shown inside the Mock interview page. sub: "company" (list) or a company id.
@@ -248,9 +340,10 @@ function view(el, sub) {
   // a link to the page we are already on (for example "Back to TCS" after a test) changes no address, so redraw here
   if (!el._coClick) { el._coClick = 1; el.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#interview:"]'); if (!a || a.getAttribute("href") !== location.hash) return;
     e.preventDefault(); view(el, a.getAttribute("href").split(":")[1]); scrollTo(0, 0) }) }
-  const co = COMPANIES.find(c => c.id === sub);
-  if (co) company(el, co); else home(el);
-  return stop;
+  let alive = true; el.innerHTML = `<p class="hint" aria-live="polite">Loading companies…</p>`;
+  loadAuto(() => { if (!alive || !el.isConnected || root !== el) return; const co = COMPANIES.find(c => c.id === sub);
+    if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
+  return () => { alive = false; stop() };
 }
-return { view, ids: COMPANIES.map(c => c.id), _build: buildSection, _correct: correct };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _merge: mergeAuto, _gen: GEN };
 })();

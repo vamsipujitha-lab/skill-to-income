@@ -169,8 +169,8 @@ const REASON = [
   else if (t === 2) { const m = ri(6, 9); good = shuf([2, 3, 4, 5, 6, 7, 8, 9, 11, 12].map(x => x * m)).slice(0, 3); do { bad = ri(15, 99) } while (bad % m === 0); rule = `multiples of ${m}` }
   else { good = shuf([8, 27, 64, 125, 216, 343]).slice(0, 3); bad = ch([36, 81, 100, 144, 196]); rule = "cubes" }
   return { q: `Which number is the odd one out?\n${shuf(good.concat([bad])).join(", ")}`, ans: bad, wrong: good, why: `The others are ${rule}; ${bad} is not.` } }],
- [1, "Analogy", () => { const f = ch([[x => x * x, "squared"], [x => x * x * x, "cubed"], [x => x * x + 1, "squared plus 1"], [x => 2 * x + 1, "doubled plus 1"], [x => x * (x + 1), "times the next number"]]), a = ri(2, 7); let b; do { b = ri(2, 9) } while (b === a); const v = f[0](b);
-  return { q: `${a} : ${f[0](a)} :: ${b} : ?`, ans: v, wrong: near(v, [v + 1, b * b === v ? b * b * b : b * b, v - 2]), why: `The second number is the first ${f[1]}.` } }],
+ [1, "Analogy", () => { const f = ch([[x => x * x, "squared"], [x => x * x * x, "cubed"], [x => x * x + 1, "squared plus 1"], [x => 2 * x + 1, "doubled plus 1"], [x => x * (x + 1), "times the next number"], [x => 3 * x, "times 3"]]), xs = shuf([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3), [a, c, b] = xs, v = f[0](b);
+  return { q: `${a} : ${f[0](a)} and ${c} : ${f[0](c)}. In the same way, ${b} : ?`, ans: v, wrong: near(v, [v + 1, b * b === v ? b * b * b : b * b, v - 2]), why: `In both pairs the second number is the first ${f[1]}. So ${b} gives ${v}.` } }],
  [1, "Ranking", () => { const a = ri(5, 25), b = ri(5, 25), n = ch(MALE.concat(FEMALE));
   return { q: `In a class, ${n} is ${th(a)} from the top and ${th(b)} from the bottom. How many students are in the class?`, ans: a + b - 1, wrong: near(a + b - 1, [a + b, a + b + 1, a + b - 2]), why: `Total = ${a} + ${b} − 1 = ${a + b - 1} (${n} is counted twice).` } }],
  [1, "Syllogism", () => { const [p, c1, c2, a] = ch(SYLL), [A, B, Cc] = shuf(ch(NOUNS)).slice(0, 3), f = s => s.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{C\}/g, Cc);
@@ -279,14 +279,16 @@ function build(list, opts) {
   const pool = list.filter(g => !opts.hard || g[0] === 2 || ri(0, 2) === 0);
   for (let t = 0; t < 30; t++) {
     const g = ch(pool.length ? pool : list), r = typeof g === "function" ? g(opts.style || "c") : g[2](); if (!r) continue;
-    const topic = typeof g === "function" ? (opts.style === "pseudo" ? "Pseudocode" : opts.style === "py" ? "Python output" : "C output") : g[1];
-    const q = r.q || (opts.style === "pseudo" ? "What does this pseudocode print?" : opts.style === "py" ? "What does this Python code print?" : "What is the output of this C code?");
+    const topic = typeof g === "function" ? (r.code && /printf|switch \(|void f\(|char c = /.test(r.code) ? "C output" : opts.style === "pseudo" ? "Pseudocode" : opts.style === "py" ? "Python output" : "C output") : g[1];
+    const isC = r.code && /printf|switch \(|void f\(|char c = /.test(r.code), isPy = r.code && /print\(/.test(r.code) && !isC;
+    const q = r.q || (isC ? "What is the output of this C code?" : isPy ? "What does this Python code print?" : opts.style === "pseudo" ? "What does this pseudocode print?" : "What is the output of this C code?");
     const wrong = [...new Set((r.wrong || []).map(String))].filter(w => w !== String(r.ans)).slice(0, 3);
     if (wrong.length < 3 && !opts.fill) continue;
     if (opts.fill && /[A-Za-z]{3,}/.test(String(r.ans).replace(/\b(days?|hours?|seconds?|years?|km\/h|km|m\/s|minutes?|ms)\b/g, ""))) continue;
-    if (opts.fill) return { k: "fill", topic, q, code: r.code, ans: String(r.ans), why: r.why };
+    const tid = topic + "#" + list.indexOf(g);   // which template made it, so a paper can spread across templates
+    if (opts.fill) return { k: "fill", topic, tid, q, code: r.code, ans: String(r.ans), why: r.why };
     const all = shuf([String(r.ans)].concat(wrong));
-    return { k: "mcq", topic, q, code: r.code, opts: all, a: all.indexOf(String(r.ans)), why: r.why };
+    return { k: "mcq", topic, tid, q, code: r.code, opts: all, a: all.indexOf(String(r.ans)), why: r.why };
   }
   return null;
 }
