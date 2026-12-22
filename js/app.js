@@ -52,7 +52,7 @@ const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.s
 const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==="get-hired";
 // Which menu item a page belongs to: mock interview is part of Practice; resume, where to apply and sharing are part of Get hired.
 const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
-function secOf(cur){if(cur.startsWith("job-")||cur==="programs"||cur==="map-qa")return "programs";if(SYL[cur]||cur==="courses")return "courses";
+function secOf(cur){if(cur.startsWith("job-")||cur==="programs"||cur==="map-qa"||cur==="pmap")return "programs";if(cur==="cmap")return "courses";if(SYL[cur]||cur==="courses")return "courses";
  if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
  if(cur==="free-tools")return "tools";if(cur==="help")return "help";if(cur==="contribute")return "contribute";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
@@ -142,7 +142,7 @@ ${continueCard()}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
  const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
  v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
- <a class="fm-promo" href="#map-qa"><b>New: QA Automation as a map</b><span>See the whole path as a flow chart. Pick Java, C# or Python, and tap any box to open its videos.</span></a>
+ <a class="fm-promo" href="#map-qa"><b>New: every program as a map</b><span>Start with QA Automation: pick Java, C# or Python and tap any station to open its videos. Every program page now has a "See this path as a map" link.</span></a>
  ${branchChips()}
  ${branch==="all"?`<div class="mlines">${own.map(lineRow).join("")}</div>`:`<h3 class="lsub">Made for ${esc(brName(branch))}</h3><div class="mlines">${own.map(lineRow).join("")}</div>
   ${also.length?`<h3 class="lsub">Also open to ${esc(brName(branch))} students</h3><div class="mlines">${also.map(lineRow).join("")}</div>`:""}
@@ -153,6 +153,7 @@ function renderCourses(){const v=document.getElementById("view");v.style.setProp
  const body=branch==="all"?GROUPS.map(g=>sec(g,ORDER.filter(k=>SYL[k].group===g))).join("")+sec("More",ORDER.filter(k=>!GROUPS.includes(SYL[k].group)))
   :sec(`${brName(branch)} courses`,courseOwn())+sec("Useful for every branch",courseAny())+(()=>{const r=ORDER.filter(k=>!cInBranch(k));return r.length?`<details class="lmore"><summary>Other courses (${r.length})</summary>${sec("",r)}</details>`:""})();
  v.innerHTML=`<h2 class="pgtitle">Courses</h2><p class="hdesc">${ORDER.length} A to Z courses. Each has a roadmap with free videos, projects and practice questions. Also: <a class="ilink" href="learn/">${LESSONS_N} animated lessons with voice →</a></p>
+ <a class="fm-promo" href="#cmap:testing"><b>New: every course as a map</b><span>See a course as stations from start to job-ready, with your progress and finish date. Open any course and tap "See this course as a map".</span></a>
  ${branchChips()}<label class="cfind"><span class="vh">Find a course</span><input type="search" id="cfind" placeholder="Find a course, for example Python" autocomplete="off" maxlength="60"></label>
  <div id="clist">${body}</div><p class="hdesc" id="cnone" hidden>No course matches. Try a shorter word, or use Search for topics.</p>`;
  bindChips(renderCourses);
@@ -302,7 +303,7 @@ function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")|
 function render(k){
  const S=SYL[k],v=document.getElementById("view");v.style.setProperty("--c",S.color);
  const [d,n]=counts(k),mods=S.levels.reduce((a,L)=>a+L.modules.length,0);
- let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${ps.map(p=>`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
+ let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2><p class="cmapl"><a class="ilink" href="#cmap:${esc(k)}">🗺 See this course as a map →</a></p>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${ps.map(p=>`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
  <div class="over"><div class="panel"><h3>You will be able to</h3><ul>${S.outcome.map(o=>`<li>${esc(o)}</li>`).join("")}</ul><p class="forwho"><b>Who it's for:</b> ${esc(S.forWho)}</p></div>
  <div class="panel"><div class="facts"><div class="fact"><b>${S.days}</b><span>days</span></div><div class="fact"><b>${esc(S.perDay)}</b><span>per day</span></div><div class="fact"><b>${S.levels.length}</b><span>levels · ${mods} modules</span></div><div class="fact"><b>${n}</b><span>topics</span></div></div><p class="forwho"><b>Certificate:</b> ${esc(S.cert)}</p>${coverageLine(k)}</div></div>`;
  h+=dlButton("course",k);
@@ -490,7 +491,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec linehead" style="margin-top:22px">Your progress line</h3>
  <div class="mapwrap" aria-label="Phases and your progress"><div class="map">${P.phases.map((ph,i)=>{const [a,b]=pp[i],cls=a===b?"full":i===here?"here":a?"part":"";return `<button type="button" class="stop ${cls}" data-ph="${i}" aria-label="Phase ${i+1}: ${esc(ph.name)}, ${b?Math.round(a/b*100):0}% done${i===here?", you are here":""}"><span class="pin"></span>${i===here?`<span class="youare">You are here</span>`:""}<span class="ln">Phase ${i+1} · ${b?Math.round(a/b*100):0}%</span><span class="nm">${esc(ph.name)}</span><span class="dy">${esc(ph[pl])}</span></button>`}).join("")}<button type="button" class="stop goal ${here<0?"full":""}" data-ph="end"><span class="pin"></span><span class="ln">Goal</span><span class="nm">Interview-ready</span><span class="dy">Placements</span></button></div></div>
  <div class="overall"><div class="bar"><i style="width:${tn+tasks.length?(td+tdn)/(tn+tasks.length)*100:0}%"></i></div><span>${td} of ${tn} course topics · ${tdn} of ${tasks.length} program tasks done</span></div>
- <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a>${pk==="sdet"||pk==="sdetcs"?`<a class="ilink" href="#map-qa:${pk==="sdet"?"java":"cs"}">See this path as a map (new) →</a>`:""}</div>
+ <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a><a class="ilink" href="${pk==="sdet"?"#map-qa:java":pk==="sdetcs"?"#map-qa:cs":"#pmap:"+esc(pk)}">🗺 See this path as a map →</a></div>
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
@@ -579,6 +580,8 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(key==="free-tools"&&!a){nav(key);renderToolsPage();return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
  if(key==="map-qa"&&typeof renderQAMap==="function"){nav(key);renderQAMap(a);return false}
+ if(key==="pmap"&&a&&isProg(a)&&typeof renderMap==="function"){nav(key);renderMap("pmap",a);return false}
+ if(key==="cmap"&&a&&isCourse(a)&&typeof renderMap==="function"){nav(key);renderMap("cmap",a);return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;
