@@ -265,7 +265,7 @@ for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => {
   [...new Set(order.filter(n => n !== "feed").map(n => "js/data/" + n + ".js"))].forEach(f => { if (!L.includes(f)) issues.push("js/SCRIPTS.txt is missing " + f + " (it is in ORDER.txt)"); });
   const site = path.join(root, "js/site.js"), want = "// Built by tools/bundle.js from js/SCRIPTS.txt. Do not edit: edit the files listed there.\n" + L.filter(f => fs.existsSync(path.join(root, f))).map(f => "/* ---- " + f + " ---- */\n" + fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n") + "\n";
   if (!fs.existsSync(site) || fs.readFileSync(site, "utf8") !== want) issues.push("js/site.js does not match the scripts: run node tools/bundle.js");
-  const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"); if (!/<script src="js\/site\.js\?v=[0-9a-f]{10}"><\/script>/.test(ix)) issues.push("index.html must load js/site.js?v=… (run node tools/bundle.js)"); }
+  const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"); if (!/<script src="js\/site\.js\?v=[0-9a-f]{10}"><\/script>/.test(ix)) issues.push("index.html must load js/site.js?v=… (run node tools/bundle.js)"); if (!/href="css\/styles\.css\?v=[0-9a-f]{10}"/.test(ix)) issues.push("index.html must load css/styles.css?v=… so browsers never mix new code with old styles (run node tools/bundle.js)"); }
 { const ix = fs.readFileSync(path.join(root, "index.html"), "utf8"), first = (ix.match(/<script src="([^"]+)"><\/script>/) || [])[1];
   if (first !== "js/boot.js") issues.push("index.html must load js/boot.js first (it shows a Reload message when a file fails on slow internet)");
   if (!ix.includes('id="boot"')) issues.push("index.html lost the loading message (#boot)"); }
