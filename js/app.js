@@ -223,6 +223,7 @@ const isCourse=k=>Object.prototype.hasOwnProperty.call(SYL,k),isProg=p=>Object.p
 function validTarget(t){const m=/^#([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(t||"");if(!m)return false;const [,k,a,b]=m;
  if(k==="practice")return !a||PR.sections.some(s=>s.id===a);
  if(k==="help")return !a||GUIDES.some(g=>g.id===a);
+ if(k==="interview")return (!a||ivSubOk(a))&&b===undefined;
  if(isTool(k)||isPage(k))return !a;
  if(k.startsWith("job-"))return isProg(k.slice(4))&&(!a||a==="list")&&b===undefined;
  if(k==="pmap")return !!a&&isProg(a)&&b===undefined;if(k==="cmap")return !!a&&isCourse(a)&&b===undefined;if(k==="map-qa")return (!a||["java","cs","py"].includes(a))&&b===undefined;
@@ -591,6 +592,7 @@ function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.has
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
  stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
+ if(key==="interview"&&a&&ivSubOk(a)&&b===undefined){nav(key);renderInterview(a);return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
  if(key==="courses"&&!a){nav(key);renderCourses();return false}

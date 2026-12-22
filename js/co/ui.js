@@ -1,0 +1,256 @@
+// Company tab of the Mock interview page: search companies, read about one, then take a practice paper in the same
+// pattern as its rounds, with a timer that closes the section (or test) at 0, and a score at the end.
+// Nothing is saved except which fixed questions were shown recently (so the next paper uses others). No scores are kept.
+const CompanyPrep = (() => {
+const SEENK = "sti-co-seen-v1", ri = CG.ri, shuf = CG.shuf, ch = CG.ch;
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0") };
+const mins = m => m >= 60 ? (m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`) : `${m} min`;
+const canSpeak = typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
+const say = t => { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(); u.voice = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)) || null; u.rate = .95; speechSynthesis.speak(u) } catch (e) {} };
+const hush = () => { try { canSpeak && speechSynthesis.cancel() } catch (e) {} };
+const KIND = { quant: "Maths", reason: "Reasoning", verbal: "English", tech: "Computer basics", pseudo: "Code output", sql: "SQL", coding: "Coding", essay: "Writing", speak: "Speaking", sjt: "Work style", talk: "Interview" };
+const AUTO = { quant: 1, reason: 1, verbal: 1, tech: 1, pseudo: 1, sql: 1, coding: 1, sjt: 1 };
+
+// ---------- recently shown fixed questions (kept back next time) ----------
+const seen = () => jget(SEENK, {});
+function takeFixed(key, rows, n) {
+  const s = seen(), used = new Set(s[key] || []); let idx = rows.map((_, i) => i).filter(i => !used.has(i));
+  if (idx.length < n) { idx = rows.map((_, i) => i); s[key] = []; jset(SEENK, s) }
+  return shuf(idx).slice(0, n);
+}
+function markSeen(list) { const s = seen(); list.forEach(([k, i]) => { (s[k] = s[k] || []).push(i); if (s[k].length > 400) s[k] = s[k].slice(-400) }); jset(SEENK, s) }
+const mcq = (row, topic, id) => { const o = shuf([row[1], row[2], row[3], row[4]]); return { k: "mcq", topic, q: row[0], opts: o, a: o.indexOf(row[1]), why: row[5], fid: id } };
+
+// ---------- building a paper ----------
+function verbalItems(n) {
+  const out = [], cats = Object.keys(CB.V);
+  if (n >= 12) { const [pi] = takeFixed("RC", CB.RC, 1), [p, qs] = CB.RC[pi]; qs.forEach((r, j) => { const it = mcq(r, "Reading comprehension", ["RC", pi]); it.passage = p; it.pid = pi; it.pj = j; out.push(it) }) }
+  const per = {}; let k = 0; while (out.length + Object.values(per).reduce((a, b) => a + b, 0) < n) { const c = cats[k++ % cats.length]; per[c] = (per[c] || 0) + 1 }
+  Object.entries(per).forEach(([c, m]) => takeFixed("V:" + c, CB.V[c], Math.min(m, CB.V[c].length)).forEach(i => out.push(mcq(CB.V[c][i], c, ["V:" + c, i]))));
+  const rc = out.filter(x => x.passage), rest = shuf(out.filter(x => !x.passage)).slice(0, n - rc.length);
+  return rc.concat(rest);
+}
+function techItems(n, co, mix) {
+  const cats = CB.ALL_TECH.filter(c => c !== "Office tools" || co.id === "accenture" || co.id === "hcltech"), out = [];
+  const nMix = mix === "pseudo" ? Math.round(n * .25) : 0, nCalc = Math.round((n - nMix) * .3), nFix = n - nMix - nCalc;
+  for (let i = 0; i < nMix; i++) out.push(CG.pseudo({ style: "pseudo" }));
+  for (let i = 0; i < nCalc; i++) out.push(CG.techCalc({}));
+  const per = {}; for (let i = 0; i < nFix; i++) { const c = cats[i % cats.length]; per[c] = (per[c] || 0) + 1 }
+  Object.entries(per).forEach(([c, m]) => takeFixed("T:" + c, CB.T[c], Math.min(m, CB.T[c].length)).forEach(i => out.push(mcq(CB.T[c][i], c, ["T:" + c, i]))));
+  return shuf(out.filter(Boolean));
+}
+function talkPool(src) {
+  const q = typeof QB !== "undefined" ? QB : {}, out = [];
+  const fromQB = k => { const c = q[k]; if (!c) return; (c.full || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x)); Object.values(c.topics || {}).forEach(a => (a || []).forEach(x => out.push(Array.isArray(x) ? x[0] : x))) };
+  if (CB.TALK[src]) CB.TALK[src].forEach(x => out.push(x));
+  if (src === "tech") { ["c", "java", "python", "dsa", "sql"].forEach(fromQB); CB.TALK.dbms.forEach(x => out.push(x)) }
+  else if (["c", "java", "python", "dsa", "sql"].includes(src)) fromQB(src);
+  if (src === "dsa" && q.dsa) (q.dsa.prog || []).forEach(x => out.push("Explain how you would solve this, then its time and space: " + (Array.isArray(x) ? x[0] : x)));
+  return [...new Set(out.filter(x => typeof x === "string" && x.length > 8))];
+}
+function talkItems(srcs, n, sec) {
+  const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [], shown = [];
+  for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => o.q === pool[j])); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
+  return out;
+}
+function buildSection(sec, co) {
+  const n = sec.n, items = [], key = x => [x.q || x.title, x.code || "", (x.opts || []).slice().sort().join("|"), x.passage || ""].join("#"), add = x => { if (x && !items.some(y => key(y) === key(x))) items.push(x) }, rep = (f, m) => { for (let t = 0; items.length < m && t < m * 20; t++) add(f()) };
+  switch (sec.t) {
+    case "quant": { const r = sec.mix === "reason" ? Math.floor(n / 3) : 0; rep(() => CG.quant({ hard: sec.hard, fill: sec.fill }), n - r); rep(() => CG.reason({ hard: 1 }), n); break }
+    case "reason": rep(() => CG.reason({ hard: sec.hard }), n); break;
+    case "verbal": verbalItems(n).forEach(add); break;
+    case "tech": techItems(n, co, sec.mix).forEach(add); break;
+    case "pseudo": { const t = sec.mix === "tech" ? Math.round(n * .4) : 0; rep(() => CG.pseudo({ style: sec.style || "c", fill: sec.fill }), n - t); if (t) techItems(t, co).forEach(add); break }
+    case "sql": rep(() => CG.sql({}), n); break;
+    case "coding": { const s = seen(), used = new Set(s.CODE || []); CP.pickProblems(sec.tier || "easy", n, used).forEach(add); break }
+    case "essay": { const list = sec.story ? CB.STORY : CB.ESSAY, key = sec.story ? "STORY" : "ESSAY", [i] = takeFixed(key, list, 1); add({ k: "essay", topic: sec.story ? "Story writing" : "Essay", q: sec.story ? `Write a short story (150–250 words): ${list[i]}.` : `Write an essay (200–300 words): ${list[i]}.`, fid: [key, i] }); break }
+    case "speak": { const a = Math.ceil(n / 2); takeFixed("SPEAK", CB.SPEAK, a).forEach(i => add({ k: "speak", topic: "Read aloud", q: CB.SPEAK[i], read: 1, fid: ["SPEAK", i] })); takeFixed("SPEAKQ", CB.SPEAK_Q, n - a).forEach(i => add({ k: "speak", topic: "Answer in 30 seconds", q: CB.SPEAK_Q[i], fid: ["SPEAKQ", i] })); break }
+    case "sjt": takeFixed("SJT", CB.SJT, Math.min(n, CB.SJT.length)).forEach(i => add(mcq(CB.SJT[i], "Work style", ["SJT", i]))); break;
+    case "talk": talkItems(sec.src || ["hr"], n, sec).forEach(add); break;
+  }
+  // top up if a duplicate was dropped, so every section has exactly the number of questions the real test has
+  const more = { quant: () => CG.quant({ hard: sec.hard, fill: sec.fill }), reason: () => CG.reason({}), tech: () => CG.techCalc({}), pseudo: () => CG.pseudo({ style: sec.style || "c", fill: sec.fill }), sql: () => CG.sql({}),
+    verbal: () => { const c = ch(Object.keys(CB.V)), i = ri(0, CB.V[c].length - 1); return mcq(CB.V[c][i], c, ["V:" + c, i]) } }[sec.t];
+  if (more) rep(more, n);
+  return items.slice(0, n).map((x, i) => Object.assign(x, { no: i + 1 }));
+}
+
+// ---------- screens ----------
+let root = null, T = null, tick = 0, ivDone = null;
+const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunload = null; document.body.classList.remove("co-testing") };
+function list(q) {
+  const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase();
+  const L = COMPANIES.filter(c => !w || (c.name + " " + c.full + " " + c.kind + " " + c.hq).toLowerCase().includes(w));
+  box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)} · ${esc(c.hq)}</span><small>${c.rounds.length} rounds to practise</small></a></li>`).join("")
+    : `<li class="conone">No company found for "${esc(q)}". Try a shorter name, or practise by subject in the Subject tab.</li>`;
+  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : `${L.length} of ${COMPANIES.length} companies`;
+}
+function home(el) {
+  el.innerHTML = `<div class="cohome">
+   <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
+   <p class="hint" id="costat" aria-live="polite"></p>
+   <ul class="cogrid" id="colist"></ul>
+   <p class="note">The rounds shown are the patterns students and colleges have reported for recent drives. Companies change them often, so the email you get from the company is always final. The questions are our own practice questions in the same style, not real company papers. We are not linked to these companies.</p></div>`;
+  const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); list("");
+}
+function company(el, co) {
+  el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
+  <article class="coabout block"><h3 class="coname">${esc(co.name)} <small>${esc(co.full)}</small></h3>
+   <p class="cometa">${esc(co.kind)} · Head office: ${esc(co.hq)} · Since ${co.since}</p>
+   <p>${esc(co.about)}</p>
+   <div class="cocols"><section><h4>What they work on</h4><ul>${co.work.map(w => `<li>${esc(w)}</li>`).join("")}</ul></section>
+   <section><h4>Fresher roles</h4><ul>${co.roles.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="hint">${esc(co.how)}</p>
+   <p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} careers (official site) <span aria-hidden="true">↗</span></a></p></section></div></article>
+  <h3 class="sec">Interview rounds</h3>
+  <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
+  <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
+   return `<li class="coround"><div class="corh"><span class="corn">Round ${i + 1}</span><h4>${esc(r.name)}</h4></div><p>${esc(r.what)}</p>
+    <div class="tablewrap"><table class="cotbl"><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>${r.sections.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td><td>${r.timer === "section" ? mins(s.min) : "shared"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="cotot">Total time: <b>${mins(tot)}</b>${r.timer === "section" ? ". Each section has its own clock and closes at 0; you cannot go back to a closed section." : ". One clock for the whole round; it closes at 0."}${r.sections.some(s => !AUTO[s.t]) ? " Interview, speaking and writing parts are rated by you." : ""}</p>
+    <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>`;
+  el.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(co, +b.dataset.start));
+}
+function start(co, ri0) {
+  const r = co.rounds[ri0], secs = r.sections.map(s => ({ def: s, items: buildSection(s, co), ans: {}, used: 0 }));
+  T = { co, r, ri: ri0, secs, cur: 0, qi: 0, total: r.timer === "round" ? r.min * 60 : 0, warned: {} };
+  secs.forEach(s => s.limit = r.timer === "section" ? s.def.min * 60 : 0);
+  T.deadline = Date.now() + (r.timer === "round" ? T.total : secs[0].limit) * 1000; T.secStart = Date.now(); T.began = Date.now();
+  document.body.classList.add("co-testing"); if (root.parentNode) root.parentNode.classList.add("co-run");
+  window.onbeforeunload = () => "Your test is still running.";
+  const top = document.querySelector(".topbar"); document.documentElement.style.setProperty("--cotop", (top ? top.offsetHeight : 0) + "px");
+  draw(); clearInterval(tick); tick = setInterval(clock, 500); scrollTo(0, 0);
+}
+function clock() {
+  if (!T) return; const left = (T.deadline - Date.now()) / 1000, el = $("cotime"); if (el) { el.textContent = fmt(left); el.classList.toggle("low", left <= 60) }
+  const w = $("cowarn"), sk = T.r.timer === "round" ? "r" : "s" + T.cur;
+  if (left <= 300 && !T.warned[sk + "5"] && (T.r.timer === "round" ? T.total : T.secs[T.cur].limit) > 400) { T.warned[sk + "5"] = 1; if (w) w.textContent = "5 minutes left." }
+  if (left <= 60 && !T.warned[sk + "1"]) { T.warned[sk + "1"] = 1; if (w) w.textContent = "1 minute left." }
+  if (left <= 0) timeUp();
+}
+function timeUp() {
+  if (T.r.timer === "section" && T.cur < T.secs.length - 1) { const name = T.secs[T.cur].def.name; nextSection(); const w = $("cowarn"); if (w) w.textContent = `Time is up for ${name}. It is closed and the next section has started.` }
+  else finish(true);
+}
+function nextSection() {
+  const s = T.secs[T.cur]; s.used = Math.round((Date.now() - T.secStart) / 1000); T.cur++; T.qi = 0; T.secStart = Date.now();
+  if (T.r.timer === "section") { T.deadline = Date.now() + T.secs[T.cur].limit * 1000 }
+  draw(); scrollTo(0, 0);
+}
+const answered = (it, a) => a != null && a !== "" && !(typeof a === "string" && !a.trim());
+function itemHtml(it, a) {
+  const pre = x => `<pre class="cocode" tabindex="0"><code>${esc(x)}</code></pre>`;
+  let h = `<p class="cotopic">${esc(it.topic)}</p>`;
+  if (it.passage) h += `<div class="copass"><p class="cotag">Read the passage</p><p>${esc(it.passage)}</p></div>`;
+  if (it.k === "code") {
+    h += `<h4 class="coqt">${esc(it.title)}</h4><p>${esc(it.text)}</p><p class="hint"><b>Input:</b> ${esc(it.fmt)}</p>
+    <div class="cosample"><div><p class="cotag">Example input</p>${pre(it.sample)}</div><div><p class="cotag">Example output</p>${pre(it.sampleOut)}</div></div>
+    <div class="coin"><p class="cotag">Your test input (new every time)</p>${pre(it.input)}<button type="button" class="ghost" id="cocopy">Copy input</button></div>
+    <label class="rf"><span>What your program printed for this input</span><textarea id="coans" rows="3" spellcheck="false" autocomplete="off">${esc(a || "")}</textarea></label>
+    <p class="hint">Write the program in any language (C, C++, Java, Python...). Run it on your laptop or a free online compiler with the input above, then paste what it prints.</p>`;
+  } else if (it.k === "fill") {
+    h += `<p class="coqt">${esc(it.q).replace(/\n/g, "<br>")}</p>${it.code ? pre(it.code) : ""}<label class="rf"><span>Your answer</span><input type="text" id="coans" value="${esc(a || "")}" autocomplete="off" spellcheck="false"></label><p class="hint">No options here: write the exact answer, as in the real test.</p>`;
+  } else if (it.k === "mcq") {
+    h += `<fieldset class="coopts"><legend class="coqt">${esc(it.q).replace(/\n/g, "<br>")}</legend>${it.code ? pre(it.code) : ""}${it.opts.map((o, i) => `<label class="coopt"><input type="radio" name="coopt" value="${i}"${a === i ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}</fieldset>
+    <button type="button" class="linkbtn" id="coclear"${a == null ? " hidden" : ""}>Clear my answer</button>`;
+  } else if (it.k === "essay") {
+    h += `<p class="coqt">${esc(it.q)}</p><label class="rf"><span>Your answer</span><textarea id="coans" rows="12">${esc(a || "")}</textarea></label><p class="hint" id="cowc" aria-live="polite"></p>`;
+  } else {
+    h += `<p class="coqt" id="cotext">${it.k === "speak" && it.read ? "Read this sentence aloud, clearly and at a normal speed:" : ""}</p><p class="cobig">${esc(it.q)}</p>
+    ${canSpeak ? `<p><button type="button" class="ghost" id="cosay">🔊 ${it.k === "speak" && it.read ? "Hear how it sounds" : "Read the question aloud"}</button></p>` : ""}
+    <p class="hint">${it.k === "talk" ? "Answer out loud as if the interviewer is listening (about 1–2 minutes). Then rate yourself honestly:" : "Speak out loud now. Then rate yourself honestly:"}</p>
+    <div class="ivrate" role="group" aria-label="Rate your answer">${[["good", "✅ Answered well"], ["part", "🤔 Partly"], ["bad", "❌ Need to revise"]].map(([v, t]) => `<button type="button" class="${a === v ? "" : "ghost"}" data-rate="${v}" aria-pressed="${a === v}">${t}</button>`).join("")}</div>`;
+  }
+  return h;
+}
+function draw() {
+  const S = T.secs[T.cur], it = S.items[T.qi], a = S.ans[T.qi], last = T.cur === T.secs.length - 1, many = T.secs.length > 1, rnd = T.r.timer === "round";
+  root.innerHTML = `<div class="cot">
+  <div class="cobar"><div class="cobt"><b>${esc(T.co.name)} · Round ${T.ri + 1}</b><small>${many ? `Section ${T.cur + 1} of ${T.secs.length}: ` : ""}${esc(S.def.name)}</small></div>
+   <div class="cotime" id="cotime" role="timer" aria-label="Time left">${fmt((T.deadline - Date.now()) / 1000)}</div>
+   <button type="button" id="coend">${rnd || last ? "Finish test" : "Submit section"}</button></div>
+  <p class="cowarn" id="cowarn" aria-live="polite"></p>
+  <div class="coconfirm" id="coconf" hidden></div>
+  ${rnd && many ? `<div class="segb cosecs" role="group" aria-label="Sections">${T.secs.map((s, i) => `<button type="button" data-sec="${i}" aria-pressed="${i === T.cur}">${esc(s.def.name)} (${s.items.filter((x, j) => answered(x, s.ans[j])).length}/${s.items.length})</button>`).join("")}</div>` : ""}
+  <nav class="copal" aria-label="Questions in this section">${S.items.map((x, i) => `<button type="button" data-q="${i}" class="${answered(x, S.ans[i]) ? "done" : ""}${i === T.qi ? " cur" : ""}" aria-label="Question ${i + 1}${answered(x, S.ans[i]) ? ", answered" : ""}"${i === T.qi ? ' aria-current="true"' : ""}>${i + 1}</button>`).join("")}</nav>
+  <div class="coq block"><p class="cono">Question ${T.qi + 1} of ${S.items.length}</p>${S.items.length ? itemHtml(it, a) : "<p>No questions.</p>"}</div>
+  <div class="conav"><button type="button" class="ghost" id="coprev"${T.qi === 0 ? " disabled" : ""}>← Previous</button><button type="button" id="conext"${T.qi >= S.items.length - 1 ? " disabled" : ""}>Next →</button></div>
+  <p class="hint">Leaving this page ends the test. Answers are not saved anywhere.</p></div>`;
+  wire(it);
+}
+const save = v => { T.secs[T.cur].ans[T.qi] = v };
+function wire(it) {
+  const go = i => { T.qi = i; draw(); const q = root.querySelector(".coq"); if (q) q.scrollIntoView({ block: "nearest" }) };
+  root.querySelectorAll("[data-q]").forEach(b => b.onclick = () => go(+b.dataset.q));
+  root.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { T.cur = +b.dataset.sec; T.qi = 0; draw() });
+  const p = $("coprev"), n = $("conext"); if (p) p.onclick = () => go(T.qi - 1); if (n) n.onclick = () => go(T.qi + 1);
+  root.querySelectorAll('input[name="coopt"]').forEach(r => r.onchange = () => { save(+r.value); const pal = root.querySelector(`[data-q="${T.qi}"]`); if (pal) { pal.classList.add("done"); pal.setAttribute("aria-label", `Question ${T.qi + 1}, answered`) } const c = $("coclear"); if (c) c.hidden = false });
+  const cl = $("coclear"); if (cl) cl.onclick = () => { delete T.secs[T.cur].ans[T.qi]; draw() };
+  const inp = $("coans"); if (inp) { const wc = $("cowc"), cnt = () => { if (wc) { const w = inp.value.trim() ? inp.value.trim().split(/\s+/).length : 0; wc.textContent = `${w} words` } };
+    inp.addEventListener("input", () => { save(inp.value); cnt(); const pal = root.querySelector(`[data-q="${T.qi}"]`); if (pal) pal.classList.toggle("done", !!inp.value.trim()) }); cnt() }
+  const cp = $("cocopy"); if (cp) cp.onclick = () => { const done = () => { cp.textContent = "Copied"; setTimeout(() => { if (cp.isConnected) cp.textContent = "Copy input" }, 1500) };
+    try { navigator.clipboard.writeText(it.input).then(done, () => { cp.textContent = "Select the input and copy it" }) } catch (e) { cp.textContent = "Select the input and copy it" } };
+  root.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { save(b.dataset.rate); hush(); if (T.qi < T.secs[T.cur].items.length - 1) go(T.qi + 1); else draw() });
+  const sy = $("cosay"); if (sy) sy.onclick = () => say(it.q);
+  if (it && it.k === "talk" && canSpeak && !it.spoken) { it.spoken = 1; say(it.q) }
+  $("coend").onclick = () => confirmEnd();
+}
+function confirmEnd() {
+  const c = $("coconf"), rnd = T.r.timer === "round", last = T.cur === T.secs.length - 1, S = T.secs[T.cur];
+  const left = rnd ? T.secs.reduce((s, x) => s + x.items.filter((it, j) => !answered(it, x.ans[j])).length, 0) : S.items.filter((it, j) => !answered(it, S.ans[j])).length;
+  c.hidden = false;
+  c.innerHTML = `<p>${rnd || last ? "Finish the test now?" : `Submit "${esc(S.def.name)}"? You cannot come back to it.`} ${left ? `${left} question${left > 1 ? "s are" : " is"} not answered.` : "All questions are answered."}</p>
+   <div class="ivbtns"><button type="button" id="coyes">${rnd || last ? "Yes, finish" : "Yes, submit"}</button><button type="button" class="ghost" id="cono">Keep working</button></div>`;
+  $("coyes").onclick = () => { if (rnd || last) finish(false); else nextSection() };
+  $("cono").onclick = () => { c.hidden = true; c.innerHTML = ""; $("coend").focus() };
+  $("coyes").focus();
+}
+function correct(it, a) {
+  if (it.k === "mcq") return a === it.a;
+  if (it.k === "fill") { if (!answered(it, a)) return false; const tk = x => (String(x).replace(/,/g, "").match(/-?\d+(\.\d+)?(\/\d+)?/g) || []).join(" "), t = tk(it.ans);
+    return t ? tk(a) === t : String(a).trim().replace(/\s+/g, " ").toLowerCase() === String(it.ans).trim().toLowerCase() }
+  if (it.k === "code") return answered(it, a) && CP.norm(a) === CP.norm(it.ans);
+  return false;
+}
+function finish(auto) {
+  const S = T.secs[T.cur]; S.used = Math.round((Date.now() - T.secStart) / 1000); const used = Math.round((Date.now() - T.began) / 1000), R = T; stop(); T = null;
+  // remember which fixed questions and problems were shown, so the next paper uses others
+  const shown = []; R.secs.forEach(s => s.items.forEach(it => { if (it.fid) shown.push(it.fid); if (it.k === "code") shown.push(["CODE", it.id]) })); markSeen(shown);
+  if (typeof logAct === "function") { try { logAct("i") } catch (e) {} }
+  let got = 0, out = 0; const rows = [], topics = {}, rate = { good: 0, part: 0, bad: 0, none: 0 }, essays = [];
+  R.secs.forEach(s => { if (AUTO[s.def.t]) { const c = s.items.filter((it, j) => correct(it, s.ans[j])).length; got += c; out += s.items.length; rows.push([s.def.name, c, s.items.length]);
+    s.items.forEach((it, j) => { if (!correct(it, s.ans[j])) topics[it.topic] = (topics[it.topic] || 0) + 1 }) }
+    else s.items.forEach((it, j) => { const a = s.ans[j]; if (it.k === "essay") essays.push([it, a || ""]); else rate[a in rate ? a : "none"]++ }) });
+  const pct = out ? Math.round(got * 100 / out) : 0, weak = Object.entries(topics).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const ansTxt = (it, a) => it.k === "mcq" ? (a != null ? it.opts[a] : "Not answered") : (answered(it, a) ? String(a) : "Not answered");
+  const rightTxt = it => it.k === "mcq" ? it.opts[it.a] : it.ans;
+  const review = R.secs.filter(s => AUTO[s.def.t]).map(s => `<details class="corev"><summary><b>${esc(s.def.name)}</b> · ${s.items.filter((it, j) => correct(it, s.ans[j])).length} of ${s.items.length} right</summary><ol>${s.items.map((it, j) => { const ok = correct(it, s.ans[j]);
+   return `<li class="${ok ? "ok" : "bad"}"><p class="corq"><span class="${ok ? "cok" : "cbad"}">${ok ? "✓ Right" : answered(it, s.ans[j]) ? "✗ Wrong" : "– Not answered"}</span> ${it.k === "code" ? esc(it.title) : esc(it.q).replace(/\n/g, "<br>")}</p>${it.code ? `<pre class="cocode" tabindex="0"><code>${esc(it.code)}</code></pre>` : ""}${it.k === "code" ? `<details><summary>Test input</summary><pre class="cocode" tabindex="0"><code>${esc(it.input)}</code></pre></details>` : ""}
+    <p>Your answer: <b>${esc(ansTxt(it, s.ans[j]))}</b>${ok ? "" : `<br>Right answer: <b>${esc(rightTxt(it))}</b>`}</p>${it.why ? `<p class="hint">${esc(it.why)}</p>` : ""}</li>` }).join("")}</ol></details>`).join("");
+  const sr = rate.good + rate.part + rate.bad + rate.none;
+  root.innerHTML = `<p class="eyebrow">${esc(R.co.name)} · Round ${R.ri + 1}: ${esc(R.r.name)}</p>
+  <h2 class="ttl">${auto ? "Time is up. " : ""}Here is your result</h2>
+  ${out ? `<div class="coscore"><div class="cobigs"><b>${got} / ${out}</b><span>${pct}% right</span></div><div class="cobarp" role="img" aria-label="${pct} percent right"><i style="width:${pct}%"></i></div>
+   <p class="hint">Time used: ${fmt(used)}${R.r.timer === "round" ? ` of ${mins(R.r.min)}` : ""}. ${pct >= 75 ? "Strong result. Try the next round." : pct >= 55 ? "Close. Revise the topics below and try again: you will get new questions." : "Keep practising. Revise the topics below, then take the round again with new questions."}</p></div>
+   <div class="tablewrap"><table class="cotbl"><thead><tr><th>Section</th><th>Right</th><th>Score</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]} of ${r[2]}</td><td>${r[2] ? Math.round(r[1] * 100 / r[2]) : 0}%</td></tr>`).join("")}</tbody></table></div>` : ""}
+  ${sr ? `<section class="block"><h3 class="sec">Your own ratings</h3><div class="ivsum"><span class="ok">✅ ${rate.good} well</span><span>🤔 ${rate.part} partly</span><span class="bad">❌ ${rate.bad} to revise</span>${rate.none ? `<span>⏭ ${rate.none} skipped</span>` : ""}</div></section>` : ""}
+  ${essays.map(([it, a]) => { const w = a.trim() ? a.trim().split(/\s+/).length : 0; return `<section class="block"><h3 class="sec">Check your writing</h3><p>${esc(it.q)}</p><p class="hint">You wrote ${w} words.</p><ul class="cochk">${CB.ESSAY_CHECK.map((c, i) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join("")}</ul></section>` }).join("")}
+  ${weak.length ? `<section class="block"><h3 class="sec">Practise these topics</h3><ul class="qlist">${weak.map(([t, n]) => `<li>${esc(t)} <span class="cowk">· ${n} wrong or skipped</span></li>`).join("")}</ul><p><a class="ilink" href="#placement">Placement Preparation course →</a></p></section>` : ""}
+  ${review ? `<section class="block"><h3 class="sec">Check every answer</h3>${review}</section>` : ""}
+  <p class="rs-btns"><button type="button" id="coagain">Take Round ${R.ri + 1} again (new questions)</button>${R.ri < R.co.rounds.length - 1 ? `<button type="button" class="ghost" id="conext2">Go to Round ${R.ri + 2}</button>` : ""}<a class="ilink" href="#interview:${esc(R.co.id)}">Back to ${esc(R.co.name)} →</a></p>
+  <p class="hint">Your score is shown only here and is not saved.</p>`;
+  $("coagain").onclick = () => start(R.co, R.ri); const n2 = $("conext2"); if (n2) n2.onclick = () => start(R.co, R.ri + 1);
+  scrollTo(0, 0); const h = root.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus() }
+}
+// Shown inside the Mock interview page. sub: "company" (list) or a company id.
+function view(el, sub) {
+  stop(); root = el; T = null; if (el.parentNode) el.parentNode.classList.remove("co-run");
+  // a link to the page we are already on (for example "Back to TCS" after a test) changes no address, so redraw here
+  if (!el._coClick) { el._coClick = 1; el.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#interview:"]'); if (!a || a.getAttribute("href") !== location.hash) return;
+    e.preventDefault(); view(el, a.getAttribute("href").split(":")[1]); scrollTo(0, 0) }) }
+  const co = COMPANIES.find(c => c.id === sub);
+  if (co) company(el, co); else home(el);
+  return stop;
+}
+return { view, ids: COMPANIES.map(c => c.id), _build: buildSection, _correct: correct };
+})();

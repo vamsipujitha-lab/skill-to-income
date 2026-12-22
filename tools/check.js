@@ -288,5 +288,29 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     if (!validTarget(M.goal.href) || !validTarget(M.list)) issues.push(`map ${w}: goal or list link is not a real page`); };
   PORDER.forEach(p => { try { mapChk(fmProgModel(p), "program " + p); } catch (e) { issues.push(`map program ${p}: ${e.message}`); } });
   ORDER.forEach(c => { try { mapChk(fmCourseModel(c), "course " + c); } catch (e) { issues.push(`map course ${c}: ${e.message}`); } }); }
+// Company practice (js/co/): data shapes, every generator many times, every coding problem, and the site's id list.
+{ const vm = require("vm"), cx = { console, crypto: require("crypto").webcrypto, jget: () => ({}), jset: () => true, esc: x => String(x), QB: QBANK || {} }; vm.createContext(cx);
+  try { vm.runInContext(["gen", "coding", "banks", "companies", "ui"].map(n => fs.readFileSync(path.join(__dirname, "../js/co/" + n + ".js"), "utf8")).join("\n;\n") + ";this.R={CG,CP,CB,COMPANIES,CompanyPrep};", cx); } catch (e) { issues.push("company practice: " + e.message); }
+  const R = cx.R; if (R) { const { CG, CP, CB, COMPANIES, CompanyPrep } = R, TYPES = ["quant", "reason", "verbal", "tech", "pseudo", "sql", "coding", "essay", "speak", "sjt", "talk"];
+    const ids = COMPANIES.map(c => c.id), site = (src.match(/const CO_IDS=\[([^\]]*)\]/) || [])[1] || "";
+    if (JSON.stringify(ids) !== "[" + site.replace(/'/g, '"') + "]") issues.push("company practice: CO_IDS in js/tools.js does not match the ids in js/co/companies.js");
+    COMPANIES.forEach(c => { if (!/^[a-z0-9]+$/.test(c.id)) issues.push(`company ${c.id}: id must be small letters and digits`);
+      if (!/^https:\/\//.test(c.careers)) issues.push(`company ${c.id}: careers link must be https`);
+      ["name", "full", "kind", "hq", "about", "how"].forEach(k => { if (!c[k]) issues.push(`company ${c.id}: ${k} is missing`); });
+      if (!c.rounds.length) issues.push(`company ${c.id}: no rounds`);
+      c.rounds.forEach((r, i) => { const w = `company ${c.id} round ${i + 1}`;
+        if (!["section", "round"].includes(r.timer)) issues.push(`${w}: timer must be section or round`);
+        if (r.timer === "round" && !(r.min > 0)) issues.push(`${w}: round timer needs min`);
+        r.sections.forEach(s => { if (!TYPES.includes(s.t)) issues.push(`${w}: unknown section type ${s.t}`); if (!(s.n > 0)) issues.push(`${w}: ${s.name} needs n`);
+          if (r.timer === "section" && !(s.min > 0)) issues.push(`${w}: ${s.name} needs min`);
+          for (let k = 0; k < 25; k++) { let items; try { items = CompanyPrep._build(s, c); } catch (e) { issues.push(`${w}: ${s.name} failed: ${e.message}`); break; }
+            if (items.length !== s.n) { issues.push(`${w}: ${s.name} made ${items.length} of ${s.n} questions`); break; } } }); }); });
+    const okMcq = (x, w) => { if (!x) return issues.push(w + ": no question");
+      if (x.k === "mcq" && (x.opts.length !== 4 || new Set(x.opts).size !== 4 || x.a < 0)) issues.push(`${w}: options must be 4 different ones with the right one among them: ${x.q.slice(0, 60)}`);
+      if (/NaN|undefined|Infinity|\[object/.test(x.q + (x.code || "") + (x.why || "") + (x.opts || []).join() + (x.ans || ""))) issues.push(`${w}: broken text in ${x.q.slice(0, 60)}`); };
+    [["quant", {}], ["quant", { hard: 1 }], ["quant", { fill: 1 }], ["reason", {}], ["pseudo", { style: "c" }], ["pseudo", { style: "pseudo" }], ["pseudo", { style: "c", fill: 1 }], ["techCalc", {}], ["sql", {}]].forEach(([g, o]) => { for (let i = 0; i < 400; i++) okMcq(CG[g](o), "generator " + g); });
+    const rows = [...Object.entries(CB.V), ...Object.entries(CB.T), ["SJT", CB.SJT], ...CB.RC.map((p, i) => ["passage " + (i + 1), p[1]])];
+    rows.forEach(([k, list]) => list.forEach((r, i) => { if (r.length !== 6 || r.some(x => !x) || new Set(r.slice(1, 5)).size !== 4) issues.push(`company bank ${k} row ${i + 1}: needs question, 4 different options and why`); }));
+    CP.P.forEach(p => { if (!p.sampleOut) issues.push(`coding ${p.id}: sample has no output`); for (let i = 0; i < 50; i++) { const inp = p.gen(), o = p.solve(inp); if (!o || /NaN|undefined|Infinity/.test(o)) { issues.push(`coding ${p.id}: bad answer for a generated input`); break; } } }); } }
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 console.log(issues.length ? "ISSUES:\n" + issues.join("\n") : "No issues found.");

@@ -230,7 +230,24 @@ function ivPick(pool,n,level){if(level!=="student")return pick(pool,n);const cod
  if(!rest.length)return pick(code,n);const c=pick(code,Math.min(code.length,Math.max(0,Math.floor(n/5))));return pick(pick(rest,n-c.length).concat(c),n)}
 function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 function pick(a,n){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
-function renderInterview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+// Company practice (js/company.js) is loaded only when the Company tab is opened, so the rest of the site stays light.
+const CO_IDS=["tcs","infosys","wipro","accenture","cognizant","capgemini","hcltech","techm","ibm","deloitte","ltimindtree","zoho","amazon","microsoft"],IVTAB="sti-iv-tab";
+const ivSubOk=a=>a==="subject"||a==="company"||CO_IDS.includes(a);
+let coWait=null;
+function loadCompany(cb){if(typeof CompanyPrep!=="undefined")return cb(true);if(coWait){coWait.push(cb);return}coWait=[cb];
+ const m=/[?&]v=([0-9a-f]+)/.exec(((document.querySelector('script[src*="site.js"]')||{}).src)||""),sc=document.createElement("script");
+ const done=ok=>{const w=coWait||[];coWait=null;w.forEach(f=>f(ok&&typeof CompanyPrep!=="undefined"))};
+ sc.src="js/company.js"+(m?"?v="+m[1]:"");sc.onload=()=>done(true);sc.onerror=()=>{sc.remove();done(false)};setTimeout(()=>{if(coWait)done(false)},15000);document.head.appendChild(sc)}
+const ivTabs=cur=>`<nav class="ivtabs" aria-label="Practise by"><a href="#interview:subject"${cur==="subject"?' aria-current="page"':""}>By subject</a><a href="#interview:company"${cur==="company"?' aria-current="page"':""}>By company</a></nav>`;
+function renderInterview(sub){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ if(!sub)sub=ivAuto?"subject":(jget(IVTAB,{}).t==="company"?"company":"subject");
+ if(sub!=="subject"){const p=jget(IVTAB,{});p.t="company";jset(IVTAB,p);
+  v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
+  <p class="lead2">Pick a company to see how it hires, then practise each round with a timer, like the real test. New questions every time. Nothing is sent anywhere.</p>${ivTabs("company")}<div id="cobox"><p class="hint" aria-live="polite">Loading company practice…</p></div>`;
+  const box=document.getElementById("cobox");let alive=true;toolCleanup=()=>{alive=false};
+  loadCompany(ok=>{if(!alive||!box.isConnected)return;if(!ok){box.innerHTML=`<p class="note">Company practice could not load. It needs the internet: check your connection and open this page again, or open it on <a href="https://vamsipujitha-lab.github.io/skill-to-income/#interview:company" target="_blank" rel="noopener">our website</a>.</p>`;return}
+   const st=CompanyPrep.view(box,sub);toolCleanup=()=>{alive=false;st()}});return}
+ {const p=jget(IVTAB,{});p.t="subject";jset(IVTAB,p)}
  const canSpeak=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
  const canRec=typeof navigator!=="undefined"&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=="undefined";
  const pref=jget(IVK,{}),last=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
@@ -243,7 +260,7 @@ function renderInterview(){const v=document.getElementById("view");v.style.setPr
  toolCleanup=()=>{clearInterval(timer);hush();stopRec();clearAudio()};
  const setup=()=>{clearInterval(timer);hush();stopRec();clearAudio();
   v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
-  <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>
+  <p class="lead2">Practise like a real interview: questions one at a time, read aloud, with a timer. Answer out loud, then rate yourself. Nothing is sent anywhere.</p>${ivTabs("subject")}
   <form class="ivset block" id="ivset">
    <label class="rf"><span>Course</span><select id="ivk">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(k=>SYL[k].group===g).map(k=>`<option value="${esc(k)}"${k===last?" selected":""}>${esc(SYL[k].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
    <label class="rf"><span>Questions from</span><select id="ivsrc"><option value="mix">Everything (mixed)</option><option value="full">Interview questions</option><option value="prog">Coding questions (explain your approach)</option><option value="tasks">Practical tasks</option><option value="topics">Topic practice questions</option></select></label>
