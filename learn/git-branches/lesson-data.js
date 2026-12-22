@@ -21,7 +21,7 @@ window.LESSON = (function () {
     for (var i = 1; i < main.length; i++) edge(main[i - 1], main[i], "var(--c2)");
     if (sh.indexOf("c4") >= 0) { edge("c3", "c4", "var(--c3)"); edge("c4", "c5", "var(--c3)"); }
     if (P.merge) edge("c5", "c7", "var(--c3)");
-    sh.forEach(function (c) { var p = pos(c); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="' + (C[c] === "main" ? "var(--c2)" : "var(--c3)") + '"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--card)">' + c + "</text>"; });
+    sh.forEach(function (c) { var p = pos(c); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="' + (C[c] === "main" ? "var(--c2)" : "var(--c3)") + '"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--card)">' + c + "</text>"; });
     function label(name, c, up) { var p = pos(c), y = up ? p[1] - 24 : p[1] + 34, head = P.head === name; var anc = p[0] > 240 ? "end" : "middle", tx = p[0] > 240 ? p[0] + 14 : p[0]; s += '<text x="' + tx + '" y="' + y + '" text-anchor="' + anc + '" font-size="13" font-weight="700" fill="var(--ink)">' + (head ? "HEAD → " : "") + name + "</text>"; }
     if (P.main) label("main", P.main, true);
     if (P.login) label("login", P.login, false);

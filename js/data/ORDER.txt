@@ -24,6 +24,7 @@ automation-csharp
 testing-tools
 sql-depth
 video-refresh
+official-videos
 try-links
 qa-curriculum-gaps
 bundle-gaps

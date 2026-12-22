@@ -9,9 +9,9 @@ global.localStorage = { getItem: () => null, setItem() {} }; global.location = {
 global.addEventListener = () => {}; global.matchMedia = () => ({ matches: false });
 const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim().split(/\s+/);
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
-src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8");
+src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/map.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { studyActs, studyModActs, aiQuestion, modAbout, hasFull, GUIDES, SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, VISUAL, TRYIT, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed } = eval("(function(){" + src + ";return {studyActs,studyModActs,aiQuestion,modAbout,hasFull,GUIDES,SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TRYIT:typeof TRYIT!=='undefined'?TRYIT:undefined,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null};})()");
+const { studyActs, studyModActs, aiQuestion, modAbout, hasFull, GUIDES, SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, VISUAL, TRYIT, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed, QAMAP, OFFV } = eval("(function(){" + src + ";return {studyActs,studyModActs,aiQuestion,modAbout,hasFull,GUIDES,SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TRYIT:typeof TRYIT!=='undefined'?TRYIT:undefined,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null,QAMAP:typeof QAMAP!=='undefined'?QAMAP:null,OFFV:typeof OFFV!=='undefined'?OFFV:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -102,7 +102,7 @@ const secIds = new Set();
 PRACTICE.sections.forEach(sct => { if (secIds.has(sct.id)) issues.push(`practice section ${sct.id} repeated`); secIds.add(sct.id);
   (sct.inside || []).forEach(l => checkLink(`practice ${sct.id}`, l)); (sct.outside || []).forEach(([n, u]) => checkLink(`practice ${sct.id}`, [n, u])); });
 Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(`practice sites for unknown course ${k}`); ls.forEach(([n, u]) => checkLink(`course ${k} practice`, [n, u])); });
-// "See it step by step" links must point at a real topic and only at the free visual sites we credit (Algo Lab, VisuAlgo, Well-Structured Queries, Seeing Theory, ML Visualized, LLM Visualization, AI Atlas).
+// "See it step by step" links must point at a real topic and only at the free visual sites we credit (Algo Lab, VisuAlgo, Seeing Theory, ML Visualized, LLM Visualization, AI Atlas).
 { const real = new Set(); ORDER.forEach(k => SYL[k].levels.forEach(L => L.modules.forEach(m => m.topics.forEach(t => real.add(k + "::" + t.split("|")[0])))));
   Object.entries(VISUAL).forEach(([id, ls]) => { if (!real.has(id)) issues.push(`visual lesson link for unknown topic ${id}`);
     (ls || []).forEach(([n, u]) => {
@@ -110,7 +110,7 @@ Object.entries(COURSE_PRACTICE).forEach(([k, ls]) => { if (!SYL[k]) issues.push(
       if (own) { // our own lesson: the page, its lesson file and the shared engine must exist
         ["index.html", "lesson-data.js"].forEach(f => { if (!fs.existsSync(path.join(root, "learn", own[1], f))) issues.push(`visual ${id}: our lesson file learn/${own[1]}/${f} is missing`); });
         return; }
-      if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+|well-structured-queries\.vercel\.app\/[a-z0-9-]+\/1|seeing-theory\.brown\.edu\/[a-z-]+\/index\.html(#section[1-3])?|ml-visualized\.com\/chapter[1-4]\/[a-z_]+\.html|bbycroft\.net\/llm|aiatlas\.codefirsttech\.ai\/learn\/[a-z0-9-]+\/)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
+      if (!/^https:\/\/(byte-sized-algorithms\.vercel\.app\/#\/[a-z0-9-]+|visualgo\.net\/en\/[a-z]+|seeing-theory\.brown\.edu\/[a-z-]+\/index\.html(#section[1-3])?|ml-visualized\.com\/chapter[1-4]\/[a-z_]+\.html|bbycroft\.net\/llm|aiatlas\.codefirsttech\.ai\/learn\/[a-z0-9-]+\/)$/.test(u)) issues.push(`visual lesson link ${id}: unexpected address ${u}`); checkLink(`visual ${id}`, [n, u]); }); }); }
 // Practise-in-browser links: known topic, SQLBolt lesson or topic pages only.
 if (!TRYIT) issues.push("TRYIT is missing (js/data/try-links.js)");
 else Object.entries(TRYIT).forEach(([id, ls]) => { const [k, a] = id.split("::"); if (!SYL[k] || !SYL[k].levels.some(L => L.modules.some(m => m.topics.some(t => t.split("|")[0] === a)))) issues.push(`try link ${id}: no such topic`);
@@ -271,5 +271,16 @@ for (const k of ORDER) SYL[k].levels.forEach(L => L.modules.forEach(m => {
   if (!ix.includes('id="boot"')) issues.push("index.html lost the loading message (#boot)"); }
 if (!fs.existsSync(path.join(root, "sw.js"))) issues.push("sw.js (offline help) is missing");
 if (!fs.existsSync(path.join(root, "watch", "index.html"))) issues.push("watch/index.html (WhatsApp share page) is missing");
+// Path map: every box must open a real course level, and each language box set must be complete.
+if (QAMAP) { const chk = (b, w) => { if (b.u) { if (!/^https:\/\//.test(b.u)) issues.push(`map ${w}: outside link must be https`); return; }
+    const S = SYL[b.c]; if (!S) { issues.push(`map ${w}: unknown course ${b.c}`); return; } b.l.forEach(i => { if (!S.levels[i]) issues.push(`map ${w}: ${b.c} has no level ${i + 1}`); }); };
+  QAMAP.trunk.forEach((b, i) => chk(b, "trunk " + i)); Object.entries(QAMAP.langs).forEach(([k, L]) => { if (L.prog && !PROGRAMS[L.prog]) issues.push(`map ${k}: unknown program ${L.prog}`); L.steps.forEach((b, i) => chk(b, k + " " + i)); });
+  QAMAP.join.forEach((b, i) => { if (b.by) Object.keys(QAMAP.langs).forEach(k => b.by[k] ? chk(b.by[k], "join " + i + " " + k) : issues.push(`map join ${i}: no box for ${k}`)); else chk(b, "join " + i); }); }
+// Official videos: each key must be a real module, each row complete, https only, and never a YouTube link (those go in the video slots).
+if (OFFV) Object.entries(OFFV).forEach(([key, rows]) => { const [c, mn] = key.split("::");
+  if (!SYL[c] || !SYL[c].levels.some(L => L.modules.some(m => m.name === mn))) issues.push(`official video for unknown module ${key}`);
+  rows.forEach(r => { if (r.length !== 4 || r.some(x => !x)) issues.push(`official video row incomplete in ${key}`);
+    if (!/^https:\/\//.test(r[1] || "")) issues.push(`official video must be https: ${r[1]}`);
+    if (/youtube\.com|youtu\.be/.test(r[1] || "")) issues.push(`official video is a YouTube link (use the video slots): ${r[1]}`); }); });
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 console.log(issues.length ? "ISSUES:\n" + issues.join("\n") : "No issues found.");

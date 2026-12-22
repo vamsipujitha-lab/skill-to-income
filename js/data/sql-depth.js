@@ -1,6 +1,5 @@
 // SQL depth (Dec 2026): topics that working developers and testers meet in real apps, found missing when we compared
-// our SQL course with the free "Well-Structured Queries" course by Dilum Sanjaya (well-structured-queries.vercel.app).
-// We only LINK to that course (see visual-links.js and COURSE_PRACTICE); every word below is our own.
+// our SQL course with another free SQL course. Every word below is our own.
 // Old topics are never renamed, so everyone's ticks stay. A topic = ["Name","what it is","question 1","question 2"].
 (()=>{
 const D="–";
@@ -27,14 +26,12 @@ addTopics("sql","Advanced",[
  ["Composite indexes and column order","An index on (city, name) helps WHERE city = ... and city + name, but not name alone.","Will an index on (last_name, first_name) help WHERE first_name = 'Ravi'? Why?","Which column should come first in a composite index?"],
  ["Two users at once: locks and isolation levels","When two transactions change the same rows, locks and isolation levels decide who waits and what each one sees.","Two people buy the last ticket at the same moment. How do you stop both from getting it?","What is a dirty read, and which isolation level prevents it?"]]);
 // Level 4 · Advanced SQL: a new module on databases inside real apps
-addMod("sql",3,{name:"Databases in real apps",course:["Well-Structured Queries: Databases in real apps (free, interactive)","https://well-structured-queries.vercel.app/app-db/1"],topics:[
+addMod("sql",3,{name:"Databases in real apps",course:["Use The Index, Luke: SQL performance for developers (free web book)","https://use-the-index-luke.com/"],topics:[
  ["How apps send queries: drivers and ORMs","The app opens a connection, sends SQL with parameters and turns rows into objects; an ORM writes the SQL for you.","What does an ORM do, and when would you still write raw SQL?","Why should queries always use parameters instead of joining strings?"],
  ["N+1 queries","Loading a list, then running one more query per row: 1 + N calls. Fix it with a join or one IN (...) query.","A page shows 50 orders and runs 51 queries. What is wrong and how do you fix it?","How can a tester spot N+1 queries?"],
  ["Pagination: OFFSET vs keyset","OFFSET 100000 makes the database skip rows every time; keyset pagination continues from the last id seen.","Why does page 5,000 load slowly with LIMIT/OFFSET?","Write a keyset query for the next 20 orders after id 981."],
  ["Changing a live schema safely","Add columns that allow NULL, fill them in steps, then switch the code: no long locks, no downtime.","How do you rename a column without breaking the running app?","What can go wrong when adding a NOT NULL column to a big table?"]]});
 setDays("sql",[7,14,10,13,14]);
-// The data courses also get the free interactive SQL course in their practice list.
-["ds","de"].forEach(k=>{if(COURSE_PRACTICE[k])COURSE_PRACTICE[k].unshift(["Well-Structured Queries","https://well-structured-queries.vercel.app/app-db/1","Free interactive SQL course: watch each query run, step by step."])});
 
 QBANK.sql.full.push(
  "In which order does the database run the parts of a SELECT query?",

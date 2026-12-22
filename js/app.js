@@ -52,7 +52,7 @@ const setBranch=v=>{branch=BRANCHES.some(x=>x[0]===v)?v:"all";try{localStorage.s
 const isPage=k=>k==="home"||k==="programs"||k==="courses"||k==="free-tools"||k==="get-hired";
 // Which menu item a page belongs to: mock interview is part of Practice; resume, where to apply and sharing are part of Get hired.
 const HIRE_TOOLS=["get-hired","resume","apply","share-opening"];
-function secOf(cur){if(cur.startsWith("job-")||cur==="programs")return "programs";if(SYL[cur]||cur==="courses")return "courses";
+function secOf(cur){if(cur.startsWith("job-")||cur==="programs"||cur==="map-qa")return "programs";if(SYL[cur]||cur==="courses")return "courses";
  if(cur==="practice"||cur==="interview")return "practice";if(HIRE_TOOLS.includes(cur))return "hire";if(cur==="me")return "me";if(cur==="search")return "search";
  if(cur==="free-tools")return "tools";if(cur==="help")return "help";if(cur==="contribute")return "contribute";return "home"}
 function nav(cur){const isJob=cur.startsWith("job-");if(SYL[cur]||isJob)lastPick[isJob?"job":"course"]=cur;
@@ -142,6 +142,7 @@ ${continueCard()}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
  const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
  v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
+ <a class="fm-promo" href="#map-qa"><b>New: QA Automation as a map</b><span>See the whole path as a flow chart. Pick Java, C# or Python, and tap any box to open its videos.</span></a>
  ${branchChips()}
  ${branch==="all"?`<div class="mlines">${own.map(lineRow).join("")}</div>`:`<h3 class="lsub">Made for ${esc(brName(branch))}</h3><div class="mlines">${own.map(lineRow).join("")}</div>
   ${also.length?`<h3 class="lsub">Also open to ${esc(brName(branch))} students</h3><div class="mlines">${also.map(lineRow).join("")}</div>`:""}
@@ -168,6 +169,9 @@ const DEAD=u=>!!(u&&LS.broken&&LS.broken[u]);
 // Replacement videos picked by the scheduled check for removed videos. Only plain YouTube watch links are used.
 const REPL=u=>{const r=u&&LS.replaced&&Object.prototype.hasOwnProperty.call(LS.replaced,u)&&LS.replaced[u];return r&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.u)&&!DEAD(r.u)?r:null};
 function markDead(root){if(!root)return;root.querySelectorAll("a[href]").forEach(a=>{if(a.classList.contains("vid")||a.dataset.dead||!DEAD(a.getAttribute("href")))return;a.dataset.dead="1";a.classList.add("dead");a.title="This link stopped working. A replacement is coming.";a.insertAdjacentHTML("beforeend",' <span class="deadtag">link not working</span>')})}
+// Official video courses (Google, Microsoft, Anthropic, MIT, NPTEL...): outside sites, so they open after the leave-site warning.
+const OV=(typeof OFFV!=="undefined"&&OFFV)||{};
+const offVids=(k,m)=>{const L=OV[k+"::"+m.name]||[];return L.length?`<div class="course offv"><span class="rl">Official free course</span><span class="ovl">${L.map(([t,u,by,note])=>`<span class="ovi"><a class="xlink" href="${U(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">▶ ${esc(t)} <span aria-hidden="true">↗</span><span class="sr">(outside site: ${esc(host(u))})</span></a><small>${esc(by)}. ${esc(note)}</small></span>`).join("")}</span></div>`:""};
 // Videos. A module's videos are shown once at the top of the module; a topic shows only its own extra video.
 // No chosen video yet -> a YouTube search link (never an empty "being checked" box).
 const LANGS=[["en","EN","English"],["hi","हिन्दी","Hindi"]];
@@ -292,7 +296,9 @@ function githubTip(k){if(k==="github")return "";return `<div class="ghtip"><b>Pu
 function githubSteps(k){if(k==="github")return "";return `<section class="block ghsteps"><h3 class="sec">Put your work on GitHub</h3><p class="sub">Recruiters open your GitHub before they call you. Keep everything from this course in one public repository, in small steps.</p>
  <ol class="hsteps"><li>Create a repository named like <code>${esc(SYL[k].short.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}-learning</code>, with a README and a .gitignore.</li><li>Make one folder per level (level-1, level-2 …) and add your ${esc(ghKind(k))} there as you finish each topic.</li><li>Commit after every topic with a clear message, for example "Level 2: binary search on answer".</li><li>Give each capstone project its own repository with a README: what it does, screenshots, how to run it, what you learnt.</li><li>Pin your best 3 repositories on your GitHub profile and put the links on your resume and LinkedIn.</li></ol>
  <div class="tlinks"><a class="ilink" href="#github:0">Git basics →</a><a class="ilink" href="#github:2">Using GitHub →</a><a class="ilink" href="#github:2:0">Profile README and GitHub Pages →</a></div></section>`}
-function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")||{}).offsetHeight||0;const y=el.getBoundingClientRect().top+scrollY-nav-10;scrollTo({top:Math.max(0,y),behavior:"auto"})}
+// Scroll so the target sits below everything stuck to the top (menu bar, and the level jump bar on course pages).
+function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")||{}).offsetHeight||0;const jb=el.closest&&el.closest("#levels")&&document.querySelector(".jumpbar");
+ const y=el.getBoundingClientRect().top+scrollY-nav-(jb?jb.offsetHeight+6:0)-10;scrollTo({top:Math.max(0,y),behavior:"auto"})}
 function render(k){
  const S=SYL[k],v=document.getElementById("view");v.style.setProperty("--c",S.color);
  const [d,n]=counts(k),mods=S.levels.reduce((a,L)=>a+L.modules.length,0);
@@ -410,7 +416,7 @@ function renderLevels(k){
    ${(()=>{const hf=hasFull(k,m),full=hf&&mode==="full",n=m.topics.length;
     return (hf?`<div class="lmode"><span class="lmq" id="lmq-${i}-${j}">How do you want to learn?</span><div class="lsw" role="group" aria-labelledby="lmq-${i}-${j}"><button type="button" data-lmode="topic" aria-pressed="${!full}">Topic by topic</button><button type="button" data-lmode="full" aria-pressed="${full}">One full course</button></div><p class="lhint">${full?"One teacher from start to end. Good for complete beginners.":"A video for each topic, then practice. Good if you are busy or already know some."}</p></div>`:"")+
     (full?`<div class="lfull"><div class="lfh">One video for the complete course · covers all ${n} topic${n>1?"s":""} below</div><span class="vids">${modVids(k,m)}</span>${studyModActs(k,m)}<p class="lhint">Watch it from start to end, and tick each topic below as the teacher covers it. Want a separate video for one topic? Switch to Topic by topic anytime: your ticks stay.</p></div>`:"")})()}
-   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
+   <div class="modres"><div class="course"><span class="rl">Free course</span><span>Prefer a full online course? <a href="${U(m.course[1])}" target="_blank" rel="noopener noreferrer">${esc(m.course[0])} →</a></span></div>${offVids(k,m)}${k==="dsa"&&MODPAT[m.name]?`<div class="course"><span class="rl">Practise</span><span class="tlinks">${MODPAT[m.name].map(p=>{const i=planRows().findIndex(r=>r[0]===p),[a,b]=d3count(p);return i<0?"":`<a class="ilink" href="#dsa:problems:${i}">${esc(p)} · ${a}/${b} →</a>`}).join("")}</span></div>`:""}</div>
    <ul class="topics">${tops.map(([a,b])=>{const id=tk(k,a),on=!!done[id];return `<li class="topic ${on?"done":""}" data-tid="${esc(id)}"><input type="checkbox" aria-label="Done: ${esc(a)}" data-id="${esc(id)}" ${on?"checked":""}><div><div class="tname">${esc(a)}</div><div class="tdesc">${esc(b)}</div>${(TOPL[id]||[]).length?`<div class="tlinks">${TOPL[id].map(linkChip).join("")}</div>`:""}${topicQs(k,a)}${studyActs(k,a)}</div>${topicRow(k,a,m,mode)}</li>`}).join("")}</ul>${qq?"":ckRow(k,i,j,m)}</div></details>`}).join("");
   if(!mods)return "";const [a,b]=counts(k,L);
   return `<section class="level ${a===b?"full":""}" id="lv-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Level ${i+1} · ${esc(L.days)}</div><h3>${esc(L.name)}</h3><p>${esc(L.goal)}</p></div>${mods}</section>`}).join("");
@@ -484,7 +490,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  <h3 class="sec linehead" style="margin-top:22px">Your progress line</h3>
  <div class="mapwrap" aria-label="Phases and your progress"><div class="map">${P.phases.map((ph,i)=>{const [a,b]=pp[i],cls=a===b?"full":i===here?"here":a?"part":"";return `<button type="button" class="stop ${cls}" data-ph="${i}" aria-label="Phase ${i+1}: ${esc(ph.name)}, ${b?Math.round(a/b*100):0}% done${i===here?", you are here":""}"><span class="pin"></span>${i===here?`<span class="youare">You are here</span>`:""}<span class="ln">Phase ${i+1} · ${b?Math.round(a/b*100):0}%</span><span class="nm">${esc(ph.name)}</span><span class="dy">${esc(ph[pl])}</span></button>`}).join("")}<button type="button" class="stop goal ${here<0?"full":""}" data-ph="end"><span class="pin"></span><span class="ln">Goal</span><span class="nm">Interview-ready</span><span class="dy">Placements</span></button></div></div>
  <div class="overall"><div class="bar"><i style="width:${tn+tasks.length?(td+tdn)/(tn+tasks.length)*100:0}%"></i></div><span>${td} of ${tn} course topics · ${tdn} of ${tasks.length} program tasks done</span></div>
- <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a></div>
+ <div class="controw"><button type="button" id="contp">${here<0?"All phases done: go to interview practice →":here===0&&!pp[0][0]?"Start phase 1 →":`Continue: phase ${here+1} →`}</button><a class="ilink" href="#practice">Practice and interview hub →</a>${pk==="sdet"||pk==="sdetcs"?`<a class="ilink" href="#map-qa:${pk==="sdet"?"java":"cs"}">See this path as a map (new) →</a>`:""}</div>
  <h3 class="sec" style="margin-top:22px">How the courses connect</h3>
  <div class="flowwrap"><ol class="flow">${P.phases.map((ph,i)=>`<li><span class="fwhen">${esc(ph[pl])}</span><span class="fname">${i+1}. ${esc(ph.name)}</span><span class="fcs">${ph.courses.map(c=>{const ix=partIdx(ph,c),pt=isPart(ph,c);return `<a href="#${esc(c)}${pt?":"+ix[0]:""}" style="--pc:${SYL[c].color}">${esc(SYL[c].short)}${pt?` <small>L${lvLabel(ix)}</small>`:""}</a>`}).join("")}</span></li>`).join("")}<li class="fend"><span class="fwhen">Goal</span><span class="fname">Interview-ready</span><span class="fcs"><a href="#placement" style="--pc:${SYL.placement.color}">Placements</a></span></li></ol></div>
  <div id="phases">${P.phases.map((ph,i)=>`<section class="level ${pp[i][0]===pp[i][1]?"full":""}" id="ph-${i}"><span class="pin"></span><div class="lv-head"><div class="ln">Phase ${i+1} · ${esc(ph[pl])} · ${pp[i][1]?Math.round(pp[i][0]/pp[i][1]*100):0}% done</div><h3>${esc(ph.name)}</h3></div>
@@ -572,6 +578,7 @@ function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice
  if(key==="courses"&&!a){nav(key);renderCourses();return false}
  if(key==="free-tools"&&!a){nav(key);renderToolsPage();return false}
  if(key==="practice"){nav("practice");renderPractice();const el=a&&document.getElementById("pr-"+a);if(el){scrollToEl(el);return true}return false}
+ if(key==="map-qa"&&typeof renderQAMap==="function"){nav(key);renderQAMap(a);return false}
  if(key.startsWith("job-")&&isProg(key.slice(4))){nav(key);renderProgram(key.slice(4));return false}
  if(!isCourse(key)){nav("home");renderHome();return false}
  if(a&&CTABS.includes(a))ctab=a;

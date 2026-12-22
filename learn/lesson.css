@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3b82
 .lane{display:grid;grid-template-columns:86px minmax(0,1fr) 64px;gap:10px;align-items:center;border-radius:12px;padding:8px;border:2px solid transparent;transition:opacity .25s,border-color .25s}
 .lane.dim{opacity:.35}.lane.on{border-color:var(--gold);background:var(--hl)}
 .lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;font-weight:500}
-.lab small{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:12.5px;color:var(--soft)}
+.lab small{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:13px;color:var(--soft)}
 .tiles{display:flex;flex-wrap:wrap;gap:3px;min-height:22px;align-content:center}
 .tiles i{display:block;width:14px;height:14px;border-radius:3px;background:var(--lc)}
 .tiles .more{font-size:13px;font-weight:700;color:var(--lc);align-self:center;margin-left:4px}
@@ -63,8 +63,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3b82
 .cells{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:40px}
 .cell b{display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:500 17px "JetBrains Mono",ui-monospace,monospace;transition:background .25s,border-color .25s,opacity .25s}
-.cell small{font-size:11.5px;color:var(--soft);font-family:"JetBrains Mono",ui-monospace,monospace}
-.cell .ptr{font-size:12px;font-weight:700;color:var(--ink);min-height:18px;white-space:nowrap}
+.cell small{font-size:13px;color:var(--soft);font-family:"JetBrains Mono",ui-monospace,monospace}
+.cell .ptr{font-size:13px;font-weight:700;color:var(--ink);min-height:18px;white-space:nowrap}
 .cell.out b{opacity:.3}
 .cell.in b{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 14%,var(--card))}
 .cell.win b{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 18%,var(--card))}
@@ -89,7 +89,7 @@ table.mini tr.null td{color:var(--soft)}
 table.mini td.nul{color:var(--c4);font-style:italic}
 .tables{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 .tables>div{overflow-x:auto;max-width:100%}
-@media(max-width:600px){.cells{gap:3px}.cell,.cell b{min-width:28px}.cell b{height:34px;font-size:14px;padding:0 3px;border-radius:8px}.cell small,.cell .ptr{font-size:10.5px}}
+@media(max-width:600px){.cells{gap:3px}.cell,.cell b{min-width:28px}.cell b{height:34px;font-size:14px;padding:0 3px;border-radius:8px}.cell small,.cell .ptr{font-size:13px}}
 .cell .ptr{width:0;overflow:visible;display:flex;justify-content:center}
 /* Animated stage (anim.js) */
 .anst{position:relative;width:100%;overflow:hidden}
@@ -125,8 +125,8 @@ table.mini td.nul{color:var(--c4);font-style:italic}
 .an.sm{font-size:13px;padding:0 2px}
 .an-label.an-hl{color:var(--c2)}
 .an.console{background:#0f1f3d;color:#e8eef8;border-color:#0f1f3d;font-size:15px;white-space:pre;justify-content:flex-start;padding:0 12px;text-align:left}
-.an.console.tiny{font-size:12.5px;padding:0 8px}
-.an.code.tiny{font-size:12px;padding:0 6px}
+.an.console.tiny{font-size:13px;padding:0 8px}
+.an.code.tiny{font-size:13px;padding:0 6px}
 /* About this lesson, the whole lesson as text, takeaways and the Listen button */
 .intro,.readall{grid-column:1/-1}
 .intro .meta{margin:0 0 6px;font-size:14px;color:var(--soft);font-weight:700}
@@ -161,7 +161,7 @@ table.mini td.nul{color:var(--c4);font-style:italic}
 .lcard{position:relative;display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
 .lcard:hover,.lcard:focus-visible{border-color:var(--gold)}
 .lcard b{font-size:16px;line-height:1.3}.lcard small{color:var(--soft);font-size:13.5px}
-.lcard .lst{font-size:12.5px;font-weight:700;color:var(--c1)}.lcard.going .lst{color:var(--c3)}
+.lcard .lst{font-size:13px;font-weight:700;color:var(--c1)}.lcard.going .lst{color:var(--c3)}
 .lcard[hidden],.lgroup[hidden]{display:none}
 .lcont{display:grid;gap:2px;margin:0 0 12px;padding:12px 16px;border-radius:12px;border-left:6px solid var(--gold);background:var(--card);color:var(--ink);text-decoration:none}
 .lcont small{color:var(--soft);font-weight:700}.lcont b{font-size:18px}

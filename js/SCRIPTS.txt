@@ -24,6 +24,7 @@ js/data/automation-csharp.js
 js/data/testing-tools.js
 js/data/sql-depth.js
 js/data/video-refresh.js
+js/data/official-videos.js
 js/data/try-links.js
 js/data/qa-curriculum-gaps.js
 js/data/bundle-gaps.js
@@ -35,4 +36,5 @@ js/data/link-status.js
 js/stats.js
 js/tools.js
 js/study.js
+js/map.js
 js/app.js
