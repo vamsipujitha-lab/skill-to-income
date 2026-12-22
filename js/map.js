@@ -116,11 +116,11 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
   <div class="fm-mid" style="--lc:var(--l-aitest)"><h3 class="fm-stage"><span class="fm-sn">4</span>Same again for everyone</h3><ol class="fm-col">${jn.map(b=>box(b)).join("")}</ol>
   <a class="fm-goal" href="${prog}"><span class="fm-gstar" aria-hidden="true">★</span><b>Goal: interview-ready</b><span>Open the full ${esc(L.prog?PROGRAMS[L.prog].name:"Testing course")} for its plan, tasks and milestones</span></a></div>
  </div>`;
- markDead(v);fmWire(v,path);}
+ markDead(v);fmWire(v,path);if(typeof ensureSwitch==="function")ensureSwitch()}
 function fmOpen(li,on){const bt=li&&li.querySelector(".fm-open");if(!bt)return;const m=document.getElementById(bt.getAttribute("aria-controls"));const o=on===undefined?bt.getAttribute("aria-expanded")!=="true":on;bt.setAttribute("aria-expanded",o);m.hidden=!o;li.classList.toggle("open",o)}
 function fmWire(v,path){
  const sw=lg=>{const r=v.querySelector(`input[value=${lg}]`);if(r){r.checked=true;r.dispatchEvent(new Event("change"))}};
- v.querySelectorAll("input[name=fmlang]").forEach(r=>r.addEventListener("change",()=>{const y=scrollY;renderQAMap(r.value,true);try{history.replaceState(null,"","#map-qa:"+r.value)}catch(e){}scrollTo(0,y);const f=v.querySelector(`input[value=${r.value}]`);if(f)f.focus()}));
+ v.querySelectorAll("input[name=fmlang]").forEach(r=>r.addEventListener("change",()=>{const y=scrollY;renderQAMap(r.value,true);if(/^#map-qa/.test(location.hash)){try{history.replaceState(null,"","#map-qa:"+r.value)}catch(e){}}scrollTo(0,y);const f=v.querySelector(`input[value=${r.value}]`);if(f)f.focus()}));
  v.querySelectorAll(".fm-tcol:not(.on)").forEach(c=>c.addEventListener("click",()=>sw(c.dataset.lang)));
  v.querySelectorAll(".fm-open").forEach(b=>b.addEventListener("click",()=>fmOpen(b.closest(".fm-step"))));
  v.querySelectorAll("[data-hrs]").forEach(b=>b.addEventListener("click",()=>{qaHrs=+b.dataset.hrs;try{localStorage.setItem("sti-qa-hrs",qaHrs)}catch(e){}const y=scrollY;renderQAMap();scrollTo(0,y);const f=v.querySelector(`[data-hrs="${qaHrs}"]`);if(f)f.focus()}));
@@ -187,7 +187,7 @@ function renderMap(kind,key,anim){const M=kind==="pmap"?fmProgModel(key):fmCours
   <label class="fm-hide"><input type="checkbox" id="fmhide"${qaHide?" checked":""}> Hide finished stations</label></div>
  <div class="fm" id="fmap">${secs}
   <div class="fm-mid"><a class="fm-goal" href="${esc(M.goal.href)}"><span class="fm-gstar" aria-hidden="true">★</span><b>${esc(M.goal.title)}</b><span>${esc(M.goal.text)}</span></a></div></div>`;
- markDead(v);fmWireGen(v,path,()=>renderMap(kind,key))}
+ markDead(v);fmWireGen(v,path,()=>renderMap(kind,key));if(typeof ensureSwitch==="function")ensureSwitch()}
 // Redraw a map but keep the reader where they were: scroll position and open stations.
 function fmKeep(fn){const y=scrollY,open=[...document.querySelectorAll(".fm-step.open")].map(x=>x.id);fn();open.forEach(id=>fmOpen(document.getElementById(id),true));scrollTo(0,y)}
 function fmWireGen(v,path,redraw){

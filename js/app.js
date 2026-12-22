@@ -505,7 +505,7 @@ function renderProgram(pk){const P=PROGRAMS[pk],v=document.getElementById("view"
  v.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{plan=PLANS[b.dataset.plan]?b.dataset.plan:"two";try{localStorage.setItem("sti-plan",plan)}catch(e){};renderProgram(pk)});
  v.querySelector(".mapwrap").onclick=e=>{const b=e.target.closest("[data-ph]");if(!b)return;scrollToEl(b.dataset.ph==="end"?v.querySelector(".rounds"):document.getElementById("ph-"+b.dataset.ph))};
  document.getElementById("contp").onclick=()=>{if(here<0){location.hash="practice";return}scrollToEl(document.getElementById("ph-"+here))};
- v.querySelectorAll(".ptasks input").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];const yy=scrollY;save();renderProgram(pk);scrollTo(0,yy)}));}
+ v.querySelectorAll(".ptasks input").forEach(cb=>cb.addEventListener("change",()=>{if(cb.checked)done[cb.dataset.id]=1;else delete done[cb.dataset.id];const yy=scrollY;save();renderProgram(pk);scrollTo(0,yy)}));ensureSwitch()}
 // "Ready to apply?": at the end of every job program, and on a course once half of its topics are ticked.
 // The link opens Get hired with that job program chosen in its filter.
 const readyBox=(prog,title,text,id,hide)=>`<a class="readyap" href="#get-hired" data-role="${esc(prog||"")}"${id?` id="${id}"`:""}${hide?" hidden":""}><span><b>${esc(title)}</b><small>${esc(text)}</small></span><span class="readybtn">Go to Get hired <span aria-hidden="true">→</span></span></a>`;
@@ -571,15 +571,23 @@ function progressBox(){const box=document.getElementById("progio");if(!box)retur
   .catch(()=>{st.textContent="This is not a progress file from this site."})}}
 // Map or list (Dec 2026): program and course pages open on the map; the switch at the top changes it and is remembered.
 const VIEWK="sti-view-v1";
+// Small line icons drawn in SVG (emoji look different on every phone and on Windows).
+const VICON={map:'<svg class="vic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+ list:'<svg class="vic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg>'};
 const viewAll=()=>{try{const o=JSON.parse(localStorage.getItem(VIEWK)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return {}}};
 const viewPref=w=>viewAll()[w]==="list"?"list":"map";
-function viewSwitch(w,key,cur){const v=document.getElementById("view");if(!v||!v.insertAdjacentHTML)return;
- v.insertAdjacentHTML("afterbegin",`<nav class="vsw" aria-label="How to show this ${w==="job"?"program":"course"}"><a href="#${esc(key)}" data-view="map"${cur==="map"?' aria-current="page"':""}>🗺 Map</a><a href="#${esc(key)}:list" data-view="list"${cur==="list"?' aria-current="page"':""}>☰ List</a></nav>`);
+// The switch is remembered for the page it belongs to, so any redraw of that page (pace, ticks, plan, language)
+// puts it back: every map and list renderer calls ensureSwitch() at its end.
+let vswNow=null;
+function ensureSwitch(){if(!vswNow||document.querySelector("#view > .vsw"))return;const h=(location.hash||"").slice(1);
+ if(h!==vswNow.key&&h!==vswNow.key+":list")return;const cur=h.endsWith(":list")||viewPref(vswNow.w)!=="map"?"list":"map";viewSwitch(vswNow.w,vswNow.key,cur)}
+function viewSwitch(w,key,cur){const v=document.getElementById("view");if(!v||!v.insertAdjacentHTML)return;vswNow={w,key};if(v.querySelector(":scope > .vsw"))v.querySelector(":scope > .vsw").remove();
+ v.insertAdjacentHTML("afterbegin",`<nav class="vsw" aria-label="How to show this ${w==="job"?"program":"course"}"><a href="#${esc(key)}" data-view="map"${cur==="map"?' aria-current="page"':""}>${VICON.map}Map</a><a href="#${esc(key)}:list" data-view="list"${cur==="list"?' aria-current="page"':""}>${VICON.list}List</a></nav>`);
  v.querySelectorAll(".vsw a").forEach(x=>x.addEventListener("click",e=>{const o=viewAll();o[w]=x.dataset.view;try{localStorage.setItem(VIEWK,JSON.stringify(o))}catch(er){}
   if(location.hash===x.getAttribute("href")){e.preventDefault();route();scrollTo(0,0);const f=document.querySelector(".vsw a[aria-current]");if(f)f.focus()}}))}
 // Address: #course | #course:L | #course:L:M | #course:tab | #job-x | #practice | #practice:section.
 // Returns true when it scrolled to a target (so the page is not sent back to the top).
-function route(){let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
+function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.hash||"").slice(1))}catch(e){raw=""}
  const m=/^([a-z0-9-]+)(?::([a-z0-9]+))?(?::(\d+))?$/.exec(raw)||[],key=m[1]||"",a=m[2],b=m[3];query="";ctab="roadmap";
  stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
