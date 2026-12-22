@@ -15,6 +15,6 @@ ix = ix.replace(tag, "");
 ix = ix.slice(0, first) + `<script src="js/site.js?v=${v}"></script>\n` + ix.slice(first);
 const d = new Date(Date.now() + 5.5 * 3600e3), M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const today = d.getUTCDate() + " " + M[d.getUTCMonth()] + " " + d.getUTCFullYear();
-ix = ix.replace(/(Version \d+, \d+ \w+ \d{4}\.|Updated \d+ \w+ \d{4}\.)/, "Updated " + today + ".");
+ix = ix.replace(/(Version \d+, \d+ \w+ \d{4}\.|Updated \d+ \w+ \d{4}( · version [0-9a-f]+)?\.)/, "Updated " + today + " · version " + v + ".");
 fs.writeFileSync(ixf, ix);
 console.log("js/site.js:", list.length, "files,", Math.round(out.length / 1024) + " KB, v=" + v);
