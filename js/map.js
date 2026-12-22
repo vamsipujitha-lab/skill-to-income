@@ -46,7 +46,7 @@ function fmBox(b,lang){const x=b.by?b.by[lang]:b;
  const S=SYL[x.c];if(!S)return null;const lv=x.l.filter(i=>S.levels[i]);if(!lv.length)return null;
  const ph=parseFloat(S.perDay)*(/min/.test(S.perDay)?1/60:1);
  let a=0,n=0,days=0;const mods=[];lv.forEach(i=>{const L=S.levels[i],[d,m]=counts(x.c,L);a+=d;n+=m;days+=lvDays(L);
-  L.modules.forEach((m,j)=>mods.push({name:m.name,href:`#${x.c}:${i}:${j}`,d:m.topics.filter(t=>done[tk(x.c,split(t)[0])]).length,n:m.topics.length,vid:hasVid(x.c,m)}))});
+  L.modules.forEach((m,j)=>mods.push({name:m.name,href:`#${x.c}:${i}:${j}`,d:m.topics.filter(t=>done[tk(x.c,split(t)[0])]).length,n:m.topics.length,vid:hasVid(x.c,m),full:typeof hasFull==="function"&&hasFull(x.c,m)}))});
  const lab=lv.length>1?`Levels ${lv[0]+1}–${lv[lv.length-1]+1}`:`Level ${lv[0]+1}`;
  return {t:b.t||x.t||S.levels[lv[0]].name,s:b.s||x.s||"",chip:S.short,lab,days,href:`#${x.c}:${lv[0]}`,a,n,hrs:days*ph,mods,color:S.color}}
 function fmPath(lang){const L=QAMAP.langs[lang];const mk=(arr,g)=>arr.map(b=>{const o=fmBox(b,lang);if(o)o.g=g;return o}).filter(Boolean);
@@ -70,23 +70,30 @@ function fmOverview(paths){const X=c=>34+c*46,YR={java:34,cs:78,py:122},Y0=78,W=
   dots+=`<g class="ov-st ov-${st}${q.on?" on":""}${b.here?" ov-here":""}" data-no="${no}" ${q.lg&&!q.on?`data-lang="${q.lg}"`:""} transform="translate(${q.x} ${q.y})">${b.here?`<circle r="16" class="ov-pulse"/>`:""}<circle r="${q.on?11:7}"/>${q.on?`<text y="1" class="ov-n">${st==="full"?"✓":no}</text>`:""}</g>`});
  dots+=`<g class="ov-goal" transform="translate(${X(16.6)} ${Y0})"><circle r="14"/><text y="1" class="ov-n">★</text></g>`;
  const a=fmFirst||fmOverview.anim;fmFirst=false;return `<div class="fm-ov${a?" ov-anim":""}"><div class="fm-ovs" id="fmovs" tabindex="0" role="region" aria-label="Overview map of the path. Scroll sideways to see all stations; use the station list below to open them."><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${svg}${dots}</svg></div><p class="fm-cap" id="fmcap" aria-live="polite">Tap a station on the map to jump to it.</p></div>`}
+// One station on any map: a course level (or levels), an outside guide, or a phase's task list.
+// opts: ghost (greyed, not focusable: other language tracks), i (animation order), hide (hide finished stations).
+function fmStation(b,no,opts){opts=opts||{};const ghost=!!opts.ghost;
+ const st=b.ext?"ext":b.n&&b.a===b.n?"full":b.a?"part":"none",p=b.n?Math.round(b.a/b.n*100):0,isH=!!b.here&&!ghost;
+ const word=b.ext?"Free outside guide":st==="full"?"Done":st==="part"?`${p}% done`:"Not started";
+ const dot=st==="full"?"✓":b.ext?"↗":no,id=`fm-s-${no}`,hide=opts.hide&&st==="full"&&!ghost;
+ const meta=b.tasks?`${b.n} task${b.n>1?"s":""}`:`${b.lab} · ${st==="full"?`${b.days} days`:`about ${fmDays(fmLeft(b))} days at ${qaHrs} hr a day`}`;
+ const head=`${isH?`<span class="fm-you">▶ You are here</span>`:""}<span class="fm-t">${esc(b.t)}${b.ext?` <span aria-hidden="true">↗</span>`:""}</span>${b.s?`<span class="fm-s">${esc(b.s)}</span>`:""}
+  <span class="fm-row">${b.chip?`<span class="fm-chip">${esc(b.chip)}</span><span class="fm-m">${esc(meta)}</span>`:`<span class="fm-chip fm-chipx">Outside guide</span>`}<span class="fm-st">${esc(word)}</span></span>
+  ${b.ext?"":`<span class="fm-bar"><i style="width:${p}%"></i></span>`}`;
+ const more=b.ext||ghost?"":b.tasks?`<p class="fm-mh">Tick a task when it is done. Your ticks are the same as on the program page.</p><ul class="fm-tasks">${b.tasks.map(t=>`<li><label><input type="checkbox" data-task="${esc(t.id)}"${t.d?" checked":""}><span>${esc(t.t)}</span></label></li>`).join("")}</ul>${b.ms?`<p class="fm-ms"><b>Milestone:</b> ${esc(b.ms)}</p>`:""}<a class="fm-go" href="${esc(b.href)}">Open this phase on the program page →</a>`
+  :`<p class="fm-mh">${b.mods.length} module${b.mods.length>1?"s":""}. Tap one to open it with its videos.${b.mods.some(m=>m.full)?` "Full course video" means you can also watch the whole module as one video.`:""}</p><ul class="fm-mods">${b.mods.map(m=>`<li><a href="${esc(m.href)}"><span class="fm-mi" aria-hidden="true">${m.d===m.n?"✓":m.vid?"▶":"•"}</span><span class="fm-mn">${esc(m.name)}${m.full?`<span class="fm-full-tag">▶ Full course video</span>`:""}</span><span class="fm-mc">${m.d}/${m.n} topics</span></a></li>`).join("")}</ul>
+   <a class="fm-go" href="${esc(b.href)}">${st==="full"?"Review this level":st==="part"?"Continue this level":"Start this level"} →</a>`;
+ const body=b.ext||ghost?`<a class="fm-box" href="${b.ext?U(b.href):esc(b.href)}"${b.ext?` data-ext="1" target="_blank" rel="noopener noreferrer"`:""}${ghost?` tabindex="-1"`:""} style="--bc:${b.color}">${head}</a>`
+  :`<div class="fm-box" style="--bc:${b.color}"><button type="button" class="fm-open" aria-expanded="false" aria-controls="${id}-m"><span class="sr">Step ${no}: </span>${head}<span class="fm-chev" aria-hidden="true">▾</span></button>
+   <div class="fm-more" id="${id}-m" hidden>${more}</div></div>`;
+ return `<li class="fm-step fm-${st}${isH?" fm-here":""}${b.tasks?" fm-taskst":""}" id="${ghost?"":id}"${hide?" hidden":""}${opts.i!==undefined?` style="--d:${opts.i}"`:""}><span class="fm-dot" style="--p:${p}%" aria-hidden="true"><b>${dot}</b></span>${body}</li>`}
 function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{localStorage.setItem("sti-qa-lang",pick)}catch(e){}}
  const v=document.getElementById("view"),L=QAMAP.langs[qaLang];v.style.setProperty("--c",L.color);
  const paths={};QALANGS.forEach(x=>paths[x]=fmPath(x));const path=paths[qaLang];
  const inner=path.filter(b=>!b.ext),hb=path.find(b=>!b.ext&&b.a<b.n)||null;if(hb)hb.here=true;
  const fullN=inner.filter(b=>b.n&&b.a===b.n).length,ta=inner.reduce((s,b)=>s+b.a,0),tn=inner.reduce((s,b)=>s+b.n,0);
  const leftH=inner.reduce((s,b)=>s+fmLeft(b),0),leftD=fmDays(leftH);
- const box=(b,i,ghost)=>{const st=b.ext?"ext":b.n&&b.a===b.n?"full":b.a?"part":"none",p=b.n?Math.round(b.a/b.n*100):0,isH=!!b.here&&!ghost,no=ghost?(i+5):path.indexOf(b)+1;
-  const word=b.ext?"Free outside guide":st==="full"?"Done":st==="part"?`${p}% done`:"Not started";
-  const dot=st==="full"?"✓":b.ext?"↗":no,id=`fm-s-${no}`,hide=qaHide&&st==="full"&&!ghost;
-  const head=`${isH?`<span class="fm-you">▶ You are here</span>`:""}<span class="fm-t">${esc(b.t)}${b.ext?` <span aria-hidden="true">↗</span>`:""}</span>${b.s?`<span class="fm-s">${esc(b.s)}</span>`:""}
-   <span class="fm-row">${b.chip?`<span class="fm-chip">${esc(b.chip)}</span><span class="fm-m">${esc(b.lab)} · ${st==="full"?`${b.days} days`:`about ${fmDays(fmLeft(b))} days at ${qaHrs} hr a day`}</span>`:`<span class="fm-chip fm-chipx">Outside guide</span>`}<span class="fm-st">${esc(word)}</span></span>
-   ${b.ext?"":`<span class="fm-bar"><i style="width:${p}%"></i></span>`}`;
-  const body=b.ext||ghost?`<a class="fm-box" href="${b.ext?U(b.href):esc(b.href)}"${b.ext?` data-ext="1" target="_blank" rel="noopener noreferrer"`:""}${ghost?` tabindex="-1"`:""} style="--bc:${b.color}">${head}</a>`
-   :`<div class="fm-box" style="--bc:${b.color}"><button type="button" class="fm-open" aria-expanded="false" aria-controls="${id}-m"><span class="sr">Step ${no}: </span>${head}<span class="fm-chev" aria-hidden="true">▾</span></button>
-    <div class="fm-more" id="${id}-m" hidden><p class="fm-mh">${b.mods.length} module${b.mods.length>1?"s":""}. Tap one to open it with its video.</p><ul class="fm-mods">${b.mods.map(m=>`<li><a href="${esc(m.href)}"><span class="fm-mi" aria-hidden="true">${m.d===m.n?"✓":m.vid?"▶":"•"}</span><span class="fm-mn">${esc(m.name)}</span><span class="fm-mc">${m.d}/${m.n} topics</span></a></li>`).join("")}</ul>
-    <a class="fm-go" href="${esc(b.href)}">${st==="full"?"Review this level":st==="part"?"Continue this level":"Start this level"} →</a></div></div>`;
-  return `<li class="fm-step fm-${st}${isH?" fm-here":""}" id="${ghost?"":id}"${hide?" hidden":""}${i!==undefined?` style="--d:${i}"`:""}><span class="fm-dot" style="--p:${p}%" aria-hidden="true"><b>${dot}</b></span>${body}</li>`};
+ const box=(b,i,ghost)=>fmStation(b,ghost?(i+5):path.indexOf(b)+1,{ghost,i,hide:qaHide});
  const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
  const cols=QALANGS.map(x=>{const o=QAMAP.langs[x],on=x===qaLang;
   return `<div class="fm-tcol${on?" on":""}" data-lang="${x}" style="--lc:${o.color}"${on?"":` aria-hidden="true"`}><h3 class="fm-stage"><span class="fm-sn">3</span>${on?"Your ":""}${esc(o.name)} track</h3>${o.note?`<p class="fm-note">${esc(o.note)}</p>`:""}<ol class="fm-col${anim&&on?" fm-anim":""}">${(on?mine:paths[x].filter(b=>b.g==="track")).map((b,i)=>box(b,i,!on)).join("")}</ol></div>`}).join("");
@@ -125,4 +132,73 @@ function fmWire(v,path){
  ov.addEventListener("click",e=>{const l=e.target.closest("[data-lang]");if(l){sw(l.dataset.lang);return}const g=e.target.closest(".ov-st.on");if(!g)return;
   const li=document.getElementById("fm-s-"+g.dataset.no);cap.textContent=info(g);if(!li)return;if(li.hidden){li.hidden=false}
   if(li.querySelector(".fm-open"))fmOpen(li,true);scrollToEl(li);li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash")});
+ const h=ov.querySelector(".ov-here");if(h&&ov.scrollWidth>ov.clientWidth){const x=+h.getAttribute("transform").match(/[\d.]+/)[0];ov.scrollLeft=Math.max(0,x-ov.clientWidth/2)}}
+// ===================== Maps for every job program and every course (22 Dec 2026) =====================
+// A program map: one section per phase. Its stations are the course parts of that phase, then the phase's tasks.
+// Where a phase says "choose one" (for example C or C++), a small switch picks which course the map shows; the choice is remembered.
+const ALTK="sti-alt-v1";
+const altAll=()=>{try{const o=JSON.parse(localStorage.getItem(ALTK)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const altKey=(pk,i,g)=>pk+":"+i+":"+g.join("|");
+function altPick(pk,i,ph,g){const v=altAll()[altKey(pk,i,g)];if(g.includes(v))return v;return phaseCourses(ph).find(c=>g.includes(c))||g[0]}
+function fmProgModel(pk){const P=PROGRAMS[pk],pl=planOf(P);
+ const sections=P.phases.map((ph,i)=>{const alts=[],seen=new Set(),boxes=[];
+  ph.courses.forEach(c=>{const g=altOf(ph,c);let use=c;if(g){if(seen.has(g))return;seen.add(g);use=altPick(pk,i,ph,g);alts.push({g,use})}
+   const S=SYL[use];if(!S)return;const ix=partIdx(ph,use),pt=isPart(ph,use),nl=ix.length;
+   const o=fmBox({c:use,l:ix,t:pt?S.levels[ix[0]].name+(nl>1?` (+${nl-1} more level${nl>2?"s":""})`:""):S.name,s:pt?S.name:""});if(o){o.alt=g?altKey(pk,i,g):"";boxes.push(o)}});
+  const tasks=ph.tasks.map((t,j)=>{const id=`job-${pk}::${i}::${j}`;return {t,id,d:!!done[id]}});
+  if(tasks.length)boxes.push({tasks,a:tasks.filter(t=>t.d).length,n:tasks.length,t:`Phase ${i+1} tasks`,s:"Projects, practice and certificates that prove the skills",chip:"Tasks",ms:ph.milestone,href:`#job-${pk}`,color:P.color,hrs:0,days:0,lab:""});
+  return {title:`Phase ${i+1}: ${ph.name}`,sub:ph[pl]||"",color:P.color,boxes,alts,pick:ph.pick||""}});
+ return {kind:"pmap",key:pk,eyebrow:"Job program map",title:P.name,color:P.color,sections,list:`#job-${pk}`,listLabel:"See it as a list, with the plan",
+  goal:{href:`#job-${pk}`,title:"Goal: interview-ready",text:`Typical rounds: ${P.interview.slice(0,3).join(", ")} and more`}}}
+// A course map: its levels as stations, grouped into Start, Build and Job-ready.
+function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
+ const st=n<=4?[[0,n]]:[[0,Math.ceil(n/3)],[Math.ceil(n/3),Math.ceil(2*n/3)],[Math.ceil(2*n/3),n]],names=n<=4?["The path"]:["Start here","Build your skills","Job-ready"];
+ const sections=st.map(([a,b],si)=>({title:names[si],sub:`Level${b-a>1?"s":""} ${a+1}${b-a>1?"–"+b:""}`,color:S.color,alts:[],pick:"",
+  boxes:S.levels.slice(a,b).map((L,j)=>fmBox({c:k,l:[a+j],s:L.goal||""})).filter(Boolean)}));
+ return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}`,listLabel:"See it as a list",
+  goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
+// Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
+function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];
+ M.sections.forEach((sec,si)=>{if(si)x+=18;lab+=`<text x="${x-10}" y="22" class="ov-lab on" style="--lc:${sec.color}">${esc(M.kind==="pmap"?"Phase "+(si+1):sec.title)}</text>`;
+  sec.boxes.forEach(b=>{pts.push({x,b});x+=46})});
+ pts.forEach((q,i)=>{if(i)svg+=`<path d="M ${pts[i-1].x} ${Y} L ${q.x} ${Y}" class="ov-line on" style="--lc:${q.b.color}" pathLength="1"/>`});
+ const gx=x+4;if(pts.length)svg+=`<path d="M ${pts[pts.length-1].x} ${Y} L ${gx} ${Y}" class="ov-line on" style="--lc:${M.color}" pathLength="1"/>`;
+ pts.forEach(q=>{const b=q.b,st=b.n&&b.a===b.n?"full":b.a?"part":"none",no=path.indexOf(b)+1;
+  dots+=`<g class="ov-st ov-${st} on${b.here?" ov-here":""}" data-no="${no}" transform="translate(${q.x} ${Y})">${b.here?`<circle r="16" class="ov-pulse"/>`:""}<circle r="11"/><text y="1" class="ov-n">${st==="full"?"✓":no}</text></g>`});
+ dots+=`<g class="ov-goal" transform="translate(${gx} ${Y})"><circle r="14"/><text y="1" class="ov-n">★</text></g>`;
+ const W=gx+30,H=96,a=fmFirst||fmOverview.anim;fmFirst=false;
+ return `<div class="fm-ov${a?" ov-anim":""}"><div class="fm-ovs" id="fmovs" tabindex="0" role="region" aria-label="Overview map of the path. Scroll sideways to see all stations; use the station list below to open them."><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${svg}${lab}${dots}</svg></div><p class="fm-cap" id="fmcap" aria-live="polite">Tap a station on the map to jump to it.</p></div>`}
+function renderMap(kind,key,anim){const M=kind==="pmap"?fmProgModel(key):fmCourseModel(key),v=document.getElementById("view");v.style.setProperty("--c",M.color);
+ const path=M.sections.flatMap(s=>s.boxes),inner=path.filter(b=>!b.ext),hb=path.find(b=>!b.ext&&b.n&&b.a<b.n)||null;if(hb)hb.here=true;
+ const fullN=inner.filter(b=>b.n&&b.a===b.n).length,ta=inner.filter(b=>!b.tasks).reduce((s,b)=>s+b.a,0),tn=inner.filter(b=>!b.tasks).reduce((s,b)=>s+b.n,0);
+ const leftH=inner.reduce((s,b)=>s+fmLeft(b),0),leftD=fmDays(leftH),pct=inner.length?Math.round(inner.reduce((s,b)=>s+(b.n?b.a/b.n:0),0)/inner.length*100):0;
+ let no=0;const secs=M.sections.map((sec,si)=>`<div class="fm-mid fm-sec" style="--lc:${sec.color}"><h3 class="fm-stage"><span class="fm-sn">${si+1}</span>${esc(sec.title)}</h3>${sec.sub?`<p class="fm-note">${esc(sec.sub)}</p>`:""}
+  ${sec.alts.map(({g,use})=>`<fieldset class="fm-alt"><legend>Choose one: ${g.map(c=>esc(SYL[c].short)).join(" or ")}</legend><div class="fm-altb">${g.map(c=>`<label class="${c===use?"on":""}" style="--lc:${SYL[c].color}"><input type="radio" name="alt-${esc(altKey(key,si,g))}" value="${esc(c)}" data-altk="${esc(altKey(key,si,g))}"${c===use?" checked":""}> ${esc(SYL[c].short)}</label>`).join("")}</div>${sec.pick?`<p class="fm-note">${esc(sec.pick)}</p>`:""}</fieldset>`).join("")}
+  <ol class="fm-col${anim?" fm-anim":""}">${sec.boxes.map((b,i)=>fmStation(b,++no,{i,hide:qaHide})).join("")}</ol></div>`).join("");
+ v.innerHTML=`<section class="fm-hero" style="--lc:${M.color}">
+  <div class="fm-ring" style="--p:${pct}%" role="img" aria-label="${pct}% of this path done"><b>${pct}%</b><small>done</small></div>
+  <div class="fm-htxt"><div class="fm-eyebrow">${esc(M.eyebrow)}</div><h2>${esc(M.title)}</h2>
+   <p class="fm-hstat"><b>${fullN}</b> of ${inner.length} stations done · <b>${ta}</b> of ${tn} topics</p>
+   <p class="fm-eta">${leftH?`At <b>${qaHrs} hr a day</b> you finish the course work in about <b>${leftD} days</b>: around <b>${fmDate(leftD)}</b>.`:"All the course work on this map is done."}</p>
+   <div class="fm-pace" role="group" aria-label="Hours a day you can study"><span>Your pace:</span>${[1,2,3,4].map(h=>`<button type="button" data-hrs="${h}" aria-pressed="${h===qaHrs}">${h} hr</button>`).join("")}</div>
+   <div class="fm-hbtn">${hb?`<a class="btn-main" href="${esc(hb.href)}">Continue: ${esc(hb.t)} →</a>`:`<a class="btn-main" href="${esc(M.goal.href)}">All done: ${esc(M.goal.title.replace(/^Goal: /,""))} →</a>`}<a class="fm-ghost" href="${esc(M.list)}">${esc(M.listLabel)}</a></div></div></section>
+ ${(fmOverview.anim=!!anim,fmOverviewLine(M,path))}
+ <div class="fm-tools"><div class="fm-legend" aria-hidden="true"><span><i class="fm-k fm-k-full">✓</i>Done</span><span><i class="fm-k fm-k-part"></i>In progress</span><span><i class="fm-k">4</i>Not started</span><span><i class="fm-k fm-k-here">▶</i>You are here</span></div>
+  <label class="fm-hide"><input type="checkbox" id="fmhide"${qaHide?" checked":""}> Hide finished stations</label></div>
+ <div class="fm" id="fmap">${secs}
+  <div class="fm-mid"><a class="fm-goal" href="${esc(M.goal.href)}"><span class="fm-gstar" aria-hidden="true">★</span><b>${esc(M.goal.title)}</b><span>${esc(M.goal.text)}</span></a></div></div>`;
+ markDead(v);fmWireGen(v,path,()=>renderMap(kind,key))}
+// Redraw a map but keep the reader where they were: scroll position and open stations.
+function fmKeep(fn){const y=scrollY,open=[...document.querySelectorAll(".fm-step.open")].map(x=>x.id);fn();open.forEach(id=>fmOpen(document.getElementById(id),true));scrollTo(0,y)}
+function fmWireGen(v,path,redraw){
+ v.querySelectorAll(".fm-open").forEach(b=>b.addEventListener("click",()=>fmOpen(b.closest(".fm-step"))));
+ v.querySelectorAll("[data-hrs]").forEach(b=>b.addEventListener("click",()=>{qaHrs=+b.dataset.hrs;try{localStorage.setItem("sti-qa-hrs",qaHrs)}catch(e){}fmKeep(redraw);const f=v.querySelector(`[data-hrs="${qaHrs}"]`);if(f)f.focus()}));
+ const hd=v.querySelector("#fmhide");if(hd)hd.addEventListener("change",()=>{qaHide=hd.checked;fmKeep(redraw);const f=v.querySelector("#fmhide");if(f)f.focus()});
+ v.querySelectorAll("[data-task]").forEach(cb=>cb.addEventListener("change",()=>{const id=cb.dataset.task;if(cb.checked)done[id]=1;else delete done[id];save();fmKeep(redraw);const f=v.querySelector(`[data-task="${CSS.escape(id)}"]`);if(f)f.focus()}));
+ v.querySelectorAll("[data-altk]").forEach(r=>r.addEventListener("change",()=>{const o=altAll();o[r.dataset.altk]=r.value;try{localStorage.setItem(ALTK,JSON.stringify(o))}catch(e){}fmKeep(redraw);const f=v.querySelector(`[data-altk="${CSS.escape(r.dataset.altk)}"][value="${CSS.escape(r.value)}"]`);if(f)f.focus()}));
+ const cap=v.querySelector("#fmcap"),ov=v.querySelector("#fmovs");if(!ov)return;
+ const info=g=>{const no=+g.dataset.no,b=path[no-1];return b?`Station ${no}: ${b.t}. ${b.n&&b.a===b.n?"Done":b.a?Math.round(b.a/b.n*100)+"% done":"Not started"}${b.here?". You are here":""}.`:""};
+ ov.addEventListener("mouseover",e=>{const g=e.target.closest(".ov-st.on");if(g)cap.textContent=info(g)});
+ ov.addEventListener("click",e=>{const g=e.target.closest(".ov-st.on");if(!g)return;const li=document.getElementById("fm-s-"+g.dataset.no);cap.textContent=info(g);if(!li)return;if(li.hidden)li.hidden=false;
+  fmOpen(li,true);scrollToEl(li);li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash")});
  const h=ov.querySelector(".ov-here");if(h&&ov.scrollWidth>ov.clientWidth){const x=+h.getAttribute("transform").match(/[\d.]+/)[0];ov.scrollLeft=Math.max(0,x-ov.clientWidth/2)}}
