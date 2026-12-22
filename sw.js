@@ -20,7 +20,9 @@ self.addEventListener("fetch", (e) => {
   if (!keep(req, url)) return;   // the browser handles it as usual
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const fromNet = fetch(req).then((res) => {
+    // Pages are always checked with the server (no 10-minute browser cache), so a new version shows on the next open.
+    const fresh = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req);
+    const fromNet = fresh.then((res) => {
       if (res && res.ok && res.type === "basic") cache.put(req, res.clone()).catch(() => {});
       return res;
     });

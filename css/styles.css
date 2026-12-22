@@ -1070,6 +1070,13 @@ a.mono{display:inline-flex;align-items:center;min-height:24px}
 .fm-tasks input:checked+span{text-decoration:line-through;color:var(--muted)}
 .fm-ms{font-size:14.5px;margin:0 2px 10px}
 .fm-taskst .fm-dot{border-radius:9px}
+/* New version bar */
+#upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;max-width:640px;margin:0 auto;padding:12px 14px;border-radius:14px;background:var(--night);color:var(--on-night);border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
+#upd span{flex:1 1 240px}#upd b{color:var(--gold)}
+#upd button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;border:0;background:var(--gold);color:#10213f}
+#upd button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+#upd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:900px){#upd{bottom:20px}}
 /* ---- Design system floor (Dec 2026 audit): text never below 13px, tap targets at least 24px (WCAG 2.2 2.5.8).
    !important on purpose: this is a floor that older, more specific rules must not undercut. ---- */
 .ctype,.cfee,.concept,.fwhen,.gway,.lvl,.palt,.qhost,.tby,.eyebrow,.youare,.ln,.dy,small.opt,.opt,.tcount,.xhost,.d3dif,.dE,.dM,.dH,.d3vid,.thire,footer a,footer small,#view small,.hdesc small,.tabbar a,.fact span,.cnt,.rl,.qnote,.vlab,.hstrip span,.ch,.lang{font-size:13px!important}
