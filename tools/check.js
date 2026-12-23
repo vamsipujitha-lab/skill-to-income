@@ -302,8 +302,10 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
       [["V", CB.V], ["T", CB.T]].forEach(([k, b]) => Object.entries(AQ[k] || {}).forEach(([cat, rows]) => { if (!b[cat]) issues.push(`data/questions-auto.json: unknown ${k} group "${cat}"`); (rows || []).forEach((r, j) => { if (!(Array.isArray(r) && r.length === 6 && new Set(r.slice(1, 5)).size === 4)) issues.push(`data/questions-auto.json ${k}/${cat} row ${j + 1}: needs question, 4 different options and why`) }) })); }
     Object.entries(CompanyPrep._gen).forEach(([k, g]) => g.rounds.forEach((r, i) => r.sections.forEach(x => { const it = CompanyPrep._build(x, { id: "gen" }); if (it.length !== x.n) issues.push(`general pattern ${k} round ${i + 1}: ${x.name} made ${it.length} of ${x.n}`) })));
     COMPANIES.forEach(c => { if (!/^[a-z0-9]+$/.test(c.id)) issues.push(`company ${c.id}: id must be small letters and digits`);
-      if (!/^https:\/\//.test(c.careers)) issues.push(`company ${c.id}: careers link must be https`);
-      ["name", "full", "kind", "hq", "about", "how"].forEach(k => { if (!c[k]) issues.push(`company ${c.id}: ${k} is missing`); });
+      // Companies added by the weekly update may lack a head office, full name, how-to-apply or careers link (Wikipedia
+      // does not always have them); the page copes, so only our own 14 must have every field.
+      if ((c.careers || !c.auto) && !/^https:\/\//.test(c.careers)) issues.push(`company ${c.id}: careers link must be https`);
+      (c.auto ? ["name", "kind", "about"] : ["name", "full", "kind", "hq", "about", "how"]).forEach(k => { if (!c[k]) issues.push(`company ${c.id}: ${k} is missing`); });
       if (!c.rounds.length) issues.push(`company ${c.id}: no rounds`);
       if (!c.auto && !c.rec) issues.push(`company ${c.id}: recruiting facts (REC in js/co/companies.js) are missing`);
       if (c.rec && !CompanyPrep._okRec(c.rec)) issues.push(`company ${c.id}: recruiting facts have the wrong shape or are too long`);
