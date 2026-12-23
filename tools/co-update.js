@@ -33,15 +33,37 @@ function loadSite() {
 }
 
 // ---------- AI (GitHub Models) ----------
+// The reply's text. Newer API replies can give "content" as a list of parts instead of one string.
+function replyText(j) {
+  const m = ((((j && j.choices) || [])[0]) || {}).message || {}; let c = m.content;
+  if (Array.isArray(c)) c = c.map(p => typeof p === "string" ? p : (p && (p.text || p.content)) || "").join("");
+  return typeof c === "string" ? c : "";
+}
+// A JSON object from the reply: plain JSON, JSON inside ``` fences, or JSON with a sentence before or after it.
+function parseObj(txt) {
+  const t = String(txt || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  for (const x of [t, t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)]) { try { const d = JSON.parse(x); if (isObj(d)) return d } catch (e) {} }
+  return null;
+}
+let aiFails = 0; // replies in a row that could not be used; after 6 the AI part stops, so the free daily limit is not wasted
 async function ai(models, system, user, tag) {
   if (MOCK) return mockAI(tag, user);
+  if (aiFails >= 6) return null;
   for (const model of models) for (let t = 0; t < 3; t++) {
-    const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOKEN },
-      body: JSON.stringify({ model, temperature: 0.2, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), signal: TIMEOUT() }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
-    if (r.ok) { const j = await r.json().catch(() => null); const txt = ((((j && j.choices) || [])[0] || {}).message || {}).content || "";
-      try { const d = JSON.parse(String(txt).trim().replace(/^```(json)?|```$/g, "")); if (isObj(d)) return d } catch (e) {} log.push(`- AI reply from ${model} was not a JSON object (${tag})`); break }
+    const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: "Bearer " + TOKEN },
+      // max_tokens: without it a long answer can be cut off in the middle, and half a JSON object cannot be read
+      body: JSON.stringify({ model, temperature: 0.2, max_tokens: 4000, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), signal: TIMEOUT() }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
+    if (r.ok) {
+      const raw = await r.text().catch(() => ""); let j = null; try { j = JSON.parse(raw) } catch (e) {}
+      const txt = replyText(j), d = parseObj(txt);
+      if (d) { aiFails = 0; return d }
+      aiFails++; const fin = ((((j && j.choices) || [])[0]) || {}).finish_reason;
+      log.push(`- AI reply from ${model} could not be read (${tag}): ${j ? `finish=${fin || "?"}, ${txt.length} characters, starts "${clean(txt, 80)}"` : `not JSON, starts "${clean(raw, 80)}"`}`);
+      if (aiFails >= 6) { log.push("- Stopped asking the AI: 6 replies in a row could not be used. The reasons are in the lines above."); return null }
+      break; // try the next model
+    }
     const why = String(await r.text().catch(() => "")).slice(0, 160).replace(/\s+/g, " "); log.push(`- ${model} answered ${r.status} for ${tag}: ${why}`);
-    if (r.status === 429) { await sleep(20000 * (t + 1)); continue } break;
+    if (r.status === 429) { await sleep(20000 * (t + 1)); continue } aiFails++; break;
   }
   return null;
 }
