@@ -298,7 +298,7 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     const AC = rd("companies-auto.json"), AQ = rd("questions-auto.json");
     if (AC && !Array.isArray(AC)) issues.push("data/companies-auto.json must be a list");
     (Array.isArray(AC) ? AC : []).forEach((c, i) => { if (!CompanyPrep._ok(c)) issues.push(`data/companies-auto.json item ${i + 1} (${c && c.id}) does not have the right shape or repeats an id`); else COMPANIES.push(Object.assign({}, c, { auto: 1 })) });
-    if (AQ) { const before = JSON.stringify(CB); CompanyPrep._merge(null, AQ); if (typeof AQ !== "object") issues.push("data/questions-auto.json must be an object");
+    if (AQ) { CompanyPrep._merge(null, AQ); if (typeof AQ !== "object") issues.push("data/questions-auto.json must be an object");
       [["V", CB.V], ["T", CB.T]].forEach(([k, b]) => Object.entries(AQ[k] || {}).forEach(([cat, rows]) => { if (!b[cat]) issues.push(`data/questions-auto.json: unknown ${k} group "${cat}"`); (rows || []).forEach((r, j) => { if (!(Array.isArray(r) && r.length === 6 && new Set(r.slice(1, 5)).size === 4)) issues.push(`data/questions-auto.json ${k}/${cat} row ${j + 1}: needs question, 4 different options and why`) }) })); }
     Object.entries(CompanyPrep._gen).forEach(([k, g]) => g.rounds.forEach((r, i) => r.sections.forEach(x => { const it = CompanyPrep._build(x, { id: "gen" }); if (it.length !== x.n) issues.push(`general pattern ${k} round ${i + 1}: ${x.name} made ${it.length} of ${x.n}`) })));
     COMPANIES.forEach(c => { if (!/^[a-z0-9]+$/.test(c.id)) issues.push(`company ${c.id}: id must be small letters and digits`);

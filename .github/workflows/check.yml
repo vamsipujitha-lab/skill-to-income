@@ -1,7 +1,8 @@
-# Runs on every push and pull request: the data must pass tools/check.js before it can be merged.
+# Runs on every pull request and every push to main: the data must pass tools/check.js before it can be merged.
 name: Check roadmap data
 on:
   push:
+    branches: [main]             # pull requests are checked below, so a PR branch is not checked twice
   pull_request:
 permissions:
   contents: read
@@ -10,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
       - name: Validate data (links, videos, timelines, safety)
-        run: node tools/check.js && node tools/check.js | tail -1 | grep -q "No issues found"
+        run: node tools/check.js | tee /tmp/check.txt && tail -1 /tmp/check.txt | grep -q "No issues found"
       - name: Course and program pages match the data (run node tools/pages.js if this fails)
         run: node tools/pages.js --check
       - name: Every link can be listed

@@ -63,17 +63,17 @@ nav.lines a[aria-current="page"]{border-color:var(--c);box-shadow:inset 0 0 0 1.
 :focus-visible{outline:3px solid var(--c,var(--l-tools));outline-offset:2px}
 main{padding-block:20px 60px}
 .picker{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;overflow:visible!important}
-.ptabs{display:inline-flex;padding:4px;gap:4px;border-radius:12px;background:var(--rule);flex:0 0 auto}
+
 .ptab{display:flex;align-items:center;gap:7px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 15px/1 var(--f-display);padding:10px 14px;cursor:pointer;white-space:nowrap}
 .ptab small{font:500 11px/1 var(--f-mono);padding:3px 6px;border-radius:999px;background:var(--bg);color:var(--muted)}
 .ptab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ptab[aria-selected="true"] small{background:var(--c);color:var(--on-c)}
 .ptab:focus-visible{outline:2px solid var(--c);outline-offset:1px}
-.pickwrap{position:relative;display:flex;align-items:center;flex:1 1 300px;min-width:0;max-width:560px}
-.pickwrap .dot{position:absolute;left:14px;width:12px;height:12px;border-radius:50%;background:var(--c);pointer-events:none}
-.pickwrap::after{content:"";position:absolute;right:16px;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) translateY(-3px);pointer-events:none}
+
+
+
 #pick{width:100%;min-width:0;appearance:none;-webkit-appearance:none;font:600 16px/1.2 var(--f-display);color:var(--ink);background:var(--surface);border:2px solid var(--c);border-radius:12px;padding:12px 40px 12px 36px;cursor:pointer}
-.pickmeta{font-size:13px;color:var(--muted);flex-basis:100%}
+
 .nextlist{display:flex;flex-wrap:wrap;gap:8px}.nextlist span{padding:6px 12px;border-radius:999px;border:1.5px solid var(--c);font-size:14px;background:var(--surface)}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 h2{font-family:var(--f-display);font-size:clamp(25px,4.8vw,34px);line-height:1.12;margin:4px 0 0;letter-spacing:-.01em;text-wrap:balance}
@@ -241,9 +241,9 @@ a.vid.srch{border-style:dashed;color:var(--muted)}
 /* Free and flexible note + How to use */
 .freenote{margin:14px 0 4px;padding:10px 14px;border-left:3px solid var(--c);border-radius:0 10px 10px 0;background:var(--surface);font-size:14px;line-height:1.55;color:var(--muted)}
 .freenote p{margin:0}.freenote details.hi{margin-top:4px}.freenote details.hi summary{cursor:pointer;font-size:13px;color:var(--c);font-weight:600;display:inline-block}.freenote details.hi p{margin-top:4px}.freenote b{color:var(--ink)}
-.howto{margin:10px 0 2px;font-size:14px;color:var(--muted);max-width:760px}
-.howto summary{cursor:pointer;font-weight:600;color:var(--ink);display:inline-block;list-style:none}.howto summary::-webkit-details-marker{display:none}.howto summary::before{content:"ⓘ  "}.howto summary::after{content:" ▸";color:var(--muted)}.howto[open] summary::after{content:" ▾"}
-.howto p{margin:6px 0 0;line-height:1.55}
+
+
+
 .fnote{margin:0 0 8px}
 @media (max-width:520px){a.vid{flex-wrap:wrap;width:100%;row-gap:2px}.vid .vt{white-space:normal;flex:1 1 0;min-width:0}.vid .ch{flex-basis:100%;padding-left:2px}}
 
@@ -320,34 +320,33 @@ a.d3vid{font-size:12.5px;color:var(--muted);text-decoration:none;white-space:now
 .ghsteps code{font-family:var(--f-mono);font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px;word-break:break-all}
 
 /* Picker step 1: your branch */
-.brsel{display:flex;flex-direction:column;gap:2px;flex:0 0 auto;position:relative}
-.brsel span{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.brsel select{appearance:none;-webkit-appearance:none;font:600 15px/1.2 var(--f-display);color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23778' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:1.5px solid var(--rule);border-radius:10px;padding:9px 30px 9px 12px;min-height:42px;cursor:pointer;max-width:170px}
-.brsel select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.brnote{flex-basis:100%;margin:0;padding:8px 12px;border-radius:9px;background:var(--warn-bg);color:var(--warn-ink);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+
+
+
+
+
 /* v14 picker: three steps, each with a small label, all controls the same height and lined up at the bottom */
 .picker{align-items:flex-end;--ctl:48px}
 .step{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0}
 .step>span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.brsel select{box-sizing:border-box;height:var(--ctl);min-height:0;padding:0 32px 0 12px;max-width:none;min-width:150px}
-.stabs{flex:0 0 auto}
-.stabs .ptabs{box-sizing:border-box;height:var(--ctl);align-items:stretch;flex:none;align-self:auto}
-.stabs .ptab{padding:0 14px}
-.spick{flex:1 1 320px;max-width:600px}
-.spick .pickwrap{flex:none;width:100%;max-width:none}
+
+
+
+
+
+
 #pick{box-sizing:border-box;height:var(--ctl);padding:0 40px 0 36px}
-.pickmeta{flex-basis:100%;margin-top:2px}
+
 @media (max-width:520px){
  .picker{--ctl:44px;gap:10px 8px}
- .brsel{flex:0 0 auto}.brsel select{min-width:0;max-width:140px;font-size:14px;padding:0 26px 0 10px}
- .stabs{flex:1 1 0;min-width:0}.stabs .ptabs{width:100%}.stabs .ptab{flex:1;justify-content:center;padding:0 6px;font-size:14px}
- .spick{flex-basis:100%;max-width:none}#pick{padding:0 34px 0 32px;font-size:15px}
- .pickmeta{display:block;font-size:12.5px}
+ 
+ 
+ #pick{padding:0 34px 0 32px;font-size:15px}
+ 
 }
-@media (max-width:400px){.stabs .ptab .lg{display:none}.picker{gap:10px 6px}.stabs .ptabs{gap:2px;padding:3px}.stabs .ptab{gap:4px;padding:0 4px;font-size:13.5px}.stabs .ptab small{padding:2px 4px}.brsel select{max-width:122px;padding:0 24px 0 9px;background-position:right 8px center}}
+@media (max-width:400px){.picker{gap:10px 6px}}
 .vid.repl{flex-wrap:wrap;border-color:var(--warn-ink,#9a6700)}
 .vid .newtag{font:600 10.5px/1.3 var(--f-mono);padding:2px 6px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);white-space:nowrap}
-@media (max-width:345px){.brsel,.stabs{flex:1 1 100%}.brsel select{max-width:none;width:100%}}
 /* v17: practice questions under each topic and in the Interview tab */
 details.tq{margin-top:8px}
 details.tq>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:34px;font-size:13.5px;font-weight:700;color:var(--c);padding:2px 0}
@@ -400,20 +399,20 @@ details.tq .qlist{font-size:14.5px;margin:4px 0 6px;overflow-wrap:anywhere}
 }
 
 /* v23: name in the header and footer (replaces the page-wide watermark) */
-.byline{margin:6px 0 0;font:600 15px/1.3 var(--f-display);color:var(--muted);letter-spacing:.01em}
-.byline b{color:var(--ink)}
+
+
 .fbrand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink)}
 .fbrand a{color:var(--ink);font-weight:700}
 .fbmore{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-left:auto}
 @media (max-width:640px){.fbmore{margin-left:0;width:100%}}
 .visits{font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--muted)}
-.byline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+
 .hvisits{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-weight:600;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ink)}
 .hvisits::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .hvisits[hidden]{display:none}
 
 /* v24: free tools bar and pages (search, resume, mock interview, my progress, where to apply, what's new) */
-nav.toolnav{border-bottom:1px solid var(--rule);background:var(--bg)}
+
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-block:8px}
 .tblab{font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 a.tbl{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
@@ -497,10 +496,9 @@ dialog#news h2{font-size:22px;margin:0 0 4px}
 .nwl{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
 .nwl li{display:flex;gap:10px;align-items:flex-start}.nwl li>span{font-size:22px;line-height:1.2}
 .nwl a{font-weight:700;color:var(--ink)}.nwl small{display:block;color:var(--muted);font-size:13.5px}
-dialog#news .nwv{margin:10px auto 8px;width:min(100%,300px);aspect-ratio:9/16;max-height:58vh;border-radius:14px;overflow:hidden;background:#0f1f3d}
-dialog#news .nwv video{display:block;width:100%;height:100%;object-fit:contain;background:#0f1f3d}
-dialog#news .nwv{max-width:calc(58vh * 9 / 16)}
-@media (max-height:900px){dialog#news .nwv{max-height:44vh;max-width:calc(44vh * 9 / 16)}}
+
+
+
 .nwlinks{gap:6px;margin:8px 0 14px}
 dialog#news .nwgh{font-size:16px;margin:12px 0 8px}
 .nwg{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
@@ -686,7 +684,7 @@ dialog#news{--c:var(--l-place)}
 @media (max-width:820px){.hiregrid{grid-template-columns:minmax(0,1fr)}.hfilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfilters .rf:first-of-type{grid-column:1/-1}.hfilters .hint{grid-column:1/-1}}
 .oplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .opc{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1.5px solid var(--rule);border-radius:14px;padding:16px}
-.ophead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ophead h3{margin:0;font:700 18px/1.25 var(--f-display)}
+
 .opdue{flex:0 0 auto;font:700 12px/1 var(--f-body);padding:5px 8px;border-radius:6px;background:var(--sunk);color:var(--ink);white-space:nowrap}
 .opdue.soon{background:var(--warn-bg);color:var(--warn-ink)}
 .opco{margin:0;font-weight:700}.opfacts{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
@@ -1088,7 +1086,7 @@ a.mono{display:inline-flex;align-items:center;min-height:24px}
 .fm-mn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .fm-full-tag{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--bc) 72%,var(--ink));background:color-mix(in srgb,var(--bc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--bc) 40%,var(--rule));border-radius:999px;padding:0 8px;white-space:nowrap}
 /* Maps for every program and course */
-.cmapl{margin:6px 0 2px}
+
 .fm-alt{border:1.5px dashed var(--lc);border-radius:14px;margin:0 0 14px;padding:10px 14px}
 .fm-alt legend{font-family:var(--f-display);font-weight:700;font-size:15px;padding:0 6px}
 .fm-altb{display:flex;flex-wrap:wrap;gap:8px}
@@ -1218,7 +1216,7 @@ body.co-testing .cot{--c:var(--l-place)}
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 23 Dec 2026 · version 2c363b2074. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 23 Dec 2026 · version 9299f77e2e. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Text size chosen on the Me page (sti-zoom), applied before the page draws.
 (function(){try{var z=+localStorage.getItem("sti-zoom");if(z===1.15||z===1.3)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}})();
@@ -16708,9 +16706,13 @@ const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].nam
 // loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
 const FEED_MAX_AGE=10, POST_MAX_AGE=60;   // keep in step with MAX_AGE_DAYS in tools/feeds.js
 const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(typeof unpackFeed==="function"?unpackFeed(FEED):FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
+// The daily list is loaded once. Every caller gets its answer: also a caller that comes after the file has failed
+// (no internet), which used to wait forever because the "error" event had already happened.
 function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
- const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
- const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
+ const old=document.getElementById("feedjs");
+ if(old&&old.dataset.done){old.remove()}  // tried before and failed: try once more
+ else if(old){let d=false;const f=()=>{if(!d){d=true;cb()}};old.addEventListener("load",f,{once:true});old.addEventListener("error",f,{once:true});setTimeout(f,8000);return}
+ const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;sc.dataset.done="1";cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
 const fieldOfOp=o=>typeof FIELDS!=="undefined"&&FIELDS.some(f=>f[0]===o.field)?o.field:(typeof PROG_FIELD!=="undefined"&&hasOwn(PROG_FIELD,o.program)?PROG_FIELD[o.program]:(typeof fieldOf==="function"?fieldOf(o.role):"other"));
 function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],F=feedOk()?FEED.items:[],t=dkey(),seen=new Set();
  const ok=(o,feed)=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;
@@ -17359,7 +17361,7 @@ function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
  return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}:list`,listLabel:"See it as a list",
   goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
 // Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
-function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];
+function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="";const Y=58,pts=[];
  M.sections.forEach((sec,si)=>{if(si)x+=18;lab+=`<text x="${x-10}" y="22" class="ov-lab on" style="--lc:${sec.color}">${esc(M.kind==="pmap"?"Phase "+(si+1):sec.title)}</text>`;
   sec.boxes.forEach(b=>{pts.push({x,b});x+=46})});
  pts.forEach((q,i)=>{if(i)svg+=`<path d="M ${pts[i-1].x} ${Y} L ${q.x} ${Y}" class="ov-line on" style="--lc:${q.b.color}" pathLength="1"/>`});
@@ -17508,7 +17510,7 @@ const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one tok
 // New since your last visit: remember the topic count of each started course; on the next visit show what grew.
 function newSince(){let seen={};try{seen=JSON.parse(localStorage.getItem("sti-seen-topics")||"{}")||{}}catch(e){}
  const now={},grew=[];ORDER.forEach(k=>{const n=counts(k)[1];now[k]=n;if(counts(k)[0]>0&&seen[k]&&n>seen[k])grew.push([k,n-seen[k]])});
- const at=seen.__at||"";if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
+ if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
  else if(!grew.length)return "";
  return grew.length?`<p class="hnew">✨ New since your last visit: ${grew.map(([k,d])=>`<a href="#${esc(k)}">${d} new topic${d>1?"s":""} in ${esc(SYL[k].short)}</a>`).join(" · ")}</p>`:""}
 function continueCard(){

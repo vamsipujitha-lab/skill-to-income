@@ -158,7 +158,7 @@ function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
  return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}:list`,listLabel:"See it as a list",
   goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
 // Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
-function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];
+function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="";const Y=58,pts=[];
  M.sections.forEach((sec,si)=>{if(si)x+=18;lab+=`<text x="${x-10}" y="22" class="ov-lab on" style="--lc:${sec.color}">${esc(M.kind==="pmap"?"Phase "+(si+1):sec.title)}</text>`;
   sec.boxes.forEach(b=>{pts.push({x,b});x+=46})});
  pts.forEach((q,i)=>{if(i)svg+=`<path d="M ${pts[i-1].x} ${Y} L ${q.x} ${Y}" class="ov-line on" style="--lc:${q.b.color}" pathLength="1"/>`});

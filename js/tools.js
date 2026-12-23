@@ -416,9 +416,13 @@ const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].nam
 // loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
 const FEED_MAX_AGE=10, POST_MAX_AGE=60;   // keep in step with MAX_AGE_DAYS in tools/feeds.js
 const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(typeof unpackFeed==="function"?unpackFeed(FEED):FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
+// The daily list is loaded once. Every caller gets its answer: also a caller that comes after the file has failed
+// (no internet), which used to wait forever because the "error" event had already happened.
 function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
- const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
- const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
+ const old=document.getElementById("feedjs");
+ if(old&&old.dataset.done){old.remove()}  // tried before and failed: try once more
+ else if(old){let d=false;const f=()=>{if(!d){d=true;cb()}};old.addEventListener("load",f,{once:true});old.addEventListener("error",f,{once:true});setTimeout(f,8000);return}
+ const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;sc.dataset.done="1";cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
 const fieldOfOp=o=>typeof FIELDS!=="undefined"&&FIELDS.some(f=>f[0]===o.field)?o.field:(typeof PROG_FIELD!=="undefined"&&hasOwn(PROG_FIELD,o.program)?PROG_FIELD[o.program]:(typeof fieldOf==="function"?fieldOf(o.role):"other"));
 function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],F=feedOk()?FEED.items:[],t=dkey(),seen=new Set();
  const ok=(o,feed)=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;

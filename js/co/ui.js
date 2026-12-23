@@ -9,7 +9,6 @@ const mins = m => m >= 60 ? (m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : 
 const canSpeak = typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
 const say = t => { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(); u.voice = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)) || null; u.rate = .95; speechSynthesis.speak(u) } catch (e) {} };
 const hush = () => { try { canSpeak && speechSynthesis.cancel() } catch (e) {} };
-const KIND = { quant: "Maths", reason: "Reasoning", verbal: "English", tech: "Computer basics", pseudo: "Code output", sql: "SQL", coding: "Coding", essay: "Writing", speak: "Speaking", sjt: "Work style", talk: "Interview" };
 const AUTO = { quant: 1, reason: 1, verbal: 1, tech: 1, pseudo: 1, sql: 1, coding: 1, sjt: 1 };
 
 // ---------- recently shown fixed questions (kept back next time) ----------
@@ -78,7 +77,7 @@ const STOP = new Set("a an the is are what how why when which do does did you yo
 const kw = x => new Set(x.toLowerCase().replace(/[^a-z0-9+#]+/g, " ").split(" ").filter(w => w && !STOP.has(w)));
 const same = (a, b) => { if (a === b) return true; const A = kw(a), B = kw(b); let c = 0; A.forEach(w => { if (B.has(w)) c++ }); return c / Math.max(1, Math.min(A.size, B.size)) >= .66 && Math.min(A.size, B.size) >= 2 };
 function talkItems(srcs, n, sec) {
-  const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [], shown = [];
+  const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [];
   for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => same(o.q, pool[j]))); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
   return out;
 }
@@ -136,7 +135,7 @@ function loadAuto(cb) {
   autoP.then(cb, cb);
 }
 // ---------- screens ----------
-let root = null, T = null, tick = 0, ivDone = null;
+let root = null, T = null, tick = 0;
 const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunload = null; document.body.classList.remove("co-testing") };
 const hay = c => [c.name, c.full, c.kind, c.hq, ...(c.aliases || [])].join(" ").toLowerCase();
 const REPO = "https://github.com/vamsipujitha-lab/skill-to-income";

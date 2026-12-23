@@ -400,10 +400,10 @@ const P = [
   solve:s=>{const a=nums(lines(s)[1]),d=a.map(()=>1);for(let i=0;i<a.length;i++)for(let j=0;j<i;j++)if(a[j]<a[i])d[i]=Math.max(d[i],d[j]+1);return String(Math.max(...d))}},
  {id:"coin-ways", tier:"medium", title:"Ways to make an amount", text:"Coins of the given values can be used any number of times. Print the number of ways to make the amount (order does not matter).", fmt:"Line 1: N AMOUNT. Line 2: N coin values.",
   sample:"3 5\n1 2 5", gen:()=>{const c=[...new Set(arr(ri(3,4),1,12))].sort((x,y)=>x-y);return c.length+" "+ri(20,80)+"\n"+c.join(" ")},
-  solve:s=>{const [n,m]=nums(lines(s)[0]),c=nums(lines(s)[1]),d=Array(m+1).fill(0);d[0]=1;c.forEach(x=>{for(let i=x;i<=m;i++)d[i]+=d[i-x]});return String(d[m])}},
+  solve:s=>{const [,m]=nums(lines(s)[0]),c=nums(lines(s)[1]),d=Array(m+1).fill(0);d[0]=1;c.forEach(x=>{for(let i=x;i<=m;i++)d[i]+=d[i-x]});return String(d[m])}},
  {id:"min-coins", tier:"medium", title:"Fewest coins", text:"Coins of the given values can be used any number of times. Print the fewest coins needed to make the amount, or -1 if it cannot be made.", fmt:"Line 1: N AMOUNT. Line 2: N coin values.",
   sample:"3 11\n1 2 5", gen:()=>{const c=[...new Set(arr(ri(3,4),2,15))].sort((x,y)=>x-y);return c.length+" "+ri(20,90)+"\n"+c.join(" ")},
-  solve:s=>{const [n,m]=nums(lines(s)[0]),c=nums(lines(s)[1]),d=Array(m+1).fill(Infinity);d[0]=0;for(let i=1;i<=m;i++)c.forEach(x=>{if(x<=i)d[i]=Math.min(d[i],d[i-x]+1)});return String(d[m]===Infinity?-1:d[m])}},
+  solve:s=>{const [,m]=nums(lines(s)[0]),c=nums(lines(s)[1]),d=Array(m+1).fill(Infinity);d[0]=0;for(let i=1;i<=m;i++)c.forEach(x=>{if(x<=i)d[i]=Math.min(d[i],d[i-x]+1)});return String(d[m]===Infinity?-1:d[m])}},
  {id:"merge", tier:"medium", title:"Merge meeting times", text:"Each line is a meeting start and end. Merge meetings that overlap or touch. Print how many meetings are left, then the total time they cover, separated by a space.", fmt:"Line 1: N. Next N lines: start end.",
   sample:"4\n1 3\n2 6\n8 10\n15 18", gen:()=>{const n=ri(6,9);return n+"\n"+Array.from({length:n},()=>{const a=ri(0,60);return a+" "+(a+ri(1,12))}).join("\n")},
   solve:s=>{const L=lines(s).slice(1).map(nums).sort((x,y)=>x[0]-y[0]),m=[];L.forEach(([a,b])=>{if(m.length&&a<=m[m.length-1][1])m[m.length-1][1]=Math.max(m[m.length-1][1],b);else m.push([a,b])});return m.length+" "+m.reduce((t,[a,b])=>t+b-a,0)}},
@@ -415,7 +415,7 @@ const P = [
   solve:s=>{const [a,b]=lines(s),d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return String(d[a.length][b.length])}},
  {id:"kth", tier:"medium", title:"K-th largest", text:"Print the K-th largest number (counting repeats: in 5 5 3, the 2nd largest is 5).", fmt:"Line 1: N K. Line 2: N numbers.",
   sample:"6 2\n3 2 1 5 6 4", gen:()=>{const n=ri(10,16);return n+" "+ri(2,6)+"\n"+arr(n,1,99).join(" ")},
-  solve:s=>{const [n,k]=nums(lines(s)[0]);return String(nums(lines(s)[1]).sort((x,y)=>y-x)[k-1])}},
+  solve:s=>{const [,k]=nums(lines(s)[0]);return String(nums(lines(s)[1]).sort((x,y)=>y-x)[k-1])}},
  {id:"next-greater", tier:"medium", title:"Next bigger number", text:"For each number, print the first number to its right that is bigger, or -1 if there is none.", fmt:"Line 1: N. Line 2: N numbers.",
   sample:"5\n4 5 2 25 10", gen:()=>{const n=ri(8,12);return n+"\n"+arr(n,1,50).join(" ")},
   solve:s=>{const a=nums(lines(s)[1]),r=a.map(()=>-1),st=[];a.forEach((x,i)=>{while(st.length&&a[st[st.length-1]]<x)r[st.pop()]=x;st.push(i)});return r.join(" ")}},
@@ -442,7 +442,7 @@ const P = [
   solve:s=>{const L=lines(s),[n]=nums(L[0]),d=Array(n+1).fill(Infinity),E=L.slice(1).map(nums);d[1]=0;for(let k=0;k<n;k++)E.forEach(([u,v,w])=>{if(d[u]+w<d[v])d[v]=d[u]+w;if(d[v]+w<d[u])d[u]=d[v]+w});return String(d[n]===Infinity?-1:d[n])}},
  {id:"knapsack", tier:"hard", title:"Best bag", text:"Each item has a weight and a value. Pick items (each at most once) with total weight at most W. Print the biggest total value.", fmt:"Line 1: N W. Next N lines: weight value.",
   sample:"4 7\n1 1\n3 4\n4 5\n5 7", gen:()=>{const n=ri(6,9);return n+" "+ri(15,30)+"\n"+Array.from({length:n},()=>ri(2,12)+" "+ri(5,60)).join("\n")},
-  solve:s=>{const L=lines(s),[n,w]=nums(L[0]),d=Array(w+1).fill(0);L.slice(1).map(nums).forEach(([a,v])=>{for(let c=w;c>=a;c--)d[c]=Math.max(d[c],d[c-a]+v)});return String(d[w])}},
+  solve:s=>{const L=lines(s),[,w]=nums(L[0]),d=Array(w+1).fill(0);L.slice(1).map(nums).forEach(([a,v])=>{for(let c=w;c>=a;c--)d[c]=Math.max(d[c],d[c-a]+v)});return String(d[w])}},
  {id:"palin", tier:"hard", title:"Longest palindrome inside", text:"Print the length of the longest substring that reads the same both ways.", fmt:"One line of small letters.",
   sample:"babad", gen:()=>{const h=Array.from({length:ri(2,4)},()=>ch("abc".split(""))).join("");return Array.from({length:ri(3,6)},()=>ch("abcd".split(""))).join("")+h+[...h].reverse().join("")+Array.from({length:ri(3,6)},()=>ch("abcd".split(""))).join("")},
   solve:s=>{const t=s.trim();let b=1;for(let i=0;i<t.length;i++)for(let j=i;j<t.length;j++){const x=t.slice(i,j+1);if(x.length>b&&x===[...x].reverse().join(""))b=x.length}return String(b)}},
@@ -1050,7 +1050,6 @@ const mins = m => m >= 60 ? (m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : 
 const canSpeak = typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
 const say = t => { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(); u.voice = vs.find(x => /en-IN/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)) || null; u.rate = .95; speechSynthesis.speak(u) } catch (e) {} };
 const hush = () => { try { canSpeak && speechSynthesis.cancel() } catch (e) {} };
-const KIND = { quant: "Maths", reason: "Reasoning", verbal: "English", tech: "Computer basics", pseudo: "Code output", sql: "SQL", coding: "Coding", essay: "Writing", speak: "Speaking", sjt: "Work style", talk: "Interview" };
 const AUTO = { quant: 1, reason: 1, verbal: 1, tech: 1, pseudo: 1, sql: 1, coding: 1, sjt: 1 };
 
 // ---------- recently shown fixed questions (kept back next time) ----------
@@ -1119,7 +1118,7 @@ const STOP = new Set("a an the is are what how why when which do does did you yo
 const kw = x => new Set(x.toLowerCase().replace(/[^a-z0-9+#]+/g, " ").split(" ").filter(w => w && !STOP.has(w)));
 const same = (a, b) => { if (a === b) return true; const A = kw(a), B = kw(b); let c = 0; A.forEach(w => { if (B.has(w)) c++ }); return c / Math.max(1, Math.min(A.size, B.size)) >= .66 && Math.min(A.size, B.size) >= 2 };
 function talkItems(srcs, n, sec) {
-  const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [], shown = [];
+  const pools = srcs.map(s => [s, talkPool(s)]).filter(p => p[1].length), out = [];
   for (let i = 0; out.length < n && i < n * 4; i++) { const [s, pool] = pools[i % pools.length], [j] = takeFixed("K:" + s, pool, 1).filter(j => !out.some(o => same(o.q, pool[j]))); if (j == null) continue; out.push({ k: "talk", topic: sec.name, q: pool[j], fid: ["K:" + s, j] }) }
   return out;
 }
@@ -1177,7 +1176,7 @@ function loadAuto(cb) {
   autoP.then(cb, cb);
 }
 // ---------- screens ----------
-let root = null, T = null, tick = 0, ivDone = null;
+let root = null, T = null, tick = 0;
 const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunload = null; document.body.classList.remove("co-testing") };
 const hay = c => [c.name, c.full, c.kind, c.hq, ...(c.aliases || [])].join(" ").toLowerCase();
 const REPO = "https://github.com/vamsipujitha-lab/skill-to-income";
