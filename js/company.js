@@ -1291,7 +1291,7 @@ function recBlock(co) {
    <section class="block"><h4>Hiring calendar</h4>${cal}</section>
    <section class="block coopen"><h4>Current openings</h4><div id="coopen" aria-live="polite"><p class="hint">Looking at today's openings …</p></div><p class="hint">Always apply on ${site}.</p></section>
   </div>
-  <p class="note">${r ? `Checked in ${esc(r.checked || "")} from ${co.auto ? "public information drafted by our weekly update (it may be wrong)" : `${nm}'s own pages where they say it, and from public job posts and student reports`}. ` : ""}Numbers change every year. The company's own job post and offer letter are final. Never pay anyone to get a job.</p>`;
+  <p class="note">${r ? `Checked in ${esc(r.checked || "")} from ${co.auto ? "public information added by our weekly update (it may be wrong)" : `${nm}'s own pages where they say it, and from public job posts and student reports`}. ` : ""}Numbers change every year. The company's own job post and offer letter are final. Never pay anyone to get a job.</p>`;
 }
 function fillOpenings(co) {
   const el = $("coopen"); if (!el) return;
@@ -1309,7 +1309,7 @@ function company(el, co) {
    ${co.work || co.roles || co.careers ? `<div class="cocols">${co.work ? `<section><h4>What they work on</h4>${ul(co.work)}</section>` : ""}
    <section>${co.roles ? `<h4>Fresher roles</h4>${ul(co.roles)}` : ""}${co.how ? `<p class="hint">${esc(co.how)}</p>` : ""}
    ${co.careers ? `<p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} official site <span aria-hidden="true">↗</span></a></p>` : ""}</section></div>` : ""}
-   ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. The rounds are the usual pattern reported for this company and may change: the company's email is final.</p>` : ""}
+   ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. ${co.pattern === "general" ? `The rounds are the usual hiring pattern for ${esc((GEN[co.kindKey] || {}).a || "this kind of company")}, not ${esc(co.name)}'s own reported rounds` : "The rounds are the usual pattern reported for this company and may change"}: the company's email is final.</p>` : ""}
    ${co.wiki ? `<p class="hint">About ${esc(co.name)}: from <a href="${esc(co.wikiPage || "https://en.wikipedia.org/")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> and Wikidata, looked up just now.</p>` : ""}
    ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}. To get its own rounds here, use "Request ${esc(co.name)}" on the company search.</p>` : ""}</article>
   ${recBlock(co)}
@@ -1470,7 +1470,7 @@ function view(el, sub) {
     if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
   return () => { alive = false; stop() };
 }
-return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys, _kind: guessKind, _about: sentences };
 })();
 
 window.CompanyPrep=CompanyPrep;CompanyPrep.CP=CP;
