@@ -1,7 +1,7 @@
-# Mock interview > By company: adds up to 10 new companies and new practice questions every week, and adds a company
-# within minutes when a student opens a "Company request: <name>" issue. Free: GitHub Actions + GitHub Models, using this
-# workflow's own token (no API key is stored anywhere). Facts come from Wikipedia and Wikidata; AI answers are checked
-# twice. If tools/check.js fails, nothing is saved, so a bad run can never reach the site. Report: status/company-report.md.
+# Mock interview > By company: adds up to 10 new companies every week, and adds a company within minutes when a student
+# opens a "Company request: <name>" issue. Free: GitHub Actions only, no AI and no API key. Facts come from Wikipedia and
+# Wikidata; the rounds are our own general pattern for the kind of company. If tools/check.js fails, nothing is saved,
+# so a bad run can never reach the site. Report: status/company-report.md and the run's Summary page.
 name: Company practice update
 on:
   schedule:
@@ -11,15 +11,11 @@ on:
       max:
         description: "How many new companies (1-10)"
         default: "10"
-      questions:
-        description: "Also add new practice questions (1 = yes, 0 = no)"
-        default: "1"
   issues:
     types: [opened]
 permissions:
   contents: write
   issues: write
-  models: read
 concurrency:
   group: companies
   cancel-in-progress: false
@@ -33,28 +29,19 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Test the AI connection (result is on the run's Summary page)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          code=$(curl -s -o /tmp/ai.txt -w "%{http_code} %{content_type}" https://models.github.ai/inference/chat/completions \
-            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -d '{"model":"openai/gpt-4o-mini","max_tokens":20,"messages":[{"role":"user","content":"Say hello"}]}' || true)
-          { echo "### AI connection test"; echo "Answer: $code"; echo '```'; head -c 400 /tmp/ai.txt | tr -d '\r'; echo; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Add companies and questions
+      - name: Add companies
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX: ${{ github.event_name == 'issues' && '1' || inputs.max || '10' }}
-          QUESTIONS: ${{ github.event_name == 'issues' && '0' || inputs.questions || '1' }}
           ONLY: ${{ github.event_name == 'issues' && github.event.issue.title || '' }}
         run: node tools/co-update.js
       - name: Check the new data (keeps the old data if anything is wrong)
         run: |
           node tools/check.js > /tmp/check.txt || true
-          if tail -1 /tmp/check.txt | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping the old data."; tail -20 /tmp/check.txt; git checkout -- data/companies-auto.json data/questions-auto.json; fi
+          if tail -1 /tmp/check.txt | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping the old data."; tail -20 /tmp/check.txt; git checkout -- data/companies-auto.json; fi
       - name: Save the results
         run: |
           git config user.name "companies-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/companies-auto.json data/questions-auto.json status/company-report.md status/company-skip.json
+          git add data/companies-auto.json status/company-report.md status/company-skip.json
           if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Company practice update $(date -u +%F)" && git pull --rebase && git push; fi
