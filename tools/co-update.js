@@ -87,6 +87,7 @@ Each round: {"name", "what" (one simple sentence), "timer": "section" (each sect
 Use 2 to 5 rounds. Use realistic numbers. Interview rounds are "talk" sections with timer "round".`;
 const EXAMPLE = JSON.stringify({ kind: "IT services", full: "Example Technologies Limited", about: "An Indian IT services company that builds and runs software for banks and shops.", work: ["Software for banks", "Testing and support of client systems", "Cloud projects"],
   roles: ["Associate Software Engineer (entry role)"], how: "Apply through your college or the company careers site.", confidence: "medium",
+  rec: { pay: [["Associate Software Engineer", "₹4–4.5 LPA"]], elig: ["B.E. or B.Tech, 60% in 10th, 12th and degree.", "No active backlog."], cal: ["Campus drives from about August to December."] },
   rounds: [{ name: "Online test", timer: "section", what: "Maths, reasoning and English.", sections: [{ t: "quant", name: "Quantitative aptitude", n: 15, min: 20 }, { t: "reason", name: "Logical reasoning", n: 15, min: 20 }, { t: "verbal", name: "English", n: 15, min: 15 }] },
    { name: "Coding round", timer: "round", min: 45, what: "Two coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy" }] },
    { name: "Technical and HR interview", timer: "round", min: 30, what: "Project, basics and HR questions.", sections: [{ t: "talk", name: "Technical questions", n: 6, src: ["proj", "java", "dbms"] }, { t: "talk", name: "HR questions", n: 3, src: ["hr"] }] }] });
@@ -98,6 +99,7 @@ Write this company's page for freshers in India as JSON with: kind (for example 
 full (official name), about (1-2 sentences), work (3-4 short items), roles (fresher roles this company is widely known to hire for; if you are not sure, give ["Software engineer (fresher)"]),
 how (one sentence on how freshers usually apply), confidence ("high" if this company's fresher hiring pattern is widely reported, otherwise "low"), and rounds: the hiring rounds
 widely reported for freshers in India. If you do not know this company's rounds, use the usual rounds for its kind of company.
+Also give "rec" only if you are fairly sure, else leave it out: {"pay": [["fresher role", "package for freshers in India as usually reported, e.g. \u20b94\u20135 LPA"]] (1-4 rows), "elig": [eligibility lines: degree, marks, backlogs, gap] (1-5 short lines), "cal": [when it usually hires freshers: campus months, off campus] (1-3 short lines)}. Never invent exact dates.
 ${ROUND_RULES}
 Example of the format (not this company): ${EXAMPLE}`;
 function qPrompt(CB) {
@@ -156,6 +158,9 @@ const close = (a, b) => { const A = kws(a), B = kws(b); let c = 0; A.forEach(w =
           if (o.t === "talk") { o.src = (Array.isArray(x.src) ? x.src : []).filter(s => ["hr", "mr", "lp", "proj", "design", "growth", "dbms", "c", "java", "python", "sql", "dsa", "tech"].includes(s)); if (!o.src.length) o.src = ["hr"] }
           if (o.t === "essay") o.n = 1;
           return o }) })) };
+    if (d.rec && typeof d.rec === "object") { const L = (a, n, m) => (Array.isArray(a) ? a : []).map(x => clean(x, m)).filter(Boolean).slice(0, n);
+      const rec = { checked: new Date().toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }), pay: (Array.isArray(d.rec.pay) ? d.rec.pay : []).filter(p => Array.isArray(p) && p.length === 2).map(p => [clean(p[0], 70), clean(p[1], 160)]).filter(p => p[0] && p[1]).slice(0, 4), elig: L(d.rec.elig, 5, 200), cal: L(d.rec.cal, 3, 200) };
+      ["pay", "elig", "cal"].forEach(k => !rec[k].length && delete rec[k]); if (S.CompanyPrep._okRec(rec)) co.rec = rec }
     Object.keys(co).forEach(k => (co[k] === undefined || co[k] === "" || (Array.isArray(co[k]) && !co[k].length)) && delete co[k]);
     if (!co.about) co.about = clean(f.extract.split(". ").slice(0, 2).join(". "), 400);
     let ok = S.CompanyPrep._ok(co);

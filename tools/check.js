@@ -305,6 +305,10 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
       if (!/^https:\/\//.test(c.careers)) issues.push(`company ${c.id}: careers link must be https`);
       ["name", "full", "kind", "hq", "about", "how"].forEach(k => { if (!c[k]) issues.push(`company ${c.id}: ${k} is missing`); });
       if (!c.rounds.length) issues.push(`company ${c.id}: no rounds`);
+      if (!c.auto && !c.rec) issues.push(`company ${c.id}: recruiting facts (REC in js/co/companies.js) are missing`);
+      if (c.rec && !CompanyPrep._okRec(c.rec)) issues.push(`company ${c.id}: recruiting facts have the wrong shape or are too long`);
+      if (c.rec && !c.auto && !(c.rec.pay && c.rec.elig && c.rec.cal)) issues.push(`company ${c.id}: recruiting facts need pay, elig and cal`);
+      if (!CompanyPrep._keys(c).length) issues.push(`company ${c.id}: no name to match openings with`);
       c.rounds.forEach((r, i) => { const w = `company ${c.id} round ${i + 1}`;
         if (!["section", "round"].includes(r.timer)) issues.push(`${w}: timer must be section or round`);
         if (r.timer === "round" && !(r.min > 0)) issues.push(`${w}: round timer needs min`);
