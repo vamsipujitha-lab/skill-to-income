@@ -261,8 +261,10 @@ function fillOpenings(co) {
 }
 // total minutes of a round, and a short "54 questions" or "3 coding problems" line for it
 const rtot = r => r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
-const qsum = r => { const n = r.sections.reduce((a, x) => a + x.n, 0), only = r.sections.length === 1 ? r.sections[0].t : "";
-  return only === "coding" ? `${n} coding problem${n > 1 ? "s" : ""}` : only === "talk" ? `${n} interview questions` : only === "essay" ? "writing task" : only === "speak" ? `${n} speaking tasks` : `${n} questions` };
+// counted by kind, so a mixed round reads "20 questions + 2 coding problems", not "22 questions"
+const qsum = r => { const c = {}; r.sections.forEach(x => { const k = ["coding", "talk", "speak", "essay"].includes(x.t) ? x.t : "q"; c[k] = (c[k] || 0) + x.n });
+  const say = { q: n => `${n} question${n > 1 ? "s" : ""}`, coding: n => `${n} coding problem${n > 1 ? "s" : ""}`, talk: n => `${n} interview question${n > 1 ? "s" : ""}`, speak: n => `${n} speaking task${n > 1 ? "s" : ""}`, essay: n => n > 1 ? `${n} writing tasks` : "1 writing task" };
+  return ["q", "coding", "speak", "essay", "talk"].filter(k => c[k]).map(k => say[k](c[k])).join(" + ") };
 function company(el, co) {
   const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
   el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
@@ -276,7 +278,7 @@ function company(el, co) {
    ${co.wiki ? `<p class="hint">About ${esc(co.name)}: from <a href="${esc(co.wikiPage || "https://en.wikipedia.org/")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> and Wikidata, looked up just now.</p>` : ""}
    ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}. To get its own rounds here, use "Request ${esc(co.name)}" on the company search.</p>` : ""}</article>
   <section class="coflow" aria-labelledby="coflowh"><h3 class="sec" id="coflowh">How ${esc(co.name)} hires</h3>
-   <ol>${co.rounds.map((r, i) => `<li><button type="button" class="coflowb" data-jump="${i}"><span class="corn">Round ${i + 1}</span><span class="cofn">${esc(r.name)}</span><small>${esc(qsum(r))} · ${mins(rtot(r))}</small></button></li>`).join("")}</ol>
+   <ol class="cof${Math.min(co.rounds.length, 4)}">${co.rounds.map((r, i) => `<li><button type="button" class="coflowb" data-jump="${i}"><span class="corn">Round ${i + 1}</span><span class="cofn">${esc(r.name)}</span><small>${esc(qsum(r))} · ${mins(rtot(r))}</small></button></li>`).join("")}</ol>
    <p><button type="button" class="linkbtn" data-jump="rec">Pay, eligibility, hiring months and openings ↓</button></p></section>
   <h3 class="sec" id="corounds">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
