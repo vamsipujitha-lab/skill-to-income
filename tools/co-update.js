@@ -18,6 +18,11 @@ const today = new Date().toISOString().slice(0, 10), log = [];
 const norm = s => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 const clean = (s, n) => String(s || "").replace(/https?:\/\/\S+/g, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
 const TIMEOUT = () => AbortSignal.timeout(60000); // one minute per web call
+const LEGAL = /[,\s]+(inc|incorporated|plc|ltd|limited|llc|llp|gmbh|ag|sa|nv|bv|corp|corporation|co|pvt|private)\.?$/i;
+const short = t => { let x = String(t || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(); for (let i = 0; i < 3 && LEGAL.test(x); i++) x = x.replace(LEGAL, "").trim(); return x };
+// The Wikipedia page must be about the same company: the short names match, or one is the other plus more words
+// ("WPP" and "WPP plc" match; "Paytm Payments Services" and "Paytm Payments Bank" are two different companies).
+const sameCo = (a, b) => { const x = short(a).toLowerCase(), y = short(b).toLowerCase(); return x === y || x.startsWith(y + " ") || y.startsWith(x + " ") || norm(x) === norm(y) };
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(P(f), "utf8")) } catch (e) { return d } };
 
 // The page's own code, so new data is tested exactly as the site will use it.
@@ -33,11 +38,13 @@ const get = async (u, json = true) => { if (MOCK) return mockWeb(u); const r = a
 const COMPANYWORDS = /\b(company|corporation|conglomerate|multinational|firm|provider|startup|enterprise|bank|manufacturer|developer|subsidiary|business|platform|consultancy|marketplace)\b/i;
 async function facts(name) {
   const s = await get(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(name + " company")}&srlimit=5&format=json`);
-  const hits = ((s || {}).query || {}).search || [], n = norm(name);
+  const hits = ((s || {}).query || {}).search || [];
   for (const h of hits) {
-    if (!norm(h.title).includes(n.slice(0, Math.max(3, Math.min(n.length, 6))))) continue;
+    if (!sameCo(h.title, name)) continue;
     const sum = await get(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(h.title.replace(/ /g, "_"))}`);
     if (!sum || !sum.extract || !COMPANYWORDS.test(sum.description + " " + sum.extract)) continue;
+    // a company that has closed is not useful for job practice ("X was an Indian payments bank", "defunct")
+    if (/\bdefunct\b/i.test(sum.description || "") || new RegExp("^" + short(sum.title).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[^.]{0,80}?\\bwas an?\\b", "i").test(sum.extract)) return { closed: sum.title };
     const out = { title: sum.title, desc: clean(sum.description, 200), extract: clean(sum.extract, 1500), wiki: ((sum.content_urls || {}).desktop || {}).page || "" };
     if (sum.wikibase_item) { const wd = await get(`https://www.wikidata.org/wiki/Special:EntityData/${sum.wikibase_item}.json`), e = wd && wd.entities && wd.entities[sum.wikibase_item], cl = (e && e.claims) || {};
       const val = p => (((cl[p] || [])[0] || {}).mainsnak || {}).datavalue;
@@ -86,12 +93,12 @@ async function issueReply(num, text, close) {
   for (const c of picked) try {
     const f = await facts(c.name);
     if (!f) { log.push(`- ${c.name} (${c.from}): skipped, no company page found on Wikipedia.`); skip[norm(c.name)] = today; await issueReply(c.issue || (reqIssues[0] || {}).issue, `Thanks for the request. We could not find public information about "${c.name}" on Wikipedia, so it was not added automatically. You can still practise with the general pattern on the Mock interview page.`, true); continue }
-    const id = norm(f.title || c.name).slice(0, 40);
-    if (have.has(id)) { log.push(`- ${c.name}: skipped, it is the same company as one we already have (${f.title}).`); continue }
+    if (f.closed) { log.push(`- ${c.name} (${c.from}): skipped, ${f.closed} has closed (Wikipedia).`); skip[norm(c.name)] = today; continue }
+    const name = clean(short(f.title) || short(c.name), 60), id = norm(name).slice(0, 40);
+    if (have.has(id) || [...have].some(h => h.length >= 4 && id.length >= 4 && (id.startsWith(h) || h.startsWith(id)))) { log.push(`- ${c.name}: skipped, it is the same company as one we already have (${f.title}).`); continue }
     const k = S.CompanyPrep._kind({ desc: f.desc, extract: f.extract, since: f.since }), g = S.CompanyPrep._gen[k];
-    const name = clean(String(f.title || c.name).replace(/\s*\([^)]*\)\s*$/, ""), 60);
-    const co = { id, name, full: norm(f.title) !== norm(name) ? clean(f.title, 80) : undefined, kind: g.kind, kindKey: k, hq: f.hq, since: f.since,
-      about: clean(S.CompanyPrep._about(f.extract, 2), 400), careers: f.site, aliases: [norm(f.title) !== norm(c.name) ? c.name : ""].filter(Boolean), added: today, src: "Wikipedia, Wikidata",
+    const co = { id, name, full: norm(f.title.replace(/\([^)]*\)/g, "")) !== norm(name) ? clean(f.title.replace(/\s*\([^)]*\)\s*/g, " "), 80) : undefined, kind: g.kind, kindKey: k, hq: f.hq, since: f.since,
+      about: clean(S.CompanyPrep._about(f.extract, 2), 400), careers: f.site, aliases: [...new Set([f.title, c.name].map(x => clean(x, 60)).filter(x => norm(x) !== id))], added: today, src: "Wikipedia, Wikidata",
       pattern: "general", how: "Apply on the company's careers page, or through your college if it visits your campus.", rounds: JSON.parse(JSON.stringify(g.rounds)) };
     Object.keys(co).forEach(k => (co[k] === undefined || co[k] === "" || (Array.isArray(co[k]) && !co[k].length)) && delete co[k]);
     if (!co.about) co.about = clean(String(f.extract || "").split(". ").slice(0, 2).join(". "), 400);

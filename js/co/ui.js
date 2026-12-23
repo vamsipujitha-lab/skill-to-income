@@ -193,7 +193,7 @@ async function wikiLookup(name) {
 // guess the kind of company from Wikipedia's words, so the student does not have to choose
 function guessKind(w) {
   const t = (w.desc + " " + w.extract).toLowerCase();
-  if (/(information technology services|it services|consult|outsourc|business process|technology services and consulting|bank|insurance|manufactur|automotive|engineering company|conglomerate|telecommunications)/.test(t)) return "services";
+  if (/(information technology services|it services|consult|outsourc|business process|technology services and consulting|bank|insurance|manufactur|automotive|engineering|conglomerate|telecommunications|advertising|public relations|market(ing)? research|credit reporting)/.test(t)) return "services";
   if (w.since && w.since >= 2015) return "startup";
   return "product";
 }
