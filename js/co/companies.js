@@ -186,3 +186,61 @@ const COMPANIES = [
    {name:"Final interview (often with a senior manager)",timer:"round",min:45,what:"Growth mindset, team work and why Microsoft.",
     sections:[{t:"talk",name:"Behaviour and mindset",n:6,src:["growth","hr"]}]}]}
 ];
+
+// ---------- recruiting facts (pay, eligibility, hiring calendar) ----------
+// Checked in December 2026 from the companies' own careers pages where they say it, and from public job posts and
+// student reports where they don't. These change every year, so the page always says "as reported" and points to the
+// company's own site. pay: [role, package]; elig and cal: short lines in simple English.
+const REC_CHECKED = "December 2026";
+const REC = {
+ tcs:{pay:[["Ninja","₹3.4–3.6 LPA"],["Digital","₹7–7.3 LPA"],["Prime","₹9–11.5 LPA"]],
+  elig:["B.E., B.Tech, M.E., M.Tech, MCA or M.Sc. All branches can apply.","60% or more in 10th, 12th, diploma (if any) and degree.","At most 1 active backlog when you take the test. Clear it before you join.","Gap in studies: not more than 2 years.","Final-year students and the last 2 batches can usually apply."],
+  cal:["Campus drives: about August to December of your final year.","Off campus (All India NQT hiring): about once a year. The last one took registrations from 18 Feb to 20 Mar 2026, with tests from 10 Mar 2026.","Registration for the hiring drive is free on TCS NextStep."],
+  note:"Master's (PG) students get a slightly higher package in each role."},
+ infosys:{pay:[["Systems Engineer","₹3.6–4.5 LPA"],["Digital Specialist Engineer","₹6.25–7 LPA"],["Specialist Programmer L1","₹10–11 LPA"],["Specialist Programmer L2","₹16 LPA"],["Specialist Programmer L3","₹21 LPA"]],
+  elig:["B.E., B.Tech, M.E., M.Tech, MCA or M.Sc.","60% (or 6.0 CGPA) in 10th, 12th and degree.","No active backlog.","Gap in studies: up to 2 years (as reported)."],
+  cal:["Campus drives: about August to January.","Off campus drives for Specialist Programmer and DSE roles have opened late in the year and again around February to April.","HackWithInfy, Infosys's coding contest, can also lead to SP and DSE offers."],
+  note:"The ₹10–21 LPA Specialist Programmer packages were announced for the 2026 batch (reported in the news)."},
+ wipro:{pay:[["Project Engineer (Elite)","₹3.5 LPA"],["Turbo","₹6.5 LPA (₹5.5 LPA + ₹1 lakh retention bonus, as reported)"]],
+  elig:["B.E. or B.Tech (some drives also take M.E., M.Tech or MCA).","60% (or 6.0 CGPA) in 10th, 12th and degree.","No active backlog by the time you join.","Gap in studies: usually up to 1 year.","A service agreement (about 12 months) has been used in recent drives. Read your offer letter."],
+  cal:["Campus drives: about August to December.","Off campus Elite NTH: registration opens on the Wipro careers site, usually once a year (often early in the year)."]},
+ accenture:{pay:[["Associate Software Engineer (ASE)","₹4.5 LPA"],["Advanced ASE","₹6.5 LPA (some report up to ₹9 LPA)"]],
+  elig:["B.E., B.Tech, M.E., M.Tech, MCA or M.Sc (CS/IT). All engineering branches can apply.","No active backlog when you apply or join (Accenture's own job posts say this).","Marks: set for each drive. Reports say 60% to 65% in 10th, 12th and degree.","Gap in studies: not more than 1 year (as reported)."],
+  cal:["Campus drives: about August to December.","Off campus drives are posted on the Accenture careers site a few times a year."],
+  note:"Your test scores decide ASE or Advanced ASE. You don't choose the track."},
+ cognizant:{pay:[["GenC (Programmer Analyst Trainee)","₹4–4.5 LPA"],["GenC Pro","₹5.4 LPA"],["GenC Next","₹6.75 LPA"]],
+  elig:["B.E., B.Tech, M.E., M.Tech, MCA or M.Sc (some drives also take B.Sc or BCA for other roles).","60% in 10th, 12th, diploma and degree. 59.9% is not rounded up.","GenC Next often asks for 70%.","No active backlog."],
+  cal:["Campus drives for the next batch have opened from about August–September, with more in November–December.","Off campus GenC drives are posted on the Cognizant careers site."],
+  note:"Everyone is first checked for GenC. Stronger candidates are moved to GenC Pro or GenC Next."},
+ capgemini:{pay:[["Analyst","₹4.25 LPA (₹4 LPA + ₹25,000 one-time)"],["Analyst (higher)","₹5.75 LPA"],["Senior Analyst","₹7.5 LPA"]],
+  elig:["B.E., B.Tech, M.E., M.Tech, MCA or M.Sc.","60% (or 6.0 CGPA) in 10th, 12th, diploma and degree.","No active backlog. Past (cleared) backlogs are usually fine.","Gap in studies: up to 1 year."],
+  cal:["Exceller campus drives: about August to January.","Off campus Exceller windows have opened around August–September (one closed on 14 Jan 2026)."],
+  note:"How many coding questions you solve decides which package you get."},
+ hcltech:{pay:[["Fresher (Ascend offer)","₹3.5–4.5 LPA (changes with the city you are posted to)"],["Elite Engineer (AI skills)","₹18–22 LPA (reported)"]],
+  elig:["B.E., B.Tech, MCA, M.Sc and some other degrees, by drive.","Usually 60% (or 6.0 CGPA) in 10th, 12th and degree.","No active backlog.","Gap in studies: up to 1 year (as reported)."],
+  cal:["Campus drives through the year.","HCLTech added 6,136 freshers in July–September 2026 (its own results)."],
+  note:"Everyone who clears gets an Ascend offer. The Elite track is for students with strong AI, data or security projects."},
+ techm:{pay:[["Associate Software Engineer","₹3.25–4.5 LPA"],["Higher track (for strong coders)","₹5.5–7.5 LPA"]],
+  elig:["B.E. or B.Tech (CS, IT, ECE and related), MCA or M.Sc.","60% in 10th, 12th and degree (some drives ask 65%).","No active backlog.","Gap in studies: up to 1 year.","A service bond has been reported (about 2 years). Read your offer letter."],
+  cal:["Campus drives: about August to January.","Off campus roles are posted on careers.techmahindra.com."]},
+ ibm:{pay:[["Associate System Engineer","₹4.5–6.5 LPA (IBM does not publish this; reported range)"]],
+  elig:["B.E. or B.Tech in CS, IT or related branches (some posts also take MCA or M.Sc).","6.0 CGPA (or 60%).","No active backlog."],
+  cal:["Campus drives: about August to December.","Associate System Engineer roles are posted on the IBM careers site several times a year."]},
+ deloitte:{pay:[["Analyst Trainee (NLA)","about ₹4 LPA + variable pay"],["Analyst (some campus drives)","₹6.5–7.5 LPA (reported)"]],
+  elig:["B.E., B.Tech, M.E. or M.Tech (CS, IT and circuit branches like ECE and EEE), or MCA.","60% in your current degree.","No active backlog.","Usually only the final-year batch can apply."],
+  cal:["NLA (National Level Assessment) for the 2026 batch opened around December 2025, with a last date around 19 January 2026.","Campus drives through colleges."],
+  note:"Some trainee roles start as apprentices under the Apprenticeship Act. Read the offer."},
+ ltimindtree:{pay:[["Graduate Engineer Trainee","₹4–4.5 LPA"],["Higher track (strong AI and coding)","₹6.5–9 LPA (reported)"],["Associate Trainee (non-engineering degree)","₹3.19 LPA"]],
+  elig:["Set for each role and drive; there is no single cut-off on its careers page.","Most drives report 60% and no active backlog."],
+  cal:["Campus drives through colleges (campus hiring started again in 2025).","Off campus roles are posted on careers.ltimindtree.com."]},
+ zoho:{pay:[["Software Developer","₹6–8 LPA (reported)"],["Zoho Schools of Learning (after 12th)","₹10,000 a month in year 1, ₹15,000 in year 2"]],
+  elig:["No marks cut-off published. Zoho is known for not caring much about marks.","Developer drives: B.E., B.Tech or MCA, freshers to 1 year of experience.","Zoho Schools of Learning take students after 12th, with no degree."],
+  cal:["Off campus drives a few times a year, mostly for Chennai and other Tamil Nadu offices.","Fewer people are being hired in 2026 (reported)."]},
+ amazon:{pay:[["SDE-1 (fresher)","base about ₹19 lakh + joining bonus in years 1 and 2 + shares; total first year about ₹28–34 LPA (reported)"]],
+  elig:["B.E., B.Tech, M.Tech, MCA or M.Sc (CS, IT and circuit branches are most common).","Campus cut-offs are set by each college (often 6.5+ CGPA, as reported).","No active backlog."],
+  cal:["Campus drives: about July to December at many colleges.","6-month internships can turn into full-time offers.","Off campus: search \"SDE\" with \"India\" and \"university\" on amazon.jobs."]},
+ microsoft:{pay:[["Software Engineer (new graduate)","among the highest for freshers in India; reported totals (base + bonus + shares) are often above ₹40 LPA"]],
+  elig:["B.E., B.Tech, M.Tech or MCA, mostly CS and related branches.","Campus cut-offs are set by each college (often 7+ CGPA, as reported).","No active backlog."],
+  cal:["Explore internship (pre-final year) → software engineering internship → full-time offer.","Campus drives for final-year students: about July to September.","Off campus roles are posted on careers.microsoft.com."]}
+};
+COMPANIES.forEach(c => { if (REC[c.id]) c.rec = Object.assign({ checked: REC_CHECKED }, REC[c.id]) });

@@ -15271,7 +15271,7 @@ function renderInterview(sub){const v=document.getElementById("view");v.style.se
  if(!sub)sub=ivAuto?"subject":(jget(IVTAB,{}).t==="company"?"company":"subject");
  if(sub!=="subject"){const p=jget(IVTAB,{});p.t="company";jset(IVTAB,p);
   v.innerHTML=`<p class="eyebrow">Free tool</p><h2 class="ttl">🎤 Mock interview</h2>
-  <p class="lead2">Pick a company to see how it hires, then practise each round with a timer, like the real test. New questions every time. Nothing is sent anywhere.</p>${ivTabs("company")}<div id="cobox"><p class="hint" aria-live="polite">Loading company practice…</p></div>`;
+  <p class="lead2">Pick a company to see how it hires, then practise each round with a timer, like the real test. New questions every time. Your answers and scores stay on your device.</p>${ivTabs("company")}<div id="cobox"><p class="hint" aria-live="polite">Loading company practice…</p></div>`;
   const box=document.getElementById("cobox");let alive=true;toolCleanup=()=>{alive=false};
   loadCompany(ok=>{if(!alive||!box.isConnected)return;if(!ok){box.innerHTML=`<p class="note">Company practice could not load. It needs the internet: check your connection and open this page again, or open it on <a href="https://vamsipujitha-lab.github.io/skill-to-income/#interview:company" target="_blank" rel="noopener">our website</a>.</p>`;return}
    const st=CompanyPrep.view(box,sub);toolCleanup=()=>{alive=false;st()}});return}

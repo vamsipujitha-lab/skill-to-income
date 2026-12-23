@@ -117,9 +117,12 @@ function okCompany(c) {
   return c.rounds.every(r => str(r.name, 80) && str(r.what, 300) && ["section", "round"].includes(r.timer) && (r.timer === "section" || (r.min > 0 && r.min <= 300)) && Array.isArray(r.sections) && r.sections.length && r.sections.length <= 6 &&
     r.sections.every(x => SECT.includes(x.t) && str(x.name, 80) && Number.isInteger(x.n) && x.n > 0 && x.n <= 40 && (r.timer === "round" || (x.min > 0 && x.min <= 200)) && (x.t !== "talk" || (Array.isArray(x.src) && x.src.length && x.src.every(y => TALKSRC.includes(y))))));
 }
+// Recruiting facts (pay, eligibility, hiring calendar). Optional: a bad one is dropped, the company stays.
+const okRec = r => !!r && typeof r === "object" && (!r.pay || (Array.isArray(r.pay) && r.pay.length <= 6 && r.pay.every(p => Array.isArray(p) && p.length === 2 && str(p[0], 80) && str(p[1], 200)))) &&
+  ["elig", "cal"].every(k => !r[k] || (Array.isArray(r[k]) && r[k].length <= 8 && r[k].every(x => str(x, 240)))) && (!r.note || str(r.note, 300)) && !!((r.pay && r.pay.length) || (r.elig && r.elig.length) || (r.cal && r.cal.length));
 const okRow = r => Array.isArray(r) && r.length === 6 && r.every(x => str(x, 400)) && new Set(r.slice(1, 5)).size === 4;
 function mergeAuto(co, qs) {
-  if (Array.isArray(co)) co.forEach(c => { if (okCompany(c)) COMPANIES.push(Object.assign({}, c, { auto: 1 })) });
+  if (Array.isArray(co)) co.forEach(c => { if (okCompany(c)) { const o = Object.assign({}, c, { auto: 1 }); if (o.rec && !okRec(o.rec)) delete o.rec; COMPANIES.push(o) } });
   if (qs && typeof qs === "object") {
     [["V", CB.V], ["T", CB.T]].forEach(([k, bank]) => Object.entries(qs[k] || {}).forEach(([cat, rows]) => { if (!bank[cat] || !Array.isArray(rows)) return; rows.forEach(r => { if (okRow(r) && !bank[cat].some(o => o[0] === r[0])) bank[cat].push(r) }) }));
     Object.entries(qs.TALK || {}).forEach(([src, list]) => { if (!TALKSRC.includes(src) || !Array.isArray(list)) return; const b = CB.TALK[src] = CB.TALK[src] || []; list.forEach(q => { if (str(q, 300) && !b.includes(q)) b.push(q) }) });
@@ -142,41 +145,120 @@ function list(q) {
   const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase(), nm = cleanName(q);
   const L = COMPANIES.filter(c => !w || hay(c).includes(w));
   box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)}${c.hq ? " · " + esc(c.hq) : ""}</span><small>${c.rounds.length} rounds to practise${c.auto ? " · added recently" : ""}</small></a></li>`).join("")
-    : nm.length >= 2 ? `<li class="conew"><p><b>We don't have ${esc(nm)} yet.</b> You can practise now with the usual pattern for this kind of company. We also add new companies every week.</p>
+    : nm.length >= 2 ? `<li class="conew"><p><b>We don't have ${esc(nm)} yet.</b> You can practise now with the usual pattern for this kind of company. We also add new companies every week.</p><div id="cowiki"></div>
       <p class="cotag" id="cogenl">What kind of company is ${esc(nm)}?</p>
       <div class="segb" role="group" aria-labelledby="cogenl">${Object.entries(GEN).map(([k, g]) => `<button type="button" data-gen="${k}">${esc(g.label)}</button>`).join("")}</div>
       <p class="hint">Not sure? IT services companies (like TCS or Infosys) hire many freshers through aptitude tests. Product companies (like Amazon or Zoho) focus on coding. Startups are small, new companies.</p>
       <p><a class="xlink" href="${REPO}/issues/new?title=${encodeURIComponent("Company request: " + nm)}&body=${encodeURIComponent("Please add " + nm + " to company practice.\n\n(Sent from the Mock interview page. The weekly update reads requests that start with \"Company request:\".)")}" target="_blank" rel="noopener noreferrer">Request ${esc(nm)} on GitHub <span aria-hidden="true">↗</span></a> <span class="hint">(needs a free GitHub account)</span></p></li>`
     : `<li class="conone">Type a company name to search.</li>`;
   box.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { company(root, genCompany(nm, b.dataset.gen)); scrollTo(0, 0) });
+  clearTimeout(wikiTimer);
+  if (!L.length && nm.length >= 3) { const lk = $("cowiki"); if (lk) lk.innerHTML = `<p class="hint" aria-live="polite">Looking up ${esc(nm)} on Wikipedia…</p>`;
+    wikiTimer = setTimeout(async () => { const w = await wikiLookup(nm); const el = $("cowiki"); if (w === undefined || !el || cleanName(($("coq") || {}).value) !== nm) return;
+      if (!w) { el.innerHTML = `<p class="hint">We could not find ${esc(nm)} on Wikipedia. Pick the kind of company below to practise.</p>`; return }
+      const k = guessKind(w);
+      el.innerHTML = `<div class="cowk2"><p><b>Found on Wikipedia: ${esc(w.title)}</b>${w.desc ? ` · ${esc(w.desc)}` : ""}</p><p>${esc(sentences(w.extract, 2))}</p>
+        <p><button type="button" id="cowgo">Practise for ${esc(w.title)} now</button></p><p class="hint">This uses the usual rounds for ${esc(GEN[k].a)}. Not right? Pick another kind below.</p></div>`;
+      const lb = $("cogenl"), rq = box.querySelector(".conew a.xlink"); if (lb) lb.textContent = `What kind of company is ${w.title}?`;
+      if (rq) { rq.href = `${REPO}/issues/new?title=${encodeURIComponent("Company request: " + w.title)}&body=${encodeURIComponent("Please add " + w.title + " to company practice.\n\n(Sent from the Mock interview page.)")}`; rq.firstChild.textContent = `Request ${w.title} on GitHub ` }
+      $("cowgo").onclick = () => { company(root, wikiCompany(w, k)); scrollTo(0, 0) };
+      box.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { company(root, wikiCompany(w, b.dataset.gen)); scrollTo(0, 0) }) }, 600) }
   const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : L.length ? `${L.length} of ${COMPANIES.length} companies` : "No match";
 }
+// ---------- instant lookup on Wikipedia for a company we do not have (free, no key; only the typed company name is sent) ----------
+const WIKI = {}, COWORDS = /\b(company|corporation|conglomerate|multinational|firm|provider|startup|enterprise|bank|manufacturer|developer|subsidiary|business|platform|consultancy|marketplace)\b/i;
+const nrm = x => String(x || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+let wikiAbort = null;
+async function wikiLookup(name) {
+  const key = nrm(name); if (key in WIKI) return WIKI[key];
+  if (wikiAbort) wikiAbort.abort(); const ac = wikiAbort = new AbortController(), J = u => fetch(u, { signal: ac.signal }).then(r => r.ok ? r.json() : null);
+  try {
+    const s = await J(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(name + " company")}&srlimit=5&format=json&origin=*`);
+    for (const h of ((s || {}).query || {}).search || []) {
+      if (!nrm(h.title).includes(key.slice(0, Math.max(3, Math.min(key.length, 6))))) continue;
+      const m = await J(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(h.title.replace(/ /g, "_"))}`);
+      if (!m || !m.extract || m.type === "disambiguation" || !COWORDS.test((m.description || "") + " " + m.extract)) continue;
+      const out = { title: String(m.title).replace(/\s*\([^)]*\)\s*$/, ""), desc: String(m.description || ""), extract: String(m.extract), page: ((m.content_urls || {}).desktop || {}).page || "" };
+      if (m.wikibase_item && /^Q\d+$/.test(m.wikibase_item)) {
+        const wd = await J(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${m.wikibase_item}&props=claims&format=json&origin=*`), cl = (((wd || {}).entities || {})[m.wikibase_item] || {}).claims || {};
+        const val = p => (((cl[p] || [])[0] || {}).mainsnak || {}).datavalue;
+        const site = (val("P856") || {}).value; if (typeof site === "string" && /^https:\/\/[^\s"<>]+$/.test(site)) out.site = site;
+        const inc = ((val("P571") || {}).value || {}).time; if (inc) out.since = +String(inc).slice(1, 5) || undefined;
+        const hq = ((val("P159") || {}).value || {}).id; if (hq && /^Q\d+$/.test(hq)) { const w2 = await J(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${hq}&props=labels&languages=en&format=json&origin=*`); const l = ((((w2 || {}).entities || {})[hq] || {}).labels || {}).en; if (l) out.hq = String(l.value).slice(0, 40) }
+      }
+      return (WIKI[key] = out);
+    }
+    return (WIKI[key] = null);
+  } catch (e) { return e && e.name === "AbortError" ? undefined : (WIKI[key] = null) }
+}
+// guess the kind of company from Wikipedia's words, so the student does not have to choose
+function guessKind(w) {
+  const t = (w.desc + " " + w.extract).toLowerCase();
+  if (/(information technology services|it services|consult|outsourc|business process|technology services and consulting|bank|insurance|manufactur|automotive|engineering company|conglomerate|telecommunications)/.test(t)) return "services";
+  if (w.since && w.since >= 2015) return "startup";
+  return "product";
+}
+const sentences = (t, n) => (String(t).match(/[^.!?]+[.!?]+(\s|$)/g) || [t]).slice(0, n).join("").trim().slice(0, 420);
+const wikiCompany = (w, k) => { const g = GEN[k] || GEN.services; return { id: "", generic: 1, wiki: 1, name: w.title, full: "", kind: g.kind, hq: w.hq, since: w.since, careers: w.site, rounds: g.rounds, about: sentences(w.extract, 2), wikiPage: w.page } };
+let wikiTimer = 0;
 // The usual hiring pattern for each kind of company, used when we do not have the company yet.
 const GEN = {
-  services: { label: "IT services", kind: "IT services company", rounds: [
+  services: { label: "IT services", kind: "IT services company", a: "an IT services company", rounds: [
     { name: "Online aptitude test", timer: "section", what: "Maths, reasoning, English and computer basics: the usual first round in IT services hiring.", sections: [{ t: "quant", name: "Quantitative aptitude", n: 15, min: 20 }, { t: "reason", name: "Logical reasoning", n: 15, min: 20 }, { t: "verbal", name: "English", n: 15, min: 15 }, { t: "tech", name: "Computer basics", n: 10, min: 15, mix: "pseudo" }] },
     { name: "Coding round", timer: "round", min: 45, what: "Two easy coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy" }] },
     { name: "Technical interview", timer: "round", min: 30, what: "Your project, one language, DBMS and basics.", sections: [{ t: "talk", name: "Technical questions", n: 8, src: ["proj", "c", "java", "python", "dbms"] }] },
     { name: "HR interview", timer: "round", min: 15, what: "About you, relocation and joining.", sections: [{ t: "talk", name: "HR questions", n: 6, src: ["hr"] }] }] },
-  product: { label: "Product / tech company", kind: "Product company", rounds: [
+  product: { label: "Product / tech company", kind: "Product company", a: "a product company", rounds: [
     { name: "Online coding test", timer: "round", min: 75, what: "Two coding problems on arrays, strings, trees or graphs.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "medium" }] },
     { name: "Technical interview 1: problem solving", timer: "round", min: 60, what: "Data structure problems, explained out loud.", sections: [{ t: "talk", name: "Problem solving", n: 4, src: ["dsa"] }] },
     { name: "Technical interview 2: design and project", timer: "round", min: 60, what: "A small design question, your project and computer basics.", sections: [{ t: "talk", name: "Design and project", n: 5, src: ["design", "proj", "dbms"] }] },
     { name: "Hiring manager / HR", timer: "round", min: 30, what: "Team work, learning and why this company.", sections: [{ t: "talk", name: "Behaviour questions", n: 6, src: ["growth", "hr"] }] }] },
-  startup: { label: "Startup", kind: "Startup", rounds: [
+  startup: { label: "Startup", kind: "Startup", a: "a startup", rounds: [
     { name: "Coding assignment", timer: "round", min: 60, what: "Two practical coding problems.", sections: [{ t: "coding", name: "Coding", n: 2, tier: "easy-medium" }] },
     { name: "Technical interview", timer: "round", min: 45, what: "Your project in depth, how you build things, and a small design question.", sections: [{ t: "talk", name: "Project and design", n: 6, src: ["proj", "design", "tech"] }] },
     { name: "Founder or culture round", timer: "round", min: 30, what: "Why a startup, owning work, learning fast.", sections: [{ t: "talk", name: "Culture questions", n: 6, src: ["growth", "lp", "hr"] }] }] }
 };
 const genCompany = (name, k) => { const g = GEN[k] || GEN.services; return { id: "", generic: 1, name, full: "", kind: g.kind, rounds: g.rounds,
-  about: `We don't have details for ${name} yet. This page uses the usual hiring pattern for a ${g.kind.toLowerCase()}, so you can practise now. Check the careers page of ${name} for its real rounds.` } };
+  about: `We don't have details for ${name} yet. This page uses the usual hiring pattern for ${g.a}, so you can practise now. Check the careers page of ${name} for its real rounds.` } };
 function home(el) {
   el.innerHTML = `<div class="cohome">
    <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
    <p class="hint" id="costat" aria-live="polite"></p>
    <ul class="cogrid" id="colist"></ul>
-   <p class="note">The rounds shown are the patterns students and colleges have reported for recent drives. Companies change them often, so the email you get from the company is always final. The questions are our own practice questions in the same style, not real company papers. We are not linked to these companies.</p></div>`;
+   <p class="note">The rounds shown are the patterns students and colleges have reported for recent drives. Companies change them often, so the email you get from the company is always final. The questions are our own practice questions in the same style, not real company papers. We are not linked to these companies. If you search for a company we don't have, only its name is sent to Wikipedia to look it up.</p></div>`;
   const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); list("");
+}
+// ---------- recruiting: pay, eligibility, hiring calendar and today's openings ----------
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function coKeys(co) { const n = String(co.name || ""), inner = (/\(([^)]+)\)/.exec(n) || [])[1];
+  return [n.replace(/\s*\([^)]*\)\s*/g, " "), inner, co.full, ...(co.aliases || [])].filter(Boolean).map(k => String(k).replace(/\b(limited|ltd|pvt|private|inc|corporation|corp|technologies|services)\b\.?/gi, "").replace(/\s+/g, " ").trim()).filter(k => k.length >= 3) }
+function coOpenings(co) {
+  if (typeof openings !== "function") return [];
+  const res = coKeys(co).map(k => new RegExp("(^|[^a-z0-9])" + reEsc(k.toLowerCase()) + "($|[^a-z0-9])"));
+  let all = []; try { all = openings() } catch (e) { return [] }
+  return all.filter(o => o && typeof o.company === "string" && res.some(r => r.test(o.company.toLowerCase())));
+}
+function recBlock(co) {
+  const r = co.rec, ul = a => `<ul>${a.map(w => `<li>${esc(w)}</li>`).join("")}</ul>`, nm = esc(co.name);
+  const site = co.careers ? `<a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${nm} careers page <span aria-hidden="true">↗</span></a>` : "its careers page";
+  const pay = r && r.pay && r.pay.length ? `<div class="tablewrap"><table class="cotbl corpay"><thead><tr><th>Role</th><th>Package (as reported)</th></tr></thead><tbody>${r.pay.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("")}</tbody></table></div>` : `<p>Not known yet for ${nm}. The package is written in the job post and the offer letter.</p>`;
+  const elig = r && r.elig && r.elig.length ? ul(r.elig) : `<p>Not known yet for ${nm}. Most Indian companies ask for about 60% in 10th, 12th and degree and no active backlog, but check the job post.</p>`;
+  const cal = r && r.cal && r.cal.length ? ul(r.cal) : ul(["Campus drives in India mostly run from about August to December of the final year.", `Off campus roles appear on ${co.name}'s careers page through the year.`]);
+  return `<h3 class="sec" id="corech">Recruiting</h3>
+  <div class="corec">
+   <section class="block"><h4>Salary / package</h4>${pay}${r && r.note ? `<p class="hint">${esc(r.note)}</p>` : ""}</section>
+   <section class="block"><h4>Eligibility</h4>${elig}</section>
+   <section class="block"><h4>Hiring calendar</h4>${cal}</section>
+   <section class="block coopen"><h4>Current openings</h4><div id="coopen" aria-live="polite"><p class="hint">Looking at today's openings …</p></div><p class="hint">Always apply on ${site}.</p></section>
+  </div>
+  <p class="note">${r ? `Checked in ${esc(r.checked || "")} from ${co.auto ? "public information drafted by our weekly update (it may be wrong)" : `${nm}'s own pages where they say it, and from public job posts and student reports`}. ` : ""}Numbers change every year. The company's own job post and offer letter are final. Never pay anyone to get a job.</p>`;
+}
+function fillOpenings(co) {
+  const el = $("coopen"); if (!el) return;
+  const show = () => { if (!el.isConnected) return; const L = coOpenings(co), n = L.length, top = L.slice(0, 5);
+    el.innerHTML = n ? `<p>${n} opening${n > 1 ? "s" : ""} at ${esc(co.name)} in our daily list today:</p><ul class="coopl">${top.map(o => `<li><a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer">${esc(o.role)} <span aria-hidden="true">↗</span></a><small>${esc([o.city, o.exp, o.pay].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>${n > 5 ? `<p><a href="#get-hired">See all ${n} on Get hired</a></p>` : ""}`
+      : `<p>No ${esc(co.name)} openings in our daily list today. Our list reads the careers pages of other companies, so look at ${esc(co.name)}'s own careers page, or see <a href="#get-hired">all openings on Get hired</a>.</p>` };
+  if (typeof loadFeed === "function") { try { loadFeed(show) } catch (e) { show() } } else show();
 }
 function company(el, co) {
   const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
@@ -184,11 +266,13 @@ function company(el, co) {
   <article class="coabout block"><h3 class="coname">${esc(co.name)}${co.full ? ` <small>${esc(co.full)}</small>` : ""}</h3>
    <p class="cometa">${esc(meta)}</p>
    <p>${esc(co.about)}</p>
-   ${co.work || co.roles ? `<div class="cocols">${co.work ? `<section><h4>What they work on</h4>${ul(co.work)}</section>` : ""}
+   ${co.work || co.roles || co.careers ? `<div class="cocols">${co.work ? `<section><h4>What they work on</h4>${ul(co.work)}</section>` : ""}
    <section>${co.roles ? `<h4>Fresher roles</h4>${ul(co.roles)}` : ""}${co.how ? `<p class="hint">${esc(co.how)}</p>` : ""}
    ${co.careers ? `<p><a class="xlink" href="${esc(co.careers)}" target="_blank" rel="noopener noreferrer">${esc(co.name)} official site <span aria-hidden="true">↗</span></a></p>` : ""}</section></div>` : ""}
    ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. The rounds are the usual pattern reported for this company and may change: the company's email is final.</p>` : ""}
-   ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}.</p>` : ""}</article>
+   ${co.wiki ? `<p class="hint">About ${esc(co.name)}: from <a href="${esc(co.wikiPage || "https://en.wikipedia.org/")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> and Wikidata, looked up just now.</p>` : ""}
+   ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}. To get its own rounds here, use "Request ${esc(co.name)}" on the company search.</p>` : ""}</article>
+  ${recBlock(co)}
   <h3 class="sec">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
   <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
@@ -197,6 +281,7 @@ function company(el, co) {
     <p class="cotot">Total time: <b>${mins(tot)}</b>${r.timer === "section" ? ". Each section has its own clock and closes at 0; you cannot go back to a closed section." : ". One clock for the whole round; it closes at 0."}${r.sections.some(s => !AUTO[s.t]) ? " Interview, speaking and writing parts are rated by you." : ""}</p>
     <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>`;
   el.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(co, +b.dataset.start));
+  fillOpenings(co);
 }
 function start(co, ri0) {
   const r = co.rounds[ri0], secs = r.sections.map(s => ({ def: s, items: buildSection(s, co), ans: {}, used: 0 }));
@@ -345,5 +430,5 @@ function view(el, sub) {
     if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
   return () => { alive = false; stop() };
 }
-return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _merge: mergeAuto, _gen: GEN };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys };
 })();
