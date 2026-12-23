@@ -15443,9 +15443,13 @@ const progName=p=>typeof PROGRAMS==="object"&&hasOwn(PROGRAMS,p)?PROGRAMS[p].nam
 // loaded only when Get hired opens). Bad entries are skipped, never shown. A daily list older than 10 days is not shown.
 const FEED_MAX_AGE=10, POST_MAX_AGE=60;   // keep in step with MAX_AGE_DAYS in tools/feeds.js
 const feedOk=()=>typeof FEED==="object"&&FEED&&Array.isArray(typeof unpackFeed==="function"?unpackFeed(FEED):FEED.items)&&/^\d{4}-\d{2}-\d{2}/.test(FEED.updated||"")&&dayDiff(String(FEED.updated).slice(0,10))<=FEED_MAX_AGE;
+// The daily list is loaded once. Every caller gets its answer: also a caller that comes after the file has failed
+// (no internet), which used to wait forever because the "error" event had already happened.
 function loadFeed(cb){if(typeof FEED!=="undefined"||typeof document==="undefined"){cb();return}
- const old=document.getElementById("feedjs");if(old){old.addEventListener("load",()=>cb(),{once:true});old.addEventListener("error",()=>cb(),{once:true});return}
- const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
+ const old=document.getElementById("feedjs");
+ if(old&&old.dataset.done){old.remove()}  // tried before and failed: try once more
+ else if(old){let d=false;const f=()=>{if(!d){d=true;cb()}};old.addEventListener("load",f,{once:true});old.addEventListener("error",f,{once:true});setTimeout(f,8000);return}
+ const sc=document.createElement("script");sc.id="feedjs";sc.src="js/data/feed.js";let done=false;const fin=()=>{if(!done){done=true;sc.dataset.done="1";cb()}};sc.onload=fin;sc.onerror=fin;setTimeout(fin,8000);document.head.appendChild(sc)}
 const fieldOfOp=o=>typeof FIELDS!=="undefined"&&FIELDS.some(f=>f[0]===o.field)?o.field:(typeof PROG_FIELD!=="undefined"&&hasOwn(PROG_FIELD,o.program)?PROG_FIELD[o.program]:(typeof fieldOf==="function"?fieldOf(o.role):"other"));
 function openings(){const O=typeof OPENINGS==="object"&&OPENINGS&&Array.isArray(OPENINGS.items)?OPENINGS.items:[],F=feedOk()?FEED.items:[],t=dkey(),seen=new Set();
  const ok=(o,feed)=>{if(!o||typeof o!=="object"||!/^[a-z0-9-]{3,60}$/.test(o.id||"")||seen.has(o.id))return false;
@@ -16094,7 +16098,7 @@ function fmCourseModel(k){const S=SYL[k],n=S.levels.length;
  return {kind:"cmap",key:k,eyebrow:"Course map",title:S.name,color:S.color,sections,list:`#${k}:list`,listLabel:"See it as a list",
   goal:{href:`#${k}:questions`,title:`Goal: job-ready in ${S.short}`,text:"Practise the interview questions, then build the projects"}}}
 // Overview line: every station in one row, coloured by its course; a gap between sections; the goal star at the end.
-function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="",px=null,py=46;const Y=58,pts=[];
+function fmOverviewLine(M,path){let x=34,svg="",dots="",lab="";const Y=58,pts=[];
  M.sections.forEach((sec,si)=>{if(si)x+=18;lab+=`<text x="${x-10}" y="22" class="ov-lab on" style="--lc:${sec.color}">${esc(M.kind==="pmap"?"Phase "+(si+1):sec.title)}</text>`;
   sec.boxes.forEach(b=>{pts.push({x,b});x+=46})});
  pts.forEach((q,i)=>{if(i)svg+=`<path d="M ${pts[i-1].x} ${Y} L ${q.x} ${Y}" class="ov-line on" style="--lc:${q.b.color}" pathLength="1"/>`});
@@ -16243,7 +16247,7 @@ const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one tok
 // New since your last visit: remember the topic count of each started course; on the next visit show what grew.
 function newSince(){let seen={};try{seen=JSON.parse(localStorage.getItem("sti-seen-topics")||"{}")||{}}catch(e){}
  const now={},grew=[];ORDER.forEach(k=>{const n=counts(k)[1];now[k]=n;if(counts(k)[0]>0&&seen[k]&&n>seen[k])grew.push([k,n-seen[k]])});
- const at=seen.__at||"";if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
+ if(!seen.__at||Date.now()-Date.parse(seen.__at)>6*3600e3){now.__at=new Date().toISOString();try{localStorage.setItem("sti-seen-topics",JSON.stringify(now))}catch(e){}}
  else if(!grew.length)return "";
  return grew.length?`<p class="hnew">✨ New since your last visit: ${grew.map(([k,d])=>`<a href="#${esc(k)}">${d} new topic${d>1?"s":""} in ${esc(SYL[k].short)}</a>`).join(" · ")}</p>`:""}
 function continueCard(){

@@ -16,15 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
       - name: Read company careers pages
         run: node tools/feeds.js
       - name: Check the new list (keeps yesterday's list if anything is wrong)
         run: |
-          if node tools/check.js | tail -1 | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping yesterday's list."; node tools/check.js | tail -20; git checkout -- js/data/feed.js; fi
+          node tools/check.js > /tmp/check.txt || true
+          if tail -1 /tmp/check.txt | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping yesterday's list."; tail -20 /tmp/check.txt; git checkout -- js/data/feed.js; fi
       - name: Save the results
         run: |
           git config user.name "jobs-bot"

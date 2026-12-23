@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
       - name: Add companies and questions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,7 +42,8 @@ jobs:
         run: node tools/co-update.js
       - name: Check the new data (keeps the old data if anything is wrong)
         run: |
-          if node tools/check.js | tail -1 | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping the old data."; node tools/check.js | tail -20; git checkout -- data/companies-auto.json data/questions-auto.json; fi
+          node tools/check.js > /tmp/check.txt || true
+          if tail -1 /tmp/check.txt | grep -q "No issues found"; then echo "Check passed."; else echo "Check failed: keeping the old data."; tail -20 /tmp/check.txt; git checkout -- data/companies-auto.json data/questions-auto.json; fi
       - name: Save the results
         run: |
           git config user.name "companies-bot"

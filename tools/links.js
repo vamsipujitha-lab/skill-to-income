@@ -146,7 +146,6 @@ async function checkAll(links, checker = checkOne, workers = 6) {
 // ---------- Replacement videos (YouTube Data API v3, free key, 10,000 units a day) ----------
 // One search costs 101 units, so at most MAX_SEARCHES (default 40) searches run per check.
 const WATCH = /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/;
-const ytId = (u) => (/[?&]v=([\w-]{11})/.exec(u) || [])[1];
 const isoMin = (d) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ""); return m ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) + (+(m[3] || 0)) / 60 : 0; };
 const fmtLen = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h}h ${m}m` : `${m} min`; };
 const DEVA = /[ऀ-ॿ]/;

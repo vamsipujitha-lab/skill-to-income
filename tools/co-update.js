@@ -20,6 +20,8 @@ const UA = { "User-Agent": "SkillToIncomeBot/1.0 (https://github.com/" + REPO + 
 const today = new Date().toISOString().slice(0, 10), log = [], sleep = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 const clean = (s, n) => String(s || "").replace(/https?:\/\/\S+/g, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+const TIMEOUT = () => AbortSignal.timeout(60000); // one minute per web call
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(P(f), "utf8")) } catch (e) { return d } };
 
 // The page's own code, so new data is tested exactly as the site will use it.
@@ -35,16 +37,17 @@ async function ai(models, system, user, tag) {
   if (MOCK) return mockAI(tag, user);
   for (const model of models) for (let t = 0; t < 3; t++) {
     const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOKEN },
-      body: JSON.stringify({ model, temperature: 0.2, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }) }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
-    if (r.ok) { const j = await r.json(); const txt = (((j.choices || [])[0] || {}).message || {}).content || ""; try { return JSON.parse(txt.replace(/^```(json)?|```$/g, "")) } catch (e) { log.push(`- AI reply from ${model} was not JSON (${tag})`); break } }
-    const why = (await r.text()).slice(0, 160); log.push(`- ${model} answered ${r.status} for ${tag}: ${why}`);
+      body: JSON.stringify({ model, temperature: 0.2, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), signal: TIMEOUT() }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
+    if (r.ok) { const j = await r.json().catch(() => null); const txt = ((((j && j.choices) || [])[0] || {}).message || {}).content || "";
+      try { const d = JSON.parse(String(txt).trim().replace(/^```(json)?|```$/g, "")); if (isObj(d)) return d } catch (e) {} log.push(`- AI reply from ${model} was not a JSON object (${tag})`); break }
+    const why = String(await r.text().catch(() => "")).slice(0, 160).replace(/\s+/g, " "); log.push(`- ${model} answered ${r.status} for ${tag}: ${why}`);
     if (r.status === 429) { await sleep(20000 * (t + 1)); continue } break;
   }
   return null;
 }
 
 // ---------- facts from Wikipedia and Wikidata ----------
-const get = async (u, json = true) => { if (MOCK) return mockWeb(u); const r = await fetch(u, { headers: UA }).catch(() => null); if (!r || !r.ok) return null; return json ? r.json().catch(() => null) : r.text() };
+const get = async (u, json = true) => { if (MOCK) return mockWeb(u); const r = await fetch(u, { headers: UA, signal: TIMEOUT() }).catch(() => null); if (!r || !r.ok) return null; return json ? r.json().catch(() => null) : r.text() };
 const COMPANYWORDS = /\b(company|corporation|conglomerate|multinational|firm|provider|startup|enterprise|bank|manufacturer|developer|subsidiary|business|platform|consultancy|marketplace)\b/i;
 async function facts(name) {
   const s = await get(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(name + " company")}&srlimit=5&format=json`);
@@ -67,14 +70,14 @@ async function facts(name) {
 // ---------- picking companies ----------
 async function openRequests() {
   if (MOCK || !TOKEN) return [];
-  const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { headers: { Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json", ...UA } }).catch(() => null);
-  if (!r || !r.ok) return [];
-  return (await r.json()).filter(i => !i.pull_request && /^company request:/i.test(i.title)).map(i => ({ name: clean(i.title.replace(/^company request:\s*/i, ""), 60), issue: i.number }));
+  const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { headers: { Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json", ...UA }, signal: TIMEOUT() }).catch(() => null);
+  if (!r || !r.ok) return []; const list = await r.json().catch(() => []);
+  return (Array.isArray(list) ? list : []).filter(i => i && typeof i.title === "string").filter(i => !i.pull_request && /^company request:/i.test(i.title)).map(i => ({ name: clean(i.title.replace(/^company request:\s*/i, ""), 60), issue: i.number }));
 }
 async function issueReply(num, text, close) {
   if (MOCK || !TOKEN || !num) return; const h = { Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json", "Content-Type": "application/json", ...UA };
-  await fetch(`https://api.github.com/repos/${REPO}/issues/${num}/comments`, { method: "POST", headers: h, body: JSON.stringify({ body: text }) }).catch(() => {});
-  if (close) await fetch(`https://api.github.com/repos/${REPO}/issues/${num}`, { method: "PATCH", headers: h, body: JSON.stringify({ state: "closed" }) }).catch(() => {});
+  await fetch(`https://api.github.com/repos/${REPO}/issues/${num}/comments`, { method: "POST", headers: h, body: JSON.stringify({ body: text }), signal: TIMEOUT() }).catch(() => {});
+  if (close) await fetch(`https://api.github.com/repos/${REPO}/issues/${num}`, { method: "PATCH", headers: h, body: JSON.stringify({ state: "closed" }), signal: TIMEOUT() }).catch(() => {});
 }
 
 // ---------- prompts ----------
@@ -124,12 +127,14 @@ const close = (a, b) => { const A = kws(a), B = kws(b); let c = 0; A.forEach(w =
 // ---------- main ----------
 (async () => {
   const S = loadSite(), auto = readJSON("data/companies-auto.json", []), qauto = readJSON("data/questions-auto.json", { V: {}, T: {}, TALK: {} });
-  const skip = readJSON("status/company-skip.json", {});
+  // job-feed names that failed are left alone for 90 days, then tried again (pages and the AI change)
+  const skip = readJSON("status/company-skip.json", {}), skipped = k => !!skip[k] && Date.now() - Date.parse(skip[k]) < 90 * 864e5;
+  Object.keys(skip).forEach(k => !skipped(k) && delete skip[k]);
   const have = new Set(S.COMPANIES.concat(auto).flatMap(c => [c.id, norm(c.name), norm(c.full), ...(c.aliases || []).map(norm)]).filter(Boolean));
   // 1. candidates in order: our list, student requests, job feed
   // "Paytm Payments Services" and "Paytm", or "WPP Media" and "WPP", are one company for students
   const safeName = n => String(n || "").replace(/[^A-Za-z0-9 &.()\-]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
-  const cand = [], near = k => [...have, ...cand.map(c => norm(c.name))].some(h => h.length >= 4 && k.length >= 4 && (k.startsWith(h) || h.startsWith(k))), add = (name, from, issue) => { name = safeName(name); const k = norm(name); if (k.length < 2 || have.has(k) || near(k) || cand.some(c => norm(c.name) === k) || (skip[k] && from === "job feed")) return; cand.push({ name: clean(name, 60), from, issue }) };
+  const cand = [], near = k => [...have, ...cand.map(c => norm(c.name))].some(h => h.length >= 4 && k.length >= 4 && (k.startsWith(h) || h.startsWith(k))), add = (name, from, issue) => { name = safeName(name); const k = norm(name); if (k.length < 2 || have.has(k) || near(k) || cand.some(c => norm(c.name) === k) || (from === "job feed" && skipped(k))) return; cand.push({ name: clean(name, 60), from, issue }) };
   if (ONLY) add(ONLY, "request");
   else {
     (fs.existsSync(P("data/company-requests.txt")) ? fs.readFileSync(P("data/company-requests.txt"), "utf8").split("\n") : []).map(l => l.trim()).filter(l => l && !l.startsWith("#")).forEach(n => add(n, "our list"));
@@ -140,7 +145,7 @@ const close = (a, b) => { const A = kws(a), B = kws(b); let c = 0; A.forEach(w =
   const picked = cand.slice(0, MAX), added = [];
   log.push(`# Company update ${today}`, "", `Candidates: ${cand.length}. Trying ${picked.length}.`, "");
   // 2-3. each company
-  for (const c of picked) {
+  for (const c of picked) try {
     const f = await facts(c.name);
     if (!f) { log.push(`- ${c.name} (${c.from}): skipped, no company page found on Wikipedia.`); skip[norm(c.name)] = today; await issueReply(c.issue || (reqIssues[0] || {}).issue, `Thanks for the request. We could not find public information about "${c.name}" on Wikipedia, so it was not added automatically. You can still practise with the general pattern on the Mock interview page.`, true); continue }
     const d = await ai(MODELS, SYS, companyPrompt(c.name, f), "company " + c.name);
@@ -150,33 +155,33 @@ const close = (a, b) => { const A = kws(a), B = kws(b); let c = 0; A.forEach(w =
     const co = { id, name: clean(String(f.title || c.name).replace(/\s*\([^)]*\)\s*$/, ""), 60), full: clean(d.full || f.title, 80), kind: clean(d.kind, 40) || "Company", hq: f.hq, since: f.since,
       about: clean(d.about, 400), work: (Array.isArray(d.work) ? d.work : []).map(x => clean(x, 120)).filter(Boolean).slice(0, 5), roles: (Array.isArray(d.roles) ? d.roles : []).map(x => clean(x, 80)).filter(Boolean).slice(0, 4),
       how: clean(d.how, 200), careers: f.site, aliases: [norm(f.title) !== norm(c.name) ? f.title : ""].filter(Boolean), added: today, src: "Wikipedia, Wikidata", confidence: d.confidence === "high" ? "high" : "low",
-      rounds: (Array.isArray(d.rounds) ? d.rounds : []).slice(0, 5).map(r => ({ name: clean(r.name, 70), what: clean(r.what, 200), timer: r.timer === "section" ? "section" : "round", ...(r.timer === "section" ? {} : { min: Math.max(10, Math.min(240, Math.round(+r.min) || 30)) }),
-        sections: (Array.isArray(r.sections) ? r.sections : []).slice(0, 6).map(x => { const o = { t: String(x.t), name: clean(x.name, 70), n: Math.max(1, Math.min(40, Math.round(+x.n) || 10)) };
+      rounds: (Array.isArray(d.rounds) ? d.rounds : []).filter(isObj).slice(0, 5).map(r => ({ name: clean(r.name, 70), what: clean(r.what, 200), timer: r.timer === "section" ? "section" : "round", ...(r.timer === "section" ? {} : { min: Math.max(10, Math.min(240, Math.round(+r.min) || 30)) }),
+        sections: (Array.isArray(r.sections) ? r.sections : []).filter(isObj).slice(0, 6).map(x => { const o = { t: String(x.t), name: clean(x.name, 70), n: Math.max(1, Math.min(40, Math.round(+x.n) || 10)) };
           if (r.timer === "section") o.min = Math.max(5, Math.min(180, Math.round(+x.min) || 20));
           if (o.t === "coding") { o.tier = ["easy", "easy-medium", "medium", "medium-hard"].includes(x.tier) ? x.tier : "easy"; o.n = Math.min(o.n, 5) }
           if (o.t === "pseudo") o.style = x.style === "pseudo" ? "pseudo" : "c";
           if (o.t === "talk") { o.src = (Array.isArray(x.src) ? x.src : []).filter(s => ["hr", "mr", "lp", "proj", "design", "growth", "dbms", "c", "java", "python", "sql", "dsa", "tech"].includes(s)); if (!o.src.length) o.src = ["hr"] }
           if (o.t === "essay") o.n = 1;
           return o }) })) };
-    if (d.rec && typeof d.rec === "object") { const L = (a, n, m) => (Array.isArray(a) ? a : []).map(x => clean(x, m)).filter(Boolean).slice(0, n);
+    if (isObj(d.rec)) { const L = (a, n, m) => (Array.isArray(a) ? a : []).map(x => clean(x, m)).filter(Boolean).slice(0, n);
       const rec = { checked: new Date().toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }), pay: (Array.isArray(d.rec.pay) ? d.rec.pay : []).filter(p => Array.isArray(p) && p.length === 2).map(p => [clean(p[0], 70), clean(p[1], 160)]).filter(p => p[0] && p[1]).slice(0, 4), elig: L(d.rec.elig, 5, 200), cal: L(d.rec.cal, 3, 200) };
       ["pay", "elig", "cal"].forEach(k => !rec[k].length && delete rec[k]); if (S.CompanyPrep._okRec(rec)) co.rec = rec }
     Object.keys(co).forEach(k => (co[k] === undefined || co[k] === "" || (Array.isArray(co[k]) && !co[k].length)) && delete co[k]);
-    if (!co.about) co.about = clean(f.extract.split(". ").slice(0, 2).join(". "), 400);
+    if (!co.about) co.about = clean(String(f.extract || "").split(". ").slice(0, 2).join(". "), 400);
     let ok = S.CompanyPrep._ok(co);
     if (ok) try { co.rounds.forEach(r => r.sections.forEach(x => { if (S.CompanyPrep._build(x, co).length !== x.n) throw new Error(x.name) })) } catch (e) { ok = false }
-    if (!ok) { log.push(`- ${c.name}: skipped, the drafted rounds did not pass our checks.`); continue }
+    if (!ok) { log.push(`- ${c.name}: skipped, the drafted rounds did not pass our checks.`); skip[norm(c.name)] = today; continue }
     S.COMPANIES.push(co); auto.push(co); have.add(id); have.add(norm(co.name)); added.push(co);
     log.push(`- Added **${co.name}** (${c.from}; ${co.rounds.length} rounds; pattern confidence ${co.confidence}).`);
     for (const iss of [c.issue, ...reqIssues.map(r => r.issue)].filter(Boolean)) await issueReply(iss, `Added! ${co.name} is now on the Mock interview page (By company). The new page appears after the next deploy, usually within minutes.`, true);
-  }
+  } catch (e) { log.push(`- ${c.name}: skipped, something went wrong (${clean(e && e.message, 120)}).`) }
   // 4. new questions, every answer checked twice
   let qa = 0, qd = 0, ta = 0;
-  if (WANT_Q && !ONLY) {
+  if (WANT_Q && !ONLY) try {
     const d = await ai(MODELS, SYS, qPrompt(S.CB), "questions");
     if (d) {
       const rows = [];
-      [["V", S.CB.V], ["T", S.CB.T]].forEach(([k, bank]) => Object.entries(d[k] || {}).forEach(([cat, list]) => { if (!bank[cat] || !Array.isArray(list)) return;
+      [["V", S.CB.V], ["T", S.CB.T]].forEach(([k, bank]) => Object.entries(isObj(d[k]) ? d[k] : {}).forEach(([cat, list]) => { if (!bank[cat] || !Array.isArray(list)) return;
         list.forEach(r => { if (!(Array.isArray(r) && r.length === 6)) return; r = r.map(x => clean(x, 300)); if (r.some(x => !x) || new Set(r.slice(1, 5).map(norm)).size !== 4 || /all of the above|none of (the|these)/i.test(r.slice(1, 5).join(" "))) return;
           const nq = norm(r[0] + r[1]); if (bank[cat].some(o => norm(o[0] + o[1]) === nq) || rows.some(o => norm(o.r[0] + o.r[1]) === nq)) return;
           if (k === "V" && /Choose the correct sentence|Arrange/.test(r[0]) && bank[cat].some(o => norm(o[1]) === norm(r[1]))) return;
@@ -185,18 +190,23 @@ const close = (a, b) => { const A = kws(a), B = kws(b); let c = 0; A.forEach(w =
       const ans = (chk && Array.isArray(chk.answers)) ? chk.answers : [];
       rows.forEach((x, i) => { if (String(ans[i] || "").trim().toUpperCase() === x.a) { ((qauto[x.k] = qauto[x.k] || {})[x.cat] = qauto[x.k][x.cat] || []).push(x.r); S.CB[x.k][x.cat].push(x.r); qa++ } else qd++ });
       const okTalk = q => typeof q === "string" && q.length >= 15 && q.length <= 250 && (/\?$/.test(q) || /^(Tell|Describe|Explain|Design|Walk|Give)\b/.test(q)) && !/\b(this lesson|this course|the above|this file|our site|earlier question)\b/i.test(q);
-      Object.entries(d.TALK || {}).forEach(([src, list]) => { if (!["hr", "mr", "lp", "design", "growth", "proj"].includes(src) || !Array.isArray(list)) return; const b = S.CB.TALK[src] || [];
+      Object.entries(isObj(d.TALK) ? d.TALK : {}).forEach(([src, list]) => { if (!["hr", "mr", "lp", "design", "growth", "proj"].includes(src) || !Array.isArray(list)) return; const b = S.CB.TALK[src] || [];
         list.map(q => clean(q, 250)).filter(okTalk).forEach(q => { if (b.concat((qauto.TALK || {})[src] || []).some(o => close(o, q))) return; ((qauto.TALK = qauto.TALK || {})[src] = qauto.TALK[src] || []).push(q); b.push(q); ta++ }) });
     }
     log.push("", `New questions: ${qa} multiple-choice kept (both checks agreed), ${qd} dropped, ${ta} interview questions added.`);
-  }
-  fs.mkdirSync(P("status"), { recursive: true });
+  } catch (e) { log.push("", `New questions: skipped, something went wrong (${clean(e && e.message, 120)}).`) }
   fs.writeFileSync(P("data/companies-auto.json"), JSON.stringify(auto, null, 1) + "\n");
   fs.writeFileSync(P("data/questions-auto.json"), JSON.stringify(qauto, null, 1) + "\n");
   fs.writeFileSync(P("status/company-skip.json"), JSON.stringify(skip, null, 1) + "\n");
-  fs.writeFileSync(P("status/company-report.md"), log.join("\n") + "\n");
-  console.log(log.join("\n"));
-})().catch(e => { console.error("Company update failed:", e); process.exit(1) });
+  report();
+})().catch(e => { log.push("", `**The update stopped:** ${clean(e && e.stack || e, 600)}`); report(); process.exit(1) });
+// The report goes to status/company-report.md and to the run's Summary page (Actions tab), so a problem can be read
+// there without opening the logs.
+function report() {
+  const txt = log.join("\n") + "\n"; try { fs.mkdirSync(P("status"), { recursive: true }); fs.writeFileSync(P("status/company-report.md"), txt) } catch (e) {}
+  if (process.env.GITHUB_STEP_SUMMARY) try { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, txt) } catch (e) {}
+  console.log(txt);
+}
 
 // ---------- offline test data (MOCK=1): made-up replies in the same shape as the real ones ----------
 function mockWeb(u) {
