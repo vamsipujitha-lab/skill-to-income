@@ -33,6 +33,14 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Test the AI connection (result is on the run's Summary page)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -s -o /tmp/ai.txt -w "%{http_code} %{content_type}" https://models.github.ai/inference/chat/completions \
+            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -d '{"model":"openai/gpt-4o-mini","max_tokens":20,"messages":[{"role":"user","content":"Say hello"}]}' || true)
+          { echo "### AI connection test"; echo "Answer: $code"; echo '```'; head -c 400 /tmp/ai.txt | tr -d '\r'; echo; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Add companies and questions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

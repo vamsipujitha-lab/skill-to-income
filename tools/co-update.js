@@ -50,7 +50,7 @@ async function ai(models, system, user, tag) {
   if (MOCK) return mockAI(tag, user);
   if (aiFails >= 6) return null;
   for (const model of models) for (let t = 0; t < 3; t++) {
-    const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: "Bearer " + TOKEN },
+    const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", Authorization: "Bearer " + TOKEN },
       // max_tokens: without it a long answer can be cut off in the middle, and half a JSON object cannot be read
       body: JSON.stringify({ model, temperature: 0.2, max_tokens: 4000, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), signal: TIMEOUT() }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
     if (r.ok) {
@@ -58,8 +58,9 @@ async function ai(models, system, user, tag) {
       const txt = replyText(j), d = parseObj(txt);
       if (d) { aiFails = 0; return d }
       aiFails++; const fin = ((((j && j.choices) || [])[0]) || {}).finish_reason;
-      log.push(`- AI reply from ${model} could not be read (${tag}): ${j ? `finish=${fin || "?"}, ${txt.length} characters, starts "${clean(txt, 80)}"` : `not JSON, starts "${clean(raw, 80)}"`}`);
-      if (aiFails >= 6) { log.push("- Stopped asking the AI: 6 replies in a row could not be used. The reasons are in the lines above."); return null }
+log.push(`- AI reply from ${model} could not be read (${tag}): status ${r.status}, type ${clean(r.headers && r.headers.get && r.headers.get("content-type"), 60) || "?"}, ${j ? `finish=${fin || "?"}, ${txt.length} characters, starts "${clean(txt, 80)}"` : `not JSON (${raw.length} characters), starts "${clean(raw, 80)}"`}`);
+      if (aiFails >= 6) { log.push("- Stopped asking the AI: 6 replies in a row could not be used. The reasons are in the lines above.",
+        "- If the replies say \"OK\" or the status is 401/403: open the repository's Settings → Models and set \"Models in this repository\" to Enabled, then run again."); return null }
       break; // try the next model
     }
     const why = String(await r.text().catch(() => "")).slice(0, 160).replace(/\s+/g, " "); log.push(`- ${model} answered ${r.status} for ${tag}: ${why}`);
