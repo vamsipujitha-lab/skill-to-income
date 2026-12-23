@@ -843,12 +843,12 @@ const COMPANIES = [
   roles:["Associate Software Engineer (ASE)","Advanced ASE (higher role, decided by the coding score)"],
   careers:"https://www.accenture.com/in-en/careers/students-graduates",how:"Apply through your college or the Accenture careers site.",
   rounds:[
-   {name:"Cognitive and technical assessment",timer:"section",what:"English, reasoning, then computer basics. This is the main elimination round.",
-    sections:[{t:"verbal",name:"English ability",n:15,min:15},{t:"reason",name:"Critical and abstract reasoning",n:15,min:20},{t:"tech",name:"Technical (computer basics, cloud, networks, pseudocode)",n:30,min:30,mix:"pseudo"}]},
+   {name:"Cognitive and technical assessment",timer:"section",what:"About 90 questions in 90 minutes: English, reasoning and maths (the cognitive part), then computer basics. This is the main elimination round.",
+    sections:[{t:"verbal",name:"English ability",n:17,min:17},{t:"reason",name:"Critical and abstract reasoning",n:18,min:18},{t:"quant",name:"Numerical ability",n:15,min:15},{t:"tech",name:"Technical (computer basics, cloud, networks, MS Office, pseudocode)",n:40,min:40,mix:"pseudo"}]},
    {name:"Coding assessment",timer:"round",min:45,what:"Two problems in one language of your choice.",
     sections:[{t:"coding",name:"Coding",n:2,tier:"easy"}]},
-   {name:"Communication assessment",timer:"round",min:15,what:"Spoken English: read sentences aloud, listen and repeat, answer briefly.",
-    sections:[{t:"speak",name:"Speaking",n:10}]},
+   {name:"Communication assessment",timer:"round",min:30,what:"Spoken English, about 20 tasks: read sentences aloud, listen and repeat, answer briefly.",
+    sections:[{t:"speak",name:"Speaking",n:20}]},
    {name:"Interview",timer:"round",min:30,what:"Technical and HR questions together.",
     sections:[{t:"talk",name:"Interview questions",n:8,src:["proj","tech","hr"]}]}]},
  {id:"cognizant",name:"Cognizant",full:"Cognizant Technology Solutions",kind:"IT services",hq:"Teaneck, USA",since:1994,
@@ -857,10 +857,10 @@ const COMPANIES = [
   roles:["GenC (entry role)","GenC Pro","GenC Next (higher role for strong coders)"],
   careers:"https://careers.cognizant.com/india-en/",how:"Apply through the GenC drive on the Cognizant careers site or through your college.",
   rounds:[
-   {name:"Communication assessment",timer:"round",min:15,what:"Spoken English: reading, repeating and short answers.",
-    sections:[{t:"speak",name:"Speaking",n:10}]},
+   {name:"Communication assessment",timer:"round",min:30,what:"Spoken English: reading sentences aloud, repeating, short answers and a short story. The real test has about 60 short tasks in about an hour; this practice has 20 of the longer kinds.",
+    sections:[{t:"speak",name:"Speaking",n:20}]},
    {name:"Aptitude assessment",timer:"section",what:"Maths, reasoning and English.",
-    sections:[{t:"quant",name:"Numerical ability",n:20,min:30},{t:"reason",name:"Reasoning ability",n:15,min:20},{t:"verbal",name:"Verbal ability",n:20,min:20}]},
+    sections:[{t:"quant",name:"Numerical ability",n:25,min:35},{t:"reason",name:"Reasoning ability",n:35,min:45},{t:"verbal",name:"Verbal ability",n:20,min:20}]},
    {name:"Technical assessment",timer:"section",what:"Computer basics, SQL and coding.",
     sections:[{t:"tech",name:"Technical MCQs",n:15,min:20},{t:"sql",name:"SQL",n:5,min:15},{t:"coding",name:"Coding",n:2,min:60,tier:"easy-medium"}]},
    {name:"Technical and HR interview",timer:"round",min:30,what:"Your project, one language, SQL, then HR questions.",
@@ -872,7 +872,7 @@ const COMPANIES = [
   careers:"https://www.capgemini.com/in-en/careers/career-paths/students-and-graduates/technical-graduates/",how:"Apply through the Capgemini careers site or through your college.",
   rounds:[
    {name:"Exceller online test",timer:"section",what:"Pseudocode and computer basics, English, then quick puzzles. The real test uses mini games; we practise the same thinking with puzzles.",
-    sections:[{t:"pseudo",name:"Technical MCQs and pseudocode",n:30,min:30,style:"pseudo",mix:"tech"},{t:"verbal",name:"English communication",n:30,min:30},{t:"reason",name:"Quick puzzles (in place of the games)",n:12,min:20}]},
+    sections:[{t:"pseudo",name:"Technical MCQs and pseudocode",n:40,min:40,style:"pseudo",mix:"tech"},{t:"verbal",name:"English communication",n:30,min:30},{t:"reason",name:"Quick puzzles (in place of the games)",n:12,min:20}]},
    {name:"Coding round",timer:"round",min:45,what:"Two coding problems.",
     sections:[{t:"coding",name:"Coding",n:2,tier:"easy"}]},
    {name:"Technical and HR interview",timer:"round",min:30,what:"Project, basics, then HR questions.",
@@ -896,7 +896,7 @@ const COMPANIES = [
   careers:"https://careers.techmahindra.com/",how:"Apply through your college or the Tech Mahindra careers site.",
   rounds:[
    {name:"Online test",timer:"section",what:"Aptitude, then technical questions. Sectional cut-offs.",
-    sections:[{t:"quant",name:"Quantitative aptitude",n:15,min:20},{t:"reason",name:"Logical reasoning",n:15,min:20},{t:"verbal",name:"English",n:15,min:15},{t:"tech",name:"Technical",n:15,min:20,mix:"pseudo"}]},
+    sections:[{t:"quant",name:"Quantitative aptitude",n:15,min:20},{t:"reason",name:"Logical reasoning",n:15,min:20},{t:"verbal",name:"English",n:15,min:15},{t:"tech",name:"Technical",n:15,min:30,mix:"pseudo"}]},
    {name:"Story writing",timer:"round",min:15,what:"Write a short story or paragraph on a topic.",
     sections:[{t:"essay",name:"Story writing",n:1,story:1}]},
    {name:"Technical and HR interview",timer:"round",min:30,what:"Project, basics, then HR questions.",
@@ -920,7 +920,7 @@ const COMPANIES = [
   careers:"https://www.deloitte.com/ui/en/careers/students.html",how:"Deloitte hires freshers mainly through college drives (often called NLA).",
   rounds:[
    {name:"Online test",timer:"round",min:90,what:"About 65 questions and 2 coding problems in 90 minutes.",
-    sections:[{t:"verbal",name:"English",n:15},{t:"quant",name:"Aptitude",n:10},{t:"reason",name:"Reasoning",n:10},{t:"tech",name:"Technical",n:30,mix:"pseudo"},{t:"coding",name:"Coding",n:2,tier:"easy"}]},
+    sections:[{t:"verbal",name:"English",n:13},{t:"reason",name:"Reasoning",n:12},{t:"quant",name:"Maths",n:10},{t:"tech",name:"Technical",n:30,mix:"pseudo"},{t:"coding",name:"Coding",n:2,tier:"easy"}]},
    {name:"Interview",timer:"round",min:30,what:"Technical and HR questions together.",
     sections:[{t:"talk",name:"Interview questions",n:8,src:["proj","tech","hr"]}]}]},
  {id:"ltimindtree",name:"LTM (LTIMindtree)",full:"LTM Limited, earlier called LTIMindtree",kind:"IT services",hq:"Mumbai",since:2022,
@@ -956,7 +956,7 @@ const COMPANIES = [
   careers:"https://www.amazon.jobs/",how:"Apply on amazon.jobs (search for SDE in India) or through your college.",
   rounds:[
    {name:"Online assessment",timer:"section",what:"Coding problems, then work-style questions about how you work. Recent invites also add an AI-assisted task inside a code project.",
-    sections:[{t:"coding",name:"Coding",n:2,min:70,tier:"medium"},{t:"sjt",name:"Work style and work simulation",n:10,min:20}]},
+    sections:[{t:"coding",name:"Coding",n:2,min:90,tier:"medium"},{t:"sjt",name:"Work style and work simulation",n:12,min:30}]},
    {name:"Interview 1: coding",timer:"round",min:60,what:"One or two data structure problems, explained out loud, plus Leadership Principle questions.",
     sections:[{t:"talk",name:"Problem solving",n:3,src:["dsa"]},{t:"talk",name:"Leadership Principles",n:3,src:["lp"]}]},
    {name:"Interview 2: coding and design",timer:"round",min:60,what:"Harder problems and a small design question.",
@@ -1300,6 +1300,10 @@ function fillOpenings(co) {
       : `<p>No ${esc(co.name)} openings in our daily list today. Our list reads the careers pages of other companies, so look at ${esc(co.name)}'s own careers page, or see <a href="#get-hired">all openings on Get hired</a>.</p>` };
   if (typeof loadFeed === "function") { try { loadFeed(show) } catch (e) { show() } } else show();
 }
+// total minutes of a round, and a short "54 questions" or "3 coding problems" line for it
+const rtot = r => r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
+const qsum = r => { const n = r.sections.reduce((a, x) => a + x.n, 0), only = r.sections.length === 1 ? r.sections[0].t : "";
+  return only === "coding" ? `${n} coding problem${n > 1 ? "s" : ""}` : only === "talk" ? `${n} interview questions` : only === "essay" ? "writing task" : only === "speak" ? `${n} speaking tasks` : `${n} questions` };
 function company(el, co) {
   const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
   el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
@@ -1312,15 +1316,21 @@ function company(el, co) {
    ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. ${co.pattern === "general" ? `The rounds are the usual hiring pattern for ${esc((GEN[co.kindKey] || {}).a || "this kind of company")}, not ${esc(co.name)}'s own reported rounds` : "The rounds are the usual pattern reported for this company and may change"}: the company's email is final.</p>` : ""}
    ${co.wiki ? `<p class="hint">About ${esc(co.name)}: from <a href="${esc(co.wikiPage || "https://en.wikipedia.org/")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> and Wikidata, looked up just now.</p>` : ""}
    ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}. To get its own rounds here, use "Request ${esc(co.name)}" on the company search.</p>` : ""}</article>
-  ${recBlock(co)}
-  <h3 class="sec">Interview rounds</h3>
+  <section class="coflow" aria-labelledby="coflowh"><h3 class="sec" id="coflowh">How ${esc(co.name)} hires</h3>
+   <ol>${co.rounds.map((r, i) => `<li><button type="button" class="coflowb" data-jump="${i}"><span class="corn">Round ${i + 1}</span><span class="cofn">${esc(r.name)}</span><small>${esc(qsum(r))} · ${mins(rtot(r))}</small></button></li>`).join("")}</ol>
+   <p><button type="button" class="linkbtn" data-jump="rec">Pay, eligibility, hiring months and openings ↓</button></p></section>
+  <h3 class="sec" id="corounds">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
-  <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
-   return `<li class="coround"><div class="corh"><span class="corn">Round ${i + 1}</span><h4>${esc(r.name)}</h4></div><p>${esc(r.what)}</p>
-    <div class="tablewrap"><table class="cotbl"><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>${r.sections.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td><td>${r.timer === "section" ? mins(s.min) : "shared"}</td></tr>`).join("")}</tbody></table></div>
+  <ol class="corounds">${co.rounds.map((r, i) => { const tot = rtot(r), sec = r.timer === "section";
+   return `<li class="coround" id="coround${i}" tabindex="-1"><div class="corh"><span class="corn">Round ${i + 1}</span><h4>${esc(r.name)}</h4></div><p>${esc(r.what)}</p>
+    <div class="tablewrap"><table class="cotbl${sec ? "" : " co2c"}"><thead><tr><th>Section</th><th>Questions</th>${sec ? "<th>Time</th>" : ""}</tr></thead><tbody>${r.sections.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td>${sec ? `<td>${mins(s.min)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
     <p class="cotot">Total time: <b>${mins(tot)}</b>${r.timer === "section" ? ". Each section has its own clock and closes at 0; you cannot go back to a closed section." : ". One clock for the whole round; it closes at 0."}${r.sections.some(s => !AUTO[s.t]) ? " Interview, speaking and writing parts are rated by you." : ""}</p>
-    <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>`;
+    <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>
+  ${recBlock(co)}`;
   el.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(co, +b.dataset.start));
+  // the steps at the top jump to their round card (or to the recruiting facts) without changing the page address
+  el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { const t = $(b.dataset.jump === "rec" ? "corech" : "coround" + b.dataset.jump); if (!t) return;
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); if (t.tabIndex < 0 || t.id === "corech") { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }) } });
   fillOpenings(co);
 }
 function start(co, ri0) {

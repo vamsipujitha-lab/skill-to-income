@@ -259,6 +259,10 @@ function fillOpenings(co) {
       : `<p>No ${esc(co.name)} openings in our daily list today. Our list reads the careers pages of other companies, so look at ${esc(co.name)}'s own careers page, or see <a href="#get-hired">all openings on Get hired</a>.</p>` };
   if (typeof loadFeed === "function") { try { loadFeed(show) } catch (e) { show() } } else show();
 }
+// total minutes of a round, and a short "54 questions" or "3 coding problems" line for it
+const rtot = r => r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
+const qsum = r => { const n = r.sections.reduce((a, x) => a + x.n, 0), only = r.sections.length === 1 ? r.sections[0].t : "";
+  return only === "coding" ? `${n} coding problem${n > 1 ? "s" : ""}` : only === "talk" ? `${n} interview questions` : only === "essay" ? "writing task" : only === "speak" ? `${n} speaking tasks` : `${n} questions` };
 function company(el, co) {
   const meta = [co.kind, co.hq ? "Head office: " + co.hq : "", co.since ? "Since " + co.since : ""].filter(Boolean).join(" · "), ul = a => `<ul>${(a || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
   el.innerHTML = `<p><a class="linkbtn" href="#interview:company">← All companies</a></p>
@@ -271,15 +275,21 @@ function company(el, co) {
    ${co.auto ? `<p class="note">Added by our weekly update on ${esc(co.added || "")}, from public information${co.src ? " (" + esc(co.src) + ")" : ""}. ${co.pattern === "general" ? `The rounds are the usual hiring pattern for ${esc((GEN[co.kindKey] || {}).a || "this kind of company")}, not ${esc(co.name)}'s own reported rounds` : "The rounds are the usual pattern reported for this company and may change"}: the company's email is final.</p>` : ""}
    ${co.wiki ? `<p class="hint">About ${esc(co.name)}: from <a href="${esc(co.wikiPage || "https://en.wikipedia.org/")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> and Wikidata, looked up just now.</p>` : ""}
    ${co.generic ? `<p class="note">General pattern: these are not the real rounds of ${esc(co.name)}. To get its own rounds here, use "Request ${esc(co.name)}" on the company search.</p>` : ""}</article>
-  ${recBlock(co)}
-  <h3 class="sec">Interview rounds</h3>
+  <section class="coflow" aria-labelledby="coflowh"><h3 class="sec" id="coflowh">How ${esc(co.name)} hires</h3>
+   <ol>${co.rounds.map((r, i) => `<li><button type="button" class="coflowb" data-jump="${i}"><span class="corn">Round ${i + 1}</span><span class="cofn">${esc(r.name)}</span><small>${esc(qsum(r))} · ${mins(rtot(r))}</small></button></li>`).join("")}</ol>
+   <p><button type="button" class="linkbtn" data-jump="rec">Pay, eligibility, hiring months and openings ↓</button></p></section>
+  <h3 class="sec" id="corounds">Interview rounds</h3>
   <p class="hint">Tap a round to take a practice paper in the same pattern. You get new questions every time.</p>
-  <ol class="corounds">${co.rounds.map((r, i) => { const tot = r.timer === "round" ? r.min : r.sections.reduce((s, x) => s + (x.min || 0), 0);
-   return `<li class="coround"><div class="corh"><span class="corn">Round ${i + 1}</span><h4>${esc(r.name)}</h4></div><p>${esc(r.what)}</p>
-    <div class="tablewrap"><table class="cotbl"><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>${r.sections.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td><td>${r.timer === "section" ? mins(s.min) : "shared"}</td></tr>`).join("")}</tbody></table></div>
+  <ol class="corounds">${co.rounds.map((r, i) => { const tot = rtot(r), sec = r.timer === "section";
+   return `<li class="coround" id="coround${i}" tabindex="-1"><div class="corh"><span class="corn">Round ${i + 1}</span><h4>${esc(r.name)}</h4></div><p>${esc(r.what)}</p>
+    <div class="tablewrap"><table class="cotbl${sec ? "" : " co2c"}"><thead><tr><th>Section</th><th>Questions</th>${sec ? "<th>Time</th>" : ""}</tr></thead><tbody>${r.sections.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td>${sec ? `<td>${mins(s.min)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
     <p class="cotot">Total time: <b>${mins(tot)}</b>${r.timer === "section" ? ". Each section has its own clock and closes at 0; you cannot go back to a closed section." : ". One clock for the whole round; it closes at 0."}${r.sections.some(s => !AUTO[s.t]) ? " Interview, speaking and writing parts are rated by you." : ""}</p>
-    <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>`;
+    <button type="button" data-start="${i}">Start Round ${i + 1}</button></li>` }).join("")}</ol>
+  ${recBlock(co)}`;
   el.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(co, +b.dataset.start));
+  // the steps at the top jump to their round card (or to the recruiting facts) without changing the page address
+  el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { const t = $(b.dataset.jump === "rec" ? "corech" : "coround" + b.dataset.jump); if (!t) return;
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); if (t.tabIndex < 0 || t.id === "corech") { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }) } });
   fillOpenings(co);
 }
 function start(co, ri0) {

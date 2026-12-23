@@ -1169,3 +1169,13 @@ body.co-testing .cot{--c:var(--l-place)}
 @media (max-width:560px){.cobar{gap:8px 10px;padding:8px 10px}.cobt{flex-basis:100%}.cobt b{font-size:15px}.cobt small{font-size:13.5px}.cotime{font-size:22px}.cobar button{margin-left:auto;min-height:42px;padding:6px 14px}}
 .conew{grid-column:1/-1;padding:16px;border:1.5px dashed var(--c);border-radius:12px;background:var(--surface)}.conew p{margin:0 0 10px}.conew .segb{margin:0 0 10px}
 .cowk2{border-left:4px solid var(--c);padding:4px 0 2px 12px;margin:0 0 12px}.cowk2 button{min-height:44px}
+/* company page: the hiring steps at a glance, and a calmer test screen */
+.coflow ol{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.coflowb{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;width:100%;min-height:56px;padding:10px 12px;text-align:left;border-radius:12px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.coflowb .corn{grid-row:1/3}.coflowb .cofn{font:700 15px/1.3 var(--f-display)}.coflowb small{color:var(--muted);font-size:13px}
+.coflowb:hover{border-color:var(--c)}
+.coround:focus{outline:3px solid var(--c);outline-offset:2px}
+.cotbl.co2c td:last-child{text-align:left}
+@media (max-width:820px){body.co-testing .tabbar{display:none}body.co-testing{padding-bottom:0}}
+body.co-testing nav[aria-label="Breadcrumb"]{display:none}
+.coround,#corech,#corounds{scroll-margin-top:96px}
