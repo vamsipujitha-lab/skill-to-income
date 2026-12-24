@@ -1161,8 +1161,11 @@ function okCompany(c) {
 const okRec = r => !!r && typeof r === "object" && (!r.pay || (Array.isArray(r.pay) && r.pay.length <= 6 && r.pay.every(p => Array.isArray(p) && p.length === 2 && str(p[0], 80) && str(p[1], 200)))) &&
   ["elig", "cal"].every(k => !r[k] || (Array.isArray(r[k]) && r[k].length <= 8 && r[k].every(x => str(x, 240)))) && (!r.note || str(r.note, 300)) && !!((r.pay && r.pay.length) || (r.elig && r.elig.length) || (r.cal && r.cal.length));
 const okRow = r => Array.isArray(r) && r.length === 6 && r.every(x => str(x, 400)) && new Set(r.slice(1, 5)).size === 4;
+// A company added by the weekly update with our general pattern stores only its kind ("kindKey"), not a copy of the
+// rounds; the rounds are filled in here from GEN, so each saved company is about 60% smaller.
+const fill = c => c && typeof c === "object" && c.pattern === "general" && !c.rounds && GEN[c.kindKey] ? Object.assign({}, c, { rounds: GEN[c.kindKey].rounds }) : c;
 function mergeAuto(co, qs) {
-  if (Array.isArray(co)) co.forEach(c => { if (okCompany(c)) { const o = Object.assign({}, c, { auto: 1 }); if (o.rec && !okRec(o.rec)) delete o.rec; COMPANIES.push(o) } });
+  if (Array.isArray(co)) co.map(fill).forEach(c => { if (okCompany(c)) { const o = Object.assign({}, c, { auto: 1 }); if (o.rec && !okRec(o.rec)) delete o.rec; COMPANIES.push(o) } });
   if (qs && typeof qs === "object") {
     [["V", CB.V], ["T", CB.T]].forEach(([k, bank]) => Object.entries(qs[k] || {}).forEach(([cat, rows]) => { if (!bank[cat] || !Array.isArray(rows)) return; rows.forEach(r => { if (okRow(r) && !bank[cat].some(o => o[0] === r[0])) bank[cat].push(r) }) }));
     Object.entries(qs.TALK || {}).forEach(([src, list]) => { if (!TALKSRC.includes(src) || !Array.isArray(list)) return; const b = CB.TALK[src] = CB.TALK[src] || []; list.forEach(q => { if (str(q, 300) && !b.includes(q)) b.push(q) }) });
@@ -1181,9 +1184,14 @@ const stop = () => { clearInterval(tick); tick = 0; hush(); window.onbeforeunloa
 const hay = c => [c.name, c.full, c.kind, c.hq, ...(c.aliases || [])].join(" ").toLowerCase();
 const REPO = "https://github.com/vamsipujitha-lab/skill-to-income";
 const cleanName = q => String(q || "").replace(/[^A-Za-z0-9 &.()\-]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
-function list(q) {
+// The list shows PAGE cards at first and PAGE more each time "More" is tapped, so it stays short however many
+// companies we add. Search always looks through every company. Our own companies come first, then the newest added.
+const PAGE = 12; let shownN = PAGE, shownQ = "";
+const ordered = () => { const own = COMPANIES.filter(c => !c.auto), added = COMPANIES.filter(c => c.auto).slice().sort((a, b) => String(b.added || "").localeCompare(String(a.added || ""))); return own.concat(added) };
+function list(q, more) {
   const box = $("colist"); if (!box) return; const w = String(q || "").trim().toLowerCase(), nm = cleanName(q);
-  const L = COMPANIES.filter(c => !w || hay(c).includes(w));
+  if (w !== shownQ) { shownQ = w; shownN = PAGE } const before = more ? box.querySelectorAll("li").length : 0; if (more) shownN += PAGE;
+  const All = ordered().filter(c => !w || hay(c).includes(w)), L = All.slice(0, shownN);
   box.innerHTML = L.length ? L.map(c => `<li><a class="cocard" href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.kind)}${c.hq ? " · " + esc(c.hq) : ""}</span><small>${c.rounds.length} rounds to practise${c.auto ? " · added recently" : ""}</small></a></li>`).join("")
     : nm.length >= 2 ? `<li class="conew"><p><b>We don't have ${esc(nm)} yet.</b> You can practise now with the usual pattern for this kind of company. We also add new companies every week.</p><div id="cowiki"></div>
       <p class="cotag" id="cogenl">What kind of company is ${esc(nm)}?</p>
@@ -1203,7 +1211,11 @@ function list(q) {
       if (rq) { rq.href = `${REPO}/issues/new?title=${encodeURIComponent("Company request: " + w.title)}&body=${encodeURIComponent("Please add " + w.title + " to company practice.\n\n(Sent from the Mock interview page.)")}`; rq.firstChild.textContent = `Request ${w.title} on GitHub ` }
       $("cowgo").onclick = () => { company(root, wikiCompany(w, k)); scrollTo(0, 0) };
       box.querySelectorAll("[data-gen]").forEach(b => b.onclick = () => { company(root, wikiCompany(w, b.dataset.gen)); scrollTo(0, 0) }) }, 600) }
-  const st = $("costat"); if (st) st.textContent = L.length === COMPANIES.length ? `${L.length} companies` : L.length ? `${L.length} of ${COMPANIES.length} companies` : "No match";
+  const st = $("costat"); if (st) st.textContent = !All.length ? "No match" : w ? `${All.length} of ${COMPANIES.length} companies match` : `${COMPANIES.length} companies`;
+  const mb = $("comore"), ms = $("comores"), left = All.length - L.length;
+  if (mb) { mb.hidden = left <= 0; mb.textContent = "More"; mb.setAttribute("aria-label", `More companies (${left} not shown yet)`) }
+  if (ms) ms.textContent = All.length > L.length ? `Showing ${L.length} of ${All.length}` : "";
+  if (more) { const a = box.querySelectorAll("li")[before]; const f = a && a.querySelector("a"); if (f) f.focus() } // keyboard users land on the first new card
 }
 // ---------- instant lookup on Wikipedia for a company we do not have (free, no key; only the typed company name is sent) ----------
 const WIKI = {}, COWORDS = /\b(company|corporation|conglomerate|multinational|firm|provider|startup|enterprise|bank|manufacturer|developer|subsidiary|business|platform|consultancy|marketplace)\b/i;
@@ -1265,8 +1277,10 @@ function home(el) {
    <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
    <p class="hint" id="costat" aria-live="polite"></p>
    <ul class="cogrid" id="colist"></ul>
+   <div class="comorebar"><button type="button" id="comore" hidden>More</button><span class="hint" id="comores" aria-live="polite"></span></div>
    <p class="note">The rounds shown are the patterns students and colleges have reported for recent drives. Companies change them often, so the email you get from the company is always final. The questions are our own practice questions in the same style, not real company papers. We are not linked to these companies. If you search for a company we don't have, only its name is sent to Wikipedia to look it up.</p></div>`;
-  const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); list("");
+  const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); $("comore").onclick = () => list(inp.value, true);
+  if (shownQ) inp.value = shownQ; list(inp.value); // coming back from a company keeps the search and how many were shown
 }
 // ---------- recruiting: pay, eligibility, hiring calendar and today's openings ----------
 const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1482,7 +1496,7 @@ function view(el, sub) {
     if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
   return () => { alive = false; stop() };
 }
-return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys, _kind: guessKind, _about: sentences };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys, _kind: guessKind, _about: sentences, _fill: fill, _page: PAGE };
 })();
 
 window.CompanyPrep=CompanyPrep;CompanyPrep.CP=CP;
