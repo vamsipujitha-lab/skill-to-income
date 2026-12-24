@@ -331,7 +331,8 @@ function badges(){const a=actData(),iv=jget(IVK,{}),rs=rsLoad(),apps=appsLoad();
   ["🔥","3-day streak","Learn 3 days in a row",best>=3],["⚡","7-day streak","Learn 7 days in a row",best>=7],["🌟","30-day streak","Learn 30 days in a row",best>=30],
   ["🎤","First interview","Finish a mock interview",ses>=1],["🗣️","Interview regular","Finish 10 mock interviews",ses>=10],["💬","50 answers","Answer 50 interview questions",ans>=50],["📄","Resume ready","Resume with name, email and a linked project",resOk],
   ["📨","First application","Track your first job or internship application",apps.length>=1],["🎯","Ten in a week","Apply to 10 openings in one week",bestWeek>=10],["🤝","Follow-up pro","Follow up on 5 applications",apps.filter(x=>x.fu).length>=5],["🎉","First offer","Mark an application as Offer",apps.some(x=>x.status==="offer")]]}
-let meFilter="all";
+// My applications shows APP_PAGE rows at first and APP_PAGE more on each "More" tap (a student can track up to 300).
+let meFilter="all",meShown=10;const APP_PAGE=10;
 function setZoom(z){z=[1,1.15,1.3].includes(+z)?+z:1;try{z===1?localStorage.removeItem("sti-zoom"):localStorage.setItem("sti-zoom",String(z))}catch(e){}document.documentElement.style.setProperty("--zoom",String(z))}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-zoom]");if(!b)return;setZoom(b.dataset.zoom);document.querySelectorAll("[data-zoom]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 function renderMe(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
@@ -359,7 +360,7 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
  <section class="block" id="myapps"><h3 class="sec">My applications</h3>
   <div class="apgoal"><span>Applied this week: <b>${wk} of ${APPLY_GOAL}</b></span><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(wk/APPLY_GOAL*100))}%"></i></span></div>
   ${L.length?`<div class="segb wraps" role="group" aria-label="Show applications">${[["all","All"],...ST_APP].map(([k,l])=>`<button type="button" data-apf="${k}" aria-pressed="${k===meFilter}">${l} · ${cnt(k)}</button>`).join("")}</div>
-  ${shown.length?`<ul class="aplist">${shown.map(row).join("")}</ul>`:`<p class="hint">No applications with this status.</p>`}`:`<p class="hint">Nothing tracked yet. Tap <b>I applied</b> on an opening in <a class="see" href="#get-hired">Get hired</a>, or add one you applied to somewhere else.</p>`}
+  ${shown.length?`<ul class="aplist">${shown.slice(0,meShown).map(row).join("")}</ul>${shown.length>meShown?`<div class="apmorebar"><button type="button" class="ghost" data-apmore aria-label="More applications (${shown.length-meShown} not shown yet)">More</button><span class="hint">Showing ${meShown} of ${shown.length}</span></div>`:""}`:`<p class="hint">No applications with this status.</p>`}`:`<p class="hint">Nothing tracked yet. Tap <b>I applied</b> on an opening in <a class="see" href="#get-hired">Get hired</a>, or add one you applied to somewhere else.</p>`}
   <details class="apadd"${L.length?"":" open"}><summary>Add an application</summary><form class="apform"><label class="rf"><span>Role</span><input id="ap-role" maxlength="120" autocomplete="off" placeholder="Junior Data Analyst"></label><label class="rf"><span>Company</span><input id="ap-co" maxlength="120" autocomplete="off"></label><label class="rf"><span>Link <small class="opt">(optional)</small></span><input id="ap-link" type="url" maxlength="300" autocomplete="off" placeholder="https://"></label><label class="rf"><span>Applied on</span><input id="ap-date" type="date" value="${dkey()}" max="${dkey()}"></label><button type="button" id="ap-add">Add</button><p class="tst" id="ap-st" aria-live="polite"></p></form></details>
   <p class="hint">After 7 days with no reply you get a ready follow-up message. After 21 days an application moves to No reply by itself, so your list stays fresh.</p></section>
  <section class="block"><h3 class="sec">Last 14 days</h3><div class="days14" role="img" aria-label="${last14.filter(x=>x[1]).length} of the last 14 days had learning">${last14.map(([k,on])=>`<span class="${on?"on":""}" title="${esc(k)}"></span>`).join("")}</div><p class="hint">A day counts when you tick a topic or answer a mock-interview question.</p></section>
@@ -371,7 +372,8 @@ function renderMe(){const v=document.getElementById("view");v.style.setProperty(
  studyWireMe(v);
  const box=document.getElementById("myapps"),redo=focusSel=>{const y=scrollY;renderMe();scrollTo(0,y);const el=focusSel&&document.querySelector(focusSel);if(el)el.focus({preventScroll:true})};
  const upd=(id,fn)=>{const L2=appsLoad(),x=L2.find(y=>y.id===id);if(!x)return;fn(x,L2);appsSave(L2)};
- box.addEventListener("click",e=>{const f=e.target.closest("[data-apf]");if(f){meFilter=f.dataset.apf;redo(`[data-apf="${meFilter}"]`);return}
+ box.addEventListener("click",e=>{const f=e.target.closest("[data-apf]");if(f){meFilter=f.dataset.apf;meShown=APP_PAGE;redo(`[data-apf="${meFilter}"]`);return}
+  if(e.target.closest("[data-apmore]")){const from=meShown;meShown+=APP_PAGE;redo(`#myapps .aplist > li:nth-child(${from+1}) select`);return} // focus lands on the first new row
   const b=e.target.closest("button[data-act]");if(!b)return;const li=b.closest(".aprow"),id=li&&li.dataset.id;if(!id)return;const st=li.querySelector(".tst");
   if(b.dataset.act==="copyfu"){const x=appsLoad().find(y=>y.id===id);if(x)copyText(fuMsg(x),st)}
   else if(b.dataset.act==="fu"){upd(id,x=>{x.fu=dkey()});redo(`.aprow[data-id="${id}"] select`)}
@@ -538,7 +540,7 @@ function renderHire(){const v=document.getElementById("view");v.style.setPropert
     if(rows<=shown&&out.length){if(op)rest.forEach(x=>{out.push(opCard(x,L,opened.has(x.id)));rows++});
      const w=rest.length===1?tn[2]:tn[1].toLowerCase();
      out.push(`<div class="opgrp${op?" on":""}"><button type="button" class="opgrpb" data-co="${esc(k)}" aria-expanded="${op}">${op?`Show fewer from ${esc(k)}`:`${rest.length} more ${esc(w)} at ${esc(k)}`}<span class="opchev" aria-hidden="true"></span></button>${op?"":`<button type="button" class="linkbtn opgrpo" data-co="${esc(k)}">Only ${esc(k)}</button>`}</div>`)}}}
-  return `<div class="oprows">${out.join("")}</div>`+(total>shown?`<div class="opmorebar"><span class="hint">Showing ${Math.min(shown,rows)} of ${total}</span><button type="button" class="ghost opmore">Show ${Math.min(HIRE_PAGE,total-shown)} more</button></div>`:total>HIRE_PAGE?`<p class="hint opall">All shown.</p>`:"")};
+  return `<div class="oprows">${out.join("")}</div>`+(total>shown?`<div class="opmorebar"><span class="hint">Showing ${Math.min(shown,rows)} of ${total}</span><button type="button" class="ghost opmore" aria-label="More openings (${total-shown} not shown yet)">More</button></div>`:total>HIRE_PAGE?`<p class="hint opall">All shown.</p>`:"")};
  // City and Company lists come from today's openings, with counts.
  const fillLists=all=>{const cs=document.getElementById("hcity"),co=document.getElementById("hco");if(!cs||!co)return;
   const cc=opCounts(all,f,"city"),ct=all.filter(o=>opMatch(o,{...f,city:""})).length;if(f.city&&!cc.some(x=>x[0]===f.city))cc.push([f.city,0]);

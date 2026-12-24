@@ -103,9 +103,10 @@ async function issueReply(num, text, close) {
     Object.keys(co).forEach(k => (co[k] === undefined || co[k] === "" || (Array.isArray(co[k]) && !co[k].length)) && delete co[k]);
     if (!co.about) co.about = clean(String(f.extract || "").split(". ").slice(0, 2).join(". "), 400);
     let ok = S.CompanyPrep._ok(co);
+    // saved without the rounds: the page fills them in from our general pattern for this kind (see fill() in ui.js)
     if (ok) try { co.rounds.forEach(r => r.sections.forEach(x => { if (S.CompanyPrep._build(x, co).length !== x.n) throw new Error(x.name) })) } catch (e) { ok = false }
     if (!ok) { log.push(`- ${c.name}: skipped, the page did not pass our checks.`); skip[norm(c.name)] = today; continue }
-    S.COMPANIES.push(co); auto.push(co); have.add(id); have.add(norm(co.name)); added.push(co);
+    S.COMPANIES.push(co); auto.push(Object.fromEntries(Object.entries(co).filter(([k]) => k !== "rounds"))); have.add(id); have.add(norm(co.name)); added.push(co);
     log.push(`- Added **${co.name}** (${c.from}; ${g.label} pattern, ${co.rounds.length} rounds).`);
     for (const iss of [c.issue, ...reqIssues.map(r => r.issue)].filter(Boolean)) await issueReply(iss, `Added! ${co.name} is now on the Mock interview page (By company). The new page appears after the next deploy, usually within minutes.`, true);
   } catch (e) { log.push(`- ${c.name}: skipped, something went wrong (${clean(e && e.message, 120)}).`) }
