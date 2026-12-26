@@ -10,10 +10,10 @@ This list is made from the data by `node tools/todo.js > GOOD-FIRST-ISSUES.md`, 
 
 | Task | How many are open |
 |---|---|
-| Add an English video for a topic | 733 |
-| Add a Hindi video for a topic | 1221 |
-| Add practice questions to a topic (it has fewer than 3) | 1886 |
-| Find a free practice page for an interview program | 396 |
+| Add an English video for a topic | 696 |
+| Add a Hindi video for a topic | 1364 |
+| Add practice questions to a topic (it has fewer than 3) | 2029 |
+| Find a free practice page for an interview program | 404 |
 
 ## 1. Add an English video for a topic
 
@@ -98,57 +98,20 @@ These topics only show the module's video or a YouTube search. Add one good free
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (36)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (4)</summary>
 
 - [ ] Maven – level 2, Java for testers (page `#testing:1:3`)
-- [ ] Request parts: URL, path and query parameters – level 5, API basics (page `#testing:4:0`)
-- [ ] REST principles – level 5, API basics (page `#testing:4:0`)
-- [ ] Safe and idempotent methods; PUT vs PATCH – level 5, API basics (page `#testing:4:0`)
-- [ ] Pagination, rate limits and errors – level 5, API basics (page `#testing:4:0`)
-- [ ] REST vs SOAP vs GraphQL – level 5, API basics (page `#testing:4:0`)
-- [ ] Project setup: Maven, TestNG and REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Checking status, headers, body and time – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Reading values with JsonPath – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] POST, PUT, PATCH and DELETE – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] POJOs: Java classes for JSON – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Authentication in REST Assured – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Request and response specifications – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] JSON schema checks – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Data-driven API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Chaining calls: create, read, update, delete – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] Logging and reports for API tests – level 5, API automation with REST Assured (Java) (page `#testing:4:2`)
-- [ ] App states, permissions, deep links – level 6, Appium automation (page `#testing:5:1`)
 - [ ] Mobile MCP servers – level 6, Appium + AI + MCP (page `#testing:5:2`)
-- [ ] AI visual checks – level 6, Appium + AI + MCP (page `#testing:5:2`)
 - [ ] Limits of AI on mobile – level 6, Appium + AI + MCP (page `#testing:5:2`)
-- [ ] Framework layers – level 7, Architecture (page `#testing:6:0`)
-- [ ] Configuration and environments – level 7, Architecture (page `#testing:6:0`)
 - [ ] Compatibility and responsive testing – level 8, CI/CD and tools (page `#testing:7:0`)
-- [ ] Evals for AI apps – level 8, AI and MCP for testers (page `#testing:7:1`)
-- [ ] Testing AI for prompt injection – level 8, AI and MCP for testers (page `#testing:7:1`)
-- [ ] Install Jenkins with Docker – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Run on every change: GitHub webhooks and polling – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Parameters: browser, environment and test group – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Nightly schedule – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Reports: JUnit/TestNG results, Allure and HTML – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Emails and chat alerts – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Credentials and secrets – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Browsers in CI: headless runs and Selenium Grid – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Parallel stages and agents – level 8, Jenkins CI for test automation (page `#testing:7:2`)
-- [ ] Jenkins vs GitHub Actions vs Azure Pipelines – level 8, Jenkins CI for test automation (page `#testing:7:2`)
 
 </details>
 
-<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (9)</summary>
+<details><summary><b>C# Automation Testing (.NET, Playwright, Azure DevOps)</b> (4)</summary>
 
 - [ ] Feature files and step definitions – level 4, BDD with Reqnroll (page `#csqa:3:1`)
 - [ ] RestSharp requests and authentication – level 5, API testing with C# (page `#csqa:4:0`)
-- [ ] Chaining calls: create, read, update, delete – level 5, API testing with C# (page `#csqa:4:0`)
-- [ ] When .NET teams use Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
-- [ ] Jenkins with the .NET SDK – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
-- [ ] Test results, Playwright traces and reports – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
 - [ ] Parameters, nightly runs and alerts – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
-- [ ] Azure Pipelines vs Jenkins – level 7, Jenkins for .NET tests (page `#csqa:6:2`)
 - [ ] Selenium setup in C# – level 8, Selenium with C# (page `#csqa:7:0`)
 
 </details>
@@ -963,6 +926,85 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
+<details><summary><b>System Design</b> (74)</summary>
+
+- [ ] Client, server and requests – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] Latency, throughput and percentiles – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] Availability, SLA and SLO – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] Vertical vs horizontal scaling – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] Back-of-the-envelope estimates – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] API styles: REST, gRPC, GraphQL and WebSockets – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] API design and versioning – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] Serialization and schema changes – level 1, Foundations (page `#sysdesign:0:0`)
+- [ ] SQL schema design and indexes – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] How databases store data: B-trees, LSM and WAL – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] NoSQL families – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Transactions and isolation – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Replication – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Sharding and partitioning – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Consistent hashing – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] CAP and PACELC – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Caching patterns – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Object storage and uploads – level 2, Data and storage (page `#sysdesign:1:0`)
+- [ ] Load balancers – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] API gateway and reverse proxy – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Service mesh basics – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] CDN and edge caching – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] DNS, TLS and HTTP/2 and HTTP/3 – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Rate limiting – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Timeouts, retries, circuit breakers and idempotency – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Backpressure and load shedding – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Webhooks – level 3, Traffic and delivery (page `#sysdesign:2:0`)
+- [ ] Message queues and pub/sub – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Kafka basics – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Event-driven design, CQRS and the outbox pattern – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Sagas for distributed transactions – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Consensus and leader election – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Distributed locks – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Unique IDs and ordering – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Bloom filters and HyperLogLog – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Search and autocomplete – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Stream vs batch processing – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Real-time collaboration: OT and CRDTs – level 4, Async and distributed systems (page `#sysdesign:3:0`)
+- [ ] Monolith vs microservices – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Service discovery and deployments – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Blue-green and canary releases – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Observability – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Authentication and authorization – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Multi-region and disaster recovery – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Capacity planning and load testing – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Chaos testing – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Multi-tenancy – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] Cost of a design – level 5, Architecture and operations (page `#sysdesign:4:0`)
+- [ ] OOP and SOLID for design rounds – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] Design patterns that come up – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] LLD: parking lot – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] LLD: elevator system – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] LLD: expense sharing (Splitwise) – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] Machine coding: LRU cache – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] Machine coding: rate limiter – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] Machine coding: thread pool and task queue – level 6, Low-level design and machine coding (page `#sysdesign:5:0`)
+- [ ] Design a URL shortener – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a news feed – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a chat app like WhatsApp – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design ride hailing like Uber – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design food delivery like Swiggy or Zomato – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design ticket booking (IRCTC Tatkal, BookMyShow) – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a payment system and wallet – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design video streaming like YouTube – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a notification system – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a web crawler – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] Design a distributed cache – level 7, Case studies (page `#sysdesign:6:0`)
+- [ ] LLM serving and token cost – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] RAG system design – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] Recommendation and feed ranking – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] The 6-step interview framework – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] Common mistakes in design interviews – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] Behavioural round with STAR – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+- [ ] Handling pushback and follow-ups – level 8, AI system design and interviews (page `#sysdesign:7:0`)
+
+</details>
+
 <details><summary><b>Trading for Beginners to Pro</b> (37)</summary>
 
 - [ ] Asset types – level 1, Money basics (page `#trading:0:0`)
@@ -1046,15 +1088,20 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (117)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (122)</summary>
 
+- [ ] Jira for testers: sprints, backlog and boards – level 1, Testing basics (page `#testing:0:0`)
 - [ ] Equivalence partitioning – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Test data management – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Shift-left testing – level 1, Test design techniques (page `#testing:0:1`)
 - [ ] Test management tools – level 1, Test levels and tools (page `#testing:0:2`)
+- [ ] Component testing (Angular and React) – level 1, Test levels and tools (page `#testing:0:2`)
 - [ ] Repos, commits, branches – level 2, Git and GitHub (page `#testing:1:0`)
 - [ ] HTML and the DOM – level 2, Web basics for testers (page `#testing:1:1`)
 - [ ] Browser DevTools – level 2, Web basics for testers (page `#testing:1:1`)
+- [ ] Unit tests in JavaScript with Jest – level 2, JavaScript and TypeScript (page `#testing:1:2`)
+- [ ] JUnit 5 for unit tests – level 2, Java for testers (page `#testing:1:3`)
+- [ ] Mocking with Mockito – level 2, Java for testers (page `#testing:1:3`)
 - [ ] Install and first test – level 3, Playwright core (page `#testing:2:0`)
 - [ ] Locators – level 3, Playwright core (page `#testing:2:0`)
 - [ ] Actions – level 3, Playwright core (page `#testing:2:0`)
@@ -1271,7 +1318,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (66)</summary>
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (67)</summary>
 
 - [ ] How LLMs work, simply – level 1, AI basics for testers (page `#aitest:0:0`)
 - [ ] Prompting for testing – level 1, AI basics for testers (page `#aitest:0:0`)
@@ -1311,6 +1358,7 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] pytest basics – level 4, Python quick start (page `#aitest:3:0`)
 - [ ] Call an LLM API from Python – level 4, Python quick start (page `#aitest:3:0`)
 - [ ] Virtual environments and pip – level 4, Python quick start (page `#aitest:3:0`)
+- [ ] Playwright for Python – level 4, Python quick start (page `#aitest:3:0`)
 - [ ] How AI apps fail – level 5, Testing AI systems (page `#aitest:4:0`)
 - [ ] Test strategy for an AI feature – level 5, Testing AI systems (page `#aitest:4:0`)
 - [ ] Golden datasets and expected behaviour – level 5, Testing AI systems (page `#aitest:4:0`)
@@ -1546,13 +1594,14 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Data Science and Machine Learning</b> (68)</summary>
+<details><summary><b>Data Science and Machine Learning</b> (70)</summary>
 
 - [ ] Unit tests with pytest – level 1, Python essentials (page `#ds:0:0`)
 - [ ] Span, basis and linear combinations – level 2, Linear algebra (page `#ds:1:0`)
 - [ ] Matrices as transformations – level 2, Linear algebra (page `#ds:1:0`)
 - [ ] Dot products – level 2, Linear algebra (page `#ds:1:0`)
 - [ ] Derivatives – level 2, Calculus and probability (page `#ds:1:1`)
+- [ ] Polars for fast data frames – level 4, NumPy and pandas (page `#ds:3:0`)
 - [ ] Fixing types and duplicates – level 4, Data preprocessing and feature engineering (page `#ds:3:1`)
 - [ ] Imputing missing values – level 4, Data preprocessing and feature engineering (page `#ds:3:1`)
 - [ ] Outlier treatment – level 4, Data preprocessing and feature engineering (page `#ds:3:1`)
@@ -1598,6 +1647,7 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Comparing models with statistics – level 5, Model evaluation in depth (page `#ds:4:5`)
 - [ ] Error analysis, slices and fairness – level 5, Model evaluation in depth (page `#ds:4:5`)
 - [ ] Computer vision with OpenCV – level 6, Neural networks (page `#ds:5:0`)
+- [ ] RNNs and LSTMs for sequences – level 6, Neural networks (page `#ds:5:0`)
 - [ ] Using LLMs in data work – level 6, Text, LLMs and time series (page `#ds:5:1`)
 - [ ] Model monitoring and data drift – level 7, From notebook to product (page `#ds:6:0`)
 - [ ] A prediction API with tests – level 7, ML engineering practice (page `#ds:6:2`)
@@ -1647,12 +1697,27 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Java Programming</b> (5)</summary>
+<details><summary><b>Java Programming</b> (20)</summary>
 
 - [ ] Dates and times – level 3, Core Java (page `#java:2:0`)
+- [ ] Functional interfaces and Optional – level 3, Core Java (page `#java:2:0`)
+- [ ] Concurrency: ExecutorService and CompletableFuture – level 3, Core Java (page `#java:2:0`)
+- [ ] JVM memory and garbage collection – level 3, Core Java (page `#java:2:0`)
+- [ ] Modern Java: records, switch and text blocks – level 3, Core Java (page `#java:2:0`)
 - [ ] JUnit 5 – level 4, Build and test (page `#java:3:0`)
 - [ ] Git for Java projects – level 4, Build and test (page `#java:3:0`)
 - [ ] Spring Boot basics – level 5, Spring Boot (page `#java:4:0`)
+- [ ] Dependency injection and beans – level 5, Spring Boot (page `#java:4:0`)
+- [ ] JDBC and JdbcTemplate – level 5, Spring Boot (page `#java:4:0`)
+- [ ] JWT and OAuth2 with Spring Security – level 5, Spring Boot (page `#java:4:0`)
+- [ ] Actuator, health checks and OpenAPI docs – level 5, Spring Boot (page `#java:4:0`)
+- [ ] Service discovery with Eureka – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] API gateway with Spring Cloud Gateway – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] Central configuration with Config Server – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] Resilience4j: retries and circuit breakers – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] Distributed tracing with Micrometer and Zipkin – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] Kafka with Spring Boot – level 5, Spring Boot microservices (page `#java:4:1`)
+- [ ] JPA relationships and caching – level 5, Spring Boot microservices (page `#java:4:1`)
 - [ ] Dynamic programming basics – level 6, DSA in Java (page `#java:5:0`)
 
 </details>
@@ -1690,7 +1755,7 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>SQL and Databases</b> (38)</summary>
+<details><summary><b>SQL and Databases</b> (45)</summary>
 
 - [ ] ORDER BY and LIMIT – level 1, Getting started (page `#sql:0:0`)
 - [ ] UNION – level 2, Queries (page `#sql:1:0`)
@@ -1714,10 +1779,17 @@ Same as above, but the video must be spoken in Hindi.
 - [ ] Indexes and query plans – level 4, Advanced (page `#sql:3:0`)
 - [ ] Composite indexes and column order – level 4, Advanced (page `#sql:3:0`)
 - [ ] Two users at once: locks and isolation levels – level 4, Advanced (page `#sql:3:0`)
+- [ ] Triggers – level 4, Advanced (page `#sql:3:0`)
+- [ ] Cursors and error handling in stored procedures – level 4, Advanced (page `#sql:3:0`)
 - [ ] How apps send queries: drivers and ORMs – level 4, Databases in real apps (page `#sql:3:1`)
 - [ ] N+1 queries – level 4, Databases in real apps (page `#sql:3:1`)
 - [ ] Pagination: OFFSET vs keyset – level 4, Databases in real apps (page `#sql:3:1`)
 - [ ] Changing a live schema safely – level 4, Databases in real apps (page `#sql:3:1`)
+- [ ] Documents and collections – level 4, MongoDB for SQL learners (page `#sql:3:2`)
+- [ ] MongoDB CRUD – level 4, MongoDB for SQL learners (page `#sql:3:2`)
+- [ ] Aggregation pipeline – level 4, MongoDB for SQL learners (page `#sql:3:2`)
+- [ ] Indexes in MongoDB – level 4, MongoDB for SQL learners (page `#sql:3:2`)
+- [ ] When to pick SQL or MongoDB – level 4, MongoDB for SQL learners (page `#sql:3:2`)
 - [ ] Find duplicate rows – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Top N per group – level 5, Interview patterns (page `#sql:4:0`)
 - [ ] Nth highest value – level 5, Interview patterns (page `#sql:4:0`)
@@ -1778,12 +1850,33 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Frontend Development</b> (7)</summary>
+<details><summary><b>Frontend Development</b> (28)</summary>
 
 - [ ] Browser DevTools – level 1, Web basics (page `#frontend:0:0`)
 - [ ] Accessibility basics – level 2, HTML (page `#frontend:1:0`)
+- [ ] Closures, scope and hoisting – level 4, JavaScript (page `#frontend:3:0`)
+- [ ] The event loop – level 4, JavaScript (page `#frontend:3:0`)
+- [ ] this, call, apply and bind – level 4, JavaScript (page `#frontend:3:0`)
+- [ ] Debounce and throttle – level 4, JavaScript (page `#frontend:3:0`)
+- [ ] Event delegation – level 4, JavaScript (page `#frontend:3:0`)
+- [ ] Browser APIs: Intersection Observer and storage – level 4, JavaScript (page `#frontend:3:0`)
 - [ ] Linting and formatting – level 5, Developer tools (page `#frontend:4:0`)
+- [ ] TypeScript generics and utility types – level 5, Developer tools (page `#frontend:4:0`)
 - [ ] Props and state – level 6, React (page `#frontend:5:0`)
+- [ ] useMemo, useCallback, useRef and custom hooks – level 6, React (page `#frontend:5:0`)
+- [ ] Redux Toolkit – level 6, React (page `#frontend:5:0`)
+- [ ] Server data with TanStack Query – level 6, React (page `#frontend:5:0`)
+- [ ] Testing React with Testing Library – level 6, React (page `#frontend:5:0`)
+- [ ] Code splitting and lazy loading – level 6, React (page `#frontend:5:0`)
+- [ ] Firebase for auth and data – level 6, React (page `#frontend:5:0`)
+- [ ] Angular CLI and components – level 6, Angular (page `#frontend:5:1`)
+- [ ] Data binding and directives – level 6, Angular (page `#frontend:5:1`)
+- [ ] Services and dependency injection – level 6, Angular (page `#frontend:5:1`)
+- [ ] Routing and guards – level 6, Angular (page `#frontend:5:1`)
+- [ ] Forms and validation – level 6, Angular (page `#frontend:5:1`)
+- [ ] RxJS observables and HttpClient – level 6, Angular (page `#frontend:5:1`)
+- [ ] Signals and lazy loading – level 6, Angular (page `#frontend:5:1`)
+- [ ] Testing Angular apps – level 6, Angular (page `#frontend:5:1`)
 - [ ] Testing with Vitest and Playwright – level 7, Ship it (page `#frontend:6:0`)
 - [ ] Web performance – level 7, Ship it (page `#frontend:6:0`)
 - [ ] Deploying – level 7, Ship it (page `#frontend:6:0`)
@@ -1952,9 +2045,18 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>DevOps & Cloud</b> (16)</summary>
+<details><summary><b>DevOps & Cloud</b> (25)</summary>
 
 - [ ] Text tools – level 1, Linux (page `#devops:0:0`)
+- [ ] File system, paths and links – level 1, Linux (page `#devops:0:0`)
+- [ ] vim and nano – level 1, Linux (page `#devops:0:0`)
+- [ ] cron and systemd timers – level 1, Linux (page `#devops:0:0`)
+- [ ] sed and awk – level 1, Linux (page `#devops:0:0`)
+- [ ] Logs with journalctl – level 1, Linux (page `#devops:0:0`)
+- [ ] Disk, memory and swap – level 1, Linux (page `#devops:0:0`)
+- [ ] Troubleshooting a broken server – level 1, Linux (page `#devops:0:0`)
+- [ ] Shell script functions and trap – level 1, Linux (page `#devops:0:0`)
+- [ ] Containers are processes: namespaces and cgroups – level 1, Linux (page `#devops:0:0`)
 - [ ] DNS – level 1, Networking (page `#devops:0:1`)
 - [ ] Branching strategies – level 2, Pipelines (page `#devops:1:0`)
 - [ ] Artifacts and versioning – level 2, Pipelines (page `#devops:1:0`)
@@ -2010,8 +2112,17 @@ Same as above, but the video must be spoken in Hindi.
 
 </details>
 
-<details><summary><b>Cloud Computing (AWS, Azure, Google Cloud)</b> (13)</summary>
+<details><summary><b>Cloud Computing (AWS, Azure, Google Cloud)</b> (22)</summary>
 
+- [ ] EBS and EFS storage – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] CloudFront CDN – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] ECS, EKS and Fargate – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] API Gateway with Lambda – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] ElastiCache – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] KMS and Secrets Manager – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] WAF and Shield – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] CloudTrail auditing – level 2, AWS hands-on (page `#cloud:1:0`)
+- [ ] Elastic Beanstalk – level 2, AWS hands-on (page `#cloud:1:0`)
 - [ ] Google Cloud console and projects – level 3, Google Cloud (page `#cloud:2:1`)
 - [ ] Compute Engine and Cloud Storage – level 3, Google Cloud (page `#cloud:2:1`)
 - [ ] Subnets and route tables – level 4, Networking and security in depth (page `#cloud:3:1`)
@@ -2430,6 +2541,85 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
+<details><summary><b>System Design</b> (74)</summary>
+
+- [ ] Client, server and requests (2 questions)
+- [ ] Latency, throughput and percentiles (2 questions)
+- [ ] Availability, SLA and SLO (2 questions)
+- [ ] Vertical vs horizontal scaling (2 questions)
+- [ ] Back-of-the-envelope estimates (2 questions)
+- [ ] API styles: REST, gRPC, GraphQL and WebSockets (2 questions)
+- [ ] API design and versioning (2 questions)
+- [ ] Serialization and schema changes (2 questions)
+- [ ] SQL schema design and indexes (2 questions)
+- [ ] How databases store data: B-trees, LSM and WAL (2 questions)
+- [ ] NoSQL families (2 questions)
+- [ ] Transactions and isolation (2 questions)
+- [ ] Replication (2 questions)
+- [ ] Sharding and partitioning (2 questions)
+- [ ] Consistent hashing (2 questions)
+- [ ] CAP and PACELC (2 questions)
+- [ ] Caching patterns (2 questions)
+- [ ] Object storage and uploads (2 questions)
+- [ ] Load balancers (2 questions)
+- [ ] API gateway and reverse proxy (2 questions)
+- [ ] Service mesh basics (2 questions)
+- [ ] CDN and edge caching (2 questions)
+- [ ] DNS, TLS and HTTP/2 and HTTP/3 (2 questions)
+- [ ] Rate limiting (2 questions)
+- [ ] Timeouts, retries, circuit breakers and idempotency (2 questions)
+- [ ] Backpressure and load shedding (2 questions)
+- [ ] Webhooks (2 questions)
+- [ ] Message queues and pub/sub (2 questions)
+- [ ] Kafka basics (2 questions)
+- [ ] Event-driven design, CQRS and the outbox pattern (2 questions)
+- [ ] Sagas for distributed transactions (2 questions)
+- [ ] Consensus and leader election (2 questions)
+- [ ] Distributed locks (2 questions)
+- [ ] Unique IDs and ordering (2 questions)
+- [ ] Bloom filters and HyperLogLog (2 questions)
+- [ ] Search and autocomplete (2 questions)
+- [ ] Stream vs batch processing (2 questions)
+- [ ] Real-time collaboration: OT and CRDTs (2 questions)
+- [ ] Monolith vs microservices (2 questions)
+- [ ] Service discovery and deployments (2 questions)
+- [ ] Blue-green and canary releases (2 questions)
+- [ ] Observability (2 questions)
+- [ ] Authentication and authorization (2 questions)
+- [ ] Multi-region and disaster recovery (2 questions)
+- [ ] Capacity planning and load testing (2 questions)
+- [ ] Chaos testing (2 questions)
+- [ ] Multi-tenancy (2 questions)
+- [ ] Cost of a design (2 questions)
+- [ ] OOP and SOLID for design rounds (2 questions)
+- [ ] Design patterns that come up (2 questions)
+- [ ] LLD: parking lot (2 questions)
+- [ ] LLD: elevator system (2 questions)
+- [ ] LLD: expense sharing (Splitwise) (2 questions)
+- [ ] Machine coding: LRU cache (2 questions)
+- [ ] Machine coding: rate limiter (2 questions)
+- [ ] Machine coding: thread pool and task queue (2 questions)
+- [ ] Design a URL shortener (2 questions)
+- [ ] Design a news feed (2 questions)
+- [ ] Design a chat app like WhatsApp (2 questions)
+- [ ] Design ride hailing like Uber (2 questions)
+- [ ] Design food delivery like Swiggy or Zomato (2 questions)
+- [ ] Design ticket booking (IRCTC Tatkal, BookMyShow) (2 questions)
+- [ ] Design a payment system and wallet (2 questions)
+- [ ] Design video streaming like YouTube (2 questions)
+- [ ] Design a notification system (2 questions)
+- [ ] Design a web crawler (2 questions)
+- [ ] Design a distributed cache (2 questions)
+- [ ] LLM serving and token cost (2 questions)
+- [ ] RAG system design (2 questions)
+- [ ] Recommendation and feed ranking (2 questions)
+- [ ] The 6-step interview framework (2 questions)
+- [ ] Common mistakes in design interviews (2 questions)
+- [ ] Behavioural round with STAR (2 questions)
+- [ ] Handling pushback and follow-ups (2 questions)
+
+</details>
+
 <details><summary><b>Trading for Beginners to Pro</b> (95)</summary>
 
 - [ ] Why invest (2 questions)
@@ -2602,7 +2792,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Manual Tester to Automation + AI Tester</b> (172)</summary>
+<details><summary><b>Manual Tester to Automation + AI Tester</b> (177)</summary>
 
 - [ ] SDLC and STLC (2 questions)
 - [ ] Types of testing (2 questions)
@@ -2612,6 +2802,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Agile, Scrum and Jira (2 questions)
 - [ ] Waterfall, V-model and Agile (2 questions)
 - [ ] Verification vs validation (2 questions)
+- [ ] Jira for testers: sprints, backlog and boards (2 questions)
 - [ ] Black-box, white-box, gray-box (2 questions)
 - [ ] Equivalence partitioning (2 questions)
 - [ ] Boundary value analysis (2 questions)
@@ -2625,6 +2816,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Unit, integration, system, acceptance (2 questions)
 - [ ] Test management tools (2 questions)
 - [ ] TDD and BDD (2 questions)
+- [ ] Component testing (Angular and React) (2 questions)
 - [ ] What version control is (2 questions)
 - [ ] Repos, commits, branches (2 questions)
 - [ ] Pull requests (2 questions)
@@ -2637,12 +2829,15 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Arrays and objects (2 questions)
 - [ ] Async and await (2 questions)
 - [ ] TypeScript basics (2 questions)
+- [ ] Unit tests in JavaScript with Jest (2 questions)
 - [ ] Java setup, JDK and IntelliJ (2 questions)
 - [ ] Classes and objects (2 questions)
 - [ ] Inheritance and interfaces (2 questions)
 - [ ] Collections (2 questions)
 - [ ] Exceptions (2 questions)
 - [ ] Maven (2 questions)
+- [ ] JUnit 5 for unit tests (2 questions)
+- [ ] Mocking with Mockito (2 questions)
 - [ ] Install and first test (2 questions)
 - [ ] Locators (2 questions)
 - [ ] Assertions (2 questions)
@@ -2882,7 +3077,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (66)</summary>
+<details><summary><b>AI in Testing (AI tools, agents and testing AI apps)</b> (67)</summary>
 
 - [ ] How LLMs work, simply (2 questions)
 - [ ] Prompting for testing (2 questions)
@@ -2922,6 +3117,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] pytest basics (2 questions)
 - [ ] Call an LLM API from Python (2 questions)
 - [ ] Virtual environments and pip (2 questions)
+- [ ] Playwright for Python (2 questions)
 - [ ] How AI apps fail (2 questions)
 - [ ] Test strategy for an AI feature (2 questions)
 - [ ] Golden datasets and expected behaviour (2 questions)
@@ -3219,7 +3415,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Data Science and Machine Learning</b> (115)</summary>
+<details><summary><b>Data Science and Machine Learning</b> (117)</summary>
 
 - [ ] Vectors (2 questions)
 - [ ] Span, basis and linear combinations (2 questions)
@@ -3241,6 +3437,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Filtering rows and columns (2 questions)
 - [ ] Grouping and aggregating (2 questions)
 - [ ] Merging and reshaping (2 questions)
+- [ ] Polars for fast data frames (2 questions)
 - [ ] Fixing types and duplicates (2 questions)
 - [ ] Imputing missing values (2 questions)
 - [ ] Outlier treatment (2 questions)
@@ -3309,6 +3506,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] PyTorch basics (2 questions)
 - [ ] Convolutional neural networks (2 questions)
 - [ ] Computer vision with OpenCV (2 questions)
+- [ ] RNNs and LSTMs for sequences (2 questions)
 - [ ] Text data and embeddings (2 questions)
 - [ ] Transformers and LLMs for data science (2 questions)
 - [ ] Time series forecasting (2 questions)
@@ -3394,7 +3592,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Java Programming</b> (27)</summary>
+<details><summary><b>Java Programming</b> (42)</summary>
 
 - [ ] Setup with IntelliJ IDEA (2 questions)
 - [ ] Methods (2 questions)
@@ -3409,6 +3607,10 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Generics (2 questions)
 - [ ] File I/O (2 questions)
 - [ ] Dates and times (2 questions)
+- [ ] Functional interfaces and Optional (2 questions)
+- [ ] Concurrency: ExecutorService and CompletableFuture (2 questions)
+- [ ] JVM memory and garbage collection (2 questions)
+- [ ] Modern Java: records, switch and text blocks (2 questions)
 - [ ] Maven and Gradle (2 questions)
 - [ ] JUnit 5 (2 questions)
 - [ ] Debugging in IntelliJ (2 questions)
@@ -3417,6 +3619,17 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Validation and error handling (2 questions)
 - [ ] Spring Security basics (2 questions)
 - [ ] Testing Spring apps (2 questions)
+- [ ] Dependency injection and beans (2 questions)
+- [ ] JDBC and JdbcTemplate (2 questions)
+- [ ] JWT and OAuth2 with Spring Security (2 questions)
+- [ ] Actuator, health checks and OpenAPI docs (2 questions)
+- [ ] Service discovery with Eureka (2 questions)
+- [ ] API gateway with Spring Cloud Gateway (2 questions)
+- [ ] Central configuration with Config Server (2 questions)
+- [ ] Resilience4j: retries and circuit breakers (2 questions)
+- [ ] Distributed tracing with Micrometer and Zipkin (2 questions)
+- [ ] Kafka with Spring Boot (2 questions)
+- [ ] JPA relationships and caching (2 questions)
 - [ ] Big-O (2 questions)
 - [ ] Arrays and strings (2 questions)
 - [ ] Recursion (2 questions)
@@ -3470,7 +3683,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>SQL and Databases</b> (58)</summary>
+<details><summary><b>SQL and Databases</b> (65)</summary>
 
 - [ ] What a database is (2 questions)
 - [ ] Install MySQL or PostgreSQL (2 questions)
@@ -3514,10 +3727,17 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] SQL injection (2 questions)
 - [ ] Composite indexes and column order (2 questions)
 - [ ] Two users at once: locks and isolation levels (2 questions)
+- [ ] Triggers (2 questions)
+- [ ] Cursors and error handling in stored procedures (2 questions)
 - [ ] How apps send queries: drivers and ORMs (2 questions)
 - [ ] N+1 queries (2 questions)
 - [ ] Pagination: OFFSET vs keyset (2 questions)
 - [ ] Changing a live schema safely (2 questions)
+- [ ] Documents and collections (2 questions)
+- [ ] MongoDB CRUD (2 questions)
+- [ ] Aggregation pipeline (2 questions)
+- [ ] Indexes in MongoDB (2 questions)
+- [ ] When to pick SQL or MongoDB (2 questions)
 - [ ] Find duplicate rows (2 questions)
 - [ ] Top N per group (2 questions)
 - [ ] Nth highest value (2 questions)
@@ -3625,7 +3845,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Frontend Development</b> (40)</summary>
+<details><summary><b>Frontend Development</b> (61)</summary>
 
 - [ ] Internet, servers and browsers (2 questions)
 - [ ] Domains, DNS and hosting (2 questions)
@@ -3650,11 +3870,18 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Modules (2 questions)
 - [ ] Error handling and debugging (2 questions)
 - [ ] Local storage (2 questions)
+- [ ] Closures, scope and hoisting (2 questions)
+- [ ] The event loop (2 questions)
+- [ ] this, call, apply and bind (2 questions)
+- [ ] Debounce and throttle (2 questions)
+- [ ] Event delegation (2 questions)
+- [ ] Browser APIs: Intersection Observer and storage (2 questions)
 - [ ] Git and GitHub (2 questions)
 - [ ] npm and packages (2 questions)
 - [ ] Vite (2 questions)
 - [ ] TypeScript (2 questions)
 - [ ] Linting and formatting (2 questions)
+- [ ] TypeScript generics and utility types (2 questions)
 - [ ] Components and JSX (2 questions)
 - [ ] Props and state (2 questions)
 - [ ] Lists, keys and forms (2 questions)
@@ -3662,6 +3889,20 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Fetching data (2 questions)
 - [ ] Context and state management (2 questions)
 - [ ] Next.js basics (2 questions)
+- [ ] useMemo, useCallback, useRef and custom hooks (2 questions)
+- [ ] Redux Toolkit (2 questions)
+- [ ] Server data with TanStack Query (2 questions)
+- [ ] Testing React with Testing Library (2 questions)
+- [ ] Code splitting and lazy loading (2 questions)
+- [ ] Firebase for auth and data (2 questions)
+- [ ] Angular CLI and components (2 questions)
+- [ ] Data binding and directives (2 questions)
+- [ ] Services and dependency injection (2 questions)
+- [ ] Routing and guards (2 questions)
+- [ ] Forms and validation (2 questions)
+- [ ] RxJS observables and HttpClient (2 questions)
+- [ ] Signals and lazy loading (2 questions)
+- [ ] Testing Angular apps (2 questions)
 - [ ] Testing with Vitest and Playwright (2 questions)
 - [ ] Web performance (2 questions)
 - [ ] SEO basics (2 questions)
@@ -3897,13 +4138,22 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>DevOps & Cloud</b> (40)</summary>
+<details><summary><b>DevOps & Cloud</b> (49)</summary>
 
 - [ ] Command line basics (2 questions)
 - [ ] Permissions and users (2 questions)
 - [ ] Processes and services (2 questions)
 - [ ] Package managers (2 questions)
 - [ ] Text tools (2 questions)
+- [ ] File system, paths and links (2 questions)
+- [ ] vim and nano (2 questions)
+- [ ] cron and systemd timers (2 questions)
+- [ ] sed and awk (2 questions)
+- [ ] Logs with journalctl (2 questions)
+- [ ] Disk, memory and swap (2 questions)
+- [ ] Troubleshooting a broken server (2 questions)
+- [ ] Shell script functions and trap (2 questions)
+- [ ] Containers are processes: namespaces and cgroups (2 questions)
 - [ ] IP addresses and ports (2 questions)
 - [ ] DNS (2 questions)
 - [ ] HTTP, HTTPS and TLS (2 questions)
@@ -4018,7 +4268,7 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 
 </details>
 
-<details><summary><b>Cloud Computing (AWS, Azure, Google Cloud)</b> (36)</summary>
+<details><summary><b>Cloud Computing (AWS, Azure, Google Cloud)</b> (45)</summary>
 
 - [ ] What cloud computing is (2 questions)
 - [ ] IaaS, PaaS and SaaS (2 questions)
@@ -4033,6 +4283,15 @@ Add questions in `js/data/questions.js` under the course's `topics`. Questions o
 - [ ] Lambda and serverless (2 questions)
 - [ ] Load balancing and auto scaling (2 questions)
 - [ ] CloudWatch monitoring (2 questions)
+- [ ] EBS and EFS storage (2 questions)
+- [ ] CloudFront CDN (2 questions)
+- [ ] ECS, EKS and Fargate (2 questions)
+- [ ] API Gateway with Lambda (2 questions)
+- [ ] ElastiCache (2 questions)
+- [ ] KMS and Secrets Manager (2 questions)
+- [ ] WAF and Shield (2 questions)
+- [ ] CloudTrail auditing (2 questions)
+- [ ] Elastic Beanstalk (2 questions)
 - [ ] Azure portal and resource groups (2 questions)
 - [ ] Azure virtual machines and storage (2 questions)
 - [ ] Microsoft Entra ID (2 questions)
@@ -4475,6 +4734,19 @@ These programs in a course's Interview tab have no link yet. If a free site (Lee
 - [ ] Write a program to count vowels in a string
 - [ ] Write a program to find the second largest element in an array
 - [ ] Write a program to print a number pyramid pattern
+
+</details>
+
+<details><summary><b>System Design</b> (8)</summary>
+
+- [ ] Code an LRU cache with get and put in O(1).
+- [ ] Code a token-bucket rate limiter with tests.
+- [ ] Code a consistent-hashing ring with virtual nodes.
+- [ ] Code a simple thread pool with a task queue.
+- [ ] Code a Bloom filter and measure its false positive rate.
+- [ ] Code a short-code generator using base62.
+- [ ] Code a Snowflake-style unique ID generator.
+- [ ] Code the classes for a parking lot with tests.
 
 </details>
 

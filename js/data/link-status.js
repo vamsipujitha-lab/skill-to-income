@@ -1,2 +1,2 @@
 // Written automatically by tools/links.js --report (scheduled link check). Do not edit by hand.
-const LINK_STATUS={"checked":"2026-12-20","broken":{},"replaced":{}};
+const LINK_STATUS={"checked":"2026-12-27","broken":{},"replaced":{}};
