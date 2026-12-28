@@ -604,7 +604,12 @@ function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.has
  if(key.startsWith("job-")&&isProg(key.slice(4))){const pk=key.slice(4);nav(key);
   if(a!=="list"&&viewPref("job")==="map"&&typeof renderMap==="function"){if(pk==="sdet"||pk==="sdetcs")renderQAMap(pk==="sdet"?"java":"cs");else renderMap("pmap",pk)}else renderProgram(pk);
   viewSwitch("job",key,a==="list"||viewPref("job")!=="map"?"list":"map");return false}
- if(!isCourse(key)){nav("home");renderHome();return false}
+ if(!isCourse(key)){nav("home");renderHome();
+  // A wrong or old link: say so, and clean the address so a refresh or a shared copy opens home without the bad part.
+  if(raw&&key!=="home"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   const v=document.getElementById("view"),n=document.createElement("p");n.className="nfnote";n.setAttribute("role","status");
+   n.textContent="That link is old or not right, so we opened the home page. Use the menu or search to find what you need.";const hh=v.querySelector("#hero-h");if(hh)hh.before(n);else v.prepend(n)}
+  return false}
  if(a&&CTABS.includes(a))ctab=a;
  if(!a&&viewPref("course")==="map"&&typeof renderMap==="function"){nav(key);renderMap("cmap",key);viewSwitch("course",key,"map");try{localStorage.setItem("sti-last-course",key)}catch(e){}return false}
  nav(key);render(key);try{localStorage.setItem("sti-last-course",key)}catch(e){}

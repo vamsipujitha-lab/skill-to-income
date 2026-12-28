@@ -135,7 +135,7 @@ trading:{name:"Trading for Beginners to Pro",short:"Trading",color:"var(--l-trad
 testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"var(--l-testing)",days:115,perDay:"2 hr",
  forWho:"Manual testers and freshers. Basic computer use is enough; coding is taught from zero.",
  outcome:["Automate web apps with Playwright and Selenium","Automate Android and iOS apps with Appium","Design and build a full hybrid framework (UI + API + mobile)","Use AI and MCP to plan, write and fix tests faster, and earn from testing"],
- cert:"Postman API Fundamentals Student Expert badge (free)",
+ cert:"HackerRank REST API (Intermediate) certificate (free)",
  levels:[
  {name:"Testing foundations",days:"Days 1–13",goal:"Strong manual testing base that automation builds on.",modules:[
   {name:"Testing basics",course:["Software testing tutorial (Guru99, free)","https://www.guru99.com/software-testing.html"],topics:[
@@ -226,7 +226,7 @@ testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"v
    "HTTP methods|GET, POST, PUT, DELETE.",
    "Status codes|200, 400, 401, 404, 500 and what they mean.",
    "JSON|The data format APIs use."]},
-  {name:"Postman and code",course:["Postman Student Expert badge","https://academy.postman.com/postman-api-fundamentals-student-expert-certification-1"],topics:[
+  {name:"Postman and code",course:["Postman Academy self-study paths","https://academy.postman.com/page/self-study-learning"],topics:[
    "Collections and environments|Organising requests.",
    "Writing tests in Postman|Checking responses automatically.",
    "Authentication and tokens|Testing secure APIs.",
