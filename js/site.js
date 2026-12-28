@@ -137,7 +137,7 @@ trading:{name:"Trading for Beginners to Pro",short:"Trading",color:"var(--l-trad
 testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"var(--l-testing)",days:115,perDay:"2 hr",
  forWho:"Manual testers and freshers. Basic computer use is enough; coding is taught from zero.",
  outcome:["Automate web apps with Playwright and Selenium","Automate Android and iOS apps with Appium","Design and build a full hybrid framework (UI + API + mobile)","Use AI and MCP to plan, write and fix tests faster, and earn from testing"],
- cert:"Postman API Fundamentals Student Expert badge (free)",
+ cert:"HackerRank REST API (Intermediate) certificate (free)",
  levels:[
  {name:"Testing foundations",days:"Days 1–13",goal:"Strong manual testing base that automation builds on.",modules:[
   {name:"Testing basics",course:["Software testing tutorial (Guru99, free)","https://www.guru99.com/software-testing.html"],topics:[
@@ -228,7 +228,7 @@ testing:{name:"Manual Tester to Automation + AI Tester",short:"Testing",color:"v
    "HTTP methods|GET, POST, PUT, DELETE.",
    "Status codes|200, 400, 401, 404, 500 and what they mean.",
    "JSON|The data format APIs use."]},
-  {name:"Postman and code",course:["Postman Student Expert badge","https://academy.postman.com/postman-api-fundamentals-student-expert-certification-1"],topics:[
+  {name:"Postman and code",course:["Postman Academy self-study paths","https://academy.postman.com/page/self-study-learning"],topics:[
    "Collections and environments|Organising requests.",
    "Writing tests in Postman|Checking responses automatically.",
    "Authentication and tokens|Testing secure APIs.",
@@ -1360,7 +1360,7 @@ const CERTS={
   C_("Intl","ISTQB Test Automation Engineering (CTAL-TAE v2)","ISTQB","Advanced","Paid exam","https://istqb.org/certifications/certification-list",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Matches the framework design level of this course."),
   C_("Intl","ISTQB AI Testing (CT-AI)","ISTQB","Specialist","Paid exam","https://istqb.org/istqb-releases-certified-tester-ai-testing-v10-ct-ai/",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Testing AI systems and using AI in testing."),
   C_("Intl","ISTQB Mobile Application Testing (CT-MAT)","ISTQB","Specialist","Paid exam","https://istqb.org/certifications/certification-list",["Official syllabus","https://istqb.org/certifications/certification-list"],["Official sample exams on the ISTQB site","https://istqb.org/certifications/certification-list"],"Matches the Appium level."),
-  C_("Free","Postman API Fundamentals Student Expert","Postman","Entry","Free","https://academy.postman.com/postman-api-fundamentals-student-expert-certification-1",["Postman Academy","https://academy.postman.com/"],["Hands-on tasks inside the course","https://academy.postman.com/"],""),
+  C_("Free","REST API (Intermediate) skill certificate","HackerRank","Entry–Intermediate","Free","https://www.hackerrank.com/skills-verification/rest_api_intermediate",["Postman Academy self-study paths (free)","https://academy.postman.com/page/self-study-learning"],["Postman Learning Center (free)","https://learning.postman.com/"],"Postman retired its free Student Expert badge in March 2026, so this free API certificate takes its place."),
   C_("Co","GitHub Actions certification","GitHub","Intermediate","Paid exam","https://resources.github.com/learn/certifications/",["GitHub Skills (free)","https://skills.github.com"],["Study guide on the certification page","https://resources.github.com/learn/certifications/"],"Proves your CI/CD skills for test pipelines."),
   C_("India","NPTEL Software Testing (IIT/IISc course)","NPTEL, Govt. of India","Entry","Course free; exam fee","https://nptel.ac.in",["Full lecture videos (free)",NPTEL],["Weekly graded assignments act as practice papers",NPTEL],"Check the current semester's course list.")
  ],
@@ -15722,7 +15722,7 @@ function renderReview(){const v=document.getElementById("view");v.style.setPrope
  v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const li=b.closest(".rvc"),id=li.dataset.id,S=jget(RVK,{}),x=S[id]||{s:0};
   x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);
   li.classList.add("rvdone");li.querySelector(".rvb").innerHTML=`<span class="rvok">${x.s?"Next time in "+RV_GAP[x.s]+" days":"Back tomorrow"}</span>`;
-  if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(renderReview,700)})}
+  if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(()=>{if(location.hash==="#review")renderReview()},700)})} // skip the redraw if they already left
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".
@@ -16753,7 +16753,12 @@ function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.has
  if(key.startsWith("job-")&&isProg(key.slice(4))){const pk=key.slice(4);nav(key);
   if(a!=="list"&&viewPref("job")==="map"&&typeof renderMap==="function"){if(pk==="sdet"||pk==="sdetcs")renderQAMap(pk==="sdet"?"java":"cs");else renderMap("pmap",pk)}else renderProgram(pk);
   viewSwitch("job",key,a==="list"||viewPref("job")!=="map"?"list":"map");return false}
- if(!isCourse(key)){nav("home");renderHome();return false}
+ if(!isCourse(key)){nav("home");renderHome();
+  // A wrong or old link: say so, and clean the address so a refresh or a shared copy opens home without the bad part.
+  if(raw&&key!=="home"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   const v=document.getElementById("view"),n=document.createElement("p");n.className="nfnote";n.setAttribute("role","status");
+   n.textContent="That link is old or not right, so we opened the home page. Use the menu or search to find what you need.";const hh=v.querySelector("#hero-h");if(hh)hh.before(n);else v.prepend(n)}
+  return false}
  if(a&&CTABS.includes(a))ctab=a;
  if(!a&&viewPref("course")==="map"&&typeof renderMap==="function"){nav(key);renderMap("cmap",key);viewSwitch("course",key,"map");try{localStorage.setItem("sti-last-course",key)}catch(e){}return false}
  nav(key);render(key);try{localStorage.setItem("sti-last-course",key)}catch(e){}

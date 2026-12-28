@@ -1186,3 +1186,4 @@ body.co-testing nav[aria-label="Breadcrumb"]{display:none}
 .coround,#corech,#corounds{scroll-margin-top:96px}
 .comorebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 4px}.comorebar .hint{margin:0}
 .apmorebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 4px}.apmorebar .hint{margin:0}
+.nfnote{margin:0 0 18px;max-width:620px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.32);color:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.45}

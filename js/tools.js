@@ -695,7 +695,7 @@ function renderReview(){const v=document.getElementById("view");v.style.setPrope
  v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const li=b.closest(".rvc"),id=li.dataset.id,S=jget(RVK,{}),x=S[id]||{s:0};
   x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);
   li.classList.add("rvdone");li.querySelector(".rvb").innerHTML=`<span class="rvok">${x.s?"Next time in "+RV_GAP[x.s]+" days":"Back tomorrow"}</span>`;
-  if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(renderReview,700)})}
+  if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(()=>{if(location.hash==="#review")renderReview()},700)})} // skip the redraw if they already left
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".
