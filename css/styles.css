@@ -887,19 +887,19 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .stvis a.stown{background:var(--gold);color:#14213d;text-decoration:none;border-radius:999px;padding:0 12px;margin:2px 0}
 
 /* Phase study guide (v-dec3) */
-.pguide{margin:8px 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px}
+.pguide{margin:8px 0 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);padding:0 12px}
 .pguide>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--ink)}
 .pguide .tablewrap{overflow-x:auto}
 .gtable{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
-.gtable th,.gtable td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.gtable th,.gtable td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .gtable th{font-size:13px;color:var(--muted)}
-.gway{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.gway{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--rule);white-space:nowrap}
 .g-first .gway{border-color:var(--c);color:var(--c)}
 .g-skip td,.g-opt td,.g-alt td{color:var(--muted)}
 .gtip{margin:10px 0 4px;font-size:14.5px}
 .pguide .tlinks{margin-bottom:12px}
 .gph{margin:12px 0 6px;font-weight:700;font-size:15px}
-@media (max-width:600px){.gtable,.gtable tbody{display:block}.gtable thead{display:none}.gtable tr{display:block;padding:8px 10px;border-bottom:1px solid var(--line)}.gtable td{display:block;border:0;padding:2px 0}
+@media (max-width:600px){.gtable,.gtable tbody{display:block}.gtable thead{display:none}.gtable tr{display:block;padding:8px 10px;border-bottom:1px solid var(--rule)}.gtable td{display:block;border:0;padding:2px 0}
 .gtable td:nth-child(3)::before{content:"Hours: ";color:var(--muted)}.gtable td:nth-child(4)::before{content:"Average a day: ";color:var(--muted)}}
 .gsum{margin:2px 0 10px;font-size:15px}
 /* Review (spaced practice) */
@@ -1187,3 +1187,7 @@ body.co-testing nav[aria-label="Breadcrumb"]{display:none}
 .comorebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 4px}.comorebar .hint{margin:0}
 .apmorebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 4px}.apmorebar .hint{margin:0}
 .nfnote{margin:0 0 18px;max-width:620px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.32);color:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.45}
+.coladder{margin:18px 0 6px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface)}.coladder>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:16px}.coladder>div{padding:0 16px 14px}
+.coldst{margin:0;padding-left:0;list-style:none}.coldst>li{border-top:1px solid var(--rule);padding:12px 0}.coldst h4{margin:0 0 8px;font-size:15.5px}.coldst p{margin:6px 0}
+.coldr{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px}.coldr li{display:flex;flex-direction:column;font-size:14.5px}.coldr li span{color:var(--muted);overflow-wrap:anywhere}
+.coldgo{display:flex;flex-wrap:wrap;gap:8px 16px}

@@ -125,6 +125,10 @@ QBANK.sysdesign=Object.assign(QBANK.sysdesign||{topics:{}},{
  tasks:["Draw the high-level design of a URL shortener and list three trade-offs.","Do a back-of-the-envelope estimate for a photo-sharing app with 50 million users.","Write the API for a food-delivery order flow.","Design the database tables for a ticket-booking system.","Add caching to a slow product page and measure the change.","Write the failure cases for a payment system and how each is handled.","Run a 45-minute mock design interview with a friend and record the feedback.","Write a one-page design document for a feature at your work or college."],
  topics:Object.fromEntries(SD.flatMap(L=>L.raw.flatMap(m=>m.topics.map(t=>[t[0],t.slice(2)]))))});
 
+// 29 Dec 2026: a practice plan for design rounds, in our own words (idea from a free prep note; its paid mentoring site is not named or linked).
+addTopics("sysdesign","Low-level design and machine coding",[
+ ["LLD practice plan","Build 15 to 20 common design problems yourself in one language, then compare with a sample answer. Check OOP, SOLID, design patterns, how easy it is to add a feature later, and thread safety. Building beats memorising.","Which three design problems would you build first, and why?","After you finish a design, what do you check before you look at a sample answer?"]]);
+
 // ===================== Java: modern Java and Spring Boot microservices =====================
 addTopics("java","Core Java",[
  ["Functional interfaces and Optional","Function, Predicate, Supplier and Consumer used with lambdas, and Optional to avoid null checks.","Rewrite a null check with Optional.","Which functional interface takes a value and returns true or false?"],

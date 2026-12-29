@@ -1272,12 +1272,33 @@ const GEN = {
 };
 const genCompany = (name, k) => { const g = GEN[k] || GEN.services; return { id: "", generic: 1, name, full: "", kind: g.kind, rounds: g.rounds,
   about: `We don't have details for ${name} yet. This page uses the usual hiring pattern for ${g.a}, so you can practise now. Check the careers page of ${name} for its real rounds.` } };
+// ---------- path to a better salary ----------
+// Each step lists [company id, row in that company's REC pay table], so the numbers always come from the checked pay facts.
+const LADDER = [
+  { t: "Step 1: the first offer at a big service company", rows: [["tcs", 0], ["infosys", 0], ["wipro", 0], ["cognizant", 0], ["accenture", 0], ["techm", 0], ["ltimindtree", 0]],
+    how: "Clear the aptitude test, one or two easy coding problems and a short interview.", go: [["Aptitude practice", "#placement:0"], ["Company test practice", "#placement:3"]] },
+  { t: "Step 2: the higher track at the same companies", rows: [["tcs", 1], ["tcs", 2], ["infosys", 1], ["infosys", 2], ["wipro", 1], ["accenture", 1], ["cognizant", 2], ["capgemini", 2]],
+    how: "Same company, harder test: medium coding problems in the advanced round and a deeper technical interview. Know one language well and solve DSA problems every day.", go: [["300 DSA problems by pattern", "#dsa:problems"], ["CS core subjects", "#placement:1"]] },
+  { t: "Step 3: product companies", rows: [["zoho", 0], ["amazon", 0], ["microsoft", 0]],
+    how: "Two or three coding rounds (medium to hard), CS basics (OS, DBMS, networks, OOP) and projects you can explain well.", go: [["DSA course", "#dsa"], ["Mock interview", "#interview:subject"]] },
+  { t: "Step 4: after you join, move up", rows: [],
+    how: "Work 1.5 to 3 years and build real things. Keep DSA fresh, learn low-level design, then system design, and apply for SDE-2 roles at product companies. How big this jump is depends on your skills, so we don't give a number.", go: [["Low-level design", "#sysdesign:5"], ["System design course", "#sysdesign"]] }];
+const ladderRow = ([id, i]) => { const c = COMPANIES.find(x => x.id === id), p = c && c.rec && c.rec.pay && c.rec.pay[i]; return p ? { c, p } : null };
+function ladder() {
+  const steps = LADDER.map(s => `<li><h4>${esc(s.t)}</h4>${s.rows.length ? `<ul class="coldr">${s.rows.map(ladderRow).filter(Boolean).map(({ c, p }) => `<li><a href="#interview:${esc(c.id)}"><b>${esc(c.name)}</b> ${esc(p[0])}</a><span>${esc(p[1])}</span></li>`).join("")}</ul>` : ""}
+    <p><b>What gets you there:</b> ${esc(s.how)}</p><p class="coldgo">${s.go.map(([n, h]) => `<a class="linkbtn" href="${esc(h)}">${esc(n)}</a>`).join("")}</p></li>`).join("");
+  return `<details class="coladder"><summary>Path to a better salary, in 4 steps</summary><div>
+   <p>Packages that companies offered freshers in recent campus drives (checked ${esc(REC_CHECKED)}). Many are reported by students, not published by the company, so the offer letter is final. Tap a company to practise its test.</p>
+   <ol class="coldst">${steps}</ol>
+   <p class="hint">Pay is one part of a job. What you learn in your first years matters more for the next step.</p></div></details>`;
+}
 function home(el) {
   el.innerHTML = `<div class="cohome">
    <label class="rf cosearch"><span>Search a company</span><input type="search" id="coq" placeholder="For example TCS, Infosys or Zoho" autocomplete="off"></label>
    <p class="hint" id="costat" aria-live="polite"></p>
    <ul class="cogrid" id="colist"></ul>
    <div class="comorebar"><button type="button" id="comore" hidden>More</button><span class="hint" id="comores" aria-live="polite"></span></div>
+   ${ladder()}
    <p class="note">The rounds shown are the patterns students and colleges have reported for recent drives. Companies change them often, so the email you get from the company is always final. The questions are our own practice questions in the same style, not real company papers. We are not linked to these companies. If you search for a company we don't have, only its name is sent to Wikipedia to look it up.</p></div>`;
   const inp = $("coq"); inp.addEventListener("input", () => list(inp.value)); $("comore").onclick = () => list(inp.value, true);
   if (shownQ) inp.value = shownQ; list(inp.value); // coming back from a company keeps the search and how many were shown
@@ -1496,7 +1517,7 @@ function view(el, sub) {
     if (co) company(el, co); else { home(el); if (sub && sub !== "company") { const st = $("costat"); if (st) st.textContent = "That company page is not available. Search for it below." } } });
   return () => { alive = false; stop() };
 }
-return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys, _kind: guessKind, _about: sentences, _fill: fill, _page: PAGE };
+return { view, _build: buildSection, _correct: correct, _same: same, _ok: okCompany, _okRec: okRec, _merge: mergeAuto, _gen: GEN, _keys: coKeys, _kind: guessKind, _about: sentences, _fill: fill, _page: PAGE, _ladder: () => LADDER.flatMap(s => s.rows.map(r => [r, !!ladderRow(r)])) };
 })();
 
 window.CompanyPrep=CompanyPrep;CompanyPrep.CP=CP;

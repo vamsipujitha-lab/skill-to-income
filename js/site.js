@@ -2771,6 +2771,9 @@ const TOPICLINKS={
  "dsa::Contest practice":[["LeetCode contests","https://leetcode.com/contest/"],["CodeChef contests","https://www.codechef.com/contests"],["Codeforces contests","https://codeforces.com/contests"]],
  "dsa::Mock interviews":[["Weekly mock plan","#practice:mock"],["HR questions","#practice:hr"]],
  "dsa::Writing clean code fast":[["Tech Interview Handbook","https://www.techinterviewhandbook.org/"]],
+ "sysdesign::Design patterns that come up":[["Refactoring.Guru design patterns (free to read)","https://refactoring.guru/design-patterns"]],
+ "sysdesign::LLD practice plan":[["Awesome Low-Level Design problems (free, GitHub)","https://github.com/ashishps1/awesome-low-level-design"],["Refactoring.Guru design patterns (free to read)","https://refactoring.guru/design-patterns"]],
+ "testing::Design patterns":[["Refactoring.Guru: Factory, Singleton, Builder and more (free to read)","https://refactoring.guru/design-patterns/catalog"]],
  "dsa::Company question lists":[["Company test patterns","#placement:3"],["Striver's A2Z sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"],["LeetCode Top Interview 150","https://leetcode.com/studyplan/top-interview-150/"]]
 };
 
@@ -14340,6 +14343,10 @@ QBANK.sysdesign=Object.assign(QBANK.sysdesign||{topics:{}},{
  prog:["Code an LRU cache with get and put in O(1).","Code a token-bucket rate limiter with tests.","Code a consistent-hashing ring with virtual nodes.","Code a simple thread pool with a task queue.","Code a Bloom filter and measure its false positive rate.","Code a short-code generator using base62.","Code a Snowflake-style unique ID generator.","Code the classes for a parking lot with tests."],
  tasks:["Draw the high-level design of a URL shortener and list three trade-offs.","Do a back-of-the-envelope estimate for a photo-sharing app with 50 million users.","Write the API for a food-delivery order flow.","Design the database tables for a ticket-booking system.","Add caching to a slow product page and measure the change.","Write the failure cases for a payment system and how each is handled.","Run a 45-minute mock design interview with a friend and record the feedback.","Write a one-page design document for a feature at your work or college."],
  topics:Object.fromEntries(SD.flatMap(L=>L.raw.flatMap(m=>m.topics.map(t=>[t[0],t.slice(2)]))))});
+
+// 29 Dec 2026: a practice plan for design rounds, in our own words (idea from a free prep note; its paid mentoring site is not named or linked).
+addTopics("sysdesign","Low-level design and machine coding",[
+ ["LLD practice plan","Build 15 to 20 common design problems yourself in one language, then compare with a sample answer. Check OOP, SOLID, design patterns, how easy it is to add a feature later, and thread safety. Building beats memorising.","Which three design problems would you build first, and why?","After you finish a design, what do you check before you look at a sample answer?"]]);
 
 // ===================== Java: modern Java and Spring Boot microservices =====================
 addTopics("java","Core Java",[
