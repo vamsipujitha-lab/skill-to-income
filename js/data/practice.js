@@ -143,6 +143,9 @@ const TOPICLINKS={
  "dsa::Contest practice":[["LeetCode contests","https://leetcode.com/contest/"],["CodeChef contests","https://www.codechef.com/contests"],["Codeforces contests","https://codeforces.com/contests"]],
  "dsa::Mock interviews":[["Weekly mock plan","#practice:mock"],["HR questions","#practice:hr"]],
  "dsa::Writing clean code fast":[["Tech Interview Handbook","https://www.techinterviewhandbook.org/"]],
+ "sysdesign::Design patterns that come up":[["Refactoring.Guru design patterns (free to read)","https://refactoring.guru/design-patterns"]],
+ "sysdesign::LLD practice plan":[["Awesome Low-Level Design problems (free, GitHub)","https://github.com/ashishps1/awesome-low-level-design"],["Refactoring.Guru design patterns (free to read)","https://refactoring.guru/design-patterns"]],
+ "testing::Design patterns":[["Refactoring.Guru: Factory, Singleton, Builder and more (free to read)","https://refactoring.guru/design-patterns/catalog"]],
  "dsa::Company question lists":[["Company test patterns","#placement:3"],["Striver's A2Z sheet","https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z"],["LeetCode Top Interview 150","https://leetcode.com/studyplan/top-interview-150/"]]
 };
 

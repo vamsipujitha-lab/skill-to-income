@@ -297,6 +297,7 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data/" + f), "utf8")) } catch (e) { issues.push(`data/${f}: ${e.code === "ENOENT" ? "missing" : "not valid JSON"}`); return null } };
     const AC = rd("companies-auto.json"), AQ = rd("questions-auto.json");
     if (AC && !Array.isArray(AC)) issues.push("data/companies-auto.json must be a list");
+    CompanyPrep._ladder().forEach(([r, ok]) => { if (!ok) issues.push(`salary path: ${r[0]} has no pay row ${r[1] + 1} in REC`); });
     (Array.isArray(AC) ? AC : []).map(CompanyPrep._fill).forEach((c, i) => { if (!CompanyPrep._ok(c)) issues.push(`data/companies-auto.json item ${i + 1} (${c && c.id}) does not have the right shape or repeats an id`); else COMPANIES.push(Object.assign({}, c, { auto: 1 })) });
     if (AQ) { CompanyPrep._merge(null, AQ); if (typeof AQ !== "object") issues.push("data/questions-auto.json must be an object");
       [["V", CB.V], ["T", CB.T]].forEach(([k, b]) => Object.entries(AQ[k] || {}).forEach(([cat, rows]) => { if (!b[cat]) issues.push(`data/questions-auto.json: unknown ${k} group "${cat}"`); (rows || []).forEach((r, j) => { if (!(Array.isArray(r) && r.length === 6 && new Set(r.slice(1, 5)).size === 4)) issues.push(`data/questions-auto.json ${k}/${cat} row ${j + 1}: needs question, 4 different options and why`) }) })); }
