@@ -1,14 +1,14 @@
-# Company update 2026-12-23
+# Company update 2026-12-30
 
-Candidates: 59. Trying 10.
+Candidates: 46. Trying 10.
 
-- Added **Bosch** (job feed; IT services pattern, 4 rounds).
-- Added **Capco** (job feed; IT services pattern, 4 rounds).
-- Added **Paytm** (job feed; Product / tech company pattern, 4 rounds).
-- Added **NielsenIQ** (job feed; IT services pattern, 4 rounds).
-- Added **Zscaler** (job feed; Product / tech company pattern, 4 rounds).
-- Added **Everpure** (job feed; Product / tech company pattern, 4 rounds).
-- Added **Okta** (job feed; Product / tech company pattern, 4 rounds).
-- Added **WPP** (job feed; IT services pattern, 4 rounds).
-- Added **Experian** (job feed; IT services pattern, 4 rounds).
-- Added **MongoDB** (job feed; Product / tech company pattern, 4 rounds).
+- Sutherland (job feed): skipped, no company page found on Wikipedia.
+- Added **WPP Media** (job feed; Product / tech company pattern, 4 rounds).
+- Added **Meesho** (job feed; Product / tech company pattern, 4 rounds).
+- Added **Sarvam AI** (job feed; Product / tech company pattern, 4 rounds).
+- Added **Rubrik** (job feed; Product / tech company pattern, 4 rounds).
+- Karya (job feed): skipped, no company page found on Wikipedia.
+- Razorpay (job feed): skipped, no company page found on Wikipedia.
+- HighLevel (job feed): skipped, no company page found on Wikipedia.
+- Added **Stripe** (job feed; Product / tech company pattern, 4 rounds).
+- Added **Freshworks** (job feed; Product / tech company pattern, 4 rounds).

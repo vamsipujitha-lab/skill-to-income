@@ -156,5 +156,89 @@
   "src": "Wikipedia, Wikidata",
   "pattern": "general",
   "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "wppmedia",
+  "name": "WPP Media",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "New York City",
+  "since": 2003,
+  "about": "S. based media business which is owned by the multinational holding company WPP plc.",
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "meesho",
+  "name": "Meesho",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "Bengaluru",
+  "about": "Meesho Limited is an Indian e-commerce company, headquartered in Bengaluru. Founded by Vidit Aatrey and Sanjeev Barnwal in December 2015, Meesho is an online marketplace in categories such as fashion, home and kitchen, beauty and personal care, electronics accessories, and daily use products.",
+  "careers": "https://meesho.com",
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "sarvamai",
+  "name": "Sarvam AI",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "Bengaluru",
+  "about": "Sarvam AI is an Indian artificial intelligence company headquartered in Bengaluru, Karnataka. Founded in 2023, the company develops large language models (LLMs) such as Indus and multimodal AI systems with a focus on Indian languages and region-specific use cases.",
+  "careers": "https://www.sarvam.ai/",
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "rubrik",
+  "name": "Rubrik",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "Palo Alto",
+  "since": 2013,
+  "about": "Rubrik, Inc. is an American cloud data management and data security company based in Palo Alto, California, founded in January 2014.",
+  "careers": "https://www.rubrik.com/",
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "stripe",
+  "name": "Stripe",
+  "full": "Stripe, LLC",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "San Francisco",
+  "since": 2010,
+  "about": "Stripe, LLC is an Irish-American multinational financial services and software as a service (SaaS) company dual-headquartered in South San Francisco, California, United States, and Dublin, Ireland. The company primarily offers payment-processing software and application programming interfaces for e-commerce websites and mobile applications.",
+  "careers": "https://stripe.com/",
+  "aliases": [
+   "Stripe, LLC"
+  ],
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
+ },
+ {
+  "id": "freshworks",
+  "name": "Freshworks",
+  "kind": "Product company",
+  "kindKey": "product",
+  "hq": "San Mateo",
+  "about": "Freshworks Inc. is a cloud-based software-as-a-service company, founded in 2010 in Chennai, India.",
+  "careers": "https://www.freshworks.com/",
+  "added": "2026-12-30",
+  "src": "Wikipedia, Wikidata",
+  "pattern": "general",
+  "how": "Apply on the company's careers page, or through your college if it visits your campus."
  }
 ]
