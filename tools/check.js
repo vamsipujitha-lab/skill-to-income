@@ -327,4 +327,15 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     rows.forEach(([k, list]) => list.forEach((r, i) => { if (r.length !== 6 || r.some(x => !x) || new Set(r.slice(1, 5)).size !== 4) issues.push(`company bank ${k} row ${i + 1}: needs question, 4 different options and why`); }));
     CP.P.forEach(p => { if (!p.sampleOut) issues.push(`coding ${p.id}: sample has no output`); for (let i = 0; i < 50; i++) { const inp = p.gen(), o = p.solve(inp); if (!o || /NaN|undefined|Infinity/.test(o)) { issues.push(`coding ${p.id}: bad answer for a generated input`); break; } } }); } }
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
+// Module addresses (#course:level:module) are shared in links and study plans, so an address must never start
+// pointing to a different module. tools/module-order.json keeps every address ever used; new ones are added here.
+{
+  const F = path.join(__dirname, "module-order.json"), now = {};
+  ORDER.forEach(k => SYL[k].levels.forEach((L, li) => L.modules.forEach((m, mi) => { now[`${k}:${li}:${mi}`] = m.name; })));
+  let saved = {}; try { saved = JSON.parse(fs.readFileSync(F, "utf8")); } catch (e) { saved = {}; }
+  const moved = Object.keys(saved).filter(a => now[a] !== saved[a]);
+  moved.forEach(a => issues.push(`module address #${a} was "${saved[a]}" but is now "${now[a] || "gone"}": add new modules after the old ones (or load them later) so old links keep working`));
+  const added = Object.keys(now).filter(a => !(a in saved));
+  if (!moved.length && added.length) { added.forEach(a => { saved[a] = now[a]; }); fs.writeFileSync(F, JSON.stringify(saved, null, 0).replace(/","/g, '",\n"') + "\n"); console.log(`module-order.json: saved ${added.length} new module address(es)`); }
+}
 console.log(issues.length ? "ISSUES:\n" + issues.join("\n") : "No issues found.");

@@ -125,6 +125,15 @@ tv("aitest","n8n workflows for QA",v("2S3ClQC03vI","How to Automate JIRA Bug Cre
 tv("aitest","Call Claude's API from a test",v("oH00h-zpfTE","How to Use Claude AI API with Python","United Top Tech","7:23"));
 tv("claude","Claude in Chrome",v("rBJnWMD0Pho","Let Claude handle work in your browser","Anthropic","1:36"));
 
+// Jan 2027: Cucumber BDD goes here, after "Testing distributed systems", so that module keeps its address #testing:6:1.
+addMod("testing",6,{name:"BDD with Cucumber (Java)",course:["Cucumber 10-minute tutorial (official, free)","https://docs.cucumber.io/guides/10-minute-tutorial"],topics:[
+ ["Gherkin: Feature, Scenario, Given / When / Then","A feature file describes behaviour in plain English: Given sets the start, When is the action, Then is the expected result.","Write a Gherkin scenario for a wrong password on a login page.","What is the difference between And and But in Gherkin?"],
+ ["Step definitions in Java","Each Gherkin line is matched to a Java method with @Given, @When or @Then. Parameters like {string} and {int} pass values in.","Write the step definition for: When I log in as \"priya\" with password \"secret\".","What happens when a Gherkin step has no matching step definition?"],
+ ["Scenario Outline and Examples","Run the same scenario many times with a table of values, one row for each run.","Turn three login scenarios (good, bad, locked user) into one Scenario Outline.","When is a Scenario Outline the wrong choice?"],
+ ["Data tables, tags and hooks","Data tables pass a list or table into one step; tags (@smoke) pick which scenarios run; @Before and @After hooks set up and clean up.","How do you run only the scenarios tagged @smoke?","Where would you open and close the browser in a Cucumber project?"],
+ ["Running Cucumber with JUnit or TestNG, and reports","A runner class links Cucumber to JUnit or TestNG; plugins write HTML or JSON reports for CI.","What goes in a Cucumber runner class?","How do you make Cucumber write an HTML report?"],
+ ["Writing good BDD scenarios","Describe what the user wants, not button clicks. Keep each scenario short and about one behaviour, and write it with the team before coding.","Rewrite this scenario so it describes behaviour, not clicks: Given I click the menu, When I click Login, Then I type my name.","Why should product owners and testers write scenarios together?"]]});
+
 // ===================== Days (each new topic adds study time) =====================
 setDays("csqa",[10,5,17,15,10,11,12,8,8]);
 })();
