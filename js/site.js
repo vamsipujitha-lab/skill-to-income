@@ -14485,6 +14485,46 @@ addTopics("ds","NumPy and pandas",[
 addTopics("ds","Neural networks",[
  ["RNNs and LSTMs for sequences","Networks that read data in order, such as text or sensor readings, and why transformers mostly replaced them.","What problem do LSTMs solve that simple RNNs have?","Why did transformers replace RNNs for most text tasks?"]]);
 setDays("ds",[14,14,18,31,50,17,16,24]);
+// ===================== AI course, Jan 2027: ML depth =====================
+// Gaps found by comparing our AI course with the topic list of a free 12-day ML handbook; only topic names were compared.
+// Everything here is our own words; links are free official docs. New modules go after the old ones, so addresses stay.
+{
+const SK="https://scikit-learn.org/stable/",TLa=(t,l)=>{TOPICLINKS["ai::"+t]=l};
+addTopics("ai","Data tools",[
+ ["EDA checklist","Before any model, look at the data in order: size and column types, missing values, duplicates, summary numbers, counts per category, groups, and correlations. Write down what you find.","List the pandas calls you would run, in order, on a new CSV file.","You find 30% of one column missing. What do you check before deciding what to do?"],
+ ["Charts with seaborn and finding outliers","Histograms show the spread of one column, scatter plots show how two columns move together, box plots show spread and outliers. The IQR rule flags values far outside the middle half of the data.","Which chart would you use to see whether marks differ by class section, and why?","An outlier is found. How do you decide whether to keep it or remove it?"]]);
+addMod("ai",2,{name:"Preparing data for ML",course:["scikit-learn: preprocessing data (free user guide)",SK+"modules/preprocessing.html"],topics:[
+ ["Filling missing values","Models cannot use empty cells. Fill numbers with the median or mean and categories with the most common value, or add a column that marks the row as missing.","When is the median better than the mean for filling missing values?","Why might you add a was-missing column as well as filling the value?"],
+ ["Turning categories into numbers","One-hot encoding makes one 0/1 column per category, such as city. Label encoding gives each category a number, which only makes sense when the order is real, like small, medium, large.","Why is label encoding a bad idea for a city column in a linear model?","What happens at prediction time when a new city appears that the model never saw?"],
+ ["Scaling numbers","Standardising moves a column to mean 0 and spread 1; min-max puts it between 0 and 1. Distance-based and gradient-based models need it; tree models mostly do not.","Which of these need scaling: K-means, random forest, logistic regression?","Why must the scaler learn its mean and spread from the training data only?"],
+ ["Data leakage","Leakage is when information the model should not have at prediction time sneaks into training, such as scaling on all rows before splitting, or a column that gives away the answer. It makes test scores look better than real life.","Give two examples of data leakage.","Your test accuracy is 99% on a hard problem. What do you check first?"],
+ ["Pipeline and ColumnTransformer","A scikit-learn Pipeline chains the preparation steps and the model into one object, so every step learns from training data only. ColumnTransformer sends number columns and text columns through different steps.","Why does putting preprocessing inside a Pipeline prevent leakage in cross-validation?","Sketch a ColumnTransformer for a table with age, salary and city columns."]]});
+TLa("Data leakage",[["scikit-learn: common pitfalls and data leakage (free)",SK+"common_pitfalls.html"]]);
+TLa("Pipeline and ColumnTransformer",[["scikit-learn: pipelines and composite estimators (free)",SK+"modules/compose.html"]]);
+TLa("Filling missing values",[["scikit-learn: imputation of missing values (free)",SK+"modules/impute.html"]]);
+addMod("ai",2,{name:"More ML models",course:["scikit-learn user guide (free)",SK+"user_guide.html"],topics:[
+ ["Decision trees","A tree asks yes/no questions about the features, one after another, until it reaches an answer. Easy to read, but a deep tree memorises the training data.","Why does a fully grown tree often score 100% on training data but less on test data?","Name two settings that stop a tree from growing too deep."],
+ ["Random forests","Many trees, each trained on a random sample of rows and features, vote together. This lowers overfitting and is a strong first choice for table data.","How does averaging many trees reduce overfitting?","What do you give up when you move from one tree to a forest?"],
+ ["K-means clustering and the elbow method","K-means groups rows with no labels: put k centres, assign each row to the nearest centre, move each centre to the middle of its rows, and repeat. Plot the spread for k = 1, 2, 3… and pick the k where it stops dropping fast.","Why must you scale features before K-means?","K-means found 4 customer groups. How do you check they are useful?"],
+ ["PCA: fewer features","PCA finds new directions in the data where values vary the most and keeps only the top few. It helps to plot many features in 2-D and to remove repeated information.","What does the explained variance ratio tell you?","Name one limit of PCA."]]});
+TLa("Decision trees",[["scikit-learn: decision trees (free)",SK+"modules/tree.html"]]);
+TLa("Random forests",[["scikit-learn: ensembles, forests and boosting (free)",SK+"modules/ensemble.html"]]);
+TLa("K-means clustering and the elbow method",[["scikit-learn: clustering (free)",SK+"modules/clustering.html"]]);
+TLa("PCA: fewer features",[["scikit-learn: PCA and other decompositions (free)",SK+"modules/decomposition.html"]]);
+addMod("ai",2,{name:"Checking a model properly",course:["scikit-learn: metrics and scoring (free)",SK+"modules/model_evaluation.html"],topics:[
+ ["Confusion matrix and F1","Count true positives, false positives, false negatives and true negatives. Precision is how often a yes is right; recall is how many real yeses were found; F1 is high only when both are.","TP = 8, FP = 2, FN = 4. Work out precision and recall.","For a cancer screening model, which matters more, precision or recall, and why?"],
+ ["Regression errors: MAE, RMSE and R²","MAE is the average miss, in the target's units. RMSE punishes big misses more. R² says how much better the model is than always guessing the average (1 is perfect, 0 is no better).","Why can RMSE be much bigger than MAE on the same predictions?","Can R² be negative on test data? What does that mean?"],
+ ["Cross-validation","Split the training data into k parts, train on k−1 and check on the last, k times, and average the scores. It gives a steadier estimate than one split. The test set is used only once, at the end.","Why is one train/test split sometimes misleading?","What is wrong with choosing settings by looking at the test score?"],
+ ["Baselines","A baseline is the simplest guess: the most common class, or the average value. A model is only good if it clearly beats it.","A model has 95% accuracy. Why is that not enough to call it good?","What baseline would you use for predicting house prices?"],
+ ["Bias vs variance","Too simple a model misses the pattern (high bias, underfits); too complex a model learns the noise (high variance, overfits). Compare training and test scores to see which one you have.","Training error 1.0, test error 9.0. What is happening and what would you try?","Name three ways to reduce overfitting."]]});
+TLa("Cross-validation",[["scikit-learn: cross-validation (free)",SK+"modules/cross_validation.html"]]);
+addMod("ai",2,{name:"ML project: a house price pipeline",course:["Google Machine Learning Crash Course (free)","https://developers.google.com/machine-learning/crash-course"],topics:[
+ ["Build the pipeline","Use a table of houses (area, rooms, age, city): split first, then build a Pipeline with filling, encoding, scaling and a model.","Which columns go to the number steps and which to the category steps?","Why split before any preparation?"],
+ ["Compare models and read the residual plot","Compare a baseline, a linear model and a random forest with cross-validation, then test the winner once. Plot actual vs predicted and residuals (actual minus predicted); a pattern or a funnel means the model misses something.","What does a funnel shape in a residual plot tell you?","Why should the best model be picked with cross-validation, not the test set?"],
+ ["Save and reload the model","Save the whole pipeline, not just the model, so new data gets the same preparation. Load it only with the same library version, and never load a model file from someone you do not trust.","Why save the whole pipeline instead of only the model?","Why is it unsafe to load a pickle or joblib file from an unknown source?"]]});
+TLa("Save and reload the model",[["scikit-learn: model persistence (free)",SK+"model_persistence.html"]]);
+setDays("ai",[18,12,24,18,19,16,46,20,32]);
+}
 })();
 
 // ===================== Videos for the new topics (checked 20 Dec 2026: plays and embeds) =====================
@@ -14671,6 +14711,7 @@ tv("csqa","Test results, Playwright traces and reports","Ea4aZB0Zlsw","Playwrigh
 tv("csqa","Parameters, nightly runs and alerts","7KCS70sCoK0","Complete Jenkins Pipeline Tutorial | Jenkinsfile explained","TechWorld with Nana","35:05");
 tv("csqa","Azure Pipelines vs Jenkins","4BibQ69MD8c","Azure DevOps Tutorial for Beginners | CI/CD with Azure Pipelines","TechWorld with Nana","36:29");
 tv("aitest","Playwright for Python","VZ5LU8vHT0s","Playwright Python 1 | Getting Started","Automation Step by Step","43:51");
+
 })();
 
 ;
