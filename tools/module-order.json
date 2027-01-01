@@ -355,4 +355,8 @@
 "testing:6:2":"BDD with Cucumber (Java)",
 "testing:7:3":"Data and ETL testing",
 "testing:7:4":"Enterprise apps: SAP, Salesforce and Tosca",
-"testing:7:5":"More tools in job posts: Robot Framework and Gatling"}
+"testing:7:5":"More tools in job posts: Robot Framework and Gatling",
+"ai:2:1":"Preparing data for ML",
+"ai:2:2":"More ML models",
+"ai:2:3":"Checking a model properly",
+"ai:2:4":"ML project: a house price pipeline"}
