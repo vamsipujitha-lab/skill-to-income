@@ -1223,6 +1223,7 @@ body.co-testing nav[aria-label="Breadcrumb"]{display:none}
 .coldst{margin:0;padding-left:0;list-style:none}.coldst>li{border-top:1px solid var(--rule);padding:12px 0}.coldst h4{margin:0 0 8px;font-size:15.5px}.coldst p{margin:6px 0}
 .coldr{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px}.coldr li{display:flex;flex-direction:column;font-size:14.5px}.coldr li span{color:var(--muted);overflow-wrap:anywhere}
 .coldgo{display:flex;flex-wrap:wrap;gap:8px 16px}
+@media (prefers-color-scheme:light){.modbody details.tq>summary{color:color-mix(in srgb,var(--c) 85%,#000)}} /* 5 course colours were just under 4.5:1 on the grey module body */
 </style>
 </head>
 <body>
@@ -1238,7 +1239,7 @@ body.co-testing nav[aria-label="Breadcrumb"]{display:none}
 </div></header>
 <main><div class="wrap crumbs" id="crumbs" hidden></div><div class="wrap" id="view"><p class="boot" id="boot" role="status">Loading the free roadmaps… On slow internet this can take up to 20 seconds.</p></div></main>
 <nav class="tabbar" aria-label="Main menu"><a href="#home" data-nav="home"><span aria-hidden="true">🏠</span>Home</a><a href="#programs" data-nav="programs"><span aria-hidden="true">🧭</span>Programs</a><a href="#courses" data-nav="courses"><span aria-hidden="true">📚</span>Courses</a><a href="#practice" data-nav="practice"><span aria-hidden="true">🧩</span>Practice</a><a class="thire" href="#get-hired" data-nav="hire"><span aria-hidden="true">🎯</span>Get hired</a></nav>
-<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 29 Dec 2026 · version fa64a29292. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
+<footer><div class="wrap"><div class="fprog"><p><b>Your progress</b> is saved in this browser. To move it to another phone or laptop, save it as a file and load it there.</p><div class="progio" id="progio"></div></div><p class="fpages">All <a href="#free-tools">free tools</a> · Browse as simple pages: <a href="programs/">All job programs</a> · <a href="courses/">All courses</a></p><p class="fbrand"><span class="fbwho"><b>Skill to Income Academy</b> by <b>Vamsi Pujitha</b> · <a href="https://github.com/vamsipujitha-lab/skill-to-income" data-ext="1" target="_blank" rel="noopener noreferrer">GitHub</a></span><span class="fbmore"><span class="visits" id="visits" hidden></span></span></p><p class="fnote"><b>About this roadmap.</b> This roadmap is our guide to the basics, based on our experience and research. It is not an official syllabus. Every video and tutorial we link is free; the videos belong to their creators, and we are not paid by or linked to any channel, website or institute, and we do not promote anyone. Adjust the plan to your own pace and goals.</p>Updated 1 Jan 2027 · version 9b81cff3bd. Every module links a free course and videos (or a YouTube search where a video is still being chosen). Trading content is education only, not investment advice. © 2026 Vamsi Pujitha. Website code: MIT licence; roadmap text: CC BY 4.0 (reuse it with credit). Videos and linked material belong to their creators.</div></footer>
 <script>
 // Text size chosen on the Me page (sti-zoom), applied before the page draws.
 (function(){try{var z=+localStorage.getItem("sti-zoom");if(z===1.15||z===1.3)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}})();
@@ -15185,6 +15186,49 @@ g=P.phases[3].guide;row(g,"Advanced skills: CI/CD, AI and MCP (Testing level 8)"
 tip(g,"In order: CI/CD and MCP,","In order: Jenkins and CI/CD (put your Selenium suite in a nightly pipeline), then MCP,");
 g=PC.phases[2].guide;row(g,"Azure DevOps (C# level 7)","Azure DevOps, and Jenkins for .NET (C# level 7)");
 tip(g,"put your web and API tests in an Azure pipeline","put your web and API tests in an Azure pipeline (and a Jenkinsfile if your target companies use Jenkins)");g.practice.splice(1,0,RB);
+
+// ===================== Jan 2027: gaps found by comparing a paid interview kit's topic list with ours =====================
+// Only the topic names were compared; nothing was copied. Links are free official sources only.
+const TL=(topic,links)=>{TOPICLINKS["testing::"+topic]=links};
+addMod("testing",6,{name:"BDD with Cucumber (Java)",course:["Cucumber 10-minute tutorial (official, free)","https://docs.cucumber.io/guides/10-minute-tutorial"],topics:[
+ ["Gherkin: Feature, Scenario, Given / When / Then","A feature file describes behaviour in plain English: Given sets the start, When is the action, Then is the expected result.","Write a Gherkin scenario for a wrong password on a login page.","What is the difference between And and But in Gherkin?"],
+ ["Step definitions in Java","Each Gherkin line is matched to a Java method with @Given, @When or @Then. Parameters like {string} and {int} pass values in.","Write the step definition for: When I log in as \"priya\" with password \"secret\".","What happens when a Gherkin step has no matching step definition?"],
+ ["Scenario Outline and Examples","Run the same scenario many times with a table of values, one row for each run.","Turn three login scenarios (good, bad, locked user) into one Scenario Outline.","When is a Scenario Outline the wrong choice?"],
+ ["Data tables, tags and hooks","Data tables pass a list or table into one step; tags (@smoke) pick which scenarios run; @Before and @After hooks set up and clean up.","How do you run only the scenarios tagged @smoke?","Where would you open and close the browser in a Cucumber project?"],
+ ["Running Cucumber with JUnit or TestNG, and reports","A runner class links Cucumber to JUnit or TestNG; plugins write HTML or JSON reports for CI.","What goes in a Cucumber runner class?","How do you make Cucumber write an HTML report?"],
+ ["Writing good BDD scenarios","Describe what the user wants, not button clicks. Keep each scenario short and about one behaviour, and write it with the team before coding.","Rewrite this scenario so it describes behaviour, not clicks: Given I click the menu, When I click Login, Then I type my name.","Why should product owners and testers write scenarios together?"]]});
+
+addMod("testing",7,{name:"Data and ETL testing",course:["dbt: add data tests (official docs, free)","https://docs.getdbt.com/docs/build/data-tests"],topics:[
+ ["What ETL and a data warehouse are","ETL means Extract data from sources, Transform it (clean, join, calculate), and Load it into a data warehouse where reports read it.","Explain ETL with the example of daily sales data from 50 shops.","How is a data warehouse different from the app's own database?"],
+ ["Source-to-target checks","Compare source and target: row counts, sums of money columns, and rows missing on either side.","Write SQL to compare the row count of orders in the source and in the warehouse.","Counts match but one row is wrong. Which check finds it?"],
+ ["Data quality checks","Look for empty (null) values, duplicates, wrong formats, values out of range and broken links between tables.","Write SQL that finds duplicate customer emails.","List five data quality checks you would run on a new customers table."],
+ ["Testing transformation rules","Check each rule from the mapping document, such as full name = first + ' ' + last, or amounts in rupees rounded to 2 places.","How do you test a rule that turns dates into the format DD-MM-YYYY?","What is a mapping document, and how do you write test cases from it?"],
+ ["Incremental loads and history","Daily loads add only new or changed rows. Slowly changing dimensions keep the old value when something changes, such as a customer's city.","How do you test that a daily load did not add the same rows twice?","A customer moves city. What should the history table show?"],
+ ["Automating data checks","Save each check as a SQL query that returns bad rows, and run them after every load; tools like dbt make these tests part of the pipeline.","Why should a data test return the bad rows instead of just a count?","Which checks would you run after every load, and which only once a week?"]]});
+TL("Automating data checks",[["dbt: add data tests (free docs)","https://docs.getdbt.com/docs/build/data-tests"]]);
+
+addMod("testing",7,{name:"Enterprise apps: SAP, Salesforce and Tosca",course:["SAP Learning: Implementing SAP S/4HANA Cloud Public Edition (free learning journey)","https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-public-edition"],topics:[
+ ["SAP basics for testers","SAP runs a company's core work, such as buying, selling, stock and finance. Testers follow whole business processes, such as order to cash, across modules.","Explain the order-to-cash process in five steps.","Why is testing one screen not enough in SAP?"],
+ ["Testing SAP: business processes and upgrades","Test full processes with real-like data, check roles and permissions, and run regression tests after every upgrade. SAP's cloud edition has a built-in Test Automation Tool.","What would you test after an SAP upgrade?","Why do SAP projects test with user roles, not only an admin user?"],
+ ["Salesforce basics for testers","Salesforce is a CRM: objects (like Account and Opportunity) hold records; profiles and permission sets decide who sees what; changes are built in a sandbox.","What is a sandbox, and why do testers need one?","How is a standard object different from a custom object?"],
+ ["Testing Salesforce: changes, access and releases","Test each change made with clicks or code, check what each user type can see and edit, and recheck your tests before each of Salesforce's three big releases a year. Apex code needs at least 75% test coverage to go live.","Write test cases to check that a sales user cannot delete an Account.","What do you check before a new Salesforce release reaches your org?"],
+ ["Tosca overview: model-based testing","Tosca builds tests from models of screens instead of code, so non-coders can automate. It is common in SAP and big enterprise projects.","How is model-based testing different from writing Selenium code?","When would a team pick Tosca over an open-source tool?"]]});
+TL("Testing SAP: business processes and upgrades",[["SAP Learning: Introducing the Test Automation Tool (free)","https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-test-automation-tool"]]);
+TL("Salesforce basics for testers",[["Trailhead (free): Apex Testing badge","https://trailhead.salesforce.com/content/learn/modules/apex_testing"]]);
+TL("Testing Salesforce: changes, access and releases",[["Trailhead (free): Get Started with Apex Unit Tests","https://trailhead.salesforce.com/content/learn/modules/apex_testing/apex_testing_intro"]]);
+TL("Tosca overview: model-based testing",[["Tricentis Academy (free courses; hands-on needs their free training licence)","https://academy.tricentis.com/page/faq"]]);
+
+addMod("testing",7,{name:"More tools in job posts: Robot Framework and Gatling",course:["Robot Framework guides (official, free)","https://docs.robotframework.org/docs"],topics:[
+ ["Robot Framework basics","A Python tool where tests are written as keywords in .robot files, in a table-like style that non-coders can read.","Write a Robot Framework test that opens a page and checks its title.","What is a keyword, and how do you make your own?"],
+ ["Robot Framework libraries","Libraries add keywords: Browser or SeleniumLibrary for web, RequestsLibrary for APIs. Results come as log.html and report.html.","Which library would you use to test a REST API in Robot Framework?","What is the difference between log.html and report.html?"],
+ ["Gatling load tests","Gatling writes load tests as code (Java, JavaScript or Scala): a scenario of requests, and an injection profile that says how many users arrive and when.","Write the idea of a test that ramps from 0 to 100 users in 60 seconds.","Where do you read the 95th percentile response time in a Gatling report?"],
+ ["Choosing a performance tool: JMeter, k6 or Gatling","JMeter has a GUI and many plugins; k6 uses JavaScript and suits CI; Gatling suits Java teams and gives clear HTML reports.","Your team writes Java and wants load tests in the pipeline. Which tool would you suggest, and why?","What matters more than the tool when you plan a load test?"]]});
+TL("Robot Framework basics",[["Robot Framework User Guide (official, free)","https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html"]]);
+TL("Gatling load tests",[["Gatling: create your first Java-based simulation (free)","https://docs.gatling.io/tutorials/test-as-code/java-jvm/running-your-first-simulation/"]]);
+
+addTopics("testing","Get hired or get clients",[
+ ["Cover letters and job emails","Short and for one job: who you are, two results that match the job post, and a clear ask. Send it in the email body, not only as a file.","Write a five-line cover email for a QA automation job that asks for Selenium and API testing.","What should you never put in a cover letter?"]]);
+
 })();
 
 ;
@@ -15466,7 +15510,7 @@ addTopics("testing","Java for testers",[
 addTopics("aitest","Python quick start",[
  ["Playwright for Python","The same Playwright, written in Python with pytest-playwright: install, first test, locators and assertions.",
   "How do you install Playwright for Python and its browsers?","What is the same and what is different from Playwright in JavaScript?"]]);
-setDays("testing",[15,18,23,12,16,19,15,14,8]);
+setDays("testing",[15,18,23,12,16,19,17,19,8]); // Jan 2027: +2 days for Cucumber BDD, +5 for data/ETL, SAP, Salesforce, Robot Framework and Gatling
 setDays("aitest",[7,10,12,7,12,13,4]);
 
 // ===================== Videos (each checked on YouTube on 15 Dec 2026: plays, embeddable, length) =====================

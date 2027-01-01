@@ -95,7 +95,7 @@ addTopics("testing","Java for testers",[
 addTopics("aitest","Python quick start",[
  ["Playwright for Python","The same Playwright, written in Python with pytest-playwright: install, first test, locators and assertions.",
   "How do you install Playwright for Python and its browsers?","What is the same and what is different from Playwright in JavaScript?"]]);
-setDays("testing",[15,18,23,12,16,19,15,14,8]);
+setDays("testing",[15,18,23,12,16,19,17,19,8]); // Jan 2027: +2 days for Cucumber BDD, +5 for data/ETL, SAP, Salesforce, Robot Framework and Gatling
 setDays("aitest",[7,10,12,7,12,13,4]);
 
 // ===================== Videos (each checked on YouTube on 15 Dec 2026: plays, embeddable, length) =====================
