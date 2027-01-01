@@ -1191,3 +1191,4 @@ body.co-testing nav[aria-label="Breadcrumb"]{display:none}
 .coldst{margin:0;padding-left:0;list-style:none}.coldst>li{border-top:1px solid var(--rule);padding:12px 0}.coldst h4{margin:0 0 8px;font-size:15.5px}.coldst p{margin:6px 0}
 .coldr{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px}.coldr li{display:flex;flex-direction:column;font-size:14.5px}.coldr li span{color:var(--muted);overflow-wrap:anywhere}
 .coldgo{display:flex;flex-wrap:wrap;gap:8px 16px}
+@media (prefers-color-scheme:light){.modbody details.tq>summary{color:color-mix(in srgb,var(--c) 85%,#000)}} /* 5 course colours were just under 4.5:1 on the grey module body */
