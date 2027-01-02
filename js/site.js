@@ -15176,6 +15176,7 @@ function buildIdx(){const o=[];TOPICAT={};
  ORDER.forEach(k=>{const S=SYL[k];o.push({k:"Course",t:S.name,s:`${S.group} · ${S.days} days`,h:"#"+k});
   S.levels.forEach((L,i)=>L.modules.forEach((m,j)=>m.topics.forEach(tp=>{const [nm,ds]=split(tp);TOPICAT[k+"::"+nm]=`#${k}:${i}:${j}`;
    o.push({k:"Topic",t:nm,s:`${S.short} › Level ${i+1} › ${m.name}`,d:ds,h:`#${k}:${i}:${j}`})})))});
+ o.push({k:"Program",t:"QA Automation / SDET: Java, C# or Python",s:"Job program: pick your language inside",h:"#map-qa"}); // the one card the lists show
  PORDER.forEach(p=>o.push({k:"Program",t:PROGRAMS[p].name,s:"Job program",h:"#job-"+p}));
  const q=x=>Array.isArray(x)?x[0]:x;
  if(typeof QB==="object")Object.keys(QB).forEach(k=>{if(!hasOwn(SYL,k))return;const c=QB[k],S=SYL[k];
@@ -16321,7 +16322,9 @@ function bindChips(redraw){document.querySelectorAll("#view .bchip").forEach(b=>
  const f=document.querySelector(`#view .bchip[data-br="${branch}"]`);if(f)f.focus({preventScroll:true})}))}
 const pCourses=p=>new Set(PROGRAMS[p].phases.flatMap(ph=>ph.courses)).size;
 // A job program drawn as a metro line: its phases are stops, and the line ends at the job.
-const lineRow=p=>{const P=PROGRAMS[p];return `<a class="mline" href="#job-${esc(p)}" style="--lc:${esc(P.color)}"><span class="mtxt"><b>${esc(P.name)}</b><small>${esc(P.role||"")}</small></span>
+const lineRow=p=>{if(p==="qa"){const P=PROGRAMS.sdet;return `<a class="mline" href="${QA_CARD.href}" style="--lc:${esc(P.color)}"><span class="mtxt"><b>${esc(QA_CARD.name)}</b><small>${esc(P.role||"")}</small></span>
+ <span class="mtrack" aria-hidden="true">${P.phases.map(()=>"<i></i>").join("")}<i class="mend"></i></span><span class="mmeta">${QA_CARD.meta}</span></a>`}
+ const P=PROGRAMS[p];return `<a class="mline" href="#job-${esc(p)}" style="--lc:${esc(P.color)}"><span class="mtxt"><b>${esc(P.name)}</b><small>${esc(P.role||"")}</small></span>
  <span class="mtrack" aria-hidden="true">${P.phases.map(()=>"<i></i>").join("")}<i class="mend"></i></span><span class="mmeta">${P.phases.length} stages, ${pCourses(p)} courses</span></a>`};
 const ctile=k=>{const S=SYL[k],[d,n]=counts(k),pc=n?Math.round(d*100/n):0;
  return `<a class="ctile" href="#${esc(k)}" style="--lc:${esc(S.color)}"><b>${esc(S.name)}</b><small>${S.days} days, ${esc(S.perDay)} a day${d?`, ${pc}% done`:""}</small>${d?`<span class="hbar" aria-hidden="true"><i style="width:${pc}%"></i></span>`:""}</a>`};
@@ -16336,6 +16339,14 @@ function heroMap(){const L=[["#6fb2ef",40,-30],["#3cc2b6",95,-18],["#6cc070",150
 // Home: a short tour of the site. Each program is one compact tile; the Job programs page has the full lines.
 const POPULAR=["data","python","java","sql","dsa","fullstack","embedded","placement"];
 const pShort=p=>PROGRAMS[p].name.replace(/\s*\(.*\)$/,"");
+// The Java and C# QA programs are one program with a language choice inside the map (Java, C# or Python), so lists show ONE card.
+// Their own addresses (#job-sdet, #job-sdetcs) keep working for old and shared links.
+const QA_PAIR=["sdet","sdetcs"],QA_CARD={name:"QA Automation / SDET: Java, C# or Python",href:"#map-qa",meta:"3 language tracks, pick inside"};
+const qaOne=lists=>{const at=lists.findIndex(l=>l.some(p=>QA_PAIR.includes(p)));return lists.map((l,i)=>{const j=l.findIndex(p=>QA_PAIR.includes(p)),o=l.filter(p=>!QA_PAIR.includes(p));if(i===at)o.splice(j,0,"qa");return o})};
+const progCount=()=>PORDER.length-1;
+// Courses used anywhere on the QA map (trunk, any language track, shared steps), e.g. Python for the Python track.
+let QA_COURSES=null;const qaCourses=()=>{if(QA_COURSES)return QA_COURSES;const s=new Set(),add=x=>{if(x&&x.c)s.add(x.c);if(x&&x.by)Object.values(x.by).forEach(add)};
+ if(typeof QAMAP==="object"&&QAMAP){(QAMAP.trunk||[]).forEach(add);Object.values(QAMAP.branches||QAMAP.langs||{}).forEach(L=>(L.steps||[]).forEach(add));(QAMAP.join||[]).forEach(add)}return QA_COURSES=s};
 // Home: one clear next step for a returning learner (from this browser's ticks, the last course opened and lesson progress).
 const LESSONS_N=105, LESSON_PICKS=[["llm-next-token","How an LLM writes, one token at a time","--l-ai"],["sd-caching","Caching: hits, misses and expiry","--l-web"],["git-pull-requests","Pull requests and code review","--l-place"],["auto-wait","Auto-waiting: why sleeps make tests flaky","--l-data"],["binary-search","Binary search: halve it every time","--l-web"],["devsecops-pipeline","CI/CD with security checks","--l-ai"]];
 // New since your last visit: remember the topic count of each started course; on the next visit show what grew.
@@ -16354,7 +16365,7 @@ function continueCard(){
  return `<section class="hsec hcont"><div class="hhead"><h2>Continue where you left off</h2><a class="more" href="#me">My progress</a></div>${newSince()}
   <div class="cgrid">${started.slice(0,3).map(row).join("")}${(()=>{const n=typeof reviewDue==="function"?reviewDue().length:0;return n?`<a class="ctile" href="#review" style="--lc:var(--l-ai)"><b>Review: ${n} questions due</b><small>Quick practice on topics you ticked</small></a>`:""})()}${les?`<a class="ctile" href="learn/${esc(les)}/" style="--lc:var(--gold)"><b>Your animated lesson</b><small>Pick up at the step where you stopped</small></a>`:""}</div></section>`}
 function renderHome(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
- const progs=(branch==="all"?PORDER:progOrder().filter(inBranch));
+ const progs=qaOne([branch==="all"?PORDER:progOrder().filter(inBranch)])[0];
  const bn=branch==="all"?"":` for ${brName(branch)}`;
  v.innerHTML=`<section class="hero" aria-labelledby="hero-h"><div class="wrap hgrid2">
   <div class="htext"><h2 id="hero-h">Pick a job. Follow the line.</h2>
@@ -16362,12 +16373,12 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hask" id="hask">I study</p>${branchChips("I study")}
    <p class="hcta"><a class="btn-main" href="#programs">Find my job program</a><a class="btn-line btn-hire" href="#get-hired"><span aria-hidden="true">🎯</span> Find jobs and internships</a></p>
    <p class="hvid"><a href="#help:overview">▶ How this site works (video with voice)</a></p>
-   <ul class="hfacts"><li><b>${PORDER.length}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${LESSONS_N}</b> animated lessons</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
+   <ul class="hfacts"><li><b>${progCount()}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${LESSONS_N}</b> animated lessons</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
 ${continueCard()}
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
   <p class="hdesc">Each program is a full roadmap for one job: the right courses in the right order. Pick one to see its plan.</p>
-  <div class="ptiles">${progs.map(p=>`<a class="ptile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(pShort(p))}</b><small>${PROGRAMS[p].phases.length} stages · ${pCourses(p)} courses</small></a>`).join("")}</div></section>
+  <div class="ptiles">${progs.map(p=>p==="qa"?`<a class="ptile" href="${QA_CARD.href}" style="--lc:${esc(PROGRAMS.sdet.color)}"><b>${esc(QA_CARD.name)}</b><small>${QA_CARD.meta}</small></a>`:`<a class="ptile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(pShort(p))}</b><small>${PROGRAMS[p].phases.length} stages · ${pCourses(p)} courses</small></a>`).join("")}</div></section>
  <section class="hsec"><div class="hhead"><h2>Popular courses</h2><a class="more" href="#courses">See all ${ORDER.length} courses</a></div>
   <p class="hdesc">One skill at a time, from basic to job-ready.</p><div class="cgrid">${POPULAR.filter(isCourse).map(ctile).join("")}</div></section>
  <section class="hsec"><div class="hhead"><h2>Animated lessons with voice</h2><a class="more" href="learn/">See all ${LESSONS_N} lessons</a></div>
@@ -16381,7 +16392,7 @@ ${continueCard()}
   <li><b>Apply and track</b><span>Make your resume, apply to checked openings and follow up on each one.</span></li></ol></section>`;
  bindChips(renderHome)}
 function renderPrograms(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-web)");
- const own=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also=branch==="all"?[]:PORDER.filter(p=>!own.includes(p)&&inBranch(p)),rest=PORDER.filter(p=>!own.includes(p)&&!also.includes(p));
+ const own0=branch==="all"?PORDER:PORDER.filter(p=>(PROGRAMS[p].branch||[])[0]===branch),also0=branch==="all"?[]:PORDER.filter(p=>!own0.includes(p)&&inBranch(p)),[own,also,rest]=qaOne([own0,also0,PORDER.filter(p=>!own0.includes(p)&&!also0.includes(p))]);
  v.innerHTML=`<h2 class="pgtitle">Job programs</h2><p class="hdesc">Pick the job you want. Each program is a 1 or 2 year plan that joins the right courses in the right order.</p>
  <a class="fm-promo" href="#map-qa"><b>New: every program as a map</b><span>Every program now opens as a map: stations, your progress and finish date. Use the Map | List switch at the top to change. Start with QA Automation: pick Java, C# or Python.</span></a>
  ${branchChips()}
@@ -16546,7 +16557,7 @@ function scrollToEl(el){if(!el)return;const nav=(document.getElementById("nav")|
 function render(k){
  const S=SYL[k],v=document.getElementById("view");v.style.setProperty("--c",S.color);
  const [d,n]=counts(k),mods=S.levels.reduce((a,L)=>a+L.modules.length,0);
- let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${ps.map(p=>`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
+ let h=`<div class="eyebrow">${esc(S.group||"")} · Course ${ORDER.indexOf(k)+1} of ${ORDER.length} · Basic to advanced</div><h2>${esc(S.name)}</h2>${(()=>{const ps=PORDER.filter(p=>PROGRAMS[p].phases.some(ph=>ph.courses.includes(k)));return ps.length?`<div class="partof"><span>Part of these job programs:</span>${(QA_PAIR.every(q=>ps.includes(q))?qaOne([ps])[0]:!ps.some(q=>QA_PAIR.includes(q))&&qaCourses().has(k)?ps.concat("qa"):ps).map(p=>p==="qa"?`<a href="${QA_CARD.href}" style="--pc:${PROGRAMS.sdet.color}">${esc(QA_CARD.name)}</a>`:`<a href="#job-${p}" style="--pc:${PROGRAMS[p].color}">${esc(PROGRAMS[p].name)}</a>`).join("")}</div>`:""})()}
  <div class="over"><div class="panel"><h3>You will be able to</h3><ul>${S.outcome.map(o=>`<li>${esc(o)}</li>`).join("")}</ul><p class="forwho"><b>Who it's for:</b> ${esc(S.forWho)}</p></div>
  <div class="panel"><div class="facts"><div class="fact"><b>${S.days}</b><span>days</span></div><div class="fact"><b>${esc(S.perDay)}</b><span>per day</span></div><div class="fact"><b>${S.levels.length}</b><span>levels · ${mods} modules</span></div><div class="fact"><b>${n}</b><span>topics</span></div></div><p class="forwho"><b>Certificate:</b> ${esc(S.cert)}</p>${coverageLine(k)}</div></div>`;
  h+=dlButton("course",k);

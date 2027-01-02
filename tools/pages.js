@@ -170,7 +170,7 @@ ${list(P.interview).length ? `<h2>Interview rounds</h2><ol>${list(P.interview).m
 function programsIndex() {
   const url = "programs/";
   const body = `<ul class="rows">${PORDER.map(p => { const P = PROGRAMS[p]; return `<li><a href="${pSlug(p)}/"><b>${esc(P.name)}</b><span>${esc(P.role)}</span></a></li>`; }).join("")}</ul>`;
-  return { url, html: page({ rel: "../", url, title: "Free job roadmaps for engineering students | Skill to Income Academy", desc: clip(`${PORDER.length} free job programs for CSE, ECE, EEE, Mechanical and Civil students: 1–2 year plans from first course to interviews, with English and Hindi videos.`, 158),
+  return { url, html: page({ rel: "../", url, title: "Free job roadmaps for engineering students | Skill to Income Academy", desc: clip(`${PORDER.length - 1} free job programs (QA Automation in Java or C#) for CSE, ECE, EEE, Mechanical and Civil students: 1–2 year plans from first course to interviews, with English and Hindi videos.`, 158),
     h1: "Job programs", sub: "Each program is a 1 or 2 year plan that joins the right courses in the right order, ending at the job.", crumbs: [["Home", ""], ["Job programs", url]], body,
     ld: [{ "@type": "ItemList", itemListElement: PORDER.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + "programs/" + pSlug(p) + "/", name: PROGRAMS[p].name })) }], cta: ["#programs", "Open job programs in the app"] }) };
 }
