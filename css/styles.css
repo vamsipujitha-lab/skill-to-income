@@ -910,6 +910,8 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rvb button{min-height:44px}
 .rvc.rvdone{opacity:.6}.rvok{font-weight:700}
 .rvbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 15px/1 var(--f-display);cursor:pointer}.rvbtn.rvyes{background:var(--gold);border-color:var(--gold);color:#10213f}
+/* Practice: by subject or company */
+.pbrep{margin:8px 0 0;font-size:15px}.pbqby{margin:0 0 12px}#pb-co .pbgo{margin-top:6px}
 /* Asked in real interviews */
 .rpq{display:grid;gap:3px}.rpmeta{font-size:13px;color:var(--muted);line-height:1.5}.rpn{font-weight:700;color:var(--ink)}
 .rprec{border:1.5px solid currentColor;border-radius:999px;padding:0 7px;font-weight:700;white-space:nowrap}

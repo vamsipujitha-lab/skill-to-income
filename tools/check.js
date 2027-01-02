@@ -350,6 +350,10 @@ if (REPORTED) {
   Object.keys(R.src || {}).forEach(id => { if (!used.has(id)) issues.push(`reported source ${id} is not used by any question or pattern`); });
   console.log(`reported questions ${(R.q || []).length} | sources ${Object.keys(R.src || {}).length} | patterns ${(R.pat || []).length}`);
 }
+// The Practice page's company list must only name companies that have practice papers.
+{ const ids = [...fs.readFileSync(path.join(__dirname, "..", "js/co/companies.js"), "utf8").matchAll(/\{id:"([a-z0-9]+)"/g)].map(m => m[1]);
+  const pb = /const PB_CO=(\[[^;]*\]);/.exec(fs.readFileSync(path.join(__dirname, "..", "js/tools.js"), "utf8"));
+  if (!pb) issues.push("tools.js: PB_CO list not found"); else JSON.parse(pb[1]).forEach(([id]) => { if (!ids.includes(id)) issues.push(`Practice page company ${id} has no practice papers in js/co/companies.js`); }); }
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 // The hand-written counts in index.html (search description, no-JavaScript text) must match the real numbers.
 // The app shows the two QA programs (Java and C#) as one card, so the visible program count is PORDER.length - 1.
