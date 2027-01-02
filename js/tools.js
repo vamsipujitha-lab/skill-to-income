@@ -658,19 +658,43 @@ function renderShare(){const v=document.getElementById("view");v.style.setProper
 // ---------- 8. Practice band: start a mock interview from the Practice page, questions by course, this week ----------
 let ivAuto=false;
 const PBQ=["placement","python","java","sql","dsa","data","fullstack","testing","embedded","cad","structural","powerev"];
+// Companies with their own practice papers (ids of js/co/companies.js; tools/check.js keeps this list in step).
+const PB_CO=[["tcs","TCS"],["infosys","Infosys"],["wipro","Wipro"],["accenture","Accenture"],["cognizant","Cognizant"],["capgemini","Capgemini"],["hcltech","HCLTech"],["techm","Tech Mahindra"],["ltimindtree","LTIMindtree"],["ibm","IBM"],["deloitte","Deloitte"],["zoho","Zoho"],["amazon","Amazon"],["microsoft","Microsoft"]];
+const coRep=slugs=>{const S=new Set(slugs);return (typeof RP!=="undefined"?RP.q:[]).filter(r=>(r.co||[]).some(c=>S.has(coSlug(c))))};
+const pbSlugs=id=>{const c=PB_CO.find(x=>x[0]===id);return c?[id,coSlug(c[1])]:[id]};
 function practiceBand(){const pref=jget(IVK,{}),k=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
  const lvl=pref.lvl==="exp"?"exp":"student",pace=["relaxed","real","none"].includes(pref.pace)?pref.pace:"relaxed",qs=PBQ.filter(c=>hasOwn(SYL,c)&&hasOwn(QB,c)&&Array.isArray(QB[c].full)&&QB[c].full.length);
  const qk=qs.includes(pref.qk)?pref.qk:(qs.includes(k)?k:qs[0]);
  const d3=typeof DSA300!=="undefined"?Object.values(DSA300).flat():[],d3n=d3.filter(r=>done["dsa300::"+r[0]]).length;
- return `<div class="prband"><section class="prcard pr-iv"><h3>🎤 Mock interview</h3><p class="sub">Questions for your course, read aloud, one at a time, with a timer. Answer out loud. Nothing is sent anywhere.</p>
+ const by=pref.by==="company"?"company":"subject",co=PB_CO.some(c=>c[0]===pref.co)?pref.co:"tcs",qby=pref.qby==="company"?"company":"course";
+ return `<div class="prband"><section class="prcard pr-iv"><h3>🎤 Mock interview</h3>
+ <div class="rf"><span id="pb-by">Practise by</span><div class="segb" role="group" aria-labelledby="pb-by"><button type="button" data-by="subject" aria-pressed="${by==="subject"}">Subject</button><button type="button" data-by="company" aria-pressed="${by==="company"}">Company</button></div></div>
+ <div id="pb-co"${by==="company"?"":" hidden"}><p class="sub">See how the company hires, then take each round like the real test, with a timer. New questions every time.</p>
+ <label class="rf"><span>Company</span><select id="pb-cosel">${PB_CO.map(([id,n])=>`<option value="${id}"${id===co?" selected":""}>${esc(n)}</option>`).join("")}</select></label>
+ <div class="pbgo"><a class="btn-main" id="pb-cogo" href="#interview:${co}">Practise ${esc(PB_CO.find(c=>c[0]===co)[1])} rounds</a></div><p class="pbrep" id="pb-corep"></p>
+ <p class="hint">Another company? <a class="ilink" href="#interview:company">Find any company →</a></p></div>
+ <div id="pb-sub"${by==="subject"?"":" hidden"}><p class="sub">Questions for your course, read aloud, one at a time, with a timer. Answer out loud. Nothing is sent anywhere.</p>
  <label class="rf"><span>Course</span><select id="pb-k">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(c=>SYL[c].group===g).map(c=>`<option value="${esc(c)}"${c===k?" selected":""}>${esc(SYL[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
  <div class="rf"><span id="pb-lv">I am a</span><div class="segb" role="group" aria-labelledby="pb-lv"><button type="button" data-lvl="student" aria-pressed="${lvl==="student"}">Student or fresher</button><button type="button" data-lvl="exp" aria-pressed="${lvl==="exp"}">Working (1–3 years)</button></div></div>
  <div class="rf"><span id="pb-pc">Timer</span><div class="segb" role="group" aria-labelledby="pb-pc"><button type="button" data-pace="relaxed" aria-pressed="${pace==="relaxed"}">Relaxed</button><button type="button" data-pace="real" aria-pressed="${pace==="real"}">Real interview</button><button type="button" data-pace="none" aria-pressed="${pace==="none"}">No timer</button></div><small class="rfh" id="pb-hint"></small></div>
- <div class="pbgo"><button type="button" id="pb-go">Start mock interview</button><a class="ilink" href="#interview">More options →</a></div></section>
- <div class="prside"><section class="prcard"><h3>Interview questions by course</h3><div class="segb wraps" role="group" aria-label="Course">${qs.map(c=>`<button type="button" data-qk="${esc(c)}" aria-pressed="${c===qk}">${esc(SYL[c].short)}</button>`).join("")}</div><div id="pb-q"></div></section>
+ <div class="pbgo"><button type="button" id="pb-go">Start mock interview</button></div></div></section>
+ <div class="prside"><section class="prcard"><h3>Interview questions</h3>
+ <div class="segb pbqby" role="group" aria-label="Show questions by"><button type="button" data-qby="course" aria-pressed="${qby==="course"}">By course</button><button type="button" data-qby="company" aria-pressed="${qby==="company"}">By company</button></div>
+ <div id="pb-qc"${qby==="course"?"":" hidden"}><div class="segb wraps" role="group" aria-label="Course">${qs.map(c=>`<button type="button" data-qk="${esc(c)}" aria-pressed="${c===qk}">${esc(SYL[c].short)}</button>`).join("")}</div><div id="pb-q"></div></div>
+ <div id="pb-qo"${qby==="company"?"":" hidden"}><div class="segb wraps" role="group" aria-label="Company">${PB_CO.filter(([id])=>coRep(pbSlugs(id)).length).map(([id,n])=>`<button type="button" data-qco="${id}" aria-pressed="${id===co}">${esc(n)}</button>`).join("")}</div><div id="pb-qco"></div></div></section>
  <section class="prcard"><h3>This week</h3><div class="prweek"><div><b>${Math.min(weekSum("i"),99)}/${IV_GOAL}</b><span>mock interviews</span></div><div><b>${weekSum("q")}</b><span>questions answered</span></div><div><b>${d3n}/${d3.length||300}</b><span>DSA problems solved</span></div></div></section></div></div>`}
 function wirePracticeBand(){const v=document.getElementById("view"),g=id=>document.getElementById(id);if(!g("pb-go"))return;
  const P=()=>jget(IVK,{}),put=o=>{const p=P();Object.assign(p,o);jset(IVK,p)};
+ const coName=id=>(PB_CO.find(c=>c[0]===id)||[id,id])[1];
+ const showCoRep=id=>{const n=coRep(pbSlugs(id)).length;g("pb-corep").innerHTML=n?`<a class="ilink" href="#asked:${esc(pbSlugs(id)[1]||id)}">💬 ${n} questions people reported from real ${esc(coName(id))} interviews →</a>`:""};
+ const pickCo=id=>{if(!PB_CO.some(c=>c[0]===id))return;put({co:id});const a=g("pb-cogo");a.href="#interview:"+id;a.textContent=`Practise ${coName(id)} rounds`;showCoRep(id)};
+ v.querySelectorAll(".prband [data-by]").forEach(b=>b.onclick=()=>{const c=b.dataset.by==="company";v.querySelectorAll(".prband [data-by]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({by:c?"company":"subject"});g("pb-co").hidden=!c;g("pb-sub").hidden=c});
+ g("pb-cosel").onchange=e=>pickCo(e.target.value);showCoRep(g("pb-cosel").value);
+ const showQco=id=>{const L=coRep(pbSlugs(id)).sort((a,b)=>(b.s||[]).length-(a.s||[]).length);
+  g("pb-qco").innerHTML=`<ol class="qlist pbql">${L.slice(0,6).map(r=>`<li>${esc(r.q)}</li>`).join("")}</ol><p class="pbrep"><a class="ilink" href="#asked:${esc(pbSlugs(id)[1]||id)}">All ${L.length} questions from ${esc(coName(id))} interviews →</a></p><p class="pbrep"><a class="ilink" href="#interview:${esc(id)}">Practise ${esc(coName(id))}'s rounds →</a></p>`};
+ v.querySelectorAll(".prband [data-qby]").forEach(b=>b.onclick=()=>{const c=b.dataset.qby==="company";v.querySelectorAll(".prband [data-qby]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qby:c?"company":"course"});g("pb-qc").hidden=c;g("pb-qo").hidden=!c});
+ v.querySelectorAll(".prband [data-qco]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qco]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showQco(b.dataset.qco)});
+ {const c=v.querySelector(".prband [data-qco][aria-pressed=true]")||v.querySelector(".prband [data-qco]");if(c){c.setAttribute("aria-pressed","true");showQco(c.dataset.qco)}}
  const HINT={relaxed:"3 minutes a question, 7 minutes to explain a coding question.",real:"2 minutes a question, 5 for coding: like a real interview.",none:"Take your time. The clock counts up."};
  const seg=(attr,key)=>v.querySelectorAll(`.prband [data-${attr}]`).forEach(b=>b.onclick=()=>{v.querySelectorAll(`.prband [data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({[key]:b.dataset[attr]});if(key==="pace")g("pb-hint").textContent=HINT[b.dataset[attr]]||""});
  seg("lvl","lvl");seg("pace","pace");g("pb-hint").textContent=HINT[(v.querySelector(".prband [data-pace][aria-pressed=true]")||{dataset:{pace:"relaxed"}}).dataset.pace];
