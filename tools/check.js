@@ -218,6 +218,9 @@ Object.entries(DSA_MODPAT).forEach(([m, ps]) => { if (!SYL.dsa.levels.some(L => 
 const BRANCH_IDS = ["cse", "ece", "eee", "mech", "civil"];
 PORDER.forEach(p => { const b = PROGRAMS[p].branch; if (!Array.isArray(b) || !b.length || b.some(x => !BRANCH_IDS.includes(x))) issues.push(`program ${p}: branch list missing or wrong`); });
 // Every course belongs to known branches; every branch has a program and at least 3 courses of its own.
+// Fields every course page needs (outcome and repos lists are optional: the page copes without them).
+ORDER.forEach(k => { const S = SYL[k]; ["name", "short", "color", "perDay"].forEach(f => { if (typeof S[f] !== "string" || !S[f]) issues.push(`course ${k}: missing ${f}`); });
+  if (!Array.isArray(S.levels) || !S.levels.length) issues.push(`course ${k}: no levels`); });
 ORDER.forEach(k => { const b = SYL[k].branch; if (!Array.isArray(b) || !b.length || b.some(x => x !== "any" && !BRANCH_IDS.includes(x)) || (b.includes("any") && b.length > 1)) issues.push(`course ${k}: branch list missing or wrong`); });
 BRANCH_IDS.forEach(id => { if (!PORDER.some(p => PROGRAMS[p].branch[0] === id)) issues.push(`branch ${id}: no program of its own`);
   const n = ORDER.filter(k => (SYL[k].branch || []).includes(id)).length; if (n < 3) issues.push(`branch ${id}: only ${n} courses of its own`); });

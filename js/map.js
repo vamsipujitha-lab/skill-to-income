@@ -23,17 +23,16 @@ const QAMAP={
    {c:"csqa",l:[4]},{c:"csqa",l:[5]},
    {c:"csqa",l:[6],t:"CI/CD: Azure DevOps and Jenkins"},
    {c:"csqa",l:[7]}]},
-  py:{name:"Python",why:"Startups and AI testing",color:"var(--l-python)",note:"Preview track: our Python course plus free official guides. A full Python testing course is planned.",steps:[
-   {c:"python",l:[0,1,2],t:"Python: basics to intermediate"},
-   {c:"python",l:[3],t:"Python automation and APIs"},
-   {u:"https://docs.pytest.org/en/stable/getting-started.html",t:"pytest: write and run tests",s:"Free official guide"},
-   {u:"https://playwright.dev/python/docs/intro",t:"Playwright for Python",s:"Free official guide"},
-   {c:"testing",l:[4],t:"API testing ideas",s:"Same ideas; in Python use the requests library"},
-   {c:"github",l:[4],t:"CI with GitHub Actions"}]}},
+  py:{name:"Python",why:"Startups and AI testing",color:"var(--l-python)",steps:[
+   {c:"pyqa",l:[0]},{c:"pyqa",l:[1]},{c:"pyqa",l:[2]},
+   {c:"pyqa",l:[3],t:"Framework design and pytest-bdd"},
+   {c:"pyqa",l:[4]},{c:"pyqa",l:[5]},
+   {c:"pyqa",l:[6],t:"Mobile with Appium, load tests with Locust"},
+   {c:"pyqa",l:[7],t:"CI with GitHub Actions, testing AI"}]}},
  join:[
   {c:"aitest",l:[1,2],t:"AI coding assistants and MCP agents"},
   {c:"aitest",l:[3,4,5],t:"Testing AI apps and AI reliability"},
-  {by:{java:{c:"testing",l:[8]},cs:{c:"csqa",l:[8]},py:{c:"aitest",l:[6]}},t:"Career: resume, projects, get hired"},
+  {by:{java:{c:"testing",l:[8]},cs:{c:"csqa",l:[8]},py:{c:"pyqa",l:[8]}},t:"Career: resume, projects, get hired"},
   {c:"placement",l:[4],t:"Interview practice"}]};
 const QALANGS=["java","cs","py"];
 let qaLang="java";try{const x=localStorage.getItem("sti-qa-lang");if(QALANGS.includes(x))qaLang=x}catch(e){}
@@ -97,7 +96,7 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
  const tr=path.filter(b=>b.g==="trunk"),jn=path.filter(b=>b.g==="join"),mine=path.filter(b=>b.g==="track");
  const cols=QALANGS.map(x=>{const o=QAMAP.langs[x],on=x===qaLang;
   return `<div class="fm-tcol${on?" on":""}" data-lang="${x}" style="--lc:${o.color}"${on?"":` aria-hidden="true"`}><h3 class="fm-stage"><span class="fm-sn">3</span>${on?"Your ":""}${esc(o.name)} track</h3>${o.note?`<p class="fm-note">${esc(o.note)}</p>`:""}<ol class="fm-col${anim&&on?" fm-anim":""}">${(on?mine:paths[x].filter(b=>b.g==="track")).map((b,i)=>box(b,i,!on)).join("")}</ol></div>`}).join("");
- const prog=L.prog?`#job-${L.prog}:list`:"#testing:list",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
+ const prog=L.prog?`#job-${L.prog}:list`:L.steps[0]&&L.steps[0].c&&SYL[L.steps[0].c]?`#${L.steps[0].c}:list`:"#testing:list",pct=tn?Math.round(ta/tn*100):0,mono={java:"J",cs:"C#",py:"Py"};
  v.innerHTML=`<section class="fm-hero" style="--lc:${L.color}">
   <div class="fm-ring" style="--p:${pct}%" role="img" aria-label="${pct}% of the ${esc(L.name)} path done"><b>${pct}%</b><small>done</small></div>
   <div class="fm-htxt"><div class="fm-eyebrow">Path map · preview</div><h2>QA Automation: the map</h2>
@@ -114,7 +113,7 @@ function renderQAMap(pick,anim){if(QALANGS.includes(pick)){qaLang=pick;try{local
    <div class="fm-langs">${QALANGS.map(x=>{const o=QAMAP.langs[x],t=paths[x].filter(b=>b.g==="track"),hr=t.reduce((s,b)=>s+b.hrs,0);return `<label class="fm-lang${x===qaLang?" on":""}" style="--lc:${o.color}"><input type="radio" name="fmlang" value="${x}"${x===qaLang?" checked":""}><span class="fm-mono" aria-hidden="true">${mono[x]}</span><span class="fm-ln">${esc(o.name)}</span><span class="fm-lw">${esc(o.why)}</span><span class="fm-lh">${t.length} stations${hr?` · ${Math.round(hr)} hrs`:""}</span></label>`}).join("")}</div></fieldset>
   <div class="fm-tracks">${cols}</div>
   <div class="fm-mid" style="--lc:var(--l-aitest)"><h3 class="fm-stage"><span class="fm-sn">4</span>Same again for everyone</h3><ol class="fm-col">${jn.map(b=>box(b)).join("")}</ol>
-  <a class="fm-goal" href="${prog}"><span class="fm-gstar" aria-hidden="true">★</span><b>Goal: interview-ready</b><span>Open the full ${esc(L.prog?PROGRAMS[L.prog].name:"Testing course")} for its plan, tasks and milestones</span></a></div>
+  <a class="fm-goal" href="${prog}"><span class="fm-gstar" aria-hidden="true">★</span><b>Goal: interview-ready</b><span>Open the full ${esc(L.prog?PROGRAMS[L.prog].name:L.steps[0]&&SYL[L.steps[0].c]?SYL[L.steps[0].c].name+" course":"Testing course")} for its plan, tasks and milestones</span></a></div>
  </div>`;
  markDead(v);fmWire(v,path);if(typeof ensureSwitch==="function")ensureSwitch()}
 function fmOpen(li,on){const bt=li&&li.querySelector(".fm-open");if(!bt)return;const m=document.getElementById(bt.getAttribute("aria-controls"));const o=on===undefined?bt.getAttribute("aria-expanded")!=="true":on;bt.setAttribute("aria-expanded",o);m.hidden=!o;li.classList.toggle("open",o)}
