@@ -11,7 +11,7 @@ const order = fs.readFileSync(path.join(root, "js/data/ORDER.txt"), "utf8").trim
 let src = order.map(n => fs.readFileSync(path.join(root, "js/data", n + ".js"), "utf8")).join("\n");
 src += "\n" + fs.readFileSync(path.join(root, "js/tools.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/study.js"), "utf8") + "\n" + fs.readFileSync(path.join(root, "js/map.js"), "utf8");
 src += "\n" + fs.readFileSync(path.join(root, "js/app.js"), "utf8");
-const { studyActs, studyModActs, aiQuestion, modAbout, hasFull, GUIDES, SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, VISUAL, TRYIT, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed, QAMAP, OFFV, fmProgModel, fmCourseModel } = eval("(function(){" + src + ";return {studyActs,studyModActs,aiQuestion,modAbout,hasFull,GUIDES,SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TRYIT:typeof TRYIT!=='undefined'?TRYIT:undefined,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null,QAMAP:typeof QAMAP!=='undefined'?QAMAP:null,OFFV:typeof OFFV!=='undefined'?OFFV:null,fmProgModel:typeof fmProgModel!=='undefined'?fmProgModel:null,fmCourseModel:typeof fmCourseModel!=='undefined'?fmCourseModel:null};})()");
+const { studyActs, studyModActs, aiQuestion, modAbout, hasFull, GUIDES, SYL, MODV, VIDEOS, CAP, CERTS, PROGRAMS, PORDER, ORDER, PRACTICE, TASKLINKS, COURSE_PRACTICE, VISUAL, TRYIT, validTarget, courseText, programText, DSA300, TOPICLINKS, DSA_MODPAT, QBANK, APPLY, OPENINGS, FEED, FIELDS, JOB_SAFETY, unpackFeed, QAMAP, OFFV, fmProgModel, fmCourseModel, REPORTED } = eval("(function(){" + src + ";return {studyActs,studyModActs,aiQuestion,modAbout,hasFull,GUIDES,SYL,MODV,VIDEOS,CAP,CERTS,PROGRAMS,PORDER,ORDER,PRACTICE,TASKLINKS,COURSE_PRACTICE,VISUAL:typeof VISUAL!=='undefined'?VISUAL:{},TRYIT:typeof TRYIT!=='undefined'?TRYIT:undefined,validTarget,courseText,programText,DSA300,TOPICLINKS,DSA_MODPAT,QBANK:typeof QBANK!=='undefined'?QBANK:null,APPLY:typeof APPLY!=='undefined'?APPLY:null,OPENINGS:typeof OPENINGS!=='undefined'?OPENINGS:null,FEED:typeof FEED!=='undefined'?FEED:null,FIELDS:typeof FIELDS!=='undefined'?FIELDS:null,JOB_SAFETY:typeof JOB_SAFETY!=='undefined'?JOB_SAFETY:null,unpackFeed:typeof unpackFeed!=='undefined'?unpackFeed:null,QAMAP:typeof QAMAP!=='undefined'?QAMAP:null,OFFV:typeof OFFV!=='undefined'?OFFV:null,fmProgModel:typeof fmProgModel!=='undefined'?fmProgModel:null,fmCourseModel:typeof fmCourseModel!=='undefined'?fmCourseModel:null,REPORTED:typeof REPORTED!=='undefined'?REPORTED:null};})()");
 let total = 0; const issues = []; const mods = new Set();
 for (const k of ORDER) {
   const s = SYL[k]; let n = 0, en = 0, hi = 0; const names = new Set();
@@ -329,6 +329,27 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     const rows = [...Object.entries(CB.V), ...Object.entries(CB.T), ["SJT", CB.SJT], ...CB.RC.map((p, i) => ["passage " + (i + 1), p[1]])];
     rows.forEach(([k, list]) => list.forEach((r, i) => { if (r.length !== 6 || r.some(x => !x) || new Set(r.slice(1, 5)).size !== 4) issues.push(`company bank ${k} row ${i + 1}: needs question, 4 different options and why`); }));
     CP.P.forEach(p => { if (!p.sampleOut) issues.push(`coding ${p.id}: sample has no output`); for (let i = 0; i < 50; i++) { const inp = p.gen(), o = p.solve(inp); if (!o || /NaN|undefined|Infinity/.test(o)) { issues.push(`coding ${p.id}: bad answer for a generated input`); break; } } }); } }
+// Asked in real interviews (js/data/reported.js): every question sits in a real course and topic, has at least one
+// source that is an https link, a known status, and is not a repeat of another reported question.
+if (REPORTED) {
+  const R = REPORTED, G = ["qa", "fresher", "core", "role"], seen = new Map(), used = new Set();
+  const nz = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  Object.entries(R.src || {}).forEach(([id, x]) => { if (!Array.isArray(x) || typeof x[0] !== "string" || !/^https:\/\/[^\s"'<>]+$/.test(x[1] || "") || ![0, 1].includes(x[2])) issues.push(`reported source ${id}: needs [label, https link, 1 first-hand or 0 prep page]`); });
+  (R.q || []).forEach((r, i) => { const w = `reported question ${i + 1} (${String(r.q || "").slice(0, 50)})`;
+    if (typeof r.q !== "string" || r.q.length < 12 || r.q.length > 300) issues.push(`${w}: text must be 12 to 300 characters`);
+    if (!SYL[r.c]) issues.push(`${w}: unknown course ${r.c}`);
+    else if (r.t && !SYL[r.c].levels.some(L => L.modules.some(m => m.topics.some(t => String(t).split("|")[0] === r.t)))) issues.push(`${w}: topic "${r.t}" is not in ${r.c}`);
+    if (!G.includes(r.g)) issues.push(`${w}: g must be one of ${G.join(", ")}`);
+    if (!["v", "r"].includes(r.st)) issues.push(`${w}: st must be v (checked) or r (completed by us)`);
+    if (!Array.isArray(r.s) || !r.s.length || r.s.some(id => !(R.src || {})[id])) issues.push(`${w}: every source id must be in REPORTED.src`);
+    (r.s || []).forEach(id => used.add(id));
+    if (!Array.isArray(r.yr) || r.yr.some(y => !Number.isInteger(y) || y < 2015 || y > 2030)) issues.push(`${w}: yr must be a list of years`);
+    if (r.co && (!Array.isArray(r.co) || r.co.some(c => typeof c !== "string" || !c))) issues.push(`${w}: co must be a list of company names`);
+    const key = r.c + "|" + nz(r.q); if (seen.has(key)) issues.push(`${w}: repeats question ${seen.get(key) + 1}`); else seen.set(key, i); });
+  (R.pat || []).forEach((p, i) => { if (typeof p.co !== "string" || typeof p.t !== "string" || !Array.isArray(p.s) || p.s.some(id => !(R.src || {})[id])) issues.push(`reported pattern ${i + 1}: needs co, t and known source ids`); (p.s || []).forEach(id => used.add(id)); });
+  Object.keys(R.src || {}).forEach(id => { if (!used.has(id)) issues.push(`reported source ${id} is not used by any question or pattern`); });
+  console.log(`reported questions ${(R.q || []).length} | sources ${Object.keys(R.src || {}).length} | patterns ${(R.pat || []).length}`);
+}
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
 // The hand-written counts in index.html (search description, no-JavaScript text) must match the real numbers.
 // The app shows the two QA programs (Java and C#) as one card, so the visible program count is PORDER.length - 1.
