@@ -359,4 +359,15 @@
 "ai:2:1":"Preparing data for ML",
 "ai:2:2":"More ML models",
 "ai:2:3":"Checking a model properly",
-"ai:2:4":"ML project: a house price pipeline"}
+"ai:2:4":"ML project: a house price pipeline",
+"pyqa:0:0":"Python for testers",
+"pyqa:1:0":"pytest basics",
+"pyqa:2:0":"Playwright core",
+"pyqa:3:0":"Framework design",
+"pyqa:4:0":"API testing",
+"pyqa:5:0":"Database checks",
+"pyqa:6:0":"Mobile with Appium",
+"pyqa:6:1":"Performance with Locust",
+"pyqa:7:0":"Continuous integration",
+"pyqa:7:1":"Testing AI features with Python",
+"pyqa:8:0":"Portfolio and interviews"}

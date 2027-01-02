@@ -27,6 +27,7 @@ video-refresh
 official-videos
 try-links
 qa-curriculum-gaps
+automation-python
 bundle-gaps
 study-guides
 visual-links

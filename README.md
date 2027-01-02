@@ -1,6 +1,6 @@
 # Skill to Income Academy
 
-Free, job-oriented learning roadmaps: 17 job programs (1–2 years; QA Automation is one program with Java, C# and Python tracks) built from 41 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
+Free, job-oriented learning roadmaps: 17 job programs (1–2 years; QA Automation is one program with Java, C# and Python tracks) built from 42 A–Z courses, with checked English + Hindi videos, capstone projects on GitHub repos, and certification guides.
 
 ## Open it
 
@@ -412,7 +412,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 - **Pages:**
   - `#home`: banner with the route map, branch choice and buttons, then "Continue where you left off", 6 job programs, the 6 free tools and "How it works".
   - `#programs`: all job programs as metro lines. Branch chips put "Made for your branch" first.
-  - `#courses`: all 41 courses grouped, with branch chips and a "Find a course" box.
+  - `#courses`: all 42 courses grouped, with branch chips and a "Find a course" box.
   - `#free-tools`: the 6 tools as big tiles.
   - Unknown addresses open Home. Save and Load progress moved to the footer.
 - **Mock interview:**
@@ -498,7 +498,7 @@ A new bar under the course picker opens five free tools. None of them need a log
 
 ## A page for every course and job program (for Google)
 
-- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 41 courses and 18 program pages (one per QA language), plus list pages:
+- Google treats the app's `#` addresses as one page, so `tools/pages.js` also makes one plain page for each of the 42 courses and 18 program pages (one per QA language), plus list pages:
   - `courses/data-science-and-machine-learning/`, `programs/data-scientist/` and so on, with `courses/` and `programs/` as the lists.
   - Each page has its own title and description, the full roadmap (levels, topics, English and Hindi video names), projects, certificates and interview questions.
   - Each page also has structured data for Google (Course or EducationalOccupationalProgram, and breadcrumbs) and a button that opens the same course in the app.
