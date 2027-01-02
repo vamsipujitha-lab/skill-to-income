@@ -57,6 +57,7 @@ function buildIdx(){const o=[];TOPICAT={};
  ORDER.forEach(k=>{const S=SYL[k];o.push({k:"Course",t:S.name,s:`${S.group} · ${S.days} days`,h:"#"+k});
   S.levels.forEach((L,i)=>L.modules.forEach((m,j)=>m.topics.forEach(tp=>{const [nm,ds]=split(tp);TOPICAT[k+"::"+nm]=`#${k}:${i}:${j}`;
    o.push({k:"Topic",t:nm,s:`${S.short} › Level ${i+1} › ${m.name}`,d:ds,h:`#${k}:${i}:${j}`})})))});
+ o.push({k:"Program",t:"QA Automation / SDET: Java, C# or Python",s:"Job program: pick your language inside",h:"#map-qa"}); // the one card the lists show
  PORDER.forEach(p=>o.push({k:"Program",t:PROGRAMS[p].name,s:"Job program",h:"#job-"+p}));
  const q=x=>Array.isArray(x)?x[0]:x;
  if(typeof QB==="object")Object.keys(QB).forEach(k=>{if(!hasOwn(SYL,k))return;const c=QB[k],S=SYL[k];

@@ -327,6 +327,13 @@ if (fmProgModel && fmCourseModel) { const mapChk = (M, w) => { const st = M.sect
     rows.forEach(([k, list]) => list.forEach((r, i) => { if (r.length !== 6 || r.some(x => !x) || new Set(r.slice(1, 5)).size !== 4) issues.push(`company bank ${k} row ${i + 1}: needs question, 4 different options and why`); }));
     CP.P.forEach(p => { if (!p.sampleOut) issues.push(`coding ${p.id}: sample has no output`); for (let i = 0; i < 50; i++) { const inp = p.gen(), o = p.solve(inp); if (!o || /NaN|undefined|Infinity/.test(o)) { issues.push(`coding ${p.id}: bad answer for a generated input`); break; } } }); } }
 console.log("total topics", total, "| courses", ORDER.length, "| programs", PORDER.length);
+// The hand-written counts in index.html (search description, no-JavaScript text) must match the real numbers.
+// The app shows the two QA programs (Java and C#) as one card, so the visible program count is PORDER.length - 1.
+{
+  const H = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"), wantP = PORDER.length - 1, wantC = ORDER.length;
+  for (const m of H.matchAll(/(\d+) (?:free )?(?:job|career) programs/g)) if (+m[1] !== wantP) issues.push(`index.html says "${m[0]}" but there are ${wantP} job programs`);
+  for (const m of H.matchAll(/(\d+) (?:A–Z )?courses/g)) if (+m[1] !== wantC) issues.push(`index.html says "${m[0]}" but there are ${wantC} courses`);
+}
 // Module addresses (#course:level:module) are shared in links and study plans, so an address must never start
 // pointing to a different module. tools/module-order.json keeps every address ever used; new ones are added here.
 {
