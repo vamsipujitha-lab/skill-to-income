@@ -37,8 +37,10 @@ function loadSite() {
 const get = async (u, json = true) => { if (MOCK) return mockWeb(u); const r = await fetch(u, { headers: UA, signal: TIMEOUT() }).catch(() => null); if (!r || !r.ok) return null; return json ? r.json().catch(() => null) : r.text() };
 const COMPANYWORDS = /\b(company|corporation|conglomerate|multinational|firm|provider|startup|enterprise|bank|manufacturer|developer|subsidiary|business|platform|consultancy|marketplace)\b/i;
 async function facts(name) {
+  // Try the page with the company's own name first ("Razorpay", "Razorpay (company)"): a search for "X company"
+  // often ranks other pages above a short company name. Then the search results. Repeats are skipped.
   const s = await get(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(name + " company")}&srlimit=5&format=json`);
-  const hits = ((s || {}).query || {}).search || [];
+  const seen = new Set(), hits = [{ title: short(name) }, { title: short(name) + " (company)" }, ...(((s || {}).query || {}).search || [])].filter(h => !seen.has(h.title.toLowerCase()) && seen.add(h.title.toLowerCase()));
   for (const h of hits) {
     if (!sameCo(h.title, name)) continue;
     const sum = await get(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(h.title.replace(/ /g, "_"))}`);
@@ -126,7 +128,7 @@ function report() {
 // ---------- offline test data (MOCK=1): made-up Wikipedia replies in the same shape as the real ones ----------
 function mockWeb(u) {
   if (u.includes("list=search")) { const q = decodeURIComponent(u.split("srsearch=")[1].split("&")[0]).replace(/ company$/, ""); return q.startsWith("Nowhere") ? { query: { search: [] } } : { query: { search: [{ title: q }] } } }
-  if (u.includes("/page/summary/")) { const t = decodeURIComponent(u.split("/page/summary/")[1]).replace(/_/g, " ").replace(/ rm -rf.*$/, ""); return { title: t, description: "Indian software company", extract: `${t} is an Indian software company that makes business software. It was started in Chennai and sells its products to small businesses around the world.`, wikibase_item: "Q1", content_urls: { desktop: { page: "https://en.wikipedia.org/wiki/" + t } } } }
+  if (u.includes("/page/summary/")) { const t = decodeURIComponent(u.split("/page/summary/")[1]).replace(/_/g, " ").replace(/ rm -rf.*$/, ""); if (t.startsWith("Nowhere")) return null; return { title: t, description: "Indian software company", extract: `${t} is an Indian software company that makes business software. It was started in Chennai and sells its products to small businesses around the world.`, wikibase_item: "Q1", content_urls: { desktop: { page: "https://en.wikipedia.org/wiki/" + t } } } }
   if (u.includes("Q1.json")) return { entities: { Q1: { claims: { P856: [{ mainsnak: { datavalue: { value: "https://www.example.com/" } } }], P571: [{ mainsnak: { datavalue: { value: { time: "+2010-01-01T00:00:00Z" } } } }], P159: [{ mainsnak: { datavalue: { value: { id: "Q2" } } } }] } } } };
   if (u.includes("Q2.json")) return { entities: { Q2: { labels: { en: { value: "Chennai" } } } } };
   return null;

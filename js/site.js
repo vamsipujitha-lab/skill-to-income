@@ -17383,7 +17383,13 @@ const PBQ=["placement","python","java","sql","dsa","data","fullstack","testing",
 // Companies with their own practice papers (ids of js/co/companies.js; tools/check.js keeps this list in step).
 const PB_CO=[["tcs","TCS"],["infosys","Infosys"],["wipro","Wipro"],["accenture","Accenture"],["cognizant","Cognizant"],["capgemini","Capgemini"],["hcltech","HCLTech"],["techm","Tech Mahindra"],["ltimindtree","LTIMindtree"],["ibm","IBM"],["deloitte","Deloitte"],["zoho","Zoho"],["amazon","Amazon"],["microsoft","Microsoft"]];
 const coRep=slugs=>{const S=new Set(slugs);return (typeof RP!=="undefined"?RP.q:[]).filter(r=>(r.co||[]).some(c=>S.has(coSlug(c))))};
-const pbSlugs=id=>{const c=PB_CO.find(x=>x[0]===id);return c?[id,coSlug(c[1])]:[id]};
+// Companies the weekly update added (data/companies-auto.json), loaded when the Practice page opens.
+let PB_AUTO=[],pbAutoP=null;
+const pbAll=()=>PB_CO.concat(PB_AUTO);
+const pbSlugs=id=>{const c=pbAll().find(x=>x[0]===id);return c?[id,coSlug(c[1])]:[id]};
+function pbLoadAuto(){if(!pbAutoP)pbAutoP=(typeof fetch==="function"&&location.protocol!=="file:"?fetch("data/companies-auto.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]):Promise.resolve([])).then(L=>{
+  const have=new Set(PB_CO.map(c=>c[0]));PB_AUTO=(Array.isArray(L)?L:[]).filter(c=>c&&/^[a-z0-9]{2,40}$/.test(c.id||"")&&typeof c.name==="string"&&!have.has(c.id)).map(c=>[c.id,c.name.slice(0,60)]).sort((a,b)=>a[1].localeCompare(b[1]))}).catch(()=>{PB_AUTO=[]});
+ return pbAutoP}
 function practiceBand(){const pref=jget(IVK,{}),k=hasOwn(SYL,pref.k)?pref.k:(lastPick.course&&hasOwn(SYL,lastPick.course)?lastPick.course:"placement");
  const lvl=pref.lvl==="exp"?"exp":"student",pace=["relaxed","real","none"].includes(pref.pace)?pref.pace:"relaxed",qs=PBQ.filter(c=>hasOwn(SYL,c)&&hasOwn(QB,c)&&Array.isArray(QB[c].full)&&QB[c].full.length);
  const qk=qs.includes(pref.qk)?pref.qk:(qs.includes(k)?k:qs[0]);
@@ -17407,9 +17413,9 @@ function practiceBand(){const pref=jget(IVK,{}),k=hasOwn(SYL,pref.k)?pref.k:(las
  <section class="prcard"><h3>This week</h3><div class="prweek"><div><b>${Math.min(weekSum("i"),99)}/${IV_GOAL}</b><span>mock interviews</span></div><div><b>${weekSum("q")}</b><span>questions answered</span></div><div><b>${d3n}/${d3.length||300}</b><span>DSA problems solved</span></div></div></section></div></div>`}
 function wirePracticeBand(){const v=document.getElementById("view"),g=id=>document.getElementById(id);if(!g("pb-go"))return;
  const P=()=>jget(IVK,{}),put=o=>{const p=P();Object.assign(p,o);jset(IVK,p)};
- const coName=id=>(PB_CO.find(c=>c[0]===id)||[id,id])[1];
+ const coName=id=>(pbAll().find(c=>c[0]===id)||[id,id])[1];
  const showCoRep=id=>{const n=coRep(pbSlugs(id)).length;g("pb-corep").innerHTML=n?`<a class="ilink" href="#asked:${esc(pbSlugs(id)[1]||id)}">💬 ${n} questions people reported from real ${esc(coName(id))} interviews →</a>`:""};
- const pickCo=id=>{if(!PB_CO.some(c=>c[0]===id))return;put({co:id});const a=g("pb-cogo");a.href="#interview:"+id;a.textContent=`Practise ${coName(id)} rounds`;showCoRep(id)};
+ const pickCo=id=>{if(!pbAll().some(c=>c[0]===id))return;put({co:id});const a=g("pb-cogo");a.href="#interview:"+id;a.textContent=`Practise ${coName(id)} rounds`;showCoRep(id)};
  v.querySelectorAll(".prband [data-by]").forEach(b=>b.onclick=()=>{const c=b.dataset.by==="company";v.querySelectorAll(".prband [data-by]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({by:c?"company":"subject"});g("pb-co").hidden=!c;g("pb-sub").hidden=c});
  g("pb-cosel").onchange=e=>pickCo(e.target.value);showCoRep(g("pb-cosel").value);
  const showQco=id=>{const L=coRep(pbSlugs(id)).sort((a,b)=>(b.s||[]).length-(a.s||[]).length);
@@ -17417,6 +17423,11 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
  v.querySelectorAll(".prband [data-qby]").forEach(b=>b.onclick=()=>{const c=b.dataset.qby==="company";v.querySelectorAll(".prband [data-qby]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qby:c?"company":"course"});g("pb-qc").hidden=c;g("pb-qo").hidden=!c});
  v.querySelectorAll(".prband [data-qco]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qco]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showQco(b.dataset.qco)});
  {const c=v.querySelector(".prband [data-qco][aria-pressed=true]")||v.querySelector(".prband [data-qco]");if(c){c.setAttribute("aria-pressed","true");showQco(c.dataset.qco)}}
+ pbLoadAuto().then(()=>{const sel=g("pb-cosel");if(!sel||!sel.isConnected||!PB_AUTO.length)return;const want=P().co;
+  sel.insertAdjacentHTML("beforeend",`<optgroup label="Added recently">${PB_AUTO.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join("")}</optgroup>`);
+  if(PB_AUTO.some(c=>c[0]===want)){sel.value=want;pickCo(want)}
+  const box=v.querySelector("#pb-qo .segb");PB_AUTO.filter(([id])=>coRep(pbSlugs(id)).length).forEach(([id,n])=>{const b=document.createElement("button");b.type="button";b.dataset.qco=id;b.setAttribute("aria-pressed","false");b.textContent=n;
+   b.onclick=()=>{v.querySelectorAll(".prband [data-qco]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));showQco(id)};box&&box.appendChild(b)})});
  const HINT={relaxed:"3 minutes a question, 7 minutes to explain a coding question.",real:"2 minutes a question, 5 for coding: like a real interview.",none:"Take your time. The clock counts up."};
  const seg=(attr,key)=>v.querySelectorAll(`.prband [data-${attr}]`).forEach(b=>b.onclick=()=>{v.querySelectorAll(`.prband [data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({[key]:b.dataset[attr]});if(key==="pace")g("pb-hint").textContent=HINT[b.dataset[attr]]||""});
  seg("lvl","lvl");seg("pace","pace");g("pb-hint").textContent=HINT[(v.querySelector(".prband [data-pace][aria-pressed=true]")||{dataset:{pace:"relaxed"}}).dataset.pace];
