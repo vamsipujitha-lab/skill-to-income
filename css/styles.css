@@ -910,6 +910,25 @@ a.ghostlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16p
 .rvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rvb button{min-height:44px}
 .rvc.rvdone{opacity:.6}.rvok{font-weight:700}
 .rvbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:700 15px/1 var(--f-display);cursor:pointer}.rvbtn.rvyes{background:var(--gold);border-color:var(--gold);color:#10213f}
+/* Asked in real interviews */
+.rpq{display:grid;gap:3px}.rpmeta{font-size:13px;color:var(--muted);line-height:1.5}.rpn{font-weight:700;color:var(--ink)}
+.rprec{border:1.5px solid currentColor;border-radius:999px;padding:0 7px;font-weight:700;white-space:nowrap}
+.rpmeta a{display:inline-block;min-width:24px;min-height:24px;text-align:center;font-weight:700}
+.rpwhere{font-size:14px}.askf{display:grid;gap:10px;margin:6px 0 12px}.askrow{display:flex;flex-wrap:wrap;gap:10px 16px}.askrow .rf{margin:0;min-width:min(100%,260px);flex:1}
+.askpat ul{margin:6px 0 0;padding-left:20px}details.rpmore>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:2px}#ask-list>.block{content-visibility:auto;contain-intrinsic-size:auto 900px}.askpat li{margin:4px 0}
+/* Your first week */
+.week1{margin:14px 0;border:1.5px solid var(--rule);border-left:6px solid var(--c);border-radius:12px;background:var(--surface);padding:10px 14px}
+.week1>summary{cursor:pointer;font:700 17px/1.3 var(--f-display);min-height:32px;display:flex;align-items:center}
+.w1list{margin:8px 0;padding-left:0;list-style:none;display:grid;gap:6px}.w1list li{font-size:15px;line-height:1.5}.w1list b{display:inline-block;min-width:54px}
+.w1list a.w1d{text-decoration:line-through;color:var(--muted)}
+/* Today's 5 questions */
+.hdaily{margin-top:24px}
+.dytile{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1.5px solid var(--rule);border-left:6px solid var(--l-ai);border-radius:12px;color:var(--ink);text-decoration:none;min-height:44px}
+.dytile:hover{border-color:var(--l-ai)}.dyic{font-size:26px}.dytx{display:grid;gap:2px;flex:1}.dytx b{font:700 18px/1.2 var(--f-display)}.dytx small{color:var(--muted);font-size:14px}
+.dygo{font-weight:700;color:var(--l-ai);white-space:nowrap}
+.dybar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;margin:6px 0 12px}.dybar .rf{margin:0;min-width:min(100%,320px)}.dybar select{max-width:100%}.dybar .rvst{margin:0 0 8px}
+.dygoal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-weight:700}
+.dymore{margin:16px 0 0;font-size:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dymore button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--gold);color:#10213f;font:700 15px/1 var(--f-display);cursor:pointer}
 /* Get hired: match for you */
 .opfit{font-weight:700;border-radius:999px;padding:0 8px;font-size:13px;border:1.5px solid currentColor}
 .opfit.hi{color:var(--ok,#1f7a4d)}.opfit.mid{color:var(--warn-ink)}.opfit.lo{color:var(--muted)}

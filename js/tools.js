@@ -11,7 +11,9 @@ const FREETOOLS={
  "get-hired":{name:"Get hired: jobs and internships",short:"Get hired",icon:"🎯"},
  "share-opening":{name:"Share an opening",short:"Share an opening",icon:"📣"},
  contribute:{name:"Help improve this site",short:"Help improve",icon:"🙌"},
- review:{name:"Review what you learnt",short:"Review",icon:"🔁"}
+ review:{name:"Review what you learnt",short:"Review",icon:"🔁"},
+ daily:{name:"Today's 5 questions",short:"Today's 5",icon:"✅"},
+ asked:{name:"Asked in real interviews",short:"Asked in interviews",icon:"💬"}
 };
 const isTool=k=>Object.prototype.hasOwnProperty.call(FREETOOLS,k);
 const hasOwn=(o,k)=>!!o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k);
@@ -63,6 +65,7 @@ function buildIdx(){const o=[];TOPICAT={};
  if(typeof QB==="object")Object.keys(QB).forEach(k=>{if(!hasOwn(SYL,k))return;const c=QB[k],S=SYL[k];
   [["full","Interview question"],["prog","Interview program"],["tasks","Practical task"]].forEach(([f,lab])=>(Array.isArray(c[f])?c[f]:[]).forEach(x=>o.push({k:"Question",t:q(x),s:`${S.short} › ${lab}`,h:`#${k}:questions`})));
   Object.keys(c.topics||{}).forEach(tn=>(Array.isArray(c.topics[tn])?c.topics[tn]:[]).forEach(x=>o.push({k:"Question",t:q(x),s:`${S.short} › ${tn}`,h:TOPICAT[k+"::"+tn]||"#"+k})))});
+ RP.q.forEach(r=>hasOwn(SYL,r.c)&&o.push({k:"Question",t:r.q,s:`${SYL[r.c].short} › Asked in real interviews${(r.co||[]).length?" › "+r.co.join(", "):""}`,h:repHref(r)}));
  if(typeof CERTS==="object")Object.keys(CERTS).forEach(k=>hasOwn(SYL,k)&&(CERTS[k]||[]).forEach(c=>o.push({k:"Certificate",t:c.name,s:`${SYL[k].short}${c.by?" › "+c.by:""}`,h:`#${k}:certs`})));
  Object.keys(FREETOOLS).forEach(t=>o.push({k:"Tool",t:FREETOOLS[t].name,s:"Free tool",h:"#"+t}));
  o.forEach(x=>{x.x=(x.t+" "+x.s+" "+(x.d||"")).toLowerCase();x.tl=x.t.toLowerCase()});SIDX=o}
@@ -678,11 +681,12 @@ function wirePracticeBand(){const v=document.getElementById("view"),g=id=>docume
  v.querySelectorAll(".prband [data-qk]").forEach(b=>b.onclick=()=>{v.querySelectorAll(".prband [data-qk]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put({qk:b.dataset.qk});showQ(b.dataset.qk)});
  const cur=v.querySelector(".prband [data-qk][aria-pressed=true]");if(cur)showQ(cur.dataset.qk)}
 
-function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute();else if(k==="review")renderReview()}
+function renderTool(k){stopTool();if(k==="search")renderSearch();else if(k==="resume")renderResume();else if(k==="interview")renderInterview();else if(k==="me")renderMe();else if(k==="apply")renderApply();else if(k==="get-hired")renderHire();else if(k==="share-opening")renderShare();else if(k==="contribute")renderContribute();else if(k==="review")renderReview();else if(k==="daily")renderDaily();else if(k==="asked")renderAsked("")}
 // ---------- Review: spaced practice on the topics you ticked (questions come back after 1, 3, 7, 14, then 30 days) ----------
 const RVK="sti-review-v1",RV_GAP=[1,3,7,14,30];
 const rvDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-function reviewCards(){const out=[];ORDER.forEach(k=>{const Q=(typeof QBANK!=="undefined"&&QBANK[k]&&QBANK[k].topics)||{};SYL[k].levels.forEach((L,li)=>L.modules.forEach((m,mi)=>m.topics.forEach(t=>{const n=split(t)[0];if(!done[tk(k,n)])return;(Q[n]||[]).forEach((q,qi)=>out.push({id:k+"::"+n+"::"+qi,k,n,q,h:"#"+k+":"+li+":"+mi}))})))});return out}
+const rvQ=q=>Array.isArray(q)?`${esc(q[0])}${/^https:\/\//i.test(q[1]||"")?` <a class="ilink" href="${U(q[1])}" data-ext="1" target="_blank" rel="noopener noreferrer">solve on ${esc(host(q[1]))} ↗</a>`:""}`:esc(q);
+function reviewCards(){const out=[],seen=new Set(Object.keys(jget(RVK,{})).map(id=>id.slice(0,id.lastIndexOf("::"))));ORDER.forEach(k=>{const Q=(typeof QBANK!=="undefined"&&QBANK[k]&&QBANK[k].topics)||{};SYL[k].levels.forEach((L,li)=>L.modules.forEach((m,mi)=>m.topics.forEach(t=>{const n=split(t)[0];if(!done[tk(k,n)]&&!seen.has(k+"::"+n))return;(Q[n]||[]).forEach((q,qi)=>out.push({id:k+"::"+n+"::"+qi,k,n,q,h:"#"+k+":"+li+":"+mi}))})))});return out}
 function reviewDue(){const S=jget(RVK,{}),t=rvDay();return reviewCards().filter(c=>{const x=S[c.id];return !x||x.d<=t})}
 function renderReview(){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-ai)");
  const all=reviewCards(),S=jget(RVK,{}),t=rvDay(),due=all.filter(c=>{const x=S[c.id];return !x||x.d<=t}),know=all.filter(c=>S[c.id]&&S[c.id].s>0).length;
@@ -692,11 +696,77 @@ function renderReview(){const v=document.getElementById("view");v.style.setPrope
  <p class="rvst"><b>${due.length}</b> due today · <b>${know}</b> of ${all.length} known</p>
  ${!all.length?`<p class="hdesc">Tick a few topics in any course first; their practice questions will appear here.</p><p><a class="btn-main" href="#courses">Open courses</a></p>`
  :!list.length?`<p class="hdesc">Nothing due today. Well done. Come back tomorrow.</p>`
- :`<ol class="rvlist">${list.map(c=>`<li class="rvc" data-id="${esc(c.id)}"><small>${esc(SYL[c.k].short)} · ${esc(c.n)}</small><p>${esc(c.q)}</p><div class="rvb"><button type="button" class="rvbtn" data-rv="0">Again</button><button type="button" class="rvbtn rvyes" data-rv="1">I knew it</button><a class="ilink" href="${esc(c.h)}">Learn it again →</a></div></li>`).join("")}</ol>${due.length>10?`<p class="hdesc">${due.length-10} more after these.</p>`:""}`}`;
+ :`<ol class="rvlist">${list.map(c=>`<li class="rvc" data-id="${esc(c.id)}"><small>${esc(SYL[c.k].short)} · ${esc(c.n)}</small><p>${rvQ(c.q)}</p><div class="rvb"><button type="button" class="rvbtn" data-rv="0">Again</button><button type="button" class="rvbtn rvyes" data-rv="1">I knew it</button><a class="ilink" href="${esc(c.h)}">Learn it again →</a></div></li>`).join("")}</ol>${due.length>10?`<p class="hdesc">${due.length-10} more after these.</p>`:""}`}`;
  v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const li=b.closest(".rvc"),id=li.dataset.id,S=jget(RVK,{}),x=S[id]||{s:0};
-  x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);
+  x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);logAct("q");
   li.classList.add("rvdone");li.querySelector(".rvb").innerHTML=`<span class="rvok">${x.s?"Next time in "+RV_GAP[x.s]+" days":"Back tomorrow"}</span>`;
   if(!v.querySelector(".rvc:not(.rvdone)"))setTimeout(()=>{if(location.hash==="#review")renderReview()},700)})} // skip the redraw if they already left
+
+// ---------- Today's 5 questions: reviews due first, then new questions from the course you are on ----------
+// One short session a day keeps the streak. The list is fixed for the day, so a reload shows the same five.
+const DYK="sti-daily-v1",DY_N=5,DY_GOALS=[7,14,30];
+const dyTopics=k=>{const o=[];SYL[k].levels.forEach((L,li)=>L.modules.forEach((m,mi)=>m.topics.forEach(t=>o.push({n:split(t)[0],h:"#"+k+":"+li+":"+mi}))));return o};
+function dyCourse(){const D=jget(DYK,{});if(hasOwn(SYL,D.k))return D.k;let last="";try{last=localStorage.getItem("sti-last-course")||""}catch(e){}
+ if(hasOwn(SYL,last))return last;const st=ORDER.find(k=>counts(k)[0]>0);if(st)return st;
+ const own=typeof courseOwn==="function"?courseOwn():[];return own[0]||(hasOwn(SYL,"placement")?"placement":ORDER[0])}
+// New questions: start at the first topic you have not ticked, skip ones you already practised.
+function dyNew(k,skip,n){const Q=(typeof QBANK!=="undefined"&&QBANK[k]&&QBANK[k].topics)||{},S=jget(RVK,{}),T=dyTopics(k),out=[];
+ let i=T.findIndex(t=>!done[tk(k,t.n)]);if(i<0)i=0;
+ for(let s=0;s<T.length&&out.length<n;s++){const t=T[(i+s)%T.length];(Q[t.n]||[]).forEach((q,qi)=>{const id=k+"::"+t.n+"::"+qi;if(out.length<n&&!S[id]&&!skip.has(id))out.push({id,k,n:t.n,q,h:t.h})})}
+ return out}
+function dyToday(more){const D=jget(DYK,{}),t=rvDay(),k=dyCourse();
+ if(!more&&D.day===t&&D.k===k&&Array.isArray(D.ids)&&D.ids.length){const all=new Map();reviewCards().forEach(c=>all.set(c.id,c));dyNew(k,new Set(),999).forEach(c=>all.has(c.id)||all.set(c.id,c));
+  const L=D.ids.map(id=>all.get(id)).filter(Boolean);if(L.length)return L}
+ const due=reviewDue().filter(c=>!(more&&D.day===t&&(D.ids||[]).includes(c.id))).slice(0,DY_N),skip=new Set(due.map(c=>c.id).concat(more&&D.day===t?D.ids||[]:[]));
+ const L=due.concat(dyNew(k,skip,DY_N-due.length));D.day=t;D.k=k;D.ids=L.map(c=>c.id);jset(DYK,D);return L}
+function dyDoneToday(){const a=actData().d[dkey()];return a?+a.q||0:0}
+function dailyTile(){const t=dyDoneToday(),s=streakOf(actData().d),due=reviewDue().length,k=dyCourse();
+ return `<section class="hsec hdaily"><a class="dytile" href="#daily"><span class="dyic" aria-hidden="true">✅</span><span class="dytx"><b>${t>=DY_N?"Today's 5 done. 5 more?":"Today's 5 questions"}</b><small>${esc(SYL[k].short)}${due?` · ${due} review${due>1?"s":""} due`:""}${s?` · 🔥 ${s}-day streak`:" · about 10 minutes"}</small></span><span class="dygo" aria-hidden="true">${t>=DY_N?"→":"Start →"}</span></a></section>`}
+function renderDaily(more){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-ai)");
+ const D=jget(DYK,{}),k=dyCourse(),L=dyToday(more),s=streakOf(actData().d),goal=DY_GOALS.includes(+D.goal)?+D.goal:0,t=dyDoneToday();
+ v.innerHTML=`<h2 class="pgtitle">Today's 5 questions</h2>
+ <p class="hdesc">About 10 minutes. Say each answer out loud first, then mark it. Questions you mark come back for review (1, 3, 7, 14, then 30 days). Doing one set a day keeps your streak. Saved only in this browser.</p>
+ <div class="dybar"><label class="rf"><span>Course</span><select id="dy-k">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${ORDER.filter(c=>SYL[c].group===g).map(c=>`<option value="${esc(c)}"${c===k?" selected":""}>${esc(SYL[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+ <p class="rvst">${s?`🔥 <b>${s}</b>-day streak`:"Start a streak today"}${goal?` · goal <b>${Math.min(s,goal)}/${goal}</b> days`:""} · <b>${Math.min(t,99)}</b> answered today</p></div>
+ ${goal?"":`<div class="dygoal"><span id="dy-gl">Pick a goal and stick to it:</span><div class="segb" role="group" aria-labelledby="dy-gl">${DY_GOALS.map(g=>`<button type="button" data-goal="${g}" aria-pressed="false">${g} days</button>`).join("")}</div></div>`}
+ ${L.length?(()=>{const dueSet=reviewDueIds();return `<ol class="rvlist">${L.map(c=>`<li class="rvc" data-id="${esc(c.id)}"><small>${esc(SYL[c.k].short)} · ${esc(c.n)}${dueSet.has(c.id)?" · review":""}</small><p>${rvQ(c.q)}</p><div class="rvb"><button type="button" class="rvbtn" data-rv="0">Again</button><button type="button" class="rvbtn rvyes" data-rv="1">I knew it</button><a class="ilink" href="${esc(c.h)}">Learn it →</a></div></li>`).join("")}</ol>`})()
+ :`<p class="hdesc">This course has no practice questions yet. Pick another course above.</p>`}
+ <p class="dymore" id="dy-more" hidden>Done for today. <button type="button" id="dy-again">5 more questions</button> <a class="ilink" href="#${esc(k)}">Open the course →</a></p>`;
+ const g=id=>document.getElementById(id),fin=()=>{if(!v.querySelector(".rvc:not(.rvdone)"))g("dy-more").hidden=false};
+ g("dy-k").onchange=e=>{if(!hasOwn(SYL,e.target.value))return;const D=jget(DYK,{});D.k=e.target.value;D.ids=[];jset(DYK,D);renderDaily()};
+ v.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{const D=jget(DYK,{});D.goal=+b.dataset.goal;jset(DYK,D);renderDaily()});
+ v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const li=b.closest(".rvc"),id=li.dataset.id,S=jget(RVK,{}),x=S[id]||{s:0};
+  x.s=b.dataset.rv==="1"?Math.min((x.s||0)+1,RV_GAP.length-1):0;x.d=rvDay()+RV_GAP[x.s];S[id]=x;jset(RVK,S);logAct("q");
+  li.classList.add("rvdone");li.querySelector(".rvb").innerHTML=`<span class="rvok">${x.s?"Next time in "+RV_GAP[x.s]+" days":"Back tomorrow"}</span>`;fin()});
+ g("dy-again").onclick=()=>renderDaily(true);fin()}
+const reviewDueIds=()=>new Set(reviewDue().map(c=>c.id));
+
+// ---------- Asked in real interviews: every reported question, by kind of job and by company ----------
+const ASK_G=[["qa","Testing and QA jobs"],["fresher","Freshers at IT companies"],["core","Core branches (ECE, EEE, Mech, Civil)"],["role","Other jobs"]];
+function renderAsked(f){const v=document.getElementById("view");v.style.setProperty("--c","var(--l-place)");
+ const Q=RP.q,cos=new Map();Q.forEach(r=>(r.co||[]).forEach(c=>{const k=coSlug(c);if(!cos.has(k))cos.set(k,[c,0]);cos.get(k)[1]++}));
+ const coList=[...cos].sort((a,b)=>b[1][1]-a[1][1]||a[1][0].localeCompare(b[1][0]));
+ let g=ASK_G.some(x=>x[0]===f)?f:"",co=!g&&cos.has(f)?f:"",qs="";
+ const SV=Object.values(RP.src),nfh=SV.filter(x=>x[2]===1).length,npg=SV.length-nfh;
+ v.innerHTML=`<h2 class="pgtitle">Asked in real interviews</h2>
+ <p class="hdesc">${Q.length} questions from ${nfh} interview reports that students and working people shared online (mostly 2024 to 2026)${npg?`, plus ${npg} pages on test patterns`:""}. We read each report, wrote the question in our own words, filled in half questions from the context (marked "completed by us"), fixed wrong answers, removed repeats and put each one under the right course and topic. Companies change their rounds often, so your invite email is final.</p>
+ <div class="askf"><div class="segb wraps" role="group" aria-label="Kind of job"><button type="button" data-ag="" aria-pressed="${!g}">All</button>${ASK_G.map(([k,l])=>`<button type="button" data-ag="${k}" aria-pressed="${g===k}">${esc(l)}</button>`).join("")}</div>
+ <div class="askrow"><label class="rf"><span>Company</span><select id="ask-co"><option value="">Every company</option>${coList.map(([k,[n,c]])=>`<option value="${esc(k)}"${k===co?" selected":""}>${esc(n)} (${c})</option>`).join("")}</select></label>
+ <label class="rf"><span>Find a question</span><input type="search" id="ask-q" placeholder="For example: waits, joins, OOP" maxlength="60" autocomplete="off"></label></div></div>
+ <div id="ask-pat"></div><p class="rvst" id="ask-n" aria-live="polite"></p><div id="ask-list"></div>
+ <p class="hint">Want to practise a company's full test? <a class="ilink" href="#interview:company">Company practice papers →</a> · Say your answers out loud in a <a class="ilink" href="#interview">mock interview →</a></p>`;
+ const draw=()=>{const t=qs.toLowerCase().trim(),L=Q.filter(r=>(!g||r.g===g)&&(!co||(r.co||[]).some(c=>coSlug(c)===co))&&(!t||(r.q+" "+(r.t||"")+" "+(r.co||[]).join(" ")).toLowerCase().includes(t)));
+  const by=new Map();L.forEach(r=>{if(!by.has(r.c))by.set(r.c,[]);by.get(r.c).push(r)});
+  document.getElementById("ask-n").textContent=`${L.length} question${L.length===1?"":"s"}`;
+  const CUT=12,list=document.getElementById("ask-list");
+  list.innerHTML=L.length?[...by].sort((a,b)=>b[1].length-a[1].length).map(([k,rs])=>{rs.sort((a,b)=>(b.s||[]).length-(a.s||[]).length);const more=rs.length-CUT;
+   return `<section class="block"><h3 class="sec">${hasOwn(SYL,k)?`<a href="#${esc(k)}:questions">${esc(SYL[k].name)}</a>`:esc(k)} <span class="qcount">${rs.length}</span></h3><ol class="qlist big">${rs.slice(0,CUT).map(r=>repItem(r,true)).join("")}</ol>${more>0?`<p><button type="button" class="linkbtn" data-askmore="${esc(k)}">Show ${more} more ${esc(SYL[k]?SYL[k].short:k)} questions</button></p>`:""}</section>`}).join(""):`<p class="hdesc">No question matches. Try a shorter word or pick "Every company".</p>`;
+  list.querySelectorAll("[data-askmore]").forEach(b=>b.onclick=()=>{const rs=by.get(b.dataset.askmore)||[],ol=b.closest("section").querySelector("ol");ol.insertAdjacentHTML("beforeend",rs.slice(CUT).map(r=>repItem(r,true)).join(""));const f=ol.children[CUT];b.parentNode.remove();if(f){f.tabIndex=-1;f.focus()}});
+  const P=(RP.pat||[]).filter(p=>co?coSlug(p.co)===co:false);
+  document.getElementById("ask-pat").innerHTML=P.length?`<section class="block askpat"><h3 class="sec">How the rounds went, as people reported</h3><ul>${P.map(p=>`<li>${esc(p.t)}${p.yr?` <small>(${esc(String(p.yr))})</small>`:""}${(p.s||[]).map((id,i)=>RP.src[id]?` <a href="${U(RP.src[id][1])}" target="_blank" rel="noopener noreferrer" title="${esc(RP.src[id][0])}">[${i+1}]</a>`:"").join("")}</li>`).join("")}</ul></section>`:""};
+ v.querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>{g=b.dataset.ag;co="";document.getElementById("ask-co").value="";v.querySelectorAll("[data-ag]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
+ document.getElementById("ask-co").onchange=e=>{co=cos.has(e.target.value)?e.target.value:"";if(co){g="";v.querySelectorAll("[data-ag]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.ag==="")))}draw()};
+ document.getElementById("ask-q").oninput=e=>{qs=e.target.value.slice(0,60);draw()};draw()}
 
 // ---------- What's new: shown once per update, closes with OK ----------
 // Help: five video guides with voice. The first one also shows once as "What's new".

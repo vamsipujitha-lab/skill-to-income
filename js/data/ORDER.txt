@@ -28,6 +28,7 @@ official-videos
 try-links
 qa-curriculum-gaps
 automation-python
+reported
 bundle-gaps
 study-guides
 visual-links

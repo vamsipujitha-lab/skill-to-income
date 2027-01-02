@@ -133,7 +133,7 @@ function renderHome(){const v=document.getElementById("view");v.style.setPropert
    <p class="hvid"><a href="#help:overview">▶ How this site works (video with voice)</a></p>
    <ul class="hfacts"><li><b>${progCount()}</b> job programs</li><li><b>${ORDER.length}</b> courses</li><li><b>${LESSONS_N}</b> animated lessons</li><li><b>${typeof DSA300!=="undefined"?Object.values(DSA300).flat().length:300}</b> DSA problems</li><li>Free, no login</li></ul></div>
   <div class="hart">${heroMap()}</div></div></section>
-${continueCard()}
+${typeof dailyTile==="function"?dailyTile():""}${continueCard()}
  <section class="hsec"><div class="hhead"><h2>Job programs${esc(bn)}</h2><a class="more" href="#programs">Open Job programs</a></div>
   <p class="hdesc">Each program is a full roadmap for one job: the right courses in the right order. Pick one to see its plan.</p>
   <div class="ptiles">${progs.map(p=>p==="qa"?`<a class="ptile" href="${QA_CARD.href}" style="--lc:${esc(PROGRAMS.sdet.color)}"><b>${esc(QA_CARD.name)}</b><small>${QA_CARD.meta}</small></a>`:`<a class="ptile" href="#job-${esc(p)}" style="--lc:${esc(PROGRAMS[p].color)}"><b>${esc(pShort(p))}</b><small>${PROGRAMS[p].phases.length} stages · ${pCourses(p)} courses</small></a>`).join("")}</div></section>
@@ -323,6 +323,7 @@ function render(k){
  const top=h;h=FREE_NOTE+(anyFull(k)?`<div class="howstudy"><b>How to study this course:</b> in each module, pick <b>one</b> way to learn: topic by topic, or one full course. Then do the practice questions and tick the topic. You never need both.</div>`:"")+githubTip(k)+`<h3 class="sec linehead">Your progress line</h3><div class="mapwrap" aria-label="Levels and your progress"><div class="map">${mapStops(k)}</div></div>
  <div class="overall"><div class="bar"><i id="bar" style="width:${n?d/n*100:0}%"></i></div><span id="ptext">${d} of ${n} topics done</span></div>
  <div class="controw"><button type="button" id="cont">${d?"Continue where you left off →":"Start the first topic →"}</button><span class="status" id="contst"></span></div>
+ ${week1(k,d,n)}
  ${readyBox(courseProg(k),"You're halfway. Ready to apply?","Start applying while you finish the course: openings, your resume and an application tracker.","readyap",!(n&&d*2>=n))}
  <div class="tools-row"><input class="search" id="q" type="search" placeholder="Search topics, e.g. RSI, locators, RAG" value="${esc(query)}" aria-label="Search topics"></div>
  <p class="hint">Tap a module to open it. One module stays open at a time.</p><div id="levels"></div>`;
@@ -371,8 +372,9 @@ function openModule(L,M,topicId){const d=document.getElementById(`m-${L}-${M}`)|
 // Practice questions (no answers): plain text, or [text, link] that opens the problem on an outside site.
 function qItem(q){if(Array.isArray(q)){const [t,u]=q;if(/^https:\/\//i.test(u||""))return `<li><a href="${U(u)}" data-ext="1" target="_blank" rel="noopener noreferrer">${esc(t)} <span aria-hidden="true">↗</span></a> <span class="qhost">solve on ${esc(host(u))}</span></li>`;return `<li>${esc(t)}</li>`}return `<li>${esc(q)}</li>`}
 function qOwn(o,key){return o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,key)?o[key]:null}
-function topicQs(k,name){const c=qOwn(QB,k),L=c&&qOwn(c.topics,name);if(!Array.isArray(L)||!L.length)return "";
- return `<details class="tq"><summary>Practice questions (${L.length})</summary><ol class="qlist">${L.map(qItem).join("")}</ol><p class="qnote">Try each one yourself first. Links open the problem on a free practice site.</p></details>`}
+const qNorm=q=>String(Array.isArray(q)?q[0]:q).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function topicQs(k,name){const c=qOwn(QB,k),L0=c&&qOwn(c.topics,name),R=repFor(k,name),RN=new Set(R.map(r=>qNorm(r.q))),L=(Array.isArray(L0)?L0:[]).filter(q=>!RN.has(qNorm(q)));if(!L.length&&!R.length)return "";
+ return `<details class="tq"><summary>Practice questions (${L.length+R.length})${R.length?` · <span class="rpn">💬 ${R.length} asked in real interviews</span>`:""}</summary><ol class="qlist">${R.map(r=>repItem(r,false)).join("")}${L.map(qItem).join("")}</ol><p class="qnote">Try each one yourself first. Links open the problem on a free practice site.${R.length?" 💬 marks questions people reported from real interviews.":""}</p></details>`}
 // ---------- Module self-check: the module's practice questions, one at a time, answered honestly ----------
 const CKK="sti-check-v1";
 const ckAll=()=>{try{const v=JSON.parse(localStorage.getItem(CKK)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(e){return {}}};
@@ -407,17 +409,38 @@ function selfCheck(k,i,j){const m=SYL[k].levels[i].modules[j],Q=ckQs(k,m),id=k+"
   else{const b=nm.querySelector(".selfbtn");if(b)b.focus({preventScroll:true})}});
  const away=()=>{if(d.open)d.close()};addEventListener("hashchange",away,{once:true});
  ask();if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+// Your first week: the first 7 days of the course, spread the way the level's days are planned. Open until you tick something.
+function week1(k,d,n){if(!n||d>=n)return "";const S=SYL[k],days=[];let day=0;
+ for(let li=0;li<S.levels.length&&day<7;li++){const L=S.levels[li],T=[];L.modules.forEach((m,mi)=>m.topics.forEach(t=>T.push({a:split(t)[0],h:`#${k}:${li}:${mi}`})));
+  const D=Math.max(1,lvDays(L)||T.length),by=[];T.forEach((t,j)=>{const x=Math.floor(j*D/T.length);(by[x]=by[x]||[]).push(t)});
+  let prev=null;for(let i=0;i<D&&day<7;i++,day++){if(by[i]){days.push({t:by[i],more:false});prev=by[i][by[i].length-1]}else days.push({t:[prev],more:true})}}
+ const row=(x,i)=>`<li><b>Day ${i+1}</b> ${x.more?"Keep going with ":""}${x.t.map(t=>`<a href="${esc(t.h)}" class="${done[tk(k,t.a)]?"w1d":""}">${esc(t.a)}</a>`).join(", ")}${x.more?", then do its practice questions without notes":""}</li>`;
+ return `<details class="week1"${d?"":" open"}><summary>Your first week · ${esc(S.perDay)} a day</summary><ol class="w1list">${days.map(row).join("")}</ol>
+ <p class="hint">After each day, do <a href="#daily">Today's 5 questions</a>: it keeps your streak and brings old topics back for review. The first week is the hardest, so keep the daily time small and do not skip a day.</p></details>`}
+// ---------- Asked in real interviews: questions people reported, rewritten in our words (js/data/reported.js) ----------
+const RP=(typeof REPORTED!=="undefined"&&REPORTED&&Array.isArray(REPORTED.q))?REPORTED:{src:{},q:[],pat:[]};
+const coSlug=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const repFor=(k,t)=>RP.q.filter(r=>r.c===k&&(t===undefined||r.t===t));
+const repYears=r=>{const y=(r.yr||[]).slice().sort();return y.length?(y[0]===y[y.length-1]?String(y[0]):y[0]+"–"+y[y.length-1]):""};
+function repMeta(r){const n=(r.s||[]).length,src=(r.s||[]).map((id,i)=>{const x=RP.src[id];return x?`<a href="${U(x[1])}" target="_blank" rel="noopener noreferrer" title="${esc(x[0])}">${i+1}</a>`:""}).filter(Boolean).join(" ");
+ return `<span class="rpmeta"><span class="rpn">💬 Reported ${n>1?n+" times":"once"}</span>${(r.co||[]).length?` · ${esc(r.co.join(", "))}`:""}${repYears(r)?` · ${repYears(r)}`:""}${r.r?` · ${esc(r.r)}`:""}${r.st==="r"?` · <span class="rprec" title="The report had only part of this question. We completed it from the context.">completed by us</span>`:""}${src?` · sources ${src}`:""}</span>`}
+const repItem=(r,where)=>`<li class="rpq"><span class="rpt">${esc(r.q)}</span>${repMeta(r)}${where&&hasOwn(SYL,r.c)?`<span class="rpwhere"><a class="ilink" href="${esc(repHref(r))}">${esc(SYL[r.c].short)}${r.t?" › "+esc(r.t):""} →</a></span>`:""}</li>`;
+let TOPHREF=null; // "course::topic" -> "#course:level:module", built once
+function repHref(r){if(!r.t)return "#"+r.c+":questions";if(!TOPHREF){TOPHREF=new Map();ORDER.forEach(k=>SYL[k].levels.forEach((L,i)=>L.modules.forEach((m,j)=>m.topics.forEach(t=>{const n=k+"::"+split(t)[0];if(!TOPHREF.has(n))TOPHREF.set(n,`#${k}:${i}:${j}`)}))))}
+ return TOPHREF.get(r.c+"::"+r.t)||"#"+r.c}
+const REP_NOTE=`<p class="qnote">People shared these after real interviews. We rewrote each one in our own words and checked it; where a report had only half a question, we completed it and say so. Tap a source number to read the original report.</p>`;
 function courseQs(k){const c=qOwn(QB,k);if(!c)return {html:"",n:0};const arr=x=>Array.isArray(x)?x:[];const F=arr(c.full),PG=arr(c.prog),TK=arr(c.tasks),tp=c.topics&&typeof c.topics==="object"?c.topics:{};
  let tn=0;for(const t of Object.keys(tp))if(Array.isArray(tp[t]))tn+=tp[t].length;
- if(!F.length&&!PG.length&&!TK.length)return {html:"",n:0};
+ const RQ=repFor(k);if(!F.length&&!PG.length&&!TK.length&&!RQ.length)return {html:"",n:0};
  const sec=(id,title,sub,L)=>L.length?`<section class="block" id="${id}"><h3 class="sec">${title} <span class="qcount">${L.length}</span></h3><p class="sub">${sub}</p><ol class="qlist big">${L.map(qItem).join("")}</ol></section>`:"";
- let h=`<nav class="qjump" aria-label="Jump to">${[["iq-prog","Programs",PG],["iq-tasks","Practical tasks",TK],["iq-full","Questions",F]].filter(x=>x[2].length).map(([id,l,L])=>`<a class="ilink" href="#${esc(k)}:questions" data-jump="${id}">${l} · ${L.length}</a>`).join("")}</nav>`;
+ let h=`<nav class="qjump" aria-label="Jump to">${[["iq-asked","Asked in real interviews",RQ],["iq-prog","Programs",PG],["iq-tasks","Practical tasks",TK],["iq-full","Questions",F]].filter(x=>x[2].length).map(([id,l,L])=>`<a class="ilink" href="#${esc(k)}:questions" data-jump="${id}">${l} · ${L.length}</a>`).join("")}</nav>`;
+ if(RQ.length)h+=`<section class="block" id="iq-asked"><h3 class="sec">Asked in real interviews <span class="qcount">${RQ.length}</span></h3>${REP_NOTE}${(()=>{const L=RQ.slice().sort((a,b)=>(b.s||[]).length-(a.s||[]).length);return `<ol class="qlist big">${L.slice(0,12).map(r=>repItem(r,true)).join("")}</ol>${L.length>12?`<details class="rpmore"><summary>Show ${L.length-12} more</summary><ol class="qlist big" start="13">${L.slice(12).map(r=>repItem(r,true)).join("")}</ol></details>`:""}`})()}<p><a class="ilink" href="#asked">All questions people reported, by company →</a></p></section>`;
  h+=sec("iq-prog","Common interview programs","Programs and problems that interviewers often ask you to write for this course. Write each one yourself before you look anything up. Links open the problem on a free practice site where you can write and run your code.",PG);
  h+=sec("iq-tasks","Practical tasks asked in interviews","Hands-on tasks from real interviews and first jobs: debug this, design that, explain your work. Do them on your own machine or a free practice site.",TK);
  h+=sec("iq-full","Interview questions for the whole course","These mix topics from across the course, like a real interview. There are no answers on purpose: say or write your answer first, then check it with the course material.",F);
  if(tn)h+=`<p class="hint">Every topic in the Roadmap tab also has its own "Practice questions" list (${tn} questions in this course). Some programs here also appear there: the topic list is for learning, this tab is for revising everything before an interview.</p>`;
  if((CP[k]||[]).length)h+=`<section class="block"><h3 class="sec">Free practice sites</h3><p class="sub">Outside websites for extra practice. Each opens in a new tab after a short safety note.</p><div class="grid">${CP[k].map(siteCard).join("")}</div></section>`;
- return {html:h,n:F.length+PG.length+TK.length}}
+ return {html:h,n:F.length+PG.length+TK.length+RQ.length}}
 function renderLevels(k){
  const S=SYL[k],qq=query.trim().toLowerCase(),box=document.getElementById("levels"),mode=lmode(k);let any=false;
  box.innerHTML=S.levels.map((L,i)=>{
@@ -603,6 +626,7 @@ function route(){vswNow=null;let raw="";try{raw=decodeURIComponent((location.has
  stopTool();drawToolbar(key);
  if(key==="help"){nav("help");renderHelp(a&&GUIDES.some(g=>g.id===a)?a:"");return false}
  if(key==="interview"&&a&&ivSubOk(a)&&b===undefined){nav(key);renderInterview(a);return false}
+ if(key==="asked"&&a&&typeof renderAsked==="function"){nav(key);renderAsked(a);return false}
  if(isTool(key)&&!a){nav(key);renderTool(key);return false}
  if(key==="programs"&&!a){nav(key);renderPrograms();return false}
  if(key==="courses"&&!a){nav(key);renderCourses();return false}

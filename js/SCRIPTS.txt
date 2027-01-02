@@ -28,6 +28,7 @@ js/data/official-videos.js
 js/data/try-links.js
 js/data/qa-curriculum-gaps.js
 js/data/automation-python.js
+js/data/reported.js
 js/data/bundle-gaps.js
 js/data/study-guides.js
 js/data/visual-links.js
